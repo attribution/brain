@@ -189,15 +189,17 @@ describe("Narration: the opening working line before the first tool call; C7 in 
 });
 
 describe("The publisher name", () => {
-  test("Attributionapp.com in the marketplace owner and entry author, plugin.json, both READMEs; the email and url unchanged", () => {
+  test("Attribution, Inc. in the marketplace owner and entry author, plugin.json, both READMEs and the developer guide, with the site's address as the url", () => {
     const m = JSON.parse(read(".claude-plugin/marketplace.json"));
-    const author = { name: "Attributionapp.com", email: "support@attributionapp.com", url: "https://attributionapp.com" };
+    const author = { name: "Attribution, Inc.", email: "support@attributionapp.com", url: "https://www.attributionapp.com" };
     expect(m.owner).toEqual(author);
     expect(m.plugins[0].author).toEqual(author);
     expect(JSON.parse(P(".claude-plugin/plugin.json")).author).toEqual(author);
-    expect(read("plugin/attribution-brain/README.md").includes("Published by **Attributionapp.com**.")).toBe(true);
-    expect(read("docs/dev/DEVELOPING.md").includes("Its publisher is\n**Attributionapp.com**.")).toBe(true);
-    expect(JSON.parse(read(".claude-plugin/marketplace.json")).owner.name).toBe("Attributionapp.com");
+    const published = "Published by **Attribution, Inc.** ([www.attributionapp.com](https://www.attributionapp.com)).";
+    expect(read("README.md").includes(published)).toBe(true);
+    expect(read("plugin/attribution-brain/README.md").includes(published)).toBe(true);
+    expect(read("docs/dev/DEVELOPING.md").includes("Its publisher is\n**Attribution, Inc.**")).toBe(true);
+    expect(JSON.parse(read(".claude-plugin/marketplace.json")).owner.name).toBe("Attribution, Inc.");
   });
 });
 

@@ -92,7 +92,7 @@ The version is bumped only in a release (`docs/dev/RELEASING.md`).
 ## Install
 
 The plugin is the only install. Its publisher is
-**Attributionapp.com**.
+**Attribution, Inc.**
 
 **Claude Code:** add this repository's marketplace, then install the plugin:
 

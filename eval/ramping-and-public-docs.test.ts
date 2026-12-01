@@ -352,7 +352,7 @@ describe("The public gate", () => {
     expect(JSON.parse(read("package.json")).bugs.url).toBe("https://github.com/attribution/brain/issues");
     const pl = JSON.parse(read("plugin/attribution-brain/.claude-plugin/plugin.json"));
     expect(pl.homepage).toBe("https://github.com/attribution/brain");
-    expect(pl.author.name).toBe("Attributionapp.com");
+    expect(pl.author.name).toBe("Attribution, Inc.");
     expect(read("SECURITY.md").includes("security@attributionapp.com")).toBe(true);
     const t = read(".github/ISSUE_TEMPLATE/feedback.yml");
     for (const q of ["What was wrong?", "Would you act on it? If not, what would it take?", "What did you expect it to do that it didn't?", "What was confusing or slow?"]) expect(t.includes(q), q).toBe(true);

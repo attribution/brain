@@ -56,7 +56,7 @@ describe("Plugin only, in the repository: the marketplace", () => {
     expect(p.name).toBe(JSON.parse(read("plugin/attribution-brain/.claude-plugin/plugin.json")).name);
     expect(p.source).toBe("./plugin/attribution-brain");
     expect(p.version, "the version comes from plugin.json only").toBeUndefined();
-    expect(p.author.name).toBe("Attributionapp.com"); // the publisher name
+    expect(p.author.name).toBe("Attribution, Inc."); // the publisher name
     expect(/^[^@\s]+@[^@\s]+\.[a-z]+$/.test(p.author.email)).toBe(true);
     for (const k of ["description", "homepage", "repository", "license"]) expect(typeof p[k], k).toBe("string");
     expect(p.category).toBe("analytics");

@@ -42,12 +42,12 @@ export const forbidden = (p: string) =>
 /** Probes the .gitignore must ignore, so a forbidden file can never be added by accident. */
 const IGNORE_PROBES = ["docs/design/page.md", "notes.local.md", "brains/dtc-ecommerce/brain-config.local.md",
   "brains/dtc-ecommerce/REAL-RUN-NOTES.md", "exports/acme.csv", "runs/session.md"];
-/** Emails allowed in the tree: Attributionapp.com's role aliases, and reserved example domains (synthetic). */
+/** Emails allowed in the tree: the vendor's role aliases, and reserved example domains (synthetic). */
 const ROLE_ALIAS = /^(?:support|security)@attributionapp\.com$/i;
 const SYNTHETIC_EMAIL = /@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$/i;
 /** Words that are not a customer's: run and requirement codes, spec citations, rule codes, the repository's own notes. */
 const NOT_CUSTOMER_WORDS = /\bRun \d|\bSPEC\b|§|\bR\d{1,2}\b|\bDF-[A-Z]+|outside this repository|\bmaintainer|\bgolden|\bfixture|\.ts\b|\.py\b/;
-const CHANGELOG_VERSIONS = ["1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
+const CHANGELOG_VERSIONS = ["1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
 
 /** The CHANGELOG's problems: an optional "## Unreleased" section, first; each pinned version's entry, in order; the
  * history before the public release, last; every line of them in customer words. */
@@ -173,11 +173,11 @@ export function treeChecks(dir: string, opts: { requireDenyList: boolean }) {
     const pl = readJson(path.join(dir, PLUGIN, ".claude-plugin/plugin.json"));
     const mk = readJson(path.join(dir, ".claude-plugin/marketplace.json"));
     for (const [where, m] of [["plugin.json", pl], ["the marketplace entry", mk.plugins?.[0] ?? {}]] as const) {
-      if (m.author?.name !== "Attributionapp.com" || !ROLE_ALIAS.test(m.author?.email ?? "")) problems.push(`${where}: author is not the vendor with a role alias`);
+      if (m.author?.name !== "Attribution, Inc." || !ROLE_ALIAS.test(m.author?.email ?? "")) problems.push(`${where}: author is not the vendor with a role alias`);
       if (m.homepage !== PUBLIC_REPO) problems.push(`${where}: homepage is ${m.homepage}`);
       if (m.repository !== PUBLIC_REPO) problems.push(`${where}: repository is ${m.repository}`);
     }
-    if (mk.owner?.name !== "Attributionapp.com" || !ROLE_ALIAS.test(mk.owner?.email ?? "")) problems.push("the marketplace owner is not the vendor with a role alias");
+    if (mk.owner?.name !== "Attribution, Inc." || !ROLE_ALIAS.test(mk.owner?.email ?? "")) problems.push("the marketplace owner is not the vendor with a role alias");
     return problems;
   });
 
