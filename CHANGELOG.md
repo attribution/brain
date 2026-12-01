@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.4.3 (2026-12-01)
+
 - **The publisher is named Attribution, Inc.** The plugin's listing and its license now carry the company's legal
   name, and the README links to www.attributionapp.com.
 
