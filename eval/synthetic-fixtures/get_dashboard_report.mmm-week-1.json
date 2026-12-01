@@ -1,0 +1,15 @@
+{
+  "tool": "get_dashboard_report",
+  "captured_at": "2026-09-15",
+  "synthetic": true,
+  "project_name": "Synthetic MMM export (authored, no real topology)",
+  "notes": "SYNTHETIC weekly dashboard fixture for mmm-export (SPEC \u00a717.5). One Monday-start week per call, backward default view, top-level channels only. Fractional conversions are multi-touch credit, read verbatim. Unknown Source is a real row and stays in the export. The Total row is never exported. Invented channel vocabulary. Fixture authorship, not runtime computation. It carries a zero-activity channel (TikTok, served as a $0 row, kept) and a server rollup row (All Paid, Type: manual in the synthetic taxonomy) whose values duplicate Google Ads + Facebook; the Total row is left as served and does not double-count it. Rollup ratio cells are fixture authorship.",
+  "params": {
+    "view_id": "<default_view_id>",
+    "conversion_event_name": "Order Paid",
+    "attribution_model": "linear",
+    "start": "2026-08-31",
+    "end": "2026-09-06"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-MMM-W1?dashboard_report_id=EXAMPLEMMMW1000000000000000000000\n\n## Report: Order Paid (2026-08-31 to 2026-09-06)\n\n## Summary\n- **Total spend:** $7,300.00 \u00b7 **Revenue:** $23,510.00 \u00b7 **Profit:** $16,210.00 \u00b7 **Conversions:** 85\n\n| Channel | Spend | Cost Per Conversion | ROAS | Visits | Conversion Rate | Conversions | Revenue Per Conversion | Revenue | Profit (loss) |\n|---|---|---|---|---|---|---|---|---|---|\n| Google Ads | $4,200.00 | $101.20 | 2.86x | 1,900 | 2.18% | 41.5 | $289.16 | $12,000.00 | $7,800.00 |\n| Facebook | $3,100.00 | $124.00 | 2.10x | 1,450 | 1.72% | 25 | $260.40 | $6,510.00 | $3,410.00 |\n| TikTok | $0.00 | $0.00 | \u2014 | 0 | \u2014 | 0 | $0.00 | $0.00 | $0.00 |\n| All Paid | $7,300.00 | $109.77 | 2.54x | 3,350 | 1.99% | 66.5 | $278.35 | $18,510.00 | $11,210.00 |\n| Unknown Source | $0.00 | $0.00 | \u2014 | 0 | \u2014 | 18.5 | $270.27 | $5,000.00 | $5,000.00 |\n| **Total** | **$7,300.00** | **$85.88** | **3.21x** | **3,350** | **2.54%** | **85** | **$275.41** | **$23,510.00** | **$16,210.00** |\n"
+}

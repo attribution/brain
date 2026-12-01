@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "attribution": {
+      "type": "http",
+      "url": "https://mcp.attributionapp.com/mcp"
+    }
+  }
+}

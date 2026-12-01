@@ -1,0 +1,17 @@
+{
+  "tool": "get_dashboard_report",
+  "captured_at": "2026-10-06",
+  "synthetic": true,
+  "project_name": "Synthetic B2B Test-Eligibility (authored, no real topology)",
+  "notes": "SYNTHETIC R3 fixture: deals entering the pipeline, same quarter.",
+  "params": {
+    "start": "2026-07-01",
+    "end": "2026-09-30",
+    "filter_ids": [
+      "<linkedin_ads>"
+    ],
+    "view_id": "<default_view_id>",
+    "conversion_event_name": "Deal Created (synthetic)"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-TE-P1?dashboard_report_id=EXAMPLETEP1000000000000000000000000000000\n\n## Report: 2026-07-01 to 2026-09-30\n\n⚠️ Scoped to 1 channel (LinkedIn Ads): rows only.\n\n| Channel | Spend | Cost Per Conversion | ROAS | Visits | Conversion Rate | Conversions | Revenue Per Conversion | Revenue | Profit (loss) |\n|---|---|---|---|---|---|---|---|---|---|\n| LinkedIn Ads | $106,200.00 | $6,637.50 | — | 2,100 | — | 16 | — | $0.00 | -$106,200.00 |\n| └─ Thought Leadership | $35,000.00 | — | 0.00x | 0 | — | 0 | — | $0.00 | -$35,000.00 |\n| └─ Lead Gen - Content | $28,000.00 | — | 0.00x | 600 | — | 2 | — | $0.00 | -$28,000.00 |\n| └─ Brand Video | $3,200.00 | — | 0.00x | 0 | — | 0 | — | $0.00 | -$3,200.00 |\n| └─ Lead Gen - Target Accounts | $40,000.00 | — | 0.00x | 600 | — | 14 | — | $0.00 | -$40,000.00 |\n| **Total** | **$106,200.00** | **$6,637.50** | **0.00x** | **2,100** | **—** | **16** | **—** | **$0.00** | **-$106,200.00** |"
+}

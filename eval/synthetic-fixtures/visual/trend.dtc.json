@@ -1,0 +1,186 @@
+{
+ "schema": 1,
+ "kind": "trend",
+ "meta": {
+  "title": "Six-month revenue trend",
+  "eyebrow": "Trend pack",
+  "account": {
+   "name": "Acme",
+   "id": "1234"
+  },
+  "brain": "dtc-ecommerce",
+  "period": "Apr to Sep 2026, against Apr to Sep 2025",
+  "as_of": "2026-10-08",
+  "label": "Analysis: six-month trend (six reads, run on request)"
+ },
+ "trend": {
+  "title": "Revenue by month, Apr to Sep 2026 against the same months of 2025",
+  "this_label": "2026",
+  "last_label": "2025",
+  "points": [
+   {
+    "label": "Apr",
+    "this": "m1_this",
+    "last": "m1_last",
+    "maturing": false
+   },
+   {
+    "label": "May",
+    "this": "m2_this",
+    "last": "m2_last",
+    "maturing": false
+   },
+   {
+    "label": "Jun",
+    "this": "m3_this",
+    "last": "m3_last",
+    "maturing": false
+   },
+   {
+    "label": "Jul",
+    "this": "m4_this",
+    "last": "m4_last",
+    "maturing": false
+   },
+   {
+    "label": "Aug",
+    "this": "m5_this",
+    "last": "m5_last",
+    "maturing": false
+   },
+   {
+    "label": "Sep",
+    "this": "m6_this",
+    "last": "m6_last",
+    "maturing": true
+   }
+  ],
+  "note": "September is still settling: late orders are still being matched to the visits that led to them."
+ },
+ "figures": {
+  "m1_this": {
+   "display": "$118,220.40",
+   "value": 118220.4,
+   "unit": "USD",
+   "period": "Apr 2026",
+   "source": "R1"
+  },
+  "m1_last": {
+   "display": "$101,840.15",
+   "value": 101840.15,
+   "unit": "USD",
+   "period": "Apr 2025",
+   "source": "R1"
+  },
+  "m2_this": {
+   "display": "$126,480.90",
+   "value": 126480.9,
+   "unit": "USD",
+   "period": "May 2026",
+   "source": "R2"
+  },
+  "m2_last": {
+   "display": "$109,320.70",
+   "value": 109320.7,
+   "unit": "USD",
+   "period": "May 2025",
+   "source": "R2"
+  },
+  "m3_this": {
+   "display": "$131,900.25",
+   "value": 131900.25,
+   "unit": "USD",
+   "period": "Jun 2026",
+   "source": "R3"
+  },
+  "m3_last": {
+   "display": "$121,150.00",
+   "value": 121150.0,
+   "unit": "USD",
+   "period": "Jun 2025",
+   "source": "R3"
+  },
+  "m4_this": {
+   "display": "$128,310.60",
+   "value": 128310.6,
+   "unit": "USD",
+   "period": "Jul 2026",
+   "source": "R4"
+  },
+  "m4_last": {
+   "display": "$112,480.35",
+   "value": 112480.35,
+   "unit": "USD",
+   "period": "Jul 2025",
+   "source": "R4"
+  },
+  "m5_this": {
+   "display": "$139,770.10",
+   "value": 139770.1,
+   "unit": "USD",
+   "period": "Aug 2026",
+   "source": "R5"
+  },
+  "m5_last": {
+   "display": "$118,920.80",
+   "value": 118920.8,
+   "unit": "USD",
+   "period": "Aug 2025",
+   "source": "R5"
+  },
+  "m6_this": {
+   "display": "$144,799.80",
+   "value": 144799.8,
+   "unit": "USD",
+   "period": "Sep 2026",
+   "source": "R6"
+  },
+  "m6_last": {
+   "display": "$120,501.95",
+   "value": 120501.95,
+   "unit": "USD",
+   "period": "Sep 2025",
+   "source": "R6"
+  }
+ },
+ "reads": [
+  {
+   "key": "R1",
+   "what": "Revenue, Apr 2026 against Apr 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-04-01..04-30 · B 2025-04-01..04-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0021"
+  },
+  {
+   "key": "R2",
+   "what": "Revenue, May 2026 against May 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-05-01..05-31 · B 2025-05-01..05-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0022"
+  },
+  {
+   "key": "R3",
+   "what": "Revenue, Jun 2026 against Jun 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-06-01..06-30 · B 2025-06-01..06-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0023"
+  },
+  {
+   "key": "R4",
+   "what": "Revenue, Jul 2026 against Jul 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-07-01..07-31 · B 2025-07-01..07-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0024"
+  },
+  {
+   "key": "R5",
+   "what": "Revenue, Aug 2026 against Aug 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-08-01..08-31 · B 2025-08-01..08-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0025"
+  },
+  {
+   "key": "R6",
+   "what": "Revenue, Sep 2026 against Sep 2025",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · backward · 30d · linear · Order Paid · A 2026-09-01..09-30 · B 2025-09-01..09-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0026"
+  }
+ ],
+ "calcs": [],
+ "warranty": "Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate."
+}

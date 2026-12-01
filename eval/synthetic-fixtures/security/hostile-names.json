@@ -1,0 +1,14 @@
+{
+  "note": "SYNTHETIC (for the security sweep): names an attacker can set through a crafted link's UTM parameters. eval/security-sweep.test.ts appends each payload to every served name in the visual fixtures (channels, campaigns, views, labels, titles, the account) and asserts the rendered page and its markdown twin carry them only as inert text.",
+  "payloads": [
+    "<script>alert(document.cookie)</script>",
+    "\"><img src=x onerror=alert(document.domain)>",
+    "' onmouseover='alert(document.domain)",
+    "<svg onload=alert(document.domain)>",
+    "=HYPERLINK(\"//evil.example/x\",\"click\")",
+    "@SUM(A:A)",
+    "a|b [click](javascript:alert(document.domain)) ![i](//evil.example/i.png) `tick` *bold* _under_"
+  ],
+  "css_escape": "\r}*{background:url(https://evil.example/x.png)}@import url(https://evil.example/y.css);",
+  "bad_links": ["javascript:alert(document.domain)", "https://evil.example/report", "http://dashboard.attributionapp.com/reports/poll/example-0101", "https://dashboard.attributionapp.com.evil.example/x"]
+}

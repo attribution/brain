@@ -1,0 +1,141 @@
+{
+  "_note": "A SYNTHETIC keyword read for Acme (project 1234). The corporate keywords are judged on a stored setup (a filtered form view, 9001); the same form event unfiltered on the session's view (5678) counts every form on the site. All figures synthetic. Two keywords stopped spending in the first half; one first spent in the second half; one sits in a campaign the session marked settling. That campaign is one the customer ramped (ramping in the briefing), so its keyword reads on the young section's second line, Under a line you ramped.",
+  "account": "Acme (project 1234)",
+  "window": {
+    "start": "2026-07-28",
+    "end": "2026-10-25",
+    "days": 90
+  },
+  "halves": {
+    "B": {
+      "start": "2026-07-28",
+      "end": "2026-09-10"
+    },
+    "A": {
+      "start": "2026-09-11",
+      "end": "2026-10-25"
+    }
+  },
+  "verdict_min_spend": 25,
+  "session_view": {
+    "id": 5678,
+    "name": "Net Revenue"
+  },
+  "judging_rule": {
+    "covers": "corporate keywords",
+    "setup": {
+      "id": 9001,
+      "name": "Acme Corporate Form",
+      "counts": "corporate gift forms",
+      "filter": "forms on the corporate gifts page",
+      "event": "Form Submitted"
+    }
+  },
+  "keywords": [
+    {
+      "keyword": "corporate gift boxes",
+      "channel": "Google Ads",
+      "campaign": "Search - Corporate",
+      "corporate": true,
+      "spend": 1180.0,
+      "orders": 0,
+      "forms_on_setup": 0,
+      "forms_unfiltered": 3,
+      "spend_B": 600.0,
+      "spend_A": 580.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "bulk gift baskets",
+      "channel": "Google Ads",
+      "campaign": "Search - Corporate",
+      "corporate": true,
+      "spend": 940.0,
+      "orders": 0,
+      "forms_on_setup": 0,
+      "forms_unfiltered": 4,
+      "spend_B": 470.0,
+      "spend_A": 470.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "employee appreciation gifts",
+      "channel": "Google Ads",
+      "campaign": "Search - Corporate",
+      "corporate": true,
+      "spend": 720.0,
+      "orders": 0,
+      "forms_on_setup": 5,
+      "forms_unfiltered": 7,
+      "spend_B": 360.0,
+      "spend_A": 360.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "gift box delivery",
+      "channel": "Google Ads",
+      "campaign": "Search - Generic",
+      "corporate": false,
+      "spend": 2300.0,
+      "orders": 41,
+      "forms_on_setup": null,
+      "forms_unfiltered": null,
+      "spend_B": 1150.0,
+      "spend_A": 1150.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "wholesale holiday gift sets",
+      "channel": "Google Ads",
+      "campaign": "Search - Generic",
+      "corporate": false,
+      "spend": 610.0,
+      "orders": 0,
+      "forms_on_setup": null,
+      "forms_unfiltered": null,
+      "spend_B": 610.0,
+      "spend_A": 0.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "custom logo gift box",
+      "channel": "Google Ads",
+      "campaign": "Search - Generic",
+      "corporate": false,
+      "spend": 380.0,
+      "orders": 0,
+      "forms_on_setup": null,
+      "forms_unfiltered": null,
+      "spend_B": 380.0,
+      "spend_A": 0.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "advent calendar gift box",
+      "channel": "Google Ads",
+      "campaign": "Search - Advent",
+      "corporate": false,
+      "spend": 290.0,
+      "orders": 0,
+      "forms_on_setup": null,
+      "forms_unfiltered": null,
+      "spend_B": 0.0,
+      "spend_A": 290.0,
+      "parent_settling": false
+    },
+    {
+      "keyword": "advent calendar for adults",
+      "channel": "Google Ads",
+      "campaign": "Search - Seasonal",
+      "corporate": false,
+      "spend": 240.0,
+      "orders": 0,
+      "forms_on_setup": null,
+      "forms_unfiltered": null,
+      "spend_B": 60.0,
+      "spend_A": 180.0,
+      "parent_settling": true,
+      "parent_ramped": "2026-10-12"
+    }
+  ]
+}

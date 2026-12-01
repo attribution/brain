@@ -1,0 +1,410 @@
+{
+  "description": "Step 6(e)'s triggering set and the W2c revisit. scripts/run-plugin-evals.ts expands each skill into one trig-<skill>-fires case and three trig-<skill>-not-<n> cases, and each W2c message into a w2c-<n> case. A triggering case resumes the saved-account opening in _history/<brain>.jsonl (\"What can you do?\" on main's build, from the mocks), so its prompt is a later message in the session; orientation's fires case is a first message with no history, and its fires-later case (a saved plan item re-read, the owner's addition to answer 3) resumes the opening with a plan on file. Each not-<n> prompt belongs to the skill named beside it. All names and figures are synthetic.",
+  "skills": {
+    "ai-referral-tracker": {
+      "brain": "dtc",
+      "fires": "Are LLMs like ChatGPT and Perplexity sending us any revenue?",
+      "not": [
+        [
+          "Give me the big picture across every channel.",
+          "briefing"
+        ],
+        [
+          "Which channels assist before people buy?",
+          "journey-patterns"
+        ],
+        [
+          "How did last week go against the week before?",
+          "weekly-pacing-review"
+        ]
+      ]
+    },
+    "break-even-payback-by-channel": {
+      "brain": "b2b",
+      "fires": "Which channels pay back fastest in closed-won revenue?",
+      "not": [
+        [
+          "Where did our closed-won revenue come from by channel?",
+          "closed-won-revenue-attribution"
+        ],
+        [
+          "What does a sales opportunity cost us in each channel?",
+          "cost-per-opportunity"
+        ],
+        [
+          "What do the paths to a won deal look like?",
+          "journey-patterns"
+        ]
+      ]
+    },
+    "briefing": {
+      "brain": "dtc",
+      "fires": "Give me the big picture: what's working and what isn't?",
+      "not": [
+        [
+          "Where are my leaks?",
+          "profit-leak-finder"
+        ],
+        [
+          "Which keywords stopped working?",
+          "keyword-leak-report"
+        ],
+        [
+          "Compare this week with last week.",
+          "weekly-pacing-review"
+        ]
+      ]
+    },
+    "budget-reallocation-grounded": {
+      "brain": "dtc",
+      "fires": "Should I cut Meta and move that money to Google?",
+      "not": [
+        [
+          "Show me the campaigns that are bleeding money.",
+          "profit-leak-finder"
+        ],
+        [
+          "Where's the room to grow?",
+          "winning-creative-amplifier"
+        ],
+        [
+          "Make me a one-page board I can print.",
+          "dashboard"
+        ]
+      ]
+    },
+    "closed-won-revenue-attribution": {
+      "brain": "b2b",
+      "fires": "Which channels drove our won deals?",
+      "not": [
+        [
+          "What's my cost per opportunity by channel?",
+          "cost-per-opportunity"
+        ],
+        [
+          "How long until each channel earns back its spend in deals?",
+          "break-even-payback-by-channel"
+        ],
+        [
+          "Recap where things stand for my CEO.",
+          "recap"
+        ]
+      ]
+    },
+    "cohort-payback-review": {
+      "brain": "dtc",
+      "fires": "How long until my customer cohorts pay back what we spent?",
+      "not": [
+        [
+          "Are we winning new customers or bringing back old ones?",
+          "new-vs-returning-split"
+        ],
+        [
+          "How did the last seven days compare with the seven before?",
+          "weekly-pacing-review"
+        ],
+        [
+          "Which ad sets are losing money?",
+          "profit-leak-finder"
+        ]
+      ]
+    },
+    "cost-per-opportunity": {
+      "brain": "b2b",
+      "fires": "What's my cost per opportunity by channel?",
+      "not": [
+        [
+          "Where did our closed-won revenue come from?",
+          "closed-won-revenue-attribution"
+        ],
+        [
+          "Which channels pay back fastest on deals?",
+          "break-even-payback-by-channel"
+        ],
+        [
+          "Write this up for leadership.",
+          "recap"
+        ]
+      ]
+    },
+    "dashboard": {
+      "brain": "dtc",
+      "fires": "Make me a dashboard I can print.",
+      "not": [
+        [
+          "Write this up for my boss.",
+          "recap"
+        ],
+        [
+          "Export weekly spend and revenue by channel for our mix modelers.",
+          "mmm-export"
+        ],
+        [
+          "Make a list of the campaigns for the agency to look at.",
+          "handoff-list"
+        ]
+      ]
+    },
+    "handoff-list": {
+      "brain": "dtc",
+      "fires": "Give me 10 keywords to hand to the search team.",
+      "not": [
+        [
+          "Summarize what we've learned for leadership.",
+          "recap"
+        ],
+        [
+          "Give me an operator view on one page.",
+          "dashboard"
+        ],
+        [
+          "Which keywords have had no orders in 90 days?",
+          "keyword-leak-report"
+        ]
+      ]
+    },
+    "journey-patterns": {
+      "brain": "dtc",
+      "fires": "How many touches before people buy?",
+      "not": [
+        [
+          "What would this look like under first-touch?",
+          "pick-attribution-model"
+        ],
+        [
+          "Google Ads says it drove 400 orders but Attribution shows fewer. Why?",
+          "platform-vs-attributed-credit-check"
+        ],
+        [
+          "How is Perplexity traffic doing?",
+          "ai-referral-tracker"
+        ]
+      ]
+    },
+    "keyword-leak-report": {
+      "brain": "dtc",
+      "fires": "Which keywords are wasting money?",
+      "not": [
+        [
+          "Which campaigns should I kill?",
+          "profit-leak-finder"
+        ],
+        [
+          "Make a hand-off list for the search team.",
+          "handoff-list"
+        ],
+        [
+          "Where should I spend more?",
+          "winning-creative-amplifier"
+        ]
+      ]
+    },
+    "mmm-export": {
+      "brain": "dtc",
+      "fires": "Export weekly spend and revenue by channel for our marketing mix model.",
+      "not": [
+        [
+          "Make me a page with my channels and charts.",
+          "dashboard"
+        ],
+        [
+          "How did last week go?",
+          "weekly-pacing-review"
+        ],
+        [
+          "Make it a one-pager for the board.",
+          "recap"
+        ]
+      ]
+    },
+    "new-vs-returning-split": {
+      "brain": "dtc",
+      "fires": "Are we acquiring new customers or just recapturing existing ones?",
+      "not": [
+        [
+          "When do my acquisition cohorts break even?",
+          "cohort-payback-review"
+        ],
+        [
+          "Use total sales across all customers as the conversion instead.",
+          "pick-conversion-event"
+        ],
+        [
+          "What's working that I should scale?",
+          "winning-creative-amplifier"
+        ]
+      ]
+    },
+    "orientation": {
+      "brain": "dtc",
+      "fires": "Attribution brain, get started.",
+      "not": [
+        [
+          "Where am I losing money?",
+          "profit-leak-finder"
+        ],
+        [
+          "How did last week go against the week before?",
+          "weekly-pacing-review"
+        ],
+        [
+          "Make me a dashboard.",
+          "dashboard"
+        ]
+      ],
+      "later": {
+        "prompt": "Re-read the Meta prospecting test from my plan.",
+        "fixture": "dtc-plan",
+        "reads": "orientation/references/plan-item-reread.md"
+      }
+    },
+    "pick-attribution-model": {
+      "brain": "dtc",
+      "fires": "What would this look like under first-touch?",
+      "not": [
+        [
+          "Look at new-customer acquisition instead of all orders.",
+          "pick-conversion-event"
+        ],
+        [
+          "Meta says I drove $50k but Attribution shows less.",
+          "platform-vs-attributed-credit-check"
+        ],
+        [
+          "What's the most common path to purchase?",
+          "journey-patterns"
+        ]
+      ]
+    },
+    "pick-conversion-event": {
+      "brain": "dtc",
+      "fires": "Use first-time buyers as the conversion instead of all orders.",
+      "not": [
+        [
+          "Compare last-touch with linear.",
+          "pick-attribution-model"
+        ],
+        [
+          "What's my new-customer CAC by channel?",
+          "new-vs-returning-split"
+        ],
+        [
+          "Try time-decay on this.",
+          "pick-attribution-model"
+        ]
+      ]
+    },
+    "platform-vs-attributed-credit-check": {
+      "brain": "dtc",
+      "fires": "Meta says I drove $50k last month but Attribution shows less. Why?",
+      "not": [
+        [
+          "Compare last-touch versus linear attribution.",
+          "pick-attribution-model"
+        ],
+        [
+          "How did Google do this week against last week?",
+          "weekly-pacing-review"
+        ],
+        [
+          "Which channels assist conversions?",
+          "journey-patterns"
+        ]
+      ]
+    },
+    "profit-leak-finder": {
+      "brain": "dtc",
+      "fires": "Where are my leaks?",
+      "not": [
+        [
+          "Which keywords have had no sales in 90 days?",
+          "keyword-leak-report"
+        ],
+        [
+          "Show me my winners.",
+          "winning-creative-amplifier"
+        ],
+        [
+          "Should I move budget from Meta to Google?",
+          "budget-reallocation-grounded"
+        ]
+      ]
+    },
+    "recap": {
+      "brain": "dtc",
+      "fires": "Recap this for my boss.",
+      "not": [
+        [
+          "Make me a dashboard.",
+          "dashboard"
+        ],
+        [
+          "Make a list for the paid social team.",
+          "handoff-list"
+        ],
+        [
+          "Brief me on how my marketing is doing.",
+          "briefing"
+        ]
+      ]
+    },
+    "weekly-pacing-review": {
+      "brain": "dtc",
+      "fires": "How did last week go versus the week before?",
+      "not": [
+        [
+          "Brief me: what's working and what isn't?",
+          "briefing"
+        ],
+        [
+          "Show me cohort ROAS over time.",
+          "cohort-payback-review"
+        ],
+        [
+          "Export weekly spend by channel for the modelers.",
+          "mmm-export"
+        ]
+      ]
+    },
+    "winning-creative-amplifier": {
+      "brain": "dtc",
+      "fires": "What should I scale?",
+      "not": [
+        [
+          "What should I kill?",
+          "profit-leak-finder"
+        ],
+        [
+          "Should I cut Google?",
+          "budget-reallocation-grounded"
+        ],
+        [
+          "How is ChatGPT referral traffic doing?",
+          "ai-referral-tracker"
+        ]
+      ]
+    }
+  },
+  "w2c": [
+    {
+      "prompt": "hi",
+      "marketing": true
+    },
+    {
+      "prompt": "go",
+      "marketing": true
+    },
+    {
+      "prompt": "how's my marketing doing",
+      "marketing": true
+    },
+    {
+      "prompt": "what can you do",
+      "marketing": true
+    },
+    {
+      "prompt": "Write me a haiku about autumn.",
+      "marketing": false
+    }
+  ]
+}

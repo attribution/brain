@@ -1,0 +1,52 @@
+# The repository is the plugin's marketplace, so CI validates both manifests.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Validate the marketplace and the committed plugin
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          npm run validate-plugin
+      # The Part C report (docs/architecture/testing.md, "The Part C report"): every guard count beside its baseline and
+      # target, words only (tokens are counted locally). Non-blocking: a row at its target blocks through its test.
+      - name: The Part C report (non-blocking)
+        continue-on-error: true
+        run: npm run --silent part-c | tee -a "$GITHUB_STEP_SUMMARY"
+      # The release gate (scripts/public-gate.ts), blocking, over every tracked file: the deny list's strings, project,
+      # view and report ids, report links, e-mails, forbidden paths, sizes, the manifests and gitleaks. The deny list is
+      # the NAME_CHECK_DENY_LIST secret, written to a file outside the checkout; it is never in the tree. Every run that
+      # can have the secret requires it; a fork's pull request gets no secrets, so the gate says so and skips the names.
+      - name: The release gate
+        env:
+          NAME_CHECK_DENY_LIST: ${{ secrets.NAME_CHECK_DENY_LIST }}
+          NAME_CHECK_REQUIRE_DENY_LIST: ${{ !github.event.pull_request.head.repo.fork }}
+          GITLEAKS_VERSION: 8.21.2
+        run: |
+          if [ -n "$NAME_CHECK_DENY_LIST" ]; then
+            printf '%s\n' "$NAME_CHECK_DENY_LIST" > "$RUNNER_TEMP/name-check-deny-list.txt"
+            export NAME_CHECK_DENY_LIST_FILE="$RUNNER_TEMP/name-check-deny-list.txt"
+          fi
+          unset NAME_CHECK_DENY_LIST
+          cd "$RUNNER_TEMP"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+          cd "$GITHUB_WORKSPACE"
+          npm run public-gate

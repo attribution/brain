@@ -1,0 +1,16 @@
+{
+  "tool": "get_dashboard_report",
+  "captured_at": "2026-10-05",
+  "synthetic": true,
+  "project_name": "Synthetic DTC (authored, no real topology)",
+  "notes": "SYNTHETIC Lifetime-scope fixture built from the vendor's worked example (Attribution types doc, 2026-10-04): one visitor, Linear; Google Ads click day 1, newsletter click day 12, $100 purchase day 25, direct visit day 40, $60 repeat purchase day 48; range day 8 to 20 (2026-01-08 to 2026-01-20). Only the newsletter visit is in range. Under Lifetime the $100 splits $50/$50 and the $60 splits $20/$20/$20, so the newsletter row shows $70 and 0.83 conversions; the $160 the range's visits collected is NOT served anywhere in the report (only the in-range share is), so no output may state it. HEADER LINE: AUTHORED AND UNVERIFIED - no Lifetime-scope header has been observed (as of 2026-10-05); the forward Date range shape observed live is 'Attribution Model: Linear | Conversion Event: <event> | Attribution Type: Forward', and this fixture copies it without inventing a scope line. Skills read the scope from list_project_views, never from the header. All figures are the vendor example's; polling URL is a synthetic placeholder.",
+  "header_line_status": "authored, unverified (no live Lifetime header to copy)",
+  "params": {
+    "view_id": "<lifetime_view_id>",
+    "start": "2026-01-08",
+    "end": "2026-01-20",
+    "conversion_event_name": "Purchase",
+    "attribution_model": "linear"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-LIFETIME?dashboard_report_id=EXAMPLELIFETIME000000000000000000\n\n## Report: 2026-01-08 to 2026-01-20\nAttribution Model: Linear | Conversion Event: Purchase | Attribution Type: Forward\n\n## Summary\n- **Total spend:** $0.00 · **Revenue:** $70.00 · **Profit:** $70.00 · **Conversions:** 0.83\n- **Top profit drivers:** Newsletter ($70.00)\n- **Top profit drains:** none\n\n| Channel | Spend | Cost Per Conversion | ROAS | Visits | Conversion Rate | Conversions | Revenue Per Conversion | Revenue | Profit (loss) |\n|---|---|---|---|---|---|---|---|---|---|\n| Newsletter | $0.00 | $0.00 | — | 1 | 83.00% | 0.83 | $84.34 | $70.00 | $70.00 |\n| **Total** | **$0.00** | **$0.00** | **—** | **1** | **83.00%** | **0.83** | **$84.34** | **$70.00** | **$70.00** |\n"
+}

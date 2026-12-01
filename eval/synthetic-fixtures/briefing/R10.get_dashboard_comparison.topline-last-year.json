@@ -1,0 +1,16 @@
+{
+  "tool": "get_dashboard_comparison",
+  "captured_at": "2026-10-05",
+  "synthetic": true,
+  "project_name": "Synthetic B2B Briefing (authored, no real topology)",
+  "notes": "SYNTHETIC briefing read R10 (topline): the whole business, last full quarter against the same quarter last year (B dates by the code tool), on the main read's lens.",
+  "params": {
+    "view_id": "<won_new_business_90d_view_id>",
+    "conversion_event_name": "Won Deal (synthetic)",
+    "start_a": "2026-07-01",
+    "end_a": "2026-09-30",
+    "start_b": "2025-07-01",
+    "end_b": "2025-09-30"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R10A?comparison_report_id=EXAMPLEBRIEFR10A00000000000000000000000000000000000000\nstarted report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R10B?comparison_report_id=EXAMPLEBRIEFR10B00000000000000000000000000000000000000\n\n## Comparison: A=2026-07-01→2026-09-30 vs B=2025-07-01→2025-09-30\n\n## Summary\n- **Total Spend:** $390,000.00 → $462,000.00 (Δ +$72,000.00)\n- **Total Revenue:** $1,050,000.00 → $1,270,750.00 (Δ +$220,750.00)\n- **Total Profit:** $660,000.00 → $808,750.00 (Δ +$148,750.00)\n- **Top profit gains (B → A):** Direct Traffic (+$60,000.00), Organic Search (+$45,000.00)\n- **Top profit drops (B → A):** LinkedIn Ads (-$40,000.00)\n- **Profit sign-flips:** none this period\n"
+}

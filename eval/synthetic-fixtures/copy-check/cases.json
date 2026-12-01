@@ -1,0 +1,926 @@
+{
+ "synthetic": true,
+ "notes": "SYNTHETIC copy-check cases, 20 channel rows a week (bound = 10 cents): (a) exact; (b) a two-cent revenue gap whose re-read matches every row; (c) a two-cent gap where the re-read shows one row's last two digits transposed; (d) an 11-cent gap, beyond the bound.",
+ "constants": {
+  "timezone": "America/New_York",
+  "event": "Won Deal (synthetic)",
+  "model": "linear",
+  "view": "Default view",
+  "direction": "backward",
+  "lookback": "90",
+  "traffic": "exclude_direct_cutoff",
+  "revenueGroup": "All Revenue"
+ },
+ "cases": {
+  "a_exact": {
+   "week": {
+    "start": "2026-03-02",
+    "end": "2026-03-02",
+    "link": "https://app.attributionapp.com/reports/EXAMPLE-CC?dashboard_report_id=000000000000000000000000000000000000000000000000061fc7fcead2f969",
+    "maturity": "settled",
+    "totals": {
+     "spend": "2090.60",
+     "revenue": "13506.58",
+     "conversions": "3.00"
+    },
+    "rows": [
+     {
+      "channel": "Google Ads",
+      "key": "9001",
+      "spend": "1200.50",
+      "revenue": "3400.25",
+      "conversions": "1.5"
+     },
+     {
+      "channel": "LinkedIn Ads",
+      "key": "9002",
+      "spend": "800.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Reddit Ads",
+      "key": "9003",
+      "spend": "90.10",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Organic",
+      "key": "9004",
+      "spend": "0.00",
+      "revenue": "5600.75",
+      "conversions": "0.75"
+     },
+     {
+      "channel": "Email",
+      "key": "9005",
+      "spend": "0.00",
+      "revenue": "1200.40",
+      "conversions": "0.25"
+     },
+     {
+      "channel": "Webinars",
+      "key": "9006",
+      "spend": "0.00",
+      "revenue": "3305.18",
+      "conversions": "0.5"
+     },
+     {
+      "channel": "Channel 0",
+      "key": "9010",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 1",
+      "key": "9011",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 2",
+      "key": "9012",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 3",
+      "key": "9013",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 4",
+      "key": "9014",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 5",
+      "key": "9015",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 6",
+      "key": "9016",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 7",
+      "key": "9017",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 8",
+      "key": "9018",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 9",
+      "key": "9019",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 10",
+      "key": "9020",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 11",
+      "key": "9021",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 12",
+      "key": "9022",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 13",
+      "key": "9023",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     }
+    ]
+   },
+   "reread": null,
+   "expect": "exact"
+  },
+  "b_two_cent_gap_reread_identical": {
+   "week": {
+    "start": "2026-03-30",
+    "end": "2026-03-30",
+    "link": "https://app.attributionapp.com/reports/EXAMPLE-CC?dashboard_report_id=0000000000000000000000000000000000000000000000000ceace26753e97fe",
+    "maturity": "settled",
+    "totals": {
+     "spend": "2090.60",
+     "revenue": "13506.60",
+     "conversions": "3.00"
+    },
+    "rows": [
+     {
+      "channel": "Google Ads",
+      "key": "9001",
+      "spend": "1200.50",
+      "revenue": "3400.25",
+      "conversions": "1.5"
+     },
+     {
+      "channel": "LinkedIn Ads",
+      "key": "9002",
+      "spend": "800.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Reddit Ads",
+      "key": "9003",
+      "spend": "90.10",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Organic",
+      "key": "9004",
+      "spend": "0.00",
+      "revenue": "5600.75",
+      "conversions": "0.75"
+     },
+     {
+      "channel": "Email",
+      "key": "9005",
+      "spend": "0.00",
+      "revenue": "1200.40",
+      "conversions": "0.25"
+     },
+     {
+      "channel": "Webinars",
+      "key": "9006",
+      "spend": "0.00",
+      "revenue": "3305.18",
+      "conversions": "0.5"
+     },
+     {
+      "channel": "Channel 0",
+      "key": "9010",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 1",
+      "key": "9011",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 2",
+      "key": "9012",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 3",
+      "key": "9013",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 4",
+      "key": "9014",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 5",
+      "key": "9015",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 6",
+      "key": "9016",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 7",
+      "key": "9017",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 8",
+      "key": "9018",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 9",
+      "key": "9019",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 10",
+      "key": "9020",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 11",
+      "key": "9021",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 12",
+      "key": "9022",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 13",
+      "key": "9023",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     }
+    ]
+   },
+   "reread": [
+    {
+     "channel": "Google Ads",
+     "key": "9001",
+     "spend": "1200.50",
+     "revenue": "3400.25",
+     "conversions": "1.5"
+    },
+    {
+     "channel": "LinkedIn Ads",
+     "key": "9002",
+     "spend": "800.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit Ads",
+     "key": "9003",
+     "spend": "90.10",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9004",
+     "spend": "0.00",
+     "revenue": "5600.75",
+     "conversions": "0.75"
+    },
+    {
+     "channel": "Email",
+     "key": "9005",
+     "spend": "0.00",
+     "revenue": "1200.40",
+     "conversions": "0.25"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9006",
+     "spend": "0.00",
+     "revenue": "3305.18",
+     "conversions": "0.5"
+    },
+    {
+     "channel": "Channel 0",
+     "key": "9010",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 1",
+     "key": "9011",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 2",
+     "key": "9012",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 3",
+     "key": "9013",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 4",
+     "key": "9014",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 5",
+     "key": "9015",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 6",
+     "key": "9016",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 7",
+     "key": "9017",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 8",
+     "key": "9018",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 9",
+     "key": "9019",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 10",
+     "key": "9020",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 11",
+     "key": "9021",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 12",
+     "key": "9022",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 13",
+     "key": "9023",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ],
+   "expect": "within-bound, re-read matches"
+  },
+  "c_two_cent_gap_reread_transposed": {
+   "week": {
+    "start": "2026-04-06",
+    "end": "2026-04-06",
+    "link": "https://app.attributionapp.com/reports/EXAMPLE-CC?dashboard_report_id=00000000000000000000000000000000000000000000000074659cc86e1521a5",
+    "maturity": "settled",
+    "totals": {
+     "spend": "2090.60",
+     "revenue": "13506.56",
+     "conversions": "3.00"
+    },
+    "rows": [
+     {
+      "channel": "Google Ads",
+      "key": "9001",
+      "spend": "1200.50",
+      "revenue": "3400.25",
+      "conversions": "1.5"
+     },
+     {
+      "channel": "LinkedIn Ads",
+      "key": "9002",
+      "spend": "800.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Reddit Ads",
+      "key": "9003",
+      "spend": "90.10",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Organic",
+      "key": "9004",
+      "spend": "0.00",
+      "revenue": "5600.75",
+      "conversions": "0.75"
+     },
+     {
+      "channel": "Email",
+      "key": "9005",
+      "spend": "0.00",
+      "revenue": "1200.40",
+      "conversions": "0.25"
+     },
+     {
+      "channel": "Webinars",
+      "key": "9006",
+      "spend": "0.00",
+      "revenue": "3305.18",
+      "conversions": "0.5"
+     },
+     {
+      "channel": "Channel 0",
+      "key": "9010",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 1",
+      "key": "9011",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 2",
+      "key": "9012",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 3",
+      "key": "9013",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 4",
+      "key": "9014",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 5",
+      "key": "9015",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 6",
+      "key": "9016",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 7",
+      "key": "9017",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 8",
+      "key": "9018",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 9",
+      "key": "9019",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 10",
+      "key": "9020",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 11",
+      "key": "9021",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 12",
+      "key": "9022",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 13",
+      "key": "9023",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     }
+    ]
+   },
+   "reread": [
+    {
+     "channel": "Google Ads",
+     "key": "9001",
+     "spend": "1200.50",
+     "revenue": "3400.25",
+     "conversions": "1.5"
+    },
+    {
+     "channel": "LinkedIn Ads",
+     "key": "9002",
+     "spend": "800.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit Ads",
+     "key": "9003",
+     "spend": "90.10",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9004",
+     "spend": "0.00",
+     "revenue": "5600.75",
+     "conversions": "0.75"
+    },
+    {
+     "channel": "Email",
+     "key": "9005",
+     "spend": "0.00",
+     "revenue": "1200.40",
+     "conversions": "0.25"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9006",
+     "spend": "0.00",
+     "revenue": "3305.81",
+     "conversions": "0.5"
+    },
+    {
+     "channel": "Channel 0",
+     "key": "9010",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 1",
+     "key": "9011",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 2",
+     "key": "9012",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 3",
+     "key": "9013",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 4",
+     "key": "9014",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 5",
+     "key": "9015",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 6",
+     "key": "9016",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 7",
+     "key": "9017",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 8",
+     "key": "9018",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 9",
+     "key": "9019",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 10",
+     "key": "9020",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 11",
+     "key": "9021",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 12",
+     "key": "9022",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Channel 13",
+     "key": "9023",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ],
+   "expect": "within-bound, re-read differs: 2026-04-06 · Webinars"
+  },
+  "d_gap_over_bound": {
+   "week": {
+    "start": "2026-04-27",
+    "end": "2026-04-27",
+    "link": "https://app.attributionapp.com/reports/EXAMPLE-CC?dashboard_report_id=00000000000000000000000000000000000000000000000014c78a673ba3ea9a",
+    "maturity": "settled",
+    "totals": {
+     "spend": "2090.60",
+     "revenue": "13506.69",
+     "conversions": "3.00"
+    },
+    "rows": [
+     {
+      "channel": "Google Ads",
+      "key": "9001",
+      "spend": "1200.50",
+      "revenue": "3400.25",
+      "conversions": "1.5"
+     },
+     {
+      "channel": "LinkedIn Ads",
+      "key": "9002",
+      "spend": "800.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Reddit Ads",
+      "key": "9003",
+      "spend": "90.10",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Organic",
+      "key": "9004",
+      "spend": "0.00",
+      "revenue": "5600.75",
+      "conversions": "0.75"
+     },
+     {
+      "channel": "Email",
+      "key": "9005",
+      "spend": "0.00",
+      "revenue": "1200.40",
+      "conversions": "0.25"
+     },
+     {
+      "channel": "Webinars",
+      "key": "9006",
+      "spend": "0.00",
+      "revenue": "3305.18",
+      "conversions": "0.5"
+     },
+     {
+      "channel": "Channel 0",
+      "key": "9010",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 1",
+      "key": "9011",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 2",
+      "key": "9012",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 3",
+      "key": "9013",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 4",
+      "key": "9014",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 5",
+      "key": "9015",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 6",
+      "key": "9016",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 7",
+      "key": "9017",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 8",
+      "key": "9018",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 9",
+      "key": "9019",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 10",
+      "key": "9020",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 11",
+      "key": "9021",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 12",
+      "key": "9022",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     },
+     {
+      "channel": "Channel 13",
+      "key": "9023",
+      "spend": "0.00",
+      "revenue": "0.00",
+      "conversions": "0"
+     }
+    ]
+   },
+   "reread": null,
+   "expect": "beyond-bound"
+  }
+ }
+}

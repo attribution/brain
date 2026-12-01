@@ -1,0 +1,15 @@
+{
+  "tool": "get_cohort_report",
+  "captured_at": "2026-10-05",
+  "synthetic": true,
+  "project_name": "Synthetic B2B Briefing (authored, no real topology)",
+  "notes": "SYNTHETIC briefing read R7 (payback): each month's spend followed forward to the won deals it went on to earn, all channels. Six of seven months paid back; the server Summary flags the newest matured months declining; 2026-09 is one month in (young, not failing). The cohort header line matches the shape verified live 2026-10-05 (cohort report, forward view, Date range scope): 'Cohort period: Month | Attribution Model: Linear | Conversion Event: <event> | Attribution Type: Forward' (period first, no lookback, no scope). The echoed conversion event is quoted as the ran-with record and never narrated: the cohort report ignores it.",
+  "params": {
+    "view_id": "<look_forward_view_id>",
+    "conversion_event_name": "Won Deal (synthetic)",
+    "start": "2026-03-01",
+    "end": "2026-09-30",
+    "period": "Month"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R7?cohort_report_id=EXAMPLEBRIEFR70000000000000000000000000000\n\n## Cohort Report: 2026-03-01 to 2026-09-30\nCohort period: Month | Attribution Model: Linear | Conversion Event: Won Deal (synthetic) | Attribution Type: Forward\n\n## Summary\n- **Cohorts:** 7 month cohorts | **Total Spend:** $1,057,000 | **Revenue to date:** $2,752,400 | **Overall ROAS:** 2.60x\n- **Paid back:** 6 of 7 cohorts | median payback age: M1\n- newest 3 matured cohorts avg ROAS 1.77x vs 3.67x for the prior 3 (-52% — ⚠️ declining)\n\n| Cohort | Spend | Revenue (to date) | ROAS | Break-Even |\n|---|---|---|---|---|\n| 2026-03 | $140,000 | $560,000 | 4.00x | M1 |\n| 2026-04 | $150,000 | $600,000 | 4.00x | M1 |\n| 2026-05 | $150,000 | $450,000 | 3.00x | M1 |\n| 2026-06 | $155,000 | $310,000 | 2.00x | M1 |\n| 2026-07 | $155,000 | $279,000 | 1.80x | M1 |\n| 2026-08 | $154,000 | $231,000 | 1.50x | M1 |\n| 2026-09 | $153,000 | $122,400 | 0.80x | — |"
+}

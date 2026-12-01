@@ -1,0 +1,16 @@
+{
+  "tool": "get_dashboard_comparison",
+  "captured_at": "2026-10-05",
+  "synthetic": true,
+  "project_name": "Synthetic B2B Briefing (authored, no real topology)",
+  "notes": "SYNTHETIC briefing read R9 (topline): the whole business, last full quarter against the quarter before, on the main read's lens. Side A equals R2's totals.",
+  "params": {
+    "view_id": "<won_new_business_90d_view_id>",
+    "conversion_event_name": "Won Deal (synthetic)",
+    "start_a": "2026-07-01",
+    "end_a": "2026-09-30",
+    "start_b": "2026-04-01",
+    "end_b": "2026-06-30"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R9A?comparison_report_id=EXAMPLEBRIEFR9A000000000000000000000000000000000000000\nstarted report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R9B?comparison_report_id=EXAMPLEBRIEFR9B000000000000000000000000000000000000000\n\n## Comparison: A=2026-07-01→2026-09-30 vs B=2026-04-01→2026-06-30\n\n## Summary\n- **Total Spend:** $440,000.00 → $462,000.00 (Δ +$22,000.00)\n- **Total Revenue:** $1,180,000.00 → $1,270,750.00 (Δ +$90,750.00)\n- **Total Profit:** $740,000.00 → $808,750.00 (Δ +$68,750.00)\n- **Top profit gains (B → A):** Organic Search (+$30,000.00), Partner Referrals (+$25,000.00)\n- **Top profit drops (B → A):** Google Ads (-$15,000.00)\n- **Profit sign-flips:** none this period\n"
+}

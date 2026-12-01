@@ -1,0 +1,15 @@
+{
+  "tool": "get_dashboard_report",
+  "captured_at": "2026-09-15",
+  "synthetic": true,
+  "project_name": "Synthetic MMM export (authored, no real topology)",
+  "notes": "SYNTHETIC weekly dashboard fixture for mmm-export (SPEC \u00a717.5). One Monday-start week per call, backward default view, top-level channels only. Fractional conversions are multi-touch credit, read verbatim. Unknown Source is a real row and stays in the export. The Total row is never exported. Invented channel vocabulary. Fixture authorship, not runtime computation. It carries a zero-activity channel (TikTok, served as a $0 row, kept) and a server rollup row (All Paid, Type: manual in the synthetic taxonomy) whose values duplicate Google Ads + Facebook; the Total row is left as served and does not double-count it. Rollup ratio cells are fixture authorship.",
+  "params": {
+    "view_id": "<default_view_id>",
+    "conversion_event_name": "Order Paid",
+    "attribution_model": "linear",
+    "start": "2026-09-07",
+    "end": "2026-09-13"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-MMM-W2?dashboard_report_id=EXAMPLEMMMW2000000000000000000000\n\n## Report: Order Paid (2026-09-07 to 2026-09-13)\n\n## Summary\n- **Total spend:** $7,300.00 \u00b7 **Revenue:** $20,490.00 \u00b7 **Profit:** $13,190.00 \u00b7 **Conversions:** 75.5\n\n| Channel | Spend | Cost Per Conversion | ROAS | Visits | Conversion Rate | Conversions | Revenue Per Conversion | Revenue | Profit (loss) |\n|---|---|---|---|---|---|---|---|---|---|\n| Google Ads | $4,350.00 | $116.00 | 2.40x | 1,980 | 1.89% | 37.5 | $278.40 | $10,440.00 | $6,090.00 |\n| Facebook | $2,950.00 | $134.09 | 1.95x | 1,380 | 1.59% | 22 | $261.36 | $5,750.00 | $2,800.00 |\n| TikTok | $0.00 | $0.00 | \u2014 | 0 | \u2014 | 0 | $0.00 | $0.00 | $0.00 |\n| All Paid | $7,300.00 | $122.69 | 2.22x | 3,360 | 1.77% | 59.5 | $272.10 | $16,190.00 | $8,890.00 |\n| Unknown Source | $0.00 | $0.00 | \u2014 | 0 | \u2014 | 16 | $268.75 | $4,300.00 | $4,300.00 |\n| **Total** | **$7,300.00** | **$96.05** | **2.80x** | **3,360** | **2.26%** | **75.5** | **$270.53** | **$20,490.00** | **$13,190.00** |\n"
+}

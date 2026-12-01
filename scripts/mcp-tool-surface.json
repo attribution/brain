@@ -1,0 +1,25 @@
+{
+  "description": "Canonical Attribution MCP tool surface. The single source of truth for the tools a skill may name in its `required_tools:` frontmatter (SPEC §7). It is the committed snapshot of the live exposed surface, reconciled against whoami's authoritative exposed-tool list at build time (SPEC §4.4). It is NOT derivable from .mcp.json, which is an HTTP transport that lists no tools — that is the .mcp.json drift lesson: keep one guarded list here rather than a second copy that silently diverges. STABLE CATALOG ONLY (SPEC §7): every tool listed here is in the vendor's stable tool catalog (docs.attributionapp.com/docs/mcp-tools). Preview-catalog tools (docs.attributionapp.com/docs/mcp-tools-preview; not enabled for customer projects) are never listed here and so can never be a skill's required tool until the vendor promotes them.",
+  "catalog": "stable",
+  "verified": "2026-09-16 — whoami live: mcp_tools wildcard mode; full exposed surface confirmed reachable. 2026-10-30 — whoami live: list_attribution_models is not served to a new connection. The server folded the models into get_project_context (attribution-mcp-server #71) and leaves the deprecated tool out of tools/list (#62); a client that still carries it gets a deprecation notice. It is not in this list and no skill may require it.",
+  "tools": [
+    "get_project_context",
+    "list_project_views",
+    "list_event_names",
+    "get_filter_tree_markdown",
+    "get_filter_tree",
+    "log_report_issue",
+    "logout",
+    "whoami",
+    "get_dashboard_report",
+    "get_dashboard_comparison",
+    "get_cohort_report",
+    "get_paths_report",
+    "get_first_time_purchasers_report"
+  ],
+  "optional_tools": [
+    "get_timeframe_report",
+    "get_channel_performance_report"
+  ],
+  "optional_tools_note": "Listed in this deployment's server instructions (spend, revenue, ROAS, profit per channel per Day/Week/Month), still preview-catalog, so never in `tools` and never a skill's required tool. The briefing uses either one only when it is on the session's own tool list."
+}

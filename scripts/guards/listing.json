@@ -1,0 +1,16 @@
+{
+ "description": "The skill listing's limits (W2f). Descriptions are 60 to 85 words, under a total of names and descriptions. The total blocks at the figure the cold-start listing step (docs/acceptance/coldstart-chat.md, L1) measured with 0 brain skills without a description in Claude chat: 9,631, on the 6(e) zip (the owner, 2026-11-03). A description change that raises the total needs L1 again on its zip. The 200K Claude Code pin is dropped as unmeetable: measured on Claude Code 2.1.316, the budget is the window x 4 x 1% (8,000 characters at 200K), the built-in skills keep about 6,900 of it and the brain's 21 names 821, which leaves about 220 for every brain description.",
+ "range": {
+  "min": 60,
+  "max": 85
+ },
+ "ceiling": 9631,
+ "blocking": true,
+ "chat": {
+  "date": "2026-11-03",
+  "zip": "attribution-brain-1.2.1-test-23b1dcc.zip (b35d847)",
+  "listed": 21,
+  "without": 0,
+  "main": "3 of 21 without (break-even-payback-by-channel, budget-reallocation-grounded, mmm-export) at 13,226"
+ }
+}

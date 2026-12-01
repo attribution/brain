@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pipeline and revenue recap, Q3 2026</title><style>
+:root{--ink:#1f2933;--muted:#5f6b7a;--rule:#e3e7ec;--paper:#ffffff;--soft:#f5f7f9;--bar:#a8b3bf;--ly:#cfd6de;--accent:#1d4ed8;--dark:#6b7785}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:40px 32px 56px}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13.5px;margin:0}
+.headline{font-size:18px;line-height:1.45;margin:0 0 22px;font-weight:500}
+h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 8px}
+.tile{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--paper)}
+.tile .tl{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.tile .tv{font-size:21px;font-weight:650;letter-spacing:-.01em;margin:0}
+.tile .ts{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+.chart{margin:0}.chart.wide{grid-column:1/-1}
+figcaption{font-size:14px;font-weight:600;margin:0 0 6px}
+svg{display:block;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink)}
+.lab{font-size:12.5px}.val{font-size:12.5px;fill:var(--ink)}.sm{font-size:11.5px}
+.now{fill:var(--accent);font-weight:600}
+.bar{fill:var(--bar)}.bar-ly{fill:var(--ly)}.bar-now{fill:var(--accent)}.track{fill:var(--soft)}
+.axis{stroke:var(--rule);stroke-width:1}.marker{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 2}
+.inbar{font-size:12px;fill:var(--ink)}.inbar-now{fill:#fff}
+.seg0{fill:var(--accent)}.seg1{fill:var(--bar)}.seg2{fill:var(--ly)}.seg3{fill:var(--dark)}
+.key.key-seg0{background:var(--accent)}.key.key-seg1{background:var(--bar)}.key.key-seg2{background:var(--ly)}.key.key-seg3{background:var(--dark)}
+.line-now{stroke:var(--accent);stroke-width:2.5}.line-ly{stroke:var(--bar);stroke-width:2;stroke-dasharray:5 4}
+.dot-now{fill:var(--accent)}.dot-open{fill:#fff;stroke:var(--accent);stroke-width:2}.dot-ly{fill:var(--bar)}
+.legend{list-style:none;padding:0;margin:6px 0 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--bar);margin:0 6px 0 0;vertical-align:-1px}
+.key-now{background:var(--accent)}.key-ly{background:var(--ly);margin-left:16px}
+.legendline{font-size:13px;color:var(--muted);margin:0 0 8px}
+.src,.note{font-size:12px;color:var(--muted);margin:4px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+ul.list{margin:0;padding:0 0 0 18px}ul.list li{margin:0 0 6px}
+.actions li .act{display:block;color:var(--ink)}.actions li .who{display:block;font-size:12.5px;color:var(--muted)}
+.actions li .prob{font-weight:600}
+.ask{border-left:3px solid var(--accent);background:var(--soft);padding:12px 16px;margin:20px 0 0;font-size:15.5px;border-radius:0 6px 6px 0}
+.ask strong{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 2px}
+.unknowns{font-size:13.5px;color:var(--muted)}
+footer.board-foot{margin-top:26px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted)}
+footer.board-foot p{margin:0 0 3px}
+sup.fn{font-size:9.5px;line-height:0;margin-left:1px}sup.fn a{color:var(--muted);text-decoration:none}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+.tbl .rows{display:flex;flex-direction:column;font-size:13.5px}
+.tbl .row{display:grid;gap:8px;padding:7px 8px;border-bottom:1px solid var(--rule);align-items:baseline}
+.tbl .row.head{order:-1;font-size:12px;color:var(--muted);font-weight:600;background:var(--soft)}
+.tbl .grp{display:block;font-size:11.5px;color:var(--muted)}
+.sortbar{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.sortbar label{border:1px solid var(--rule);border-radius:999px;padding:3px 11px;cursor:pointer;color:var(--ink)}
+.vh{position:absolute;opacity:0;width:1px;height:1px}
+.vh:focus-visible~.sortbar{outline:2px solid var(--accent);outline-offset:3px}
+.appendix{break-before:page;page-break-before:always;margin-top:48px;padding-top:24px;border-top:2px solid var(--rule);font-size:12.5px}
+.appendix h2{margin-top:0}.appendix h3{font-size:13px;margin:16px 0 6px}.figlist{font-size:12px;margin:0 0 12px}
+.sourced{font-size:12px;color:var(--muted);margin:-14px 0 16px}.dir{font-size:.85em;color:var(--muted)}
+.appendix ol{padding-left:22px}.appendix li{margin:0 0 9px}
+.appendix code{font-size:11.5px;color:var(--muted);word-break:break-word}
+.appendix .k{font-weight:600}
+.trend{break-before:page;page-break-before:always;margin-top:40px}
+.more{margin-top:40px}.more h2.more-h{font-size:15px;color:var(--ink);letter-spacing:0;text-transform:none;margin-top:0}
+.moreline{font-size:12px;color:var(--muted);margin:12px 0 0}
+.dated td:first-child{white-space:nowrap}
+@media screen{.tile .tv,.tile .ts,.val,.fig,.num,.dated td:first-child{font-variant-numeric:tabular-nums}}
+@page{margin:14mm}
+@media print{
+ *{font-variant-ligatures:no-contextual !important}li::marker{font-variant-numeric:normal}
+ body{font-size:10.5px;line-height:1.4}main{max-width:none;padding:0}
+ header{padding-bottom:8px;margin-bottom:10px}.sourced{font-size:9.5px;margin:-6px 0 8px}h1{font-size:19px}.meta{font-size:10.5px}
+ .headline{font-size:13px;margin-bottom:10px}h2{margin:10px 0 4px;font-size:10px}
+ .tiles{gap:8px}.tile{padding:6px 9px}.tile .tl,.tile .ts{font-size:10px}.tile .tv{font-size:15px}
+ .board .charts{gap:6px 22px}figcaption{font-size:11.5px;margin-bottom:2px}
+ .chart.wide svg{max-width:78%}.legend{font-size:10.5px;margin-top:2px}.src,.note{font-size:9.5px;margin-top:2px}
+ ul.list li{margin:0 0 3px}.actions li .who{font-size:9.5px}
+ .ask{padding:7px 12px;margin:10px 0 0;font-size:11.5px}.unknowns{font-size:10px}
+ footer.board-foot{margin-top:10px;padding-top:6px;font-size:8.5px}
+ .board{break-after:page;page-break-after:always}.more{margin-top:0}.moreline{font-size:9.5px;margin:8px 0 0}
+ .chart,.tile,.ask,li,.row{break-inside:avoid}
+ .sortbar{display:none}
+ .appendix{margin-top:0;padding-top:0;border-top:0;font-size:9.5px}.appendix h3{font-size:10.5px;margin:10px 0 4px}
+ .figlist{font-size:9.5px}.figlist td,.figlist th{padding:2px 6px}.appendix li{margin:0 0 5px}.appendix code{font-size:8.5px}
+ a{color:inherit;text-decoration:none}
+}
+.trend.first{break-before:auto;page-break-before:auto;margin-top:0}</style></head><body><main><section class="board"><header><p class="eyebrow">For the board</p><h1>Pipeline and revenue recap, Q3 2026</h1><p class="meta">Acme (project 1234) · Q3 2026 (Jul 1 to Sep 30, 2026) · as of 2026-10-08 · prepared for the quarterly review</p></header><p class="sourced">Every figure is sourced in the appendix.</p><p class="headline">Won revenue reached <span class="fig">$1.84M</span> in Q3 2026, <span class="fig">+40.2%</span> on Q3 2025, though below a strong Q2.</p><div class="tiles"><div class="tile"><p class="tl">Won revenue, Q3 2026</p><p class="tv"><span class="fig">$1.84M</span></p><p class="ts"><span class="dir">▲</span> <span class="fig">+40.2%</span> vs Q3 2025</p><p class="ts"><span class="dir">▼</span> <span class="fig">-13.2%</span> vs Q2 2026</p></div><div class="tile"><p class="tl">Won deals, Q3 2026</p><p class="tv"><span class="fig">about 38</span></p></div><div class="tile"><p class="tl">Deals entering the pipeline, Q3 2026</p><p class="tv"><span class="fig">212</span></p></div><div class="tile"><p class="tl">Ad spend, Q3 2026</p><p class="tv"><span class="fig">$61.2K</span></p></div></div><div class="charts"><figure class="chart"><figcaption>Won revenue: Q3 2026 against Q2 2026 and Q3 2025</figcaption><svg viewBox="0 0 384 92" width="100%" style="max-width:384px" role="img" aria-label="Won revenue: Q3 2026 against Q2 2026 and Q3 2025"><text x="56.8" y="21" text-anchor="end" class="lab">Q3 2026</text><rect x="66.8" y="8" width="172.9" height="18" rx="2" class="bar-now"/><text x="247.7" y="21" text-anchor="start" class="val">$1.84M</text><text x="56.8" y="49" text-anchor="end" class="lab">Q2 2026</text><rect x="66.8" y="36" width="199.2" height="18" rx="2" class="bar"/><text x="274.0" y="49" text-anchor="start" class="val">$2.12M</text><text x="56.8" y="77" text-anchor="end" class="lab">Q3 2025</text><rect x="66.8" y="64" width="123.4" height="18" rx="2" class="bar-ly"/><text x="198.1" y="77" text-anchor="start" class="val">$1.31M</text><line x1="66.8" y1="2" x2="66.8" y2="90" class="axis"/></svg></figure><figure class="chart"><figcaption>Won revenue from paid and unpaid channels, Q3 2026</figcaption><svg viewBox="0 0 384 40" width="100%" style="max-width:384px" role="img" aria-label="Won revenue from paid and unpaid channels, Q3 2026"><rect x="0.0" y="6" width="144.6" height="26" class="seg0"/><text x="8.0" y="24" class="inbar inbar-now">Paid channels</text><rect x="146.6" y="6" width="235.4" height="26" class="seg1"/><text x="154.6" y="24" class="inbar">Unpaid channels</text></svg><ul class="legend"><li><span class="key key-seg0"></span>Paid channels: <span class="fig">$702.4K</span></li><li><span class="key key-seg1"></span>Unpaid channels: <span class="fig">$1.14M</span></li></ul></figure></div><div class="cols"><div><h2>What went well</h2><ul class="list"><li><span class="fig">212</span> deals entered the pipeline in Q3 2026.</li></ul></div><div><h2>Problems, and what we are doing</h2><ul class="list actions"><li><span class="prob"><span class="fig">61.5%</span> of Q3 2026 won deals have no traceable source.</span><span class="act">We are asking the CRM admin to keep each deal&#x27;s source when it is created.</span><span class="who">Marketing operations, by 2026-11-01</span></li><li><span class="prob">One LinkedIn campaign spent <span class="fig">$9.1K</span> in Q3 2026 with no deals of any kind.</span><span class="act">It is held until the lead-form check is done, then judged as a pause test.</span><span class="who">Paid social, by 2026-12-01</span></li></ul></div></div><p class="ask"><strong>The one ask</strong>Approve the CRM change so each deal keeps its source; every channel figure depends on it.</p><h2>Still unknown</h2><ul class="list unknowns"><li>Payback by spend month needs a report setting that follows each month&#x27;s spend forward, and your account doesn&#x27;t have one yet; ask whoever manages your Attribution account to add one.</li><li>Deals take a full sales cycle to close, so Q3 2026 spend is still earning.</li></ul><footer class="board-foot"><p>Prepared from Attribution data read on 2026-10-08 (no new data pulled).</p><p>Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer&#x27;s responsibility to tune, test, and validate.</p></footer></section><section class="appendix"><h2>Appendix: where every figure comes from</h2><h3>Every figure on the summary page</h3><p>Rounded on the page; the full figure is the one the report or calculation gave.</p><p>Channels share credit for each conversion, so counts can be fractional; the summary page rounds them to the nearest whole number with "about", and this list gives each exact figure.</p><table class="figlist"><thead><tr><th>Figure</th><th class="num">On the page</th><th class="num">Full figure</th><th>Source</th></tr></thead><tbody><tr><td>Won revenue, Q3 2026</td><td class="num">$1.84M</td><td class="num">$1,840,250.00</td><td><a href="#src-1">R1</a></td></tr><tr><td>Won revenue, Q2 2026</td><td class="num">$2.12M</td><td class="num">$2,120,400.00</td><td><a href="#src-1">R1</a></td></tr><tr><td>Won revenue, Q3 2025</td><td class="num">$1.31M</td><td class="num">$1,312,780.00</td><td><a href="#src-2">R2</a></td></tr><tr><td>Won revenue change, Q3 2026 vs Q3 2025</td><td class="num">+40.2%</td><td class="num">+40.2%</td><td><a href="#src-4">D1</a></td></tr><tr><td>Won revenue change, Q3 2026 vs Q2 2026</td><td class="num">-13.2%</td><td class="num">-13.2%</td><td><a href="#src-1">R1</a></td></tr><tr><td>Won deals, Q3 2026</td><td class="num">about 38</td><td class="num">38.4</td><td><a href="#src-1">R1</a></td></tr><tr><td>Ad spend, Q3 2026</td><td class="num">$61.2K</td><td class="num">$61,240.55</td><td><a href="#src-1">R1</a></td></tr><tr><td>Deals entering the pipeline, Q3 2026</td><td class="num">212</td><td class="num">212</td><td><a href="#src-3">R3</a></td></tr><tr><td>LinkedIn campaign spend with no deals, Q3 2026</td><td class="num">$9.1K</td><td class="num">$9,120.40</td><td><a href="#src-3">R3</a></td></tr><tr><td>Share of Q3 2026 won deals with no traceable source</td><td class="num">61.5%</td><td class="num">61.5%</td><td><a href="#src-5">D2</a></td></tr><tr><td>Won revenue from paid channels, Q3 2026</td><td class="num">$702.4K</td><td class="num">$702,400.00</td><td><a href="#src-6">D3</a></td></tr><tr><td>Won revenue from unpaid channels, Q3 2026</td><td class="num">$1.14M</td><td class="num">$1,137,850.00</td><td><a href="#src-7">D4</a></td></tr></tbody></table><h3>Reports, calculations and settings</h3><ol><li id="src-1"><span class="k">R1</span> · Report: Won revenue, deals and spend, Q3 2026 against Q2 2026<br><code>get_dashboard_comparison · &quot;Closed Won&quot; (5678) · backward · 90d · linear · Won Deal (synthetic) · A 2026-07-01..2026-09-30 · B 2026-04-01..2026-06-30</code> <a href="https://dashboard.attributionapp.com/reports/poll/example-0011">open the report</a></li><li id="src-2"><span class="k">R2</span> · Report: Won revenue, Q3 2026 against Q3 2025<br><code>get_dashboard_comparison · &quot;Closed Won&quot; (5678) · backward · 90d · linear · Won Deal (synthetic) · A 2026-07-01..2026-09-30 · B 2025-07-01..2025-09-30</code> <a href="https://dashboard.attributionapp.com/reports/poll/example-0012">open the report</a></li><li id="src-3"><span class="k">R3</span> · Report: Deals entering the pipeline by channel, Q3 2026<br><code>get_dashboard_report · &quot;Closed Won&quot; (5678) · backward · 90d · linear · New Opportunity (synthetic) · 2026-07-01..2026-09-30</code> <a href="https://dashboard.attributionapp.com/reports/poll/example-0013">open the report</a></li><li id="src-4"><span class="k">D1</span> · The brain's calculation: Won revenue change, Q3 2026 against Q3 2025<br>Inputs: $1,840,250.00 and $1,312,780.00, report 2<br>Method: (this year minus last year) divided by last year</li><li id="src-5"><span class="k">D2</span> · The brain's calculation: Share of Q3 2026 won deals with no traceable source<br>Inputs: Unknown Source deals and all won deals, report 1<br>Method: Unknown Source divided by all</li><li id="src-6"><span class="k">D3</span> · The brain's calculation: Won revenue from channels with spend, Q3 2026<br>Inputs: every channel row with spend above zero, report 1<br>Method: sum</li><li id="src-7"><span class="k">D4</span> · The brain's calculation: Won revenue from channels without spend, Q3 2026<br>Inputs: total $1,840,250.00 (report 1) and paid $702,400.00 (calculation 3)<br>Method: total minus paid</li></ol></section></main></body></html>

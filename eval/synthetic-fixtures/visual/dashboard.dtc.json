@@ -1,0 +1,520 @@
+{
+ "schema": 2,
+ "kind": "dashboard",
+ "meta": {
+  "account": {
+   "name": "Acme",
+   "id": "1234"
+  },
+  "brain": "dtc-ecommerce",
+  "as_of": "2026-10-08", "window_line": "window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days)"
+ },
+ "settings": {
+  "source": "generic (none saved)",
+  "values": {},
+  "summary_channels": [
+   {
+    "name": "All Paid (filter)",
+    "test": "spend equality: its spend equals the paid rows together"
+   }
+  ]
+ },
+ "window": {
+  "start": "2026-09-02",
+  "end": "2026-10-01"
+ },
+ "prior": {
+  "start": "2026-08-03",
+  "end": "2026-09-01"
+ },
+ "total": {
+  "read": "R1",
+  "spend": 17100.0,
+  "revenue": 77556.25,
+  "orders": 628.5,
+  "roas": 4.54,
+  "profit": 60456.25,
+  "cost_per_order": 27.21,
+  "conversion_rate": 2.14
+ },
+ "prior_total": {
+  "read": "R3",
+  "spend": 15210.4,
+  "revenue": 58320.75,
+  "orders": 468,
+  "conversion_rate": 2.31,
+  "roas": 3.83,
+  "profit": 43110.35,
+  "cost_per_order": 32.5
+ },
+ "comparison": {
+  "read": "R2",
+  "pct": {
+   "profit": 28.4
+  }
+ },
+ "recent": {
+  "read": "R5",
+  "a": {
+   "start": "2026-09-24",
+   "end": "2026-10-07"
+  },
+  "b": {
+   "start": "2026-09-10",
+   "end": "2026-09-23"
+  }
+ },
+ "months": [
+  {
+   "month": "2026-04",
+   "read": "R7",
+   "spend": 13250.2,
+   "revenue": 49870.45,
+   "profit": 36620.25,
+   "roas": 3.76
+  },
+  {
+   "month": "2026-05",
+   "read": "R8",
+   "spend": 14010.75,
+   "revenue": 51230.1,
+   "profit": 37219.35,
+   "roas": 3.66
+  },
+  {
+   "month": "2026-06",
+   "read": "R9",
+   "spend": 12480.3,
+   "revenue": 40115.95,
+   "profit": 27635.65,
+   "roas": 3.21
+  },
+  {
+   "month": "2026-07",
+   "read": "R10",
+   "spend": 14920.55,
+   "revenue": 47010.3,
+   "profit": 32089.75,
+   "roas": 3.15
+  },
+  {
+   "month": "2026-08",
+   "read": "R11",
+   "spend": 15380.1,
+   "revenue": 55890.6,
+   "profit": 40510.5,
+   "roas": 3.63
+  },
+  {
+   "month": "2026-09",
+   "read": "R12",
+   "spend": 16950.4,
+   "revenue": 66420.25,
+   "profit": 49469.85,
+   "roas": 3.92
+  }
+ ],
+ "earned_back": {
+  "read": "R6",
+  "direction": "look-forward",
+  "by_month": {
+   "2026-04": 4.02,
+   "2026-05": 3.91,
+   "2026-06": 3.44,
+   "2026-07": 3.38,
+   "2026-08": 3.7,
+   "2026-09": 3.05
+  }
+ },
+ "first_time": {
+  "read": "R4",
+  "view": "\"Net Revenue 30d back\" (5679)",
+  "direction": "backward",
+  "cac": 55.4,
+  "first_orders": 210.5,
+  "first_share_of_revenue": 64.2
+ },
+ "presence": {
+  "read": "R13",
+  "view": "\"Net Revenue 30d back\" (5679)"
+ },
+ "channels": [
+  {
+   "name": "All Paid (filter)",
+   "spend": 17100.0,
+   "revenue": 37410.0,
+   "roas": 2.19,
+   "profit": 20310.0,
+   "cost_per_order": 56.81,
+   "orders": 301
+  },
+  {
+   "name": "Search",
+   "spend": 11300.0,
+   "revenue": 28540.0,
+   "roas": 2.53,
+   "profit": 17240.0,
+   "cost_per_order": 54.33,
+   "orders": 208,
+   "campaigns": [
+    {
+     "name": "Search - Brand",
+     "spend": 4200.0,
+     "revenue": 16800.0,
+     "roas": 4.0,
+     "profit": 12600.0,
+     "cost_per_order": 42.0,
+     "orders": 100,
+     "recent_spend": [
+      2100.0,
+      2000.0
+     ],
+     "lines": []
+    },
+    {
+     "name": "Search - Generic",
+     "spend": 3800.0,
+     "revenue": 6460.0,
+     "roas": 1.7,
+     "profit": 2660.0,
+     "cost_per_order": 63.33,
+     "orders": 60,
+     "recent_spend": [
+      1900.0,
+      1850.0
+     ],
+     "lines": []
+    },
+    {
+     "name": "Search - Product",
+     "spend": 2400.0,
+     "revenue": 5280.0,
+     "roas": 2.2,
+     "profit": 2880.0,
+     "cost_per_order": 50.0,
+     "orders": 48,
+     "recent_spend": [
+      1200.0,
+      1180.0
+     ],
+     "lines": [
+      {
+       "name": "Product - Exact",
+       "spend": 1600.0,
+       "orders": 40
+      },
+      {
+       "name": "Product - Phrase",
+       "spend": 800.0,
+       "orders": 0
+      },
+      {
+       "name": "Product - catch-all",
+       "spend": 0.0,
+       "orders": 8
+      }
+     ]
+    },
+    {
+     "name": "Search - Competitor",
+     "spend": 900.0,
+     "revenue": 0.0,
+     "roas": 0.0,
+     "profit": -900.0,
+     "cost_per_order": null,
+     "orders": 0,
+     "recent_spend": [
+      450.0,
+      440.0
+     ],
+     "prior_orders": 0,
+     "presence_orders": 0
+    },
+    {
+     "name": "Search - Old Brand",
+     "spend": 0.0,
+     "revenue": 0.0,
+     "roas": null,
+     "profit": 0.0,
+     "cost_per_order": null,
+     "orders": 0
+    },
+    {
+     "name": "Search - Seasonal",
+     "spend": 0.0,
+     "revenue": 0.0,
+     "roas": null,
+     "profit": 0.0,
+     "cost_per_order": null,
+     "orders": 0
+    }
+   ]
+  },
+  {
+   "name": "Paid Social",
+   "spend": 4800.0,
+   "revenue": 8060.0,
+   "roas": 1.68,
+   "profit": 3260.0,
+   "cost_per_order": 57.14,
+   "orders": 84,
+   "campaigns": [
+    {
+     "name": "Prospecting - Broad",
+     "spend": 3000.0,
+     "revenue": 2100.0,
+     "roas": 0.7,
+     "profit": -900.0,
+     "cost_per_order": 100.0,
+     "orders": 30,
+     "recent_spend": [
+      1500.0,
+      1450.0
+     ],
+     "lines": []
+    },
+    {
+     "name": "Retargeting",
+     "spend": 1500.0,
+     "revenue": 5250.0,
+     "roas": 3.5,
+     "profit": 3750.0,
+     "cost_per_order": 33.33,
+     "orders": 45,
+     "recent_spend": [
+      1100.0,
+      400.0
+     ],
+     "lines": []
+    },
+    {
+     "name": "Prospecting - Lookalike",
+     "spend": 300.0,
+     "revenue": 310.0,
+     "roas": 1.03,
+     "profit": 10.0,
+     "cost_per_order": 60.0,
+     "orders": 5,
+     "recent_spend": [
+      300.0,
+      null
+     ],
+     "lines": []
+    },
+    {
+     "name": "Untagged social clicks",
+     "spend": 0.0,
+     "revenue": 400.0,
+     "roas": null,
+     "profit": 400.0,
+     "cost_per_order": 0.0,
+     "orders": 4
+    },
+    {
+     "name": "Spring Sale - paused",
+     "spend": 0.0,
+     "revenue": 0.0,
+     "roas": null,
+     "profit": 0.0,
+     "cost_per_order": null,
+     "orders": 0
+    }
+   ]
+  },
+  {
+   "name": "Display",
+   "spend": 1000.0,
+   "revenue": 810.0,
+   "roas": 0.81,
+   "profit": -190.0,
+   "cost_per_order": 111.11,
+   "orders": 9,
+   "campaigns": [
+    {
+     "name": "Display - Awareness",
+     "spend": 600.0,
+     "revenue": 540.0,
+     "roas": 0.9,
+     "profit": -60.0,
+     "cost_per_order": 100.0,
+     "orders": 6,
+     "recent_spend": [
+      300.0,
+      290.0
+     ],
+     "lines": []
+    },
+    {
+     "name": "Display - Prospecting",
+     "spend": 400.0,
+     "revenue": 0.0,
+     "roas": 0.0,
+     "profit": -400.0,
+     "cost_per_order": null,
+     "orders": 0,
+     "recent_spend": [
+      200.0,
+      210.0
+     ],
+     "prior_orders": 0,
+     "presence_orders": 0
+    },
+    {
+     "name": "Display - catch-all",
+     "spend": 0.0,
+     "revenue": 270.0,
+     "roas": null,
+     "profit": 270.0,
+     "cost_per_order": 0.0,
+     "orders": 3
+    }
+   ]
+  },
+  {
+   "name": "Direct Traffic",
+   "spend": 0.0,
+   "revenue": 20000.0,
+   "roas": null,
+   "profit": 20000.0,
+   "cost_per_order": 0.0,
+   "orders": 150
+  },
+  {
+   "name": "Email",
+   "spend": 0.0,
+   "revenue": 12000.0,
+   "roas": null,
+   "profit": 12000.0,
+   "cost_per_order": 0.0,
+   "orders": 110
+  },
+  {
+   "name": "Organic Search",
+   "spend": 0.0,
+   "revenue": 6000.5,
+   "roas": null,
+   "profit": 6000.5,
+   "cost_per_order": 0.0,
+   "orders": 50.5
+  },
+  {
+   "name": "Unknown Source",
+   "spend": 0.0,
+   "revenue": 1500.0,
+   "roas": null,
+   "profit": 1500.0,
+   "cost_per_order": 0.0,
+   "orders": 12
+  },
+  {
+   "name": "Referral",
+   "spend": 0.0,
+   "revenue": 450.25,
+   "roas": null,
+   "profit": 450.25,
+   "cost_per_order": 0.0,
+   "orders": 3.25
+  },
+  {
+   "name": "AI Assistants",
+   "spend": 0.0,
+   "revenue": 120.0,
+   "roas": null,
+   "profit": 120.0,
+   "cost_per_order": 0.0,
+   "orders": 1
+  },
+  {
+   "name": "Organic Social",
+   "spend": 0.0,
+   "revenue": 75.5,
+   "roas": null,
+   "profit": 75.5,
+   "cost_per_order": 0.0,
+   "orders": 0.75
+  }
+ ],
+ "reads": [
+  {
+   "key": "R1",
+   "what": "Dashboard report, Sep 2 to Oct 1, 2026. Total row, every channel and campaign row.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-09-02 to 2026-10-01",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0101"
+  },
+  {
+   "key": "R2",
+   "what": "Dashboard comparison, Sep 2 to Oct 1, 2026 against Aug 3 to Sep 1, 2026. Prior-window orders on every row; the percent change in profit.",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · A 2026-09-02 to 2026-10-01 · B 2026-08-03 to 2026-09-01",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0102",
+   "url2": "https://dashboard.attributionapp.com/reports/poll/example-0202"
+  },
+  {
+   "key": "R3",
+   "what": "Dashboard report, Aug 3 to Sep 1, 2026. Total row only (the old values).",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-08-03 to 2026-09-01",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0103"
+  },
+  {
+   "key": "R4",
+   "what": "First-time purchasers report, Sep 2 to Oct 1, 2026. Summary.",
+   "call": "get_first_time_purchasers_report · \"Net Revenue 30d back\" (5679) · backward · lookback 30 days (from the header) · linear · Order Paid · 2026-09-02 to 2026-10-01 · all channels · first-time credit floor 1 (generic)",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0104"
+  },
+  {
+   "key": "R5",
+   "what": "Dashboard comparison, Sep 24 to Oct 7 against Sep 10 to Sep 23, 2026, paid channels. Spend per campaign for the settling rule.",
+   "call": "get_dashboard_comparison · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · A 2026-09-24 to 2026-10-07 · B 2026-09-10 to 2026-09-23",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0105",
+   "url2": "https://dashboard.attributionapp.com/reports/poll/example-0205"
+  },
+  {
+   "key": "R6",
+   "what": "Cohort report, spend months Apr to Sep 2026, look-forward view. ROAS earned to date by spend month.",
+   "call": "get_cohort_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-04-01 to 2026-10-07 · period Month",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0106"
+  },
+  {
+   "key": "R7",
+   "what": "Dashboard report, April 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-04-01 to 2026-04-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0107"
+  },
+  {
+   "key": "R8",
+   "what": "Dashboard report, May 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-05-01 to 2026-05-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0108"
+  },
+  {
+   "key": "R9",
+   "what": "Dashboard report, June 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-06-01 to 2026-06-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0109"
+  },
+  {
+   "key": "R10",
+   "what": "Dashboard report, July 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-07-01 to 2026-07-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0110"
+  },
+  {
+   "key": "R11",
+   "what": "Dashboard report, August 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-08-01 to 2026-08-31",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0111"
+  },
+  {
+   "key": "R12",
+   "what": "Dashboard report, September 2026. Total row only.",
+   "call": "get_dashboard_report · \"Net Revenue\" (5678) · look-forward, date range · linear · Order Paid · 2026-09-01 to 2026-09-30",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0112"
+  },
+  {
+   "key": "R13",
+   "what": "Dashboard report, Sep 2 to Oct 1, 2026. Orders per campaign.",
+   "call": "get_dashboard_report · \"Net Revenue 30d back\" (5679) · backward · lookback 30 days (from the header) · linear · Order Paid · 2026-09-02 to 2026-10-01",
+   "url": "https://dashboard.attributionapp.com/reports/poll/example-0113"
+  }
+ ],
+ "warranty": "Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate."
+}

@@ -1,0 +1,8703 @@
+{
+ "synthetic": true,
+ "notes": "SYNTHETIC fixture: 52 weeks x 22 top-level channels, the export's served rows as the code tool would receive them. 'Paid Traffic' is a rollup of the four paid channels and the served totals leave it out; one name carries a non-breaking space; links are full-length. Generated with a fixed seed.",
+ "constants": {
+  "timezone": "America/New_York",
+  "event": "Won Deal (synthetic)",
+  "model": "linear",
+  "view": "Default view",
+  "direction": "backward",
+  "lookback": "90",
+  "traffic": "exclude_direct_cutoff",
+  "revenueGroup": "All Revenue"
+ },
+ "rollups": [
+  "Paid Traffic"
+ ],
+ "weeks": [
+  {
+   "start": "2025-10-06",
+   "end": "2025-10-12",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=a4a032843b6d6230592aecd5b9aa5337cb9dae9b0bccf0a94a3f900009daa448",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-10-13",
+   "end": "2025-10-19",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=17c0c046b0f5f0e8942d27bd9556876f14792de3cf5c1b50d675db504f2864fb",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-10-20",
+   "end": "2025-10-26",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=a48798c5b021a01322a24fd42ebeb253b40a266015ea74c62cc1bb61d30f59ed",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-10-27",
+   "end": "2025-11-02",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=8245c7e2c1cfc1be975c1f11570db1197bf56ba3aa0c0e64bc70a799c336e9cd",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-11-03",
+   "end": "2025-11-09",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=aaecb029df705d24d30d82eff564bbfb07c6ab73a1de4e7eae62b47992e6b073",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-11-10",
+   "end": "2025-11-16",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=c0173de77f489324ebc19cf2555eb269448c9e6cb14ac3fcd58cc0bdf7d6c7b5",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-11-17",
+   "end": "2025-11-23",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=8f91b18bf3b68099129d865d87b8795e66d7315ba983a900850c79ab07f30a24",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-11-24",
+   "end": "2025-11-30",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=86c3756db714dedc50dcc3e47a284535af5ff23a204e01d06a12d518a9a85080",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-12-01",
+   "end": "2025-12-07",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=ba973935335769da139935234c81c278a37c85888a40f086960254b8ec05e07a",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-12-08",
+   "end": "2025-12-14",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=d746666df348f1c291dc36c8829f7f257e10ea2e30d71e27adce24a4d3d6e601",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-12-15",
+   "end": "2025-12-21",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=317b13e0290a8b847bfc35d26cb52df27baf3aa620f23a9f80facc4c57b70499",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-12-22",
+   "end": "2025-12-28",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=c8a6d9b4ebd17a0b34d7c9e3425a655db1e0e95d2a538a92330822f9246525d0",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2025-12-29",
+   "end": "2026-01-04",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=d8d0055fe7cce9bce422aa684a04d32cfcfb765948bf8407987851a62fd74a7e",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-01-05",
+   "end": "2026-01-11",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=5d1192ad6ab58d307a73fe3a111a97c423e595c2022b4e1c92de9fea8270ecb7",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-01-12",
+   "end": "2026-01-18",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=243124da962098396509e1c72482c074414d99fd9a9386898f1fa8e616181b28",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-01-19",
+   "end": "2026-01-25",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=97da95ec364733c5febbf6304bf7809d269d0a6e3d887d197c328b0934f094b5",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-01-26",
+   "end": "2026-02-01",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=617d86079c59b75acb3c395d997f0f690415627e767be1f5abd6364fe5310aa6",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-02-02",
+   "end": "2026-02-08",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0b94fbb0b2470a813f20e6c2a99eff9850c22af54a544f160ab54aa44b8eba45",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-02-09",
+   "end": "2026-02-15",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0a5369d24b9bcfd6c2299a07f594c7e7e56b23f994dc0a4819829cc35b6ce411",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-02-16",
+   "end": "2026-02-22",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=67f10d5f184cf2136a691651385aba7eefcd0ea1d9ad9b93b79b37d217aa20e4",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-02-23",
+   "end": "2026-03-01",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=e3abf80e944bd31c1570b6e01c443ddf79a6e24da5c30d44e1b529fe1bdd7b01",
+   "maturity": "settled",
+   "totals": {
+    "spend": "0.00",
+    "revenue": "0.00",
+    "conversions": "0"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-02",
+   "end": "2026-03-08",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=2a4aa7da6f4af2dd7f4bfce3c7b2d8b45d00dcaac8fd6865e45859005b731984",
+   "maturity": "settled",
+   "totals": {
+    "spend": "28142.55",
+    "revenue": "257830.20",
+    "conversions": "13.090"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "10853.43",
+     "revenue": "6864.75",
+     "conversions": "1.307"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "1152.98",
+     "revenue": "33017.67",
+     "conversions": "0.633"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "9205.15",
+     "revenue": "8390.74",
+     "conversions": "1.595"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "6930.99",
+     "revenue": "28134.54",
+     "conversions": "1.318"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "28142.55",
+     "revenue": "76407.70",
+     "conversions": "4.853"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "1222.96",
+     "conversions": "1.714"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "981.44",
+     "conversions": "0.302"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "28203.67",
+     "conversions": "1.399"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "29413.69",
+     "conversions": "0.229"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "31785.37",
+     "conversions": "0.908"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "18501.76",
+     "conversions": "0.466"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "13749.84",
+     "conversions": "1.064"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "25822.80",
+     "conversions": "0.228"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "31740.97",
+     "conversions": "1.927"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-09",
+   "end": "2026-03-15",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=aef364ec3a0cf7d89f7e3e4c2059a157fd80186bf6529b52bd8a321626b48202",
+   "maturity": "settled",
+   "totals": {
+    "spend": "28721.34",
+    "revenue": "361307.20",
+    "conversions": "16.606"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "10211.08",
+     "revenue": "24832.60",
+     "conversions": "0.031"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "12428.16",
+     "revenue": "7253.14",
+     "conversions": "0.487"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "2519.31",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "3562.79",
+     "revenue": "35436.28",
+     "conversions": "0.985"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "28721.34",
+     "revenue": "67522.02",
+     "conversions": "1.503"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "13001.28",
+     "conversions": "0.016"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "6412.35",
+     "conversions": "1.321"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "12434.79",
+     "conversions": "0.66"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "38798.40",
+     "conversions": "1.531"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "38205.74",
+     "conversions": "1.87"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "23745.87",
+     "conversions": "0.806"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "14778.68",
+     "conversions": "0.026"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "30768.43",
+     "conversions": "1.66"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "33478.54",
+     "conversions": "1.66"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "22743.61",
+     "conversions": "0.472"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "21861.39",
+     "conversions": "1.777"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "22154.87",
+     "conversions": "1.365"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "15401.23",
+     "conversions": "1.939"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-16",
+   "end": "2026-03-22",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=2ef4c72469549b0831c397f3a002c9c46b1f959f1674f9dbf6b74ca3bf001ece",
+   "maturity": "settled",
+   "totals": {
+    "spend": "72480.31",
+    "revenue": "258328.17",
+    "conversions": "12.577"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "17941.37",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "21545.18",
+     "revenue": "13924.14",
+     "conversions": "1.609"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "25418.79",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "7574.97",
+     "revenue": "30086.39",
+     "conversions": "1.068"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "72480.31",
+     "revenue": "44010.53",
+     "conversions": "2.677"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "28888.46",
+     "conversions": "0.574"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "26430.72",
+     "conversions": "1.738"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "9877.70",
+     "conversions": "0.089"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "37809.01",
+     "conversions": "0.471"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "7863.16",
+     "conversions": "1.694"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "17960.72",
+     "conversions": "0.886"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "13686.69",
+     "conversions": "1.726"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "38618.97",
+     "conversions": "0.571"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "10357.38",
+     "conversions": "1.784"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "22824.83",
+     "conversions": "0.367"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-23",
+   "end": "2026-03-29",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=7766aa86212ad999d6e16dcb359ca2127a3238701e5556c8a6b8c37bf98c9865",
+   "maturity": "settled",
+   "totals": {
+    "spend": "87439.76",
+    "revenue": "393986.84",
+    "conversions": "13.844"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "24741.73",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "17582.61",
+     "revenue": "23803.02",
+     "conversions": "0.785"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "21759.35",
+     "revenue": "2643.31",
+     "conversions": "1.515"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "23356.07",
+     "revenue": "10877.16",
+     "conversions": "1.153"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "87439.76",
+     "revenue": "37323.49",
+     "conversions": "3.453"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "14800.24",
+     "conversions": "0.051"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "15845.00",
+     "conversions": "0.952"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "30717.85",
+     "conversions": "1.826"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "36899.72",
+     "conversions": "0.445"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "36159.72",
+     "conversions": "0.204"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "28587.74",
+     "conversions": "0.69"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "20268.02",
+     "conversions": "1.04"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "31043.03",
+     "conversions": "0.99"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "34110.68",
+     "conversions": "0.77"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "33368.19",
+     "conversions": "0.926"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "35438.69",
+     "conversions": "0.532"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "39424.47",
+     "conversions": "1.965"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-03-30",
+   "end": "2026-04-05",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=3cd53c6e979b054928527901b050b73b0d1fb11ecdd544369027a910df05b750",
+   "maturity": "settled",
+   "totals": {
+    "spend": "52230.44",
+    "revenue": "324174.69",
+    "conversions": "14.312"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "20313.96",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "1317.44",
+     "revenue": "18477.33",
+     "conversions": "0.504"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "15744.12",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "14854.92",
+     "revenue": "30175.49",
+     "conversions": "0.946"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "52230.44",
+     "revenue": "48652.82",
+     "conversions": "1.450"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "38471.01",
+     "conversions": "0.024"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "34147.84",
+     "conversions": "0.892"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "18300.45",
+     "conversions": "0.766"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "18638.32",
+     "conversions": "1.332"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "9083.00",
+     "conversions": "0.075"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "10619.37",
+     "conversions": "1.623"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "29598.08",
+     "conversions": "1.354"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "30859.51",
+     "conversions": "1.375"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "7035.98",
+     "conversions": "1.99"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "34023.68",
+     "conversions": "1.231"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "14565.83",
+     "conversions": "1.797"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "30178.80",
+     "conversions": "0.403"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-06",
+   "end": "2026-04-12",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=ef7b62364f709f486aab63421dd47aadce8444cba42e7fe57042594267c590c1",
+   "maturity": "settled",
+   "totals": {
+    "spend": "47914.78",
+    "revenue": "242619.09",
+    "conversions": "12.367"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "9064.12",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "13756.76",
+     "revenue": "27168.38",
+     "conversions": "0.155"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "18246.47",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "6847.43",
+     "revenue": "5682.86",
+     "conversions": "1.703"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "47914.78",
+     "revenue": "32851.24",
+     "conversions": "1.858"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "19362.78",
+     "conversions": "0.502"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "23042.09",
+     "conversions": "1.247"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "19038.08",
+     "conversions": "0.869"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "22474.43",
+     "conversions": "0.512"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "22155.68",
+     "conversions": "1.541"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "23083.24",
+     "conversions": "1.086"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "31618.48",
+     "conversions": "1.41"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "19848.00",
+     "conversions": "0.967"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "15190.23",
+     "conversions": "1.288"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "13954.84",
+     "conversions": "1.087"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-13",
+   "end": "2026-04-19",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=f4c1d0bad829dd6dddcf5175373a3bf3f29753a08117359a8b30d3c0023e4ffe",
+   "maturity": "settled",
+   "totals": {
+    "spend": "83455.96",
+    "revenue": "249483.94",
+    "conversions": "12.715"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "20519.88",
+     "revenue": "34879.14",
+     "conversions": "1.665"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "28352.90",
+     "revenue": "25972.99",
+     "conversions": "0.244"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "29856.13",
+     "revenue": "39672.66",
+     "conversions": "1.255"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "4727.05",
+     "revenue": "4938.19",
+     "conversions": "1.635"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "83455.96",
+     "revenue": "105462.98",
+     "conversions": "4.799"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "29561.41",
+     "conversions": "1.492"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "36889.34",
+     "conversions": "1.004"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "4287.16",
+     "conversions": "0.791"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "4092.51",
+     "conversions": "1.045"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "12201.90",
+     "conversions": "1.113"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "19268.42",
+     "conversions": "1.256"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "37720.22",
+     "conversions": "1.215"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-20",
+   "end": "2026-04-26",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=add9633f479f575ba0cf27766ff1434c55489e9678a7fe4d9b8b0da895d45a1a",
+   "maturity": "settled",
+   "totals": {
+    "spend": "69492.94",
+    "revenue": "237108.48",
+    "conversions": "5.600"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "28204.51",
+     "revenue": "31257.31",
+     "conversions": "0.752"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3821.92",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "27196.01",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "10270.50",
+     "revenue": "36901.69",
+     "conversions": "0.377"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "69492.94",
+     "revenue": "68159.00",
+     "conversions": "1.129"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "39220.05",
+     "conversions": "0.132"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "29132.63",
+     "conversions": "0.058"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "12448.08",
+     "conversions": "1.814"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "29977.98",
+     "conversions": "0.551"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "15948.30",
+     "conversions": "0.356"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "31094.19",
+     "conversions": "0.917"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "11128.25",
+     "conversions": "0.643"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-04-27",
+   "end": "2026-05-03",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=1c94e4fa5e50aad422dd394f70c0325ad9fc5004ad2ce8ae936c8970c916250f",
+   "maturity": "settled",
+   "totals": {
+    "spend": "60494.08",
+    "revenue": "342918.94",
+    "conversions": "17.588"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "22630.54",
+     "revenue": "33978.75",
+     "conversions": "1.268"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3986.77",
+     "revenue": "1369.80",
+     "conversions": "1.538"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "25856.87",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "8019.90",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "60494.08",
+     "revenue": "35348.55",
+     "conversions": "2.806"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "30782.36",
+     "conversions": "0.789"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "39254.65",
+     "conversions": "0.889"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "5541.40",
+     "conversions": "1.042"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "29193.01",
+     "conversions": "1.497"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "15693.28",
+     "conversions": "1.506"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "32156.49",
+     "conversions": "0.99"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "25061.56",
+     "conversions": "1.759"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "39047.24",
+     "conversions": "1.524"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "24991.05",
+     "conversions": "1.907"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "39378.51",
+     "conversions": "1.884"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "26470.84",
+     "conversions": "0.995"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-04",
+   "end": "2026-05-10",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=d242cf58148bcd9311240be50afd3f04f03b2bf5ad2fba90e030786e2f48f5af",
+   "maturity": "settled",
+   "totals": {
+    "spend": "55300.34",
+    "revenue": "238082.92",
+    "conversions": "10.809"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "23076.32",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "16447.14",
+     "revenue": "39912.41",
+     "conversions": "0.543"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "3740.73",
+     "revenue": "31729.28",
+     "conversions": "0.775"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "12036.15",
+     "revenue": "17824.44",
+     "conversions": "1.296"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "55300.34",
+     "revenue": "89466.13",
+     "conversions": "2.614"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "3988.55",
+     "conversions": "1.073"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "17597.19",
+     "conversions": "1.246"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "21900.53",
+     "conversions": "0.353"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "9138.04",
+     "conversions": "1.159"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "18340.39",
+     "conversions": "0.089"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "28756.49",
+     "conversions": "1.888"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "30203.42",
+     "conversions": "0.912"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "18692.18",
+     "conversions": "1.475"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-11",
+   "end": "2026-05-17",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=8b76c48d604703553e100eefe932ccc0cad97596b0c43d148340a14bf036ba24",
+   "maturity": "settled",
+   "totals": {
+    "spend": "64164.03",
+    "revenue": "125057.75",
+    "conversions": "13.945"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "24111.31",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "28239.91",
+     "revenue": "17509.72",
+     "conversions": "1.41"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "961.84",
+     "revenue": "11312.14",
+     "conversions": "0.439"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "10850.97",
+     "revenue": "5604.40",
+     "conversions": "1.219"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "64164.03",
+     "revenue": "34426.26",
+     "conversions": "3.068"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "20481.65",
+     "conversions": "1.525"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "10737.66",
+     "conversions": "1.767"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "8784.69",
+     "conversions": "1.217"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "1155.74",
+     "conversions": "1.118"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "28429.17",
+     "conversions": "1.489"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "2955.28",
+     "conversions": "1.368"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "5141.13",
+     "conversions": "1.313"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "12946.17",
+     "conversions": "1.08"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-18",
+   "end": "2026-05-24",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=4834da9b5a9246b4a982f54e5a4f74f6a63b788dd5d8cbdd399a062bce1c8fb6",
+   "maturity": "settled",
+   "totals": {
+    "spend": "28194.69",
+    "revenue": "246387.20",
+    "conversions": "15.478"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "13390.21",
+     "revenue": "33416.63",
+     "conversions": "1.275"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "2284.98",
+     "revenue": "7490.98",
+     "conversions": "1.69"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "11990.18",
+     "revenue": "20243.76",
+     "conversions": "1.132"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "529.32",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "28194.69",
+     "revenue": "61151.37",
+     "conversions": "4.097"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "12771.05",
+     "conversions": "1.917"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "14260.24",
+     "conversions": "0.303"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "19981.52",
+     "conversions": "1.92"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "8224.02",
+     "conversions": "0.937"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "25385.14",
+     "conversions": "1.409"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "31512.48",
+     "conversions": "0.094"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "24800.77",
+     "conversions": "1.583"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "11245.13",
+     "conversions": "1.217"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "29274.02",
+     "conversions": "1.285"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "7781.46",
+     "conversions": "0.716"
+    }
+   ]
+  },
+  {
+   "start": "2026-05-25",
+   "end": "2026-05-31",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0bfbabea92d3b2d30ef038ae29a24626956b398569556af64cdeb963af0468dc",
+   "maturity": "settled",
+   "totals": {
+    "spend": "52831.27",
+    "revenue": "236961.50",
+    "conversions": "13.871"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "1954.71",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "2630.75",
+     "revenue": "28640.84",
+     "conversions": "0.84"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "28553.29",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "19692.52",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "52831.27",
+     "revenue": "28640.84",
+     "conversions": "0.84"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "3107.73",
+     "conversions": "1.368"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "39564.33",
+     "conversions": "0.509"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "19219.15",
+     "conversions": "1.174"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "2817.44",
+     "conversions": "1.092"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "24305.97",
+     "conversions": "0.235"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "17784.85",
+     "conversions": "0.814"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "1199.18",
+     "conversions": "0.07"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "14102.98",
+     "conversions": "1.201"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "28173.41",
+     "conversions": "1.446"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "20827.12",
+     "conversions": "1.452"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "5390.79",
+     "conversions": "1.099"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "8409.65",
+     "conversions": "1.02"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "23418.06",
+     "conversions": "1.551"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-01",
+   "end": "2026-06-07",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=551b9bbcf2a07d58bfb4491858f13acbf85800ad0605fb921e2a4cd78eec9ed8",
+   "maturity": "settled",
+   "totals": {
+    "spend": "62269.08",
+    "revenue": "260473.84",
+    "conversions": "11.764"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "5314.53",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "25639.52",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "24483.66",
+     "revenue": "9655.99",
+     "conversions": "0.086"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "6831.37",
+     "revenue": "33478.93",
+     "conversions": "1.702"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "62269.08",
+     "revenue": "43134.92",
+     "conversions": "1.788"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "16575.95",
+     "conversions": "0.113"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "1771.32",
+     "conversions": "1.24"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "11221.79",
+     "conversions": "0.035"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "39864.17",
+     "conversions": "1.915"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "31806.26",
+     "conversions": "1.156"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "16235.34",
+     "conversions": "0.077"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "29873.84",
+     "conversions": "0.911"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "14219.17",
+     "conversions": "1.079"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "17194.31",
+     "conversions": "1.135"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "5454.32",
+     "conversions": "0.899"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "33122.45",
+     "conversions": "1.416"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-08",
+   "end": "2026-06-14",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=cbcf94e0af94fde2ce87e37cb5f400e584a9aa3adaae3c60d3ab95f50a7b83fd",
+   "maturity": "settled",
+   "totals": {
+    "spend": "57837.38",
+    "revenue": "142395.66",
+    "conversions": "7.652"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "9346.93",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "29151.98",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "5759.19",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "13579.28",
+     "revenue": "36774.34",
+     "conversions": "1.151"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "57837.38",
+     "revenue": "36774.34",
+     "conversions": "1.151"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "9713.82",
+     "conversions": "1.98"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "30367.13",
+     "conversions": "0.101"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "2750.28",
+     "conversions": "0.171"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "23698.28",
+     "conversions": "1.195"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "3114.39",
+     "conversions": "0.605"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "20928.64",
+     "conversions": "1.094"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "15048.78",
+     "conversions": "1.355"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-15",
+   "end": "2026-06-21",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0c29af84e6675f7cc33df18080944cbe600efbe85b0dd6bf53d84a413144db0e",
+   "maturity": "settled",
+   "totals": {
+    "spend": "54372.63",
+    "revenue": "163040.84",
+    "conversions": "11.670"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "18432.77",
+     "revenue": "30307.95",
+     "conversions": "0.372"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "17296.79",
+     "revenue": "16649.26",
+     "conversions": "0.856"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "14808.57",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "3834.50",
+     "revenue": "790.09",
+     "conversions": "1.399"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "54372.63",
+     "revenue": "47747.30",
+     "conversions": "2.627"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "1269.58",
+     "conversions": "1.601"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "7367.64",
+     "conversions": "1.97"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "31168.19",
+     "conversions": "0.434"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "20710.89",
+     "conversions": "0.688"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "6271.50",
+     "conversions": "0.591"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "10045.62",
+     "conversions": "1.16"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "19631.20",
+     "conversions": "0.932"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "18828.92",
+     "conversions": "1.667"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-22",
+   "end": "2026-06-28",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=06f32bc76a7a68240d19797ae0253328983a13ca5de5549667b03e1485b0e3c3",
+   "maturity": "settled",
+   "totals": {
+    "spend": "48232.95",
+    "revenue": "170523.82",
+    "conversions": "8.562"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "24334.91",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "6487.27",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "13334.73",
+     "revenue": "39219.36",
+     "conversions": "1.659"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "4076.04",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "48232.95",
+     "revenue": "39219.36",
+     "conversions": "1.659"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "9869.49",
+     "conversions": "0.908"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "11189.27",
+     "conversions": "0.01"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "14919.42",
+     "conversions": "0.991"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "3658.23",
+     "conversions": "1.475"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "2057.52",
+     "conversions": "0.17"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "8296.76",
+     "conversions": "0.803"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "4886.78",
+     "conversions": "0.335"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "39254.54",
+     "conversions": "0.612"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "18422.02",
+     "conversions": "0.474"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "18750.43",
+     "conversions": "1.125"
+    }
+   ]
+  },
+  {
+   "start": "2026-06-29",
+   "end": "2026-07-05",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=6a40608414f92121ab07c34cdfd7bd55f377575cb70402c06b84a86b34270e40",
+   "maturity": "settled",
+   "totals": {
+    "spend": "63847.12",
+    "revenue": "177544.32",
+    "conversions": "9.907"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "1778.45",
+     "revenue": "3171.07",
+     "conversions": "1.635"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "24123.33",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "29128.18",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "8817.16",
+     "revenue": "24084.88",
+     "conversions": "0.936"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "63847.12",
+     "revenue": "27255.95",
+     "conversions": "2.571"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "13319.64",
+     "conversions": "1.798"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "6572.61",
+     "conversions": "0.01"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "36670.99",
+     "conversions": "0.87"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "12325.70",
+     "conversions": "1.22"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "35403.93",
+     "conversions": "0.496"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "16724.86",
+     "conversions": "1.159"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "29270.64",
+     "conversions": "1.783"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-06",
+   "end": "2026-07-12",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=5299b438bcdbb46fa088751948aaafb1dc9ab3b16e3168c0f370c9e20add639e",
+   "maturity": "settling",
+   "totals": {
+    "spend": "39935.40",
+    "revenue": "282068.40",
+    "conversions": "18.157"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "11942.62",
+     "revenue": "29875.59",
+     "conversions": "1.8"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "732.38",
+     "revenue": "25982.34",
+     "conversions": "0.566"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "15802.67",
+     "revenue": "7428.46",
+     "conversions": "0.353"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "11457.73",
+     "revenue": "39604.63",
+     "conversions": "1.808"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "39935.40",
+     "revenue": "102891.02",
+     "conversions": "4.527"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "13364.91",
+     "conversions": "1.904"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "2241.35",
+     "conversions": "0.66"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "16995.17",
+     "conversions": "0.781"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "20045.71",
+     "conversions": "1.794"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "6407.42",
+     "conversions": "0.871"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "23809.21",
+     "conversions": "0.685"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "16531.76",
+     "conversions": "1.627"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "20604.32",
+     "conversions": "1.028"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "13096.85",
+     "conversions": "1.781"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "32740.51",
+     "conversions": "0.399"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "1618.83",
+     "conversions": "0.449"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "11721.34",
+     "conversions": "1.651"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-13",
+   "end": "2026-07-19",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=10a5e9ee09173d5ea87b0dead201a62a1ad5fb91609e81a42e35a90b1f7ae470",
+   "maturity": "settling",
+   "totals": {
+    "spend": "47168.46",
+    "revenue": "135609.79",
+    "conversions": "7.789"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "1277.64",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "12405.06",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "9559.92",
+     "revenue": "24925.52",
+     "conversions": "0.489"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "23925.84",
+     "revenue": "24382.99",
+     "conversions": "1.596"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "47168.46",
+     "revenue": "49308.51",
+     "conversions": "2.085"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "9842.16",
+     "conversions": "1.218"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "2140.39",
+     "conversions": "1.096"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "4904.75",
+     "conversions": "0.488"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "3950.85",
+     "conversions": "1.34"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "38445.00",
+     "conversions": "0.48"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "27018.13",
+     "conversions": "1.082"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-20",
+   "end": "2026-07-26",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=2e20fd818756f27cb7c59b9a2cb1a972733633ab51df44ac9d10698553b81aa9",
+   "maturity": "settling",
+   "totals": {
+    "spend": "54072.65",
+    "revenue": "223672.70",
+    "conversions": "11.594"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "2906.97",
+     "revenue": "15197.88",
+     "conversions": "1.576"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "23436.39",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "11308.23",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "16421.06",
+     "revenue": "21991.24",
+     "conversions": "0.638"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "54072.65",
+     "revenue": "37189.12",
+     "conversions": "2.214"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "13023.24",
+     "conversions": "0.862"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "6952.16",
+     "conversions": "0.662"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "17289.76",
+     "conversions": "1.166"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "15077.61",
+     "conversions": "0.817"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "9794.61",
+     "conversions": "1.097"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "36801.04",
+     "conversions": "0.689"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "36336.18",
+     "conversions": "0.804"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "28244.05",
+     "conversions": "1.605"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "15134.63",
+     "conversions": "0.853"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "7830.30",
+     "conversions": "0.825"
+    }
+   ]
+  },
+  {
+   "start": "2026-07-27",
+   "end": "2026-08-02",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0842bc4b9c03e50a1d248c71d441c785a0d165e08a15a4f526637e5853c50bc1",
+   "maturity": "settling",
+   "totals": {
+    "spend": "61610.11",
+    "revenue": "199528.48",
+    "conversions": "9.926"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "8827.39",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "28718.05",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "9722.10",
+     "revenue": "27721.10",
+     "conversions": "1.513"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "14342.57",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "61610.11",
+     "revenue": "27721.10",
+     "conversions": "1.513"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "1283.15",
+     "conversions": "0.317"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "38741.14",
+     "conversions": "1.472"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "23751.07",
+     "conversions": "1.53"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "24037.71",
+     "conversions": "1.701"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "33502.16",
+     "conversions": "1.349"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "17352.74",
+     "conversions": "1.187"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "33139.41",
+     "conversions": "0.857"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-08-03",
+   "end": "2026-08-09",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=6282db4123a435d75315d52a9df1e74b3de547988738871fcbf055d977250f32",
+   "maturity": "settling",
+   "totals": {
+    "spend": "40483.43",
+    "revenue": "274309.48",
+    "conversions": "13.828"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "1228.83",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3538.08",
+     "revenue": "31161.36",
+     "conversions": "1.914"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "26030.37",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "9686.15",
+     "revenue": "18828.11",
+     "conversions": "1.883"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "40483.43",
+     "revenue": "49989.47",
+     "conversions": "3.797"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "18473.63",
+     "conversions": "1.062"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "25795.06",
+     "conversions": "0.554"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "17451.86",
+     "conversions": "1.53"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "4060.21",
+     "conversions": "1.74"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "34282.66",
+     "conversions": "1.458"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "21919.38",
+     "conversions": "0.093"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "7407.38",
+     "conversions": "1.56"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "33506.88",
+     "conversions": "0.705"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "30969.60",
+     "conversions": "0.927"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "30453.35",
+     "conversions": "0.402"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-08-10",
+   "end": "2026-08-16",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=7292903b4061dd188f5643ebfa539a0ac2612c08cd5d71d6a85e3dffa5a30f28",
+   "maturity": "settling",
+   "totals": {
+    "spend": "59881.58",
+    "revenue": "184915.76",
+    "conversions": "12.056"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "29998.94",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3361.06",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "19828.69",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "6692.89",
+     "revenue": "18345.46",
+     "conversions": "1.881"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "59881.58",
+     "revenue": "18345.46",
+     "conversions": "1.881"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "16365.25",
+     "conversions": "1.908"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "7018.48",
+     "conversions": "0.225"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "18433.66",
+     "conversions": "0.574"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "3429.77",
+     "conversions": "0.411"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "27218.87",
+     "conversions": "0.609"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "29644.40",
+     "conversions": "0.773"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "16025.90",
+     "conversions": "0.898"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "17108.07",
+     "conversions": "1.219"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "4892.81",
+     "conversions": "1.245"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "10060.23",
+     "conversions": "1.117"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "16372.86",
+     "conversions": "1.196"
+    }
+   ]
+  },
+  {
+   "start": "2026-08-17",
+   "end": "2026-08-23",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=0ce639edf044f28971670be08875625b55ebd17bcf605b8e20d1a2e8ec71a010",
+   "maturity": "settling",
+   "totals": {
+    "spend": "28573.57",
+    "revenue": "156622.73",
+    "conversions": "9.053"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "10626.94",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "9763.73",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "5097.61",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "3085.29",
+     "revenue": "11407.75",
+     "conversions": "0.633"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "28573.57",
+     "revenue": "11407.75",
+     "conversions": "0.633"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "25649.87",
+     "conversions": "1.582"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "27956.94",
+     "conversions": "0.657"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "30523.54",
+     "conversions": "1.052"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "33368.60",
+     "conversions": "1.839"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "6811.27",
+     "conversions": "1.25"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "7315.69",
+     "conversions": "1.877"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "13589.07",
+     "conversions": "0.163"
+    }
+   ]
+  },
+  {
+   "start": "2026-08-24",
+   "end": "2026-08-30",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=a92370c34766cad7b6e3347c30e22d4715c7a79be26bba1d28fa60c77274387d",
+   "maturity": "settling",
+   "totals": {
+    "spend": "58112.73",
+    "revenue": "235193.74",
+    "conversions": "7.246"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "11993.59",
+     "revenue": "37378.44",
+     "conversions": "0.874"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "28792.12",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "13755.03",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "3571.99",
+     "revenue": "21320.43",
+     "conversions": "0.239"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "58112.73",
+     "revenue": "58698.87",
+     "conversions": "1.113"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "39431.53",
+     "conversions": "0.45"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "26551.29",
+     "conversions": "0.716"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "29994.02",
+     "conversions": "0.875"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "38434.20",
+     "conversions": "1.062"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "17082.83",
+     "conversions": "0.072"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "16303.28",
+     "conversions": "0.015"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "1777.45",
+     "conversions": "1.688"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "6920.27",
+     "conversions": "1.255"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-08-31",
+   "end": "2026-09-06",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=3291d0fcc22e6f2d9bc60f7555d3504737ef721f9c6c2b62ae163f2554d73508",
+   "maturity": "settling",
+   "totals": {
+    "spend": "74266.87",
+    "revenue": "296131.61",
+    "conversions": "12.556"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "27243.72",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "21964.37",
+     "revenue": "38459.95",
+     "conversions": "0.837"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "2441.69",
+     "revenue": "14203.34",
+     "conversions": "1.915"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "22617.09",
+     "revenue": "28729.10",
+     "conversions": "0.119"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "74266.87",
+     "revenue": "81392.39",
+     "conversions": "2.871"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "7160.25",
+     "conversions": "0.912"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "34224.25",
+     "conversions": "1.392"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "8492.40",
+     "conversions": "0.581"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "31494.46",
+     "conversions": "1.067"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "2612.84",
+     "conversions": "1.175"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "33933.01",
+     "conversions": "1.991"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "36971.74",
+     "conversions": "1.305"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "28987.97",
+     "conversions": "0.727"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "30862.30",
+     "conversions": "0.535"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-09-07",
+   "end": "2026-09-13",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=5fa212b9a7805c4bd9cbcf9540490eb094a9b8d880d03e46258f2c55ac8bd3ec",
+   "maturity": "settling",
+   "totals": {
+    "spend": "58526.59",
+    "revenue": "349265.29",
+    "conversions": "18.637"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "25161.02",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3635.43",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "29049.76",
+     "revenue": "5954.80",
+     "conversions": "0.498"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "680.38",
+     "revenue": "36715.48",
+     "conversions": "0.552"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "58526.59",
+     "revenue": "42670.28",
+     "conversions": "1.050"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "39721.46",
+     "conversions": "0.969"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "15008.38",
+     "conversions": "1.686"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "39427.14",
+     "conversions": "1.952"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "33508.22",
+     "conversions": "0.645"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "34670.41",
+     "conversions": "1.424"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "6770.27",
+     "conversions": "1.748"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "20289.37",
+     "conversions": "1.594"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "12239.68",
+     "conversions": "0.252"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "19030.80",
+     "conversions": "1.773"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "15591.38",
+     "conversions": "1.828"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "12786.35",
+     "conversions": "1.882"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "25917.24",
+     "conversions": "0.685"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "31634.31",
+     "conversions": "1.149"
+    }
+   ]
+  },
+  {
+   "start": "2026-09-14",
+   "end": "2026-09-20",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=dca5db3f53abe4f8d5287b1934e74c7c8ddc8b3260eca93604698195aabcb474",
+   "maturity": "settling",
+   "totals": {
+    "spend": "54541.10",
+    "revenue": "109985.29",
+    "conversions": "2.302"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "25242.49",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "3499.76",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "10354.43",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "15444.42",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "54541.10",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "25724.34",
+     "conversions": "0.585"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "26847.45",
+     "conversions": "1.268"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "35283.16",
+     "conversions": "0.364"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "22130.34",
+     "conversions": "0.085"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    }
+   ]
+  },
+  {
+   "start": "2026-09-21",
+   "end": "2026-09-27",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=1062dc71b5bcc34dc7d1f2a833212993669f42e3b21709d4c90cec8c1f0ed9f7",
+   "maturity": "settling",
+   "totals": {
+    "spend": "46999.73",
+    "revenue": "137696.58",
+    "conversions": "9.870"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "6288.84",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "15798.37",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "3253.06",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "21659.46",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "46999.73",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "34854.46",
+     "conversions": "0.807"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "9226.15",
+     "conversions": "1.368"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "34239.86",
+     "conversions": "0.766"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "37337.04",
+     "conversions": "1.614"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "1851.02",
+     "conversions": "1.736"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "9561.88",
+     "conversions": "1.343"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "9426.87",
+     "conversions": "0.698"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "1199.30",
+     "conversions": "1.538"
+    }
+   ]
+  },
+  {
+   "start": "2026-09-28",
+   "end": "2026-10-04",
+   "link": "https://app.attributionapp.com/reports/EXAMPLE-MMM52?dashboard_report_id=5b85aaf265e2a4c409a1c3ce2364fe73e85257a1bdcb0e16bfddec8ec7dae278",
+   "maturity": "settling",
+   "totals": {
+    "spend": "58162.29",
+    "revenue": "235629.57",
+    "conversions": "7.761"
+   },
+   "rows": [
+    {
+     "channel": "Google Ads: Example.io",
+     "key": "9000101",
+     "spend": "6824.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "LinkedIn: Example Ad Account",
+     "key": "9000102",
+     "spend": "21465.42",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Reddit: example_io",
+     "key": "9000103",
+     "spend": "23021.47",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Microsoft Advertising: Example.io",
+     "key": "9000104",
+     "spend": "6851.40",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Paid Traffic",
+     "key": "9000199",
+     "spend": "58162.29",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Email Marketing",
+     "key": "9000200",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Exclude Filters",
+     "key": "9000201",
+     "spend": "0.00",
+     "revenue": "23643.63",
+     "conversions": "1.393"
+    },
+    {
+     "channel": "Events",
+     "key": "9000202",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Webinars",
+     "key": "9000203",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "UserGems",
+     "key": "9000204",
+     "spend": "0.00",
+     "revenue": "39379.46",
+     "conversions": "0.266"
+    },
+    {
+     "channel": "Hubspot: example.io",
+     "key": "9000205",
+     "spend": "0.00",
+     "revenue": "23573.72",
+     "conversions": "1.343"
+    },
+    {
+     "channel": "Organic",
+     "key": "9000206",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Social",
+     "key": "9000207",
+     "spend": "0.00",
+     "revenue": "25183.44",
+     "conversions": "1.112"
+    },
+    {
+     "channel": "Email",
+     "key": "9000208",
+     "spend": "0.00",
+     "revenue": "15613.56",
+     "conversions": "0.055"
+    },
+    {
+     "channel": "AI Assistants",
+     "key": "9000209",
+     "spend": "0.00",
+     "revenue": "22815.98",
+     "conversions": "0.937"
+    },
+    {
+     "channel": "Messaging",
+     "key": "9000210",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Direct Traffic",
+     "key": "9000211",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Unknown Source",
+     "key": "9000212",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Content Downloads",
+     "key": "9000213",
+     "spend": "0.00",
+     "revenue": "39550.42",
+     "conversions": "1.303"
+    },
+    {
+     "channel": "Contacts via Integrations",
+     "key": "9000214",
+     "spend": "0.00",
+     "revenue": "0.00",
+     "conversions": "0"
+    },
+    {
+     "channel": "Offline Sources",
+     "key": "9000215",
+     "spend": "0.00",
+     "revenue": "15032.81",
+     "conversions": "1.137"
+    },
+    {
+     "channel": "Partner Referrals",
+     "key": "9000216",
+     "spend": "0.00",
+     "revenue": "30836.55",
+     "conversions": "0.215"
+    }
+   ]
+  }
+ ]
+}

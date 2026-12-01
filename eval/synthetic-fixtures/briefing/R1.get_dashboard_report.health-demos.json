@@ -1,0 +1,14 @@
+{
+  "tool": "get_dashboard_report",
+  "captured_at": "2026-10-05",
+  "synthetic": true,
+  "project_name": "Synthetic B2B Briefing (authored, no real topology)",
+  "notes": "SYNTHETIC briefing read R1 (tracking health). Default View keyed to the demo event; the view counts all revenue, so the Revenue column pairs demo counts with won-deal revenue (the mixed-truth case). Unknown Source carries 18 of 60 demos. Invented vocabulary.",
+  "params": {
+    "view_id": "<default_view_id>",
+    "conversion_event_name": "Demo Booked (synthetic)",
+    "start": "2026-09-01",
+    "end": "2026-09-30"
+  },
+  "response_markdown": "started report polling: https://app.attributionapp.com/reports/EXAMPLE-BRIEF-R1?dashboard_report_id=EXAMPLEBRIEFR10000000000000000000000000000\n\n## Report: 2026-09-01 to 2026-09-30\n\n## Summary\n- **Total spend:** $154,000.00 · **Revenue:** $410,000.00 · **Profit:** $256,000.00 · **Conversions:** 60\n- **Top profit drivers:** Partner Referrals ($80,000.00), Unknown Source ($80,000.00), Organic Search ($60,000.00)\n- **Top profit drains:** LinkedIn Ads (-$50,000.00), Reddit Ads (-$4,000.00)\n\n| Channel | Spend | Cost Per Conversion | ROAS | Visits | Conversion Rate | Conversions | Revenue Per Conversion | Revenue | Profit (loss) |\n|---|---|---|---|---|---|---|---|---|---|\n| Google Ads | $100,000.00 | $6,896.55 | 0.90x | 2,400 | 0.60% | 14.5 | $6,206.90 | $90,000.00 | -$10,000.00 |\n| LinkedIn Ads | $50,000.00 | $5,555.56 | 0.00x | 1,500 | 0.60% | 9 | $0.00 | $0.00 | -$50,000.00 |\n| Reddit Ads | $4,000.00 | $8,000.00 | 0.00x | 300 | 0.17% | 0.5 | $0.00 | $0.00 | -$4,000.00 |\n| Partner Referrals | $0.00 | $0.00 | — | 200 | 3.00% | 6 | $13,333.33 | $80,000.00 | $80,000.00 |\n| Organic Search | $0.00 | $0.00 | — | 2,100 | 0.26% | 5.5 | $10,909.09 | $60,000.00 | $60,000.00 |\n| Webinars | $0.00 | $0.00 | — | 400 | 0.50% | 2 | $15,000.00 | $30,000.00 | $30,000.00 |\n| Email | $0.00 | $0.00 | — | 500 | 0.30% | 1.5 | $6,666.67 | $10,000.00 | $10,000.00 |\n| AI Assistants | $0.00 | $0.00 | — | 150 | 0.67% | 1 | $0.00 | $0.00 | $0.00 |\n| Direct Traffic | $0.00 | $0.00 | — | 900 | 0.22% | 2 | $30,000.00 | $60,000.00 | $60,000.00 |\n| Unknown Source | $0.00 | $0.00 | — | 0 | — | 18 | $4,444.44 | $80,000.00 | $80,000.00 |\n| **Total** | **$154,000.00** | **$2,566.67** | **2.66x** | **8,450** | **0.71%** | **60** | **$6,833.33** | **$410,000.00** | **$256,000.00** |"
+}

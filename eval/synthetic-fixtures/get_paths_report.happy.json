@@ -1,0 +1,14 @@
+{
+  "tool": "get_paths_report",
+  "captured_at": "2026-09-14",
+  "synthetic": true,
+  "project_name": "Synthetic DTC (authored, no real topology)",
+  "notes": "SYNTHETIC paths fixture authored to match the live get_paths_report shape (SPEC §4.1), verified 2026-09-14: NO polling URL (live GET), a config line, a ## Summary (conversion + distinct-path counts with the quantified long tail, most common path, top revenue path, avg touchpoints), then the pattern table (Conversions, Share, Revenue, Avg Revenue, Avg Time to Conv, Touches, Path) and the whole-journey-basis footer. Conversions are WHOLE journeys, never fractional multi-touch credit (SPEC §8 rule 10). Synthetic DTC data. Fixture authorship, not runtime computation.",
+  "params": {
+    "view_id": 5678,
+    "labels": "channels",
+    "start": "2024-07-01",
+    "end": "2024-07-31"
+  },
+  "response_markdown": "## Conversion Paths Report: 2024-07-01 to 2024-07-31\nLabels: channels | Combine recurring: off | Model: linear | Conversion: Order Paid\n\n## Summary\n- **Conversions:** 360 across 12 distinct paths (top 8 shown; remaining 20 conversions across 4 smaller paths — the long tail)\n- **Most common path:** Facebook → Email → Direct — 90 conversions (25.00%)\n- **Top revenue path:** Google → Google → Direct — $42,000\n- **Avg touchpoints per conversion (paths shown):** 2.6\n\n| # | Conversions | Share | Revenue | Avg Revenue | Avg Time to Conv | Touches | Path |\n|---|---|---|---|---|---|---|---|\n| 1 | 90 | 25.00% | $18,000 | $200.00 | 2 days, 4 hours | 3 | Facebook → Email → Direct |\n| 2 | 70 | 19.44% | $42,000 | $600.00 | 5 days, 1 hours | 3 | Google → Google → Direct |\n| 3 | 55 | 15.28% | $9,900 | $180.00 | 3 hours | 1 | Organic |\n| 4 | 45 | 12.50% | $8,100 | $180.00 | 1 day, 2 hours | 2 | AI Referral → Direct |\n| 5 | 30 | 8.33% | $7,500 | $250.00 | 4 days | 4 | Facebook → Facebook → Email → Direct |\n| 6 | 25 | 6.94% | $5,000 | $200.00 | 6 hours | 2 | Email → Direct |\n| 7 | 15 | 4.17% | $3,300 | $220.00 | 2 days | 2 | Google → Organic |\n| 8 | 10 | 2.78% | $2,200 | $220.00 | 1 hours | 1 | Direct |\n\n_Each row is a distinct converting journey pattern, most frequent first. Conversions counts whole conversions whose journey matched the pattern — not fractional multi-touch credit — so these totals do not reconcile with the dashboard report's Conversions column. Touchpoints are channel-level (sub-filters grouped into their channel)._\n"
+}

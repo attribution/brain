@@ -1,0 +1,14 @@
+{
+  "description": "Bare *.md names in the plugin's prose that name no plugin file and are right to. A name not here, not a plugin file's name and not a customer's *.local.md fails eval/part-c.test.ts.",
+  "names": {
+    "plan.md": "the plan doc the brain saves in the customer's Claude Project (state.md, The Project backend)"
+  },
+  "patterns": {
+    "^[a-z0-9]+-[a-z-]+-\\d{4}-\\d{2}-\\d{2}[a-z]?\\.md$": "a file the brain writes for the customer, named <account>-<kind>-<date><letter>.md (output-formatting.md, File-producing outputs)"
+  },
+  "frozen": {
+    "skills/orientation/examples/first-contact.maintainer.md": [
+      "SPEC.md"
+    ]
+  }
+}

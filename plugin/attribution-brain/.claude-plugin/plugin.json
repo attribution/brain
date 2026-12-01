@@ -1,0 +1,20 @@
+{
+  "name": "attribution-brain",
+  "version": "1.4.2",
+  "description": "Attribution media-buying brains for Claude: a DTC ecommerce brain and a B2B enterprise (closed-won) brain on your Attribution data. A first briefing in plain language, analyses on request, and pages and lists to share.",
+  "author": {
+    "name": "Attributionapp.com",
+    "email": "support@attributionapp.com",
+    "url": "https://attributionapp.com"
+  },
+  "homepage": "https://github.com/attribution/brain",
+  "repository": "https://github.com/attribution/brain",
+  "license": "MIT",
+  "keywords": [
+    "attribution",
+    "marketing-attribution",
+    "ecommerce",
+    "b2b",
+    "media-buying"
+  ]
+}
