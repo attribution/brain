@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The publisher is named Attribution, Inc.** The plugin's listing and its license now carry the company's legal
+  name, and the README links to www.attributionapp.com.
+
 ## 1.4.2 (2026-12-01)
 
 - **A later session on your computer says which account it is connected to before anything else.** In Claude
@@ -192,7 +195,7 @@ brain**; the README is the guide.
 ## 1.0.0 (2026-10-25)
 
 The first release of the Attribution brain, a plugin for Claude
-published by Attributionapp.com. It has no charge, is open source under the
+published by Attribution, Inc. It has no charge, is open source under the
 MIT License, and needs an Attribution account and a paid Claude plan (Pro,
 Max, Team or Enterprise).
 

@@ -4,7 +4,7 @@
   "private": true,
   "description": "Attribution Reference Brain Library — Markdown skills for Claude Code plus a TypeScript linter and Vitest eval harness.",
   "license": "MIT",
-  "author": "Attributionapp.com <support@attributionapp.com>",
+  "author": "Attribution, Inc. <support@attributionapp.com> (https://www.attributionapp.com)",
   "homepage": "https://github.com/attribution/brain#readme",
   "repository": {
     "type": "git",

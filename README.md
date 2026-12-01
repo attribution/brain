@@ -3,7 +3,7 @@
 A plugin for Claude that reads your Attribution data and turns it into a
 media-buying plan: what is working, what isn't, what to test, and when to check
 again. Two brains: **DTC ecommerce** and **B2B enterprise (closed-won)**.
-Published by **Attributionapp.com**.
+Published by **Attribution, Inc.** ([www.attributionapp.com](https://www.attributionapp.com)).
 
 ## Use it
 
