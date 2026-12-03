@@ -10,8 +10,6 @@
 - **The plugin's page says what it connects to, sends, saves and runs,** and links Attribution's privacy policy.
 - **In Claude Code and Cowork, the brain's rules now load when its first skill runs,** as they always have in Claude
   chat. The plugin no longer runs a setup script when a session starts.
-- **A first message that asks the brain to remember something starts the brain.** "From now on..." or "save that"
-  as a first message now gets the account check and an offer to save it, never Claude's own memory.
 
 ## 1.4.3 (2026-12-01)
 
