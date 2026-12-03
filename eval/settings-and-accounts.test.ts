@@ -349,7 +349,7 @@ describe("The name check", () => {
     const real = { names: ["Zeta Widgets"], ids: [fakeId] };
     expect(scanLine("Connected to **Acme (project 1234)**.", real)).toEqual([]);
     expect(scanLine("[Open](https://dashboard.attributionapp.com/reports/poll/example-0201)", real)).toEqual([]);
-    expect(scanLine("https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain", real)).toEqual([]);
+    expect(scanLine("https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin", real)).toEqual([]);
     expect(scanLine(`Connected to Zeta Widgets (project ${fakeId})`, real).length).toBe(3);
     expect(scanLine(`(project ${otherId})`, real)).toHaveLength(1);
     expect(scanLine(realLink, real)).toHaveLength(1);

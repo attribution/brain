@@ -472,7 +472,7 @@ describe("Orientation first-run arc (Section A)", () => {
 
   test("A1 empty-state: narrated /mcp steps and the UTM-tagged trial link", () => {
     expect(/\/mcp/.test(A1)).toBe(true);
-    expect(/dashboard\.attributionapp\.com\/onboarding\?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state/.test(A1),
+    expect(/dashboard\.attributionapp\.com\/onboarding\?utm_source=claude&utm_campaign=plugin/.test(A1),
       "A1 must carry the exact UTM-tagged trial link").toBe(true);
   });
   test("A1 empty-state: states the no-jargon prohibition", () => {
@@ -495,7 +495,7 @@ describe("Orientation first-run arc (Section A)", () => {
     expect(/context inference[\s\S]{0,120}not grounds\s+to drop either half/i.test(A1)).toBe(true);
   });
   test("rule 10 floor carries both empty-state halves in every Layer-1 carrier", () => {
-    const LINK = "dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state";
+    const LINK = "dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin";
     for (const f of ["plugin/attribution-brain/always-on.md"]) {
       const flat = readUtf8(f).replace(/\s+/g, " ");
       expect(flat.includes(LINK), `${f}: rule 10 floor must carry the trial link`).toBe(true);
@@ -507,7 +507,7 @@ describe("Orientation first-run arc (Section A)", () => {
     const g = readUtf8(golden("orientation", "empty-state.md"));
     const body = g.replace(/<!--[\s\S]*?-->/, "");
     expect(/`\/mcp`/.test(body) && /Authenticate/.test(body) && /Allow/.test(body)).toBe(true);
-    expect(body.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state")).toBe(true);
+    expect(body.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin")).toBe(true);
     expect(/oauth|authorize\?|client_id=|MCP server/i.test(body), "no raw auth URL or jargon").toBe(false);
   });
   test("A1 empty-state: beats fire as written, not an improvised floor", () => {

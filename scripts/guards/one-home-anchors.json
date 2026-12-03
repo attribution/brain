@@ -332,7 +332,7 @@
      "flags": "i"
     },
     {
-     "re": "the\\s+trial\\s+link\\s+https:\\/\\/dashboard\\.attributionapp\\.com\\/onboarding\\?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state",
+     "re": "the\\s+trial\\s+link\\s+https:\\/\\/dashboard\\.attributionapp\\.com\\/onboarding\\?utm_source=claude&utm_campaign=plugin",
      "flags": "i"
     },
     {

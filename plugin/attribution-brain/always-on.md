@@ -323,7 +323,7 @@ never switching silently: in place of the connection line, "Your settings in thi
     **Connect**, sign in, click **Allow** (with more than one project, choose it on the **Authorize Claude** screen, then **Approve**); in a Terminal: type `/mcp`, pick
     **attribution**, choose **Authenticate**, sign in, click **Allow**) **and**
     the trial link
-    https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state
+    https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
     - non-discretionary: you cannot know whether the person already has an
     account, so **context inference is not grounds to drop either half**. The
     trial link is not an authorization URL. After both halves, **offer the

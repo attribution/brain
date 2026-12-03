@@ -25,7 +25,7 @@ you through it a section at a time.
   plugin file.
 - **An Attribution account with the Attribution MCP connector.** No account
   yet? Start a free trial:
-  https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=quickstart_plugin
+  https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
   To connect it, open **Customize**, then **Connectors**, find **Attribution
   MCP** and click **Connect**. Sign in to Attribution and click **Allow**. If
   you have more than one Attribution project, choose your project on the

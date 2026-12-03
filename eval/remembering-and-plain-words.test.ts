@@ -155,7 +155,7 @@ describe("A2. Plain words", () => {
 
   test("the lexicon passes the plain forms, URLs and the export's column name", () => {
     for (const w of ["**Plan** - judge by: won deals", "A line needs at least $25 of spend.", "flipped from profit to loss",
-      "that leaves you $200 short", "https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain", "keyed on week_start"]) {
+      "that leaves you $200 short", "https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin", "keyed on week_start"]) {
       expect(bannedOnSurface(w), w).toEqual([]);
     }
   });

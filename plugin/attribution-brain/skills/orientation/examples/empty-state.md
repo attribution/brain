@@ -17,8 +17,7 @@ I need access to your Attribution data first - it takes about two minutes.
 (Using Claude Code in a Terminal instead? Type `/mcp`, pick **attribution**,
 choose **Authenticate**, sign in, and click **Allow**.)
 
-No Attribution account yet? Start a free trial here:
-https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state
+No Attribution account yet? [Start a free trial](https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin).
 
 Want a quick tour of how this works? I can walk you through the Quickstart in
 short steps.

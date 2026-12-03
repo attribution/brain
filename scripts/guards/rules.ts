@@ -37,7 +37,7 @@ export function gateSpans(text: string): { spans: string[]; ok: boolean; outside
   return { spans, ok, outside };
 }
 
-export const SPAN_URL_ALLOW = ["https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state"];
+export const SPAN_URL_ALLOW = ["https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin"];
 /** A pointer: a `${...}` variable, or a file path (a slash-joined token that starts with ./, ../, ~/ or /, starts
  * with a top-level folder of the plugin or the repository, or ends in a file extension). "and/or", a lone "/" and
  * "/mcp" are not paths; a bare skill name or "SKILL.md" names no location. */

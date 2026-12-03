@@ -165,7 +165,7 @@ describe("App-first connection wording and the get-started entry", () => {
   test("the empty-state golden is app-first, keeps the Terminal line, and keeps the trial link byte-for-byte", () => {
     const g = readUtf8(golden("orientation", "empty-state.md"));
     expect(g.indexOf("Connectors") > -1 && g.indexOf("Connectors") < g.indexOf("Terminal")).toBe(true);
-    expect(g.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state")).toBe(true);
+    expect(g.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin")).toBe(true);
   });
 
   // The folder's own server survives a Settings disconnect.
