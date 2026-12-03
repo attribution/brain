@@ -44,8 +44,8 @@ as public.
 
 1. `npm run check`: the skill lint, the type check, the tests and the name check. All must pass.
 2. `npm run validate-plugin`: `claude plugin validate --strict` on the marketplace and the plugin, letting through only
-   an older CLI's unknown-field warning on `privacyPolicyUrl` (`scripts/validate-plugin.ts`; needs the `claude` CLI; CI
-   runs it).
+   an older CLI's unknown-field warning on `privacyPolicyUrl` and `icon` (`scripts/validate-plugin.ts`; needs the
+   `claude` CLI; CI runs it).
 3. `npm run public-gate`: the release gate, over every tracked file.
 4. `npm run part-c`: the architecture measures beside their baseline. It reports; the rows at their target block in
    `npm test` (`docs/architecture/testing.md`, "The Part C report").

@@ -11,6 +11,7 @@ how the plugin reaches customers. Terms are defined in the [glossary](glossary.m
 ```
 plugin/attribution-brain/
 ├── .claude-plugin/plugin.json   the manifest: name, version, description, author, homepage, repository, license, keywords
+├── .claude-plugin/icon.png      the icon the Claude directory shows on the listing
 ├── .mcp.json                    the Attribution MCP server (HTTP, one server named "attribution")
 ├── always-on.md                 the always-on rules, their one home; the gate spans are marked in it
 ├── <name>.md                    the shared root documents (below)

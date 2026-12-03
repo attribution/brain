@@ -169,10 +169,10 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
 });
 
 describe("Directory rules: what the plugin directory would hold for review or refuse", () => {
-  test("no symlinks, no binaries, no .gitattributes, no root package files, no bin/, inside the size limits", () => {
+  test("no symlinks, no binaries but the icon, no .gitattributes, no root package files, no bin/, inside the size limits", () => {
     const files = walk(OUT);
     for (const f of files) expect(lstatSync(path.join(OUT, f)).isSymbolicLink(), f).toBe(false);
-    expect(files.filter((f) => !/\.(md|json|py|sh)$|(^|\/)(VERSION|LICENSE)$/.test(f))).toEqual([]);
+    expect(files.filter((f) => !/\.(md|json|py|sh)$|(^|\/)(VERSION|LICENSE)$/.test(f) && f !== ".claude-plugin/icon.png")).toEqual([]);
     expect(files.some((f) => f.endsWith(".gitattributes"))).toBe(false);
     expect(files.some((f) => /^bin\//.test(f) || f === "package.json" || /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|[\w-]+\.lock)$/.test(f))).toBe(false);
     expect(files.length).toBeLessThan(5000);

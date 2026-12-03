@@ -9,6 +9,7 @@
 - **Claude asks before the brain uses each Attribution tool, until you allow it.** The brain no longer pre-approves
   its own reads. To stop the asking, open the Attribution MCP's **Permissions** in Claude and set **Read-only tools**
   to **Always allow**; the Quickstart has the steps.
+- **The plugin has the Attribution logo as its icon** in Claude's plugin directory.
 - **The plugin's page says what it connects to, sends, saves and runs,** and links Attribution's privacy policy.
 - **In Claude Code and Cowork, the brain's rules now load when its first skill runs,** as they always have in Claude
   chat. The plugin no longer runs a setup script when a session starts.

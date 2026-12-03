@@ -103,7 +103,7 @@ describe("Shipped runtime files never point at an excluded path", () => {
       for (const line of readFileSync(path.join(PLUGIN_DIR, f), "utf8").split("\n")) {
         const noUrls = line.replace(/https?:\/\/\S+/g, " ");
         if (/source repository only/i.test(noUrls)) continue;
-        for (const m of noUrls.matchAll(REF)) bad.push(m[1]);
+        for (const m of noUrls.matchAll(REF)) if (!shipped.includes(m[1])) bad.push(m[1]);
       }
       expect(bad, `${f} points at excluded paths`).toEqual([]);
     });

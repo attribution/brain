@@ -89,18 +89,21 @@ describe("The Claude directory's submission checks on the plugin folder", () => 
   });
 });
 
-describe("npm run validate-plugin lets through only an older CLI's unknown-field warning on privacyPolicyUrl", () => {
+describe("npm run validate-plugin lets through only an older CLI's unknown-field warning on privacyPolicyUrl and icon", () => {
   const OLD = "Validating marketplace manifest: /x/.claude-plugin/marketplace.json\n\n⚠ Found 1 warning:\n\n  ❯ plugins[0] plugin.json → privacyPolicyUrl: Unknown field 'privacyPolicyUrl'. Claude Code ignores it at load time.\n\n✘ Validation failed (--strict treats warnings as errors)\n";
   const DIR = "\n‼ Found 1 plugin directory warning:\n  > .claude-plugin/plugin.json icon: No icon (ICON_MISSING).\nThese plugin directory checks do not change the result below.\n";
-  test("the old CLI's report on the field alone passes, also beside plugin-directory warnings", async () => {
+  const ICON = "\n  > icon: Unknown field 'icon' (commonly seen in a VS Code/Cursor extension manifest). Claude Code ignores unrecognized fields at load time, so it's safe to keep.";
+  test("the old CLI's report on the two fields alone passes, also beside plugin-directory warnings", async () => {
     const { onlyTolerated } = await import("../scripts/validate-plugin.js");
     expect(onlyTolerated(OLD)).toBe(true);
+    expect(onlyTolerated(OLD.replace("Found 1 warning:", "Found 2 warnings:").replace(" load time.\n", ` load time.${ICON}\n`))).toBe(true);
     expect(onlyTolerated(OLD.replace("❯ plugins[0] plugin.json → ", "> ") + DIR)).toBe(true);
   });
   test("any other warning, or none listed, fails", async () => {
     const { onlyTolerated } = await import("../scripts/validate-plugin.js");
     expect(onlyTolerated(OLD.replace("Found 1 warning:", "Found 2 warnings:").replace("\n\n✘", "\n  ❯ zzBogus: Unknown field 'zzBogus'.\n\n✘"))).toBe(false);
     expect(onlyTolerated(OLD.replaceAll("privacyPolicyUrl", "privacyPolicyUrlX"))).toBe(false);
+    expect(onlyTolerated(OLD.replace("privacyPolicyUrl: Unknown field 'privacyPolicyUrl'", "icon: Unknown field 'iconX'"))).toBe(false);
     expect(onlyTolerated("✘ Validation failed\n")).toBe(false);
   });
 });
