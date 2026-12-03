@@ -578,7 +578,7 @@ describe("Pinned MMM export golden: schema assertions", () => {
     const top = G.split("\n");
     expect(top[0]).toBe("Analysis: MMM export");
     expect(top[2]).toBe("> Attribution is not responsible for recommendations made by the brain with AI.");
-    expect(G.indexOf("> Attribution warrants") < G.indexOf("Audit: get_dashboard_report")).toBe(true);
+    expect(G.indexOf("> Attribution is not responsible") > -1 && G.indexOf("> Attribution is not responsible") < G.indexOf("Audit: get_dashboard_report")).toBe(true);
     expect(/the brain does not warrant the decision/.test(G)).toBe(false);
     expect(/### Do this now/.test(G)).toBe(false);
   });
