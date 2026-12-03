@@ -1,43 +1,49 @@
 // `claude plugin validate --strict` on the marketplace and the plugin folder, with one tolerated warning: a Claude
 // Code release that does not yet know `privacyPolicyUrl` calls it an unknown field it ignores at load time. The
-// Claude directory refuses a plugin without that field, so it stays, and only that warning is let through; any other
-// warning or error still fails. The plugin-directory advice (`directory`) never changes the verdict, as in the CLI.
-import { execFileSync } from "node:child_process";
+// Claude directory refuses a plugin without that field, so it stays, and only that warning is let through. A target
+// that fails without --strict has an error and fails; one that fails only with --strict passes only when every
+// warning it lists is that one. Reads the text report, which every CLI release prints (older ones have no --json).
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-type Issue = { path?: string; message?: string };
-const TOLERATED = (w: Issue) => /privacyPolicyUrl/.test(`${w.path ?? ""} ${w.message ?? ""}`) && /Unknown field/i.test(w.message ?? "");
+const TOLERATED = /(^|→ |\s)privacyPolicyUrl: Unknown field 'privacyPolicyUrl'/;
 
-function issues(node: unknown, key: "errors" | "warnings", out: Issue[] = []): Issue[] {
-  if (Array.isArray(node)) node.forEach((n) => issues(n, key, out));
-  else if (node && typeof node === "object") {
-    for (const [k, v] of Object.entries(node)) {
-      if (k === "directory" || k === "advice") continue;
-      if (k === key && Array.isArray(v)) out.push(...(v as Issue[]));
-      else issues(v, key, out);
+/** The items under the report's "Found N warning(s)" or "error(s)" headings; the plugin-directory warnings and the
+ * advice never change the verdict, so their items are left out. Items start with ❯ or > (it differs by release). */
+export function strictItems(report: string): string[] {
+  const items: string[] = [];
+  let counted = false;
+  for (const raw of report.split("\n")) {
+    const l = raw.trim();
+    if (/^\S*\s*Found \d+ /.test(l)) counted = !/directory/i.test(l);
+    else if (/^\S*\s*(Advice|These plugin directory checks|The directory also)/i.test(l)) counted = false;
+    else if (counted && /^[❯>]\s/.test(l)) items.push(l);
+  }
+  return items;
+}
+
+export function onlyTolerated(report: string): boolean {
+  const items = strictItems(report);
+  return items.length > 0 && items.every((l) => TOLERATED.test(l));
+}
+
+function validate(target: string, strict: boolean): { ok: boolean; out: string } {
+  const r = spawnSync("claude", ["plugin", "validate", ...(strict ? ["--strict"] : []), target], { encoding: "utf8" });
+  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.stderr ?? ""}` };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  console.log(spawnSync("claude", ["--version"], { encoding: "utf8" }).stdout.trim());
+  let failed = false;
+  for (const target of [".", "plugin/attribution-brain"]) {
+    const strict = validate(target, true);
+    if (strict.ok) { console.log(`passed: ${target}`); continue; }
+    if (validate(target, false).ok && onlyTolerated(strict.out)) {
+      console.log(`passed: ${target} (tolerated: privacyPolicyUrl unknown to this Claude Code)`);
+    } else {
+      console.log(`FAILED: ${target}\n${strict.out}`);
+      failed = true;
     }
   }
-  return out;
-}
-
-console.log(execFileSync("claude", ["--version"], { encoding: "utf8" }).trim());
-let failed = false;
-for (const target of [".", "plugin/attribution-brain"]) {
-  let raw: string;
-  try {
-    raw = execFileSync("claude", ["plugin", "validate", "--strict", "--json", target], { encoding: "utf8" });
-  } catch (e) {
-    raw = String((e as { stdout?: string }).stdout ?? "");
-  }
-  const result = JSON.parse(raw) as { success: boolean };
-  const errors = issues(result, "errors");
-  const warnings = issues(result, "warnings");
-  const blocking = [...errors, ...warnings.filter((w) => !TOLERATED(w))];
-  const ok = result.success || (errors.length === 0 && blocking.length === 0);
-  console.log(`${ok ? "passed" : "FAILED"}: ${target}${warnings.some(TOLERATED) ? " (tolerated: privacyPolicyUrl unknown to this Claude Code)" : ""}`);
-  for (const i of blocking) console.log(`  ${i.path ?? ""}: ${i.message ?? ""}`);
-  if (!ok) failed = true;
-}
-if (failed) {
-  console.log("Run `claude plugin validate --strict <target>` for the full report.");
-  process.exit(1);
+  if (failed) process.exit(1);
 }
