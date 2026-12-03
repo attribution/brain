@@ -14,7 +14,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import matter from "gray-matter";
-import { ALLOWED_FRONTMATTER, docPath, goldenNames, goldenPath, PLUGIN_DIR, pluginToolName, projectMethodErrors, referenceFiles, rootDocs, skillPath, topicDocs, withTopics } from "./plugin-paths.js";
+import { ALLOWED_FRONTMATTER, docPath, goldenNames, goldenPath, PLUGIN_DIR, projectMethodErrors, referenceFiles, rootDocs, skillPath, topicDocs, withTopics } from "./plugin-paths.js";
 
 const REPO_ROOT = process.cwd();
 
@@ -27,7 +27,7 @@ const TOOL_SURFACE = new Set<string>(
     .tools as string[]),
 );
 
-const REQUIRED_FRONTMATTER = ["name", "description", "allowed-tools", "metadata"] as const;
+const REQUIRED_FRONTMATTER = ["name", "description", "metadata"] as const;
 // The listing's authoring rule (scripts/guards/listing.json): the word range and one "Do not use for" line.
 const LISTING = JSON.parse(readFileSync(join(REPO_ROOT, "scripts", "guards", "listing.json"), "utf8")) as { range: { min: number; max: number } };
 const REQUIRED_METADATA = ["brain", "version", "required_tools"] as const;
@@ -121,8 +121,8 @@ function lintFile(file: string): Finding[] {
   const fm = parsed.data as Record<string, unknown>;
   const folder = basename(dirname(file));
 
-  // Every skill's first step loads the always-on rules when they are not in context (the only
-  // carrier in Claude chat, where hooks do not run).
+  // Every skill's first step loads the always-on rules when they are not in context (their only
+  // carrier on every surface: the plugin ships no hook).
   // The heading may also carry a run tag; either form is step 0.
   if (!/> \*\*Step 0, the always-on rules\.\*\* If the `## ALWAYS-ON disciplines`/.test(raw)) {
     findings.push({ file, level: "error", message: "missing step 0 (read always-on.md from this skill's folder when the always-on block is not in context)" });
@@ -134,7 +134,10 @@ function lintFile(file: string): Finding[] {
       findings.push({ file, level: "error", message: `missing frontmatter: ${key}` });
     }
   }
-  for (const key of Object.keys(fm).filter((k) => !ALLOWED_FRONTMATTER.has(k))) {
+  if ("allowed-tools" in fm) {
+    findings.push({ file, level: "error", message: "allowed-tools is refused by the Claude directory from an organization it has not Verified: a skill pre-approves no tool" });
+  }
+  for (const key of Object.keys(fm).filter((k) => !ALLOWED_FRONTMATTER.has(k) && k !== "allowed-tools")) {
     findings.push({ file, level: "error", message: `frontmatter key "${key}" is not one claude.ai accepts (ours go under metadata)` });
   }
   const meta = (fm.metadata && typeof fm.metadata === "object" ? fm.metadata : {}) as Record<string, unknown>;
@@ -192,7 +195,7 @@ function lintFile(file: string): Finding[] {
   // ids, order, brains and targets there.
 
   // metadata required_tools: a non-empty comma-separated list, every named tool in the canonical surface (catches
-  // rename drift), and each pre-approved in allowed-tools under the plugin's own server name.
+  // rename drift).
   const rt = meta.required_tools;
   if (rt !== undefined && rt !== null && rt !== "") {
     const tools = typeof rt === "string" ? rt.split(",").map((t) => t.trim()).filter(Boolean) : [];
@@ -203,7 +206,6 @@ function lintFile(file: string): Finding[] {
         message: `metadata required_tools must be a non-empty, comma-separated list of MCP tool names`,
       });
     }
-    const allowed = String(fm["allowed-tools"] ?? "").split(" ");
     for (const t of tools) {
       if (!TOOL_SURFACE.has(t)) {
         findings.push({
@@ -211,8 +213,6 @@ function lintFile(file: string): Finding[] {
           level: "error",
           message: `metadata required_tools names unknown tool "${t}" — not in scripts/mcp-tool-surface.json`,
         });
-      } else if (!allowed.includes(pluginToolName(t))) {
-        findings.push({ file, level: "error", message: `allowed-tools does not pre-approve ${pluginToolName(t)}` });
       }
     }
   }

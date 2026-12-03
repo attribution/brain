@@ -1,7 +1,6 @@
 ---
 name: budget-reallocation-grounded
 description: Whether and how to move budget - three cut depths across every money-losing line, each with the spend it frees and the revenue at stake, never a forecast of what the moved money would earn. Use it for "should I cut Meta," "where should I reallocate spend," "what's the budget shift recommendation," "can I move money from Google to Meta." Do not use for finding the money-losing lines themselves, which profit-leak-finder does.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "dtc-ecommerce"
   version: "3.0.0"

@@ -1,7 +1,6 @@
 ---
 name: keyword-leak-report
 description: A keyword-by-keyword check of search spend over a long window - keywords with no orders or won deals, keywords whose results fell off, and the same keyword entered in more than one place. Use it for "keyword leak report," "which keywords are wasting money," "stale keywords," "keywords with no sales," "which keywords stopped working," "duplicate keywords," "check my search keywords." Do not use for money-losing campaigns or ad sets, which profit-leak-finder finds.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_filter_tree_markdown mcp__plugin_attribution-brain_attribution__get_dashboard_report mcp__plugin_attribution-brain_attribution__get_dashboard_comparison
 metadata:
   brain: "shared"
   version: "1.0.0"

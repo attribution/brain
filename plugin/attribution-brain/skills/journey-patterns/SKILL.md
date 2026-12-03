@@ -1,7 +1,6 @@
 ---
 name: journey-patterns
 description: What converting journeys look like - the common paths to a purchase, which channels assist, and how many touches come before the sale. Use it for "what does the path to conversion look like," "which channels assist," "how many touches before they buy," "most common path to purchase," "show me the conversion paths," "what's the assist picture." Do not use for re-reading an analysis under another attribution model, which pick-attribution-model does.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_paths_report
 metadata:
   brain: "shared"
   version: "1.1.0"

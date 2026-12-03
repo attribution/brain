@@ -1,7 +1,6 @@
 ---
 name: ai-referral-tracker
 description: Tracks the traffic and revenue AI assistants send - ChatGPT, Perplexity, Gemini, Copilot, Claude and the rest - as a standalone trend, and says so plainly when none is present. Use it for "how is ChatGPT doing," "show me the AI referral channels," "Perplexity traffic this week," "are LLMs driving any revenue." Do not use for the picture across every channel, which the briefing gives.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.1.0"

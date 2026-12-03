@@ -1,7 +1,6 @@
 ---
 name: platform-vs-attributed-credit-check
 description: Compares what an ad platform reports with what Attribution shows, from figures the user pastes - channel by channel, over the same window, with the gap and its direction, never inventing a platform number. Use it for "Meta says I drove $50k but Attribution shows less," "is Google overstating ROAS," "reconcile the platform numbers." Do not use for comparing attribution models, which pick-attribution-model handles.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.1.0"

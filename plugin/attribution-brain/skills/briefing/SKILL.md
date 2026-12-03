@@ -1,7 +1,6 @@
 ---
 name: briefing
 description: The whole picture, for a marketer who doesn't know where to start - "brief me," "how's my marketing doing," "what should I do," "give me the big picture," "what's working and what isn't." Studies every channel and tracking health, then briefs in plain language - on a first session in two beats, beat 2 on an answer or "go on"; later sessions get a one-beat update. Do not use for one named analysis such as leaks, winners or payback; that skill answers it.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.1.0"

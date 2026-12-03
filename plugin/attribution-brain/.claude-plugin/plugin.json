@@ -10,6 +10,7 @@
   "homepage": "https://github.com/attribution/brain",
   "repository": "https://github.com/attribution/brain",
   "license": "MIT",
+  "privacyPolicyUrl": "https://attributionapp.com/privacy",
   "keywords": [
     "attribution",
     "marketing-attribution",

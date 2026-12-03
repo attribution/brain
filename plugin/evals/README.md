@@ -50,6 +50,6 @@ analysis skill is loaded before the opening is through, so every triggering case
 orientation's own resumes the saved-account opening in `_history/` ("What can you do?" on a saved
 account, from the mocks, made by `scripts/eval-history.ts`) and its prompt
 is a later message. The fixtures are in `_fixtures/`. The first-message cases run in a folder
-with no brain state, where the hook is silent. The hand-written cases each carry a with-only
+with no brain state. The hand-written cases each carry a with-only
 firing indicator for the skill they reach, and every case allows Read: each skill's step 0
 reads the rules file with it.

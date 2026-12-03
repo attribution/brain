@@ -1,7 +1,6 @@
 ---
 name: break-even-payback-by-channel
 description: Payback by acquisition channel in a B2B pipeline - how long each channel's spend takes to come back in closed-won revenue, and whether recent deal cohorts pay back slower. Use it for "how long until each channel earns back its spend in closed-won revenue," "which channels pay back fastest," "are recent deal cohorts paying back slower," "break-even by channel," "payback by acquisition month." Do not use for DTC customer cohorts, which cohort-payback-review reads.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_cohort_report mcp__plugin_attribution-brain_attribution__get_dashboard_report mcp__plugin_attribution-brain_attribution__whoami
 metadata:
   brain: "b2b-enterprise-slg"
   version: "1.0.1"

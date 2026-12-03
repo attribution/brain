@@ -145,19 +145,14 @@ export function projectMethodErrors(file: string, text: string): string[] {
 // What the retired generator enforced while it built the plugin, kept here for the tests that now guard the
 // committed folder directly.
 
-export const SERVER_NAME = "attribution";
-/** The frontmatter keys claude.ai accepts on a skill. */
-export const ALLOWED_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
-
-/** The only MCP name allowed-tools lists: the plugin form, bound to the plugin's own server. */
-export function pluginToolName(tool: string): string {
-  return `mcp__plugin_${PLUGIN_NAME}_${SERVER_NAME}__${tool}`.replace(/[^A-Za-z0-9_-]/g, "_");
-}
+/** The frontmatter keys a skill may carry: the ones claude.ai accepts, less `allowed-tools`, which the Claude
+ * directory refuses from an organization it has not Verified (a skill pre-approves no tool; the customer allows them). */
+export const ALLOWED_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata"]);
 
 /** The renderer's documented command forms: its data file
  * under exports/ (check, preview, finalize, discard, out), the status mode on standard input, the window mode, the PDF
  * probe and the help, as the skills and visual-exports.md write them, from a skill's folder. Nothing pre-approves them:
- * allowed-tools lists no renderer pattern. */
+ * no skill carries allowed-tools. */
 export const RENDER_FORMS = ["exports/*", "- --status", "--window *", "--pdf-probe", "--help"].map((a) => `python3 ../dashboard/scripts/render.py ${a}`);
 
 export function packageVersion(): string {

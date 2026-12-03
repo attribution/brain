@@ -1,7 +1,6 @@
 ---
 name: mmm-export
 description: An export of attribution data for a media-mix model, an incrementality team or a data scientist - weekly spend, revenue and conversions per channel, written as a CSV only after a yes. Use it for "export this for our MMM," "give me weekly spend and revenue by channel," "I need a channel-by-week CSV for the modelers," "export the data for marketing mix modeling." Do not use for a page with charts, which the dashboard builds.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_filter_tree_markdown mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.0.0"

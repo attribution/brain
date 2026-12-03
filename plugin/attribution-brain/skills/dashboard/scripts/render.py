@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render a brain's page data (JSON) into one self-contained HTML page and its markdown twin.
 
 Standard library only. The brain writes the data file; this script draws

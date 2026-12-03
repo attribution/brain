@@ -1,7 +1,7 @@
 // The Part C rows at their target, blocking since step 5(a): content citations, the mirror
 // sentences, rule numbers and path forms in the plugin folder (step 6 adds its topic and reference forms and bare *.md
-// names in prose; 6(c) the SKILL.md bodies over 500 lines, a ratchet). The one-home row is eval/one-home.test.ts and the hook's
-// output is the hook test in eval/plugin-and-state.test.ts; `npm run part-c` keeps reporting every row beside its baseline.
+// names in prose; 6(c) the SKILL.md bodies over 500 lines, a ratchet). The one-home row is eval/one-home.test.ts;
+// `npm run part-c` keeps reporting every row beside its baseline.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";

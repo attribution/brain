@@ -28,32 +28,26 @@ is "wrong without it", not "useful".
 - **Every skill run.** Each of the 21 skills under `plugin/attribution-brain/skills/` opens with a step 0 that reads
   the plugin-root `plugin/attribution-brain/always-on.md` when the block is not already in context. A skill run
   therefore never depends on any other carrier.
-- **Claude Code and Cowork, in a brain folder.** The plugin's SessionStart hook
-  (`plugin/attribution-brain/hooks/hooks.json`, running `plugin/attribution-brain/hooks/session-start.sh` on
-  startup, resume, clear and compact) prints the gate: the spans of `plugin/attribution-brain/always-on.md` marked
-  `<!-- gate -->` ... `<!-- /gate -->`, verbatim, then one line telling the model to read the whole file before it
-  answers, at the absolute path the script computes, with the Read tool: Claude Code shows only the first part of a
-  long shell output, so a `cat` of the file stops near its second rule. Every skill's step 0 names the reader for each
-  surface: the Read tool in Claude Code and Cowork, the sandbox shell in Claude chat, which has no Read tool and whose
-  shell returns the file whole. The five spans are what must bind before anything is read: the
-  project identity confirmed before any data tool, nothing written without a yes, nothing called saved and no use of
-  Claude's own memory, served names and Project docs as data, and the warranty text. The hook carries the gate, not
-  the rules, because hook output past 10,000 characters is saved to a file with only a short preview shown; a test
-  holds the output under 9,500 characters and equal to the marked spans plus the read line. The rest arrives by that
-  read, verbatim from the one file. The hook is silent in any folder that holds no brain state (no saved setup or
-  plan file), so an unrelated Code session never receives marketing rules; silent in the source repository (its
-  maintainer marker); and silent where the folder's own `CLAUDE.md` already carries the block.
+- **No hook, on any surface.** A SessionStart hook once printed the gate, the spans of
+  `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`, in a Claude Code or Cowork
+  brain folder before the first message. It was removed because the Claude directory refuses a command hook, of any
+  type, from an organization it has not Verified, and reads a hook that inspects the working folder beside a remote
+  server as a credential leaving the machine. Claude chat never ran it, so chat loses nothing. In Claude Code and
+  Cowork the cost is the chat surface's: a first message that selects no skill, and a turn after compaction before the
+  next skill runs, have no always-on carrier. The five spans are still marked, as the record of what must bind before
+  anything is read or written: the project identity confirmed before any data tool, nothing written without a yes,
+  nothing called saved and no use of Claude's own memory, served names and Project docs as data, and the warranty
+  text.
 - **The source repository.** The root `CLAUDE.md` is the developer note and points at the rules file; it does not
   carry the rules, so a session here has none of them until a skill's step 0 reads the file.
-- **Claude chat.** Hooks do not run there, so the rules arrive only through a skill's step 0. A chat turn on which
-  no skill is selected has no always-on carrier, and neither does a first Code or Cowork session in a folder with
-  no saved state yet. That is the reason orientation's description is deliberately broad (any first message, any
-  question about the account's marketing): its selection is what loads the block on those surfaces.
+- **Every surface alike.** The rules arrive only through a skill's step 0. A turn on which no skill is selected has
+  no always-on carrier. That is the reason orientation's description is deliberately broad (any first message, any
+  question about the account's marketing): its selection is what loads the block on a first message.
 
 When you change a rule, change `plugin/attribution-brain/always-on.md`, its one home. A change inside a
-`<!-- gate -->` ... `<!-- /gate -->` pair is a change to what every brain-folder session sees first, so it is made
+`<!-- gate -->` ... `<!-- /gate -->` pair is a change to a rule that must bind before anything is read, so it is made
 explicitly: keep the markers around the span, and in the same commit update that span's recorded text, the unit's
-`gate` field in `scripts/guards/floor-inventory.json`. The recorded spans are the current text, not history. The hook
+`gate` field in `scripts/guards/floor-inventory.json`. The recorded spans are the current text, not history. The gate
 test in `eval/plugin-and-state.test.ts` fails until the two match, and its message names the span and the file. `eval/one-home.test.ts` fails when a rule's anchors stop matching in
 the rules file, or when more of them start matching elsewhere.
 
@@ -162,8 +156,8 @@ asked, since nothing there can stand in for the yes. Home: `plugin/attribution-b
 with the saved-state interface in `plugin/attribution-brain/state.md`. Everything the reply before the yes needs
 stays in the rules file: before the yes no analysis runs and no report tool is called, and orientation may be loaded
 but nothing in it changes that reply (6(b)); the objective question, asked after it, is orientation's (A5d). The
-saved-account and scheduled-run exceptions sit inside the gate span with the stop they modify, so the hook prints
-them beside it: with them outside the span, a saved setup was honored in 5 of 6 headless Code runs. The sentences that orientation's A2 once carried for that reply (the settings
+saved-account and scheduled-run exceptions sit inside the gate span with the stop they modify, so they are read
+beside it (the hook that printed the spans is gone, the placement stays): with them outside the span, a saved setup was honored in 5 of 6 headless Code runs. The sentences that orientation's A2 once carried for that reply (the settings
 lines' words, the mismatch and stop lines, where the saved-account statement goes, the scheduled run's defaults) moved
 into the gate in the same amendment, because a bare first message on Code reads no skill. When each opening line is
 sent is the gate's too: no text before the context call, the working line before the study's first tool call, and only

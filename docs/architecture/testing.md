@@ -11,7 +11,7 @@ itself, and never carries a customer's data.
   under pressure.
 - **python3** for the suite's renderer tests and the export copy-check tests. The plugin's one Python script,
   `plugin/attribution-brain/skills/dashboard/scripts/render.py`, is standard-library Python, and the tests spawn it.
-  (The other script that ships is the hook, `plugin/attribution-brain/hooks/session-start.sh`, in bash.)
+  It is the only script that ships.
 - **The `claude` CLI** for manifest validation and the plugin evals.
 
 `package.json`'s scripts:
@@ -93,14 +93,15 @@ suite guards them more tightly than any skill:
   each other until step 5(a) left the rules file the one copy.
 - **The rules' content.** The tests named for each rule's amendment read the rules file (through `alwaysOnBlock()`
   in `scripts/plugin-paths.ts`) and assert the clause that rule carries.
-- **The hook** (`eval/plugin-and-state.test.ts`, B2). The session-start hook (`plugin/attribution-brain/hooks/session-start.sh`)
-  is run in a fixture brain folder under every awk on the PATH, each its own test named with its version, and its
-  output must equal the rules file's marked gate spans plus the read line, at most 9,500 characters, with no variable
-  in it; the marked spans must equal their recorded current text, each unit's `gate` field in
-  `scripts/guards/floor-inventory.json`, sit inside a numbered rule and carry no file path. Like a snapshot test, a
-  change inside a gate pair updates that record in the same commit; until it does, the test fails and names the span's
-  id and the file. It is silent outside a brain
-  folder, in this repository and in a folder setup, and prints its warning when the file has no marked span.
+- **The gate spans** (`eval/plugin-and-state.test.ts`). The marked spans must equal their recorded current text, each
+  unit's `gate` field in `scripts/guards/floor-inventory.json`, sit inside a numbered rule and carry no file path. Like
+  a snapshot test, a change inside a gate pair updates that record in the same commit; until it does, the test fails
+  and names the span's id and the file.
+- **The Claude directory's rules** (`eval/directory-rules.test.ts`). The portal's rules for a plugin from an
+  organization it has not Verified, over the plugin folder: no hook, no `allowed-tools`, only Markdown, text, JSON,
+  YAML and images besides the licence, orientation's `VERSION` and the renderer, no file that starts with `#!`, the
+  manifest's and the MCP file's fields on the portal's lists, a privacy policy URL, and the size limits. The portal's
+  Validate, run on the plugin folder, is the authority; the test keeps a refused item from coming back.
 
 Why these rules are always-on rather than skill-level is in [always-on rationale](always-on-rationale.md).
 
@@ -146,7 +147,7 @@ carry a sign and a loss word together; and a briefing's close may not ask extra 
 Two committed files are the lint's vocabulary of external tools:
 
 - `scripts/mcp-tool-surface.json`: the stable Attribution MCP tools. Every tool a skill names in `required_tools`
-  must be listed there and pre-approved in its `allowed-tools`, which catches a tool rename at build time. It is a
+  must be listed there, which catches a tool rename at build time. It is a
   maintained snapshot of the live surface, not derived from `.mcp.json`, which lists no tools.
 - `scripts/project-tool-surface.json`: the Claude Projects tool's methods. A skill or shared document may name only a
   listed method, and a method the brain never calls only on a line that says so.
@@ -232,12 +233,12 @@ its target: content citations left in the plugin folder, by pattern (a test sess
 them); rule numbers; path violations; skill
 bodies over the line limit; the skill listing's size and descriptions outside the word range; whether `claude plugin
 validate --strict` passes; how many of the one-home anchors (`scripts/guards/one-home-anchors.json`) match in more
-than one plugin file (a measure of whether each rule has one home); and the size of the hook's output. The script
+than one plugin file (a measure of whether each rule has one home). The script
 always exits 0, and CI prints it to the run summary on every pull request in a step marked `continue-on-error`.
 
 Since step 5(a) the rows at their target block, through tests in `npm test` rather than through the report:
 `eval/part-c.test.ts` holds content citations in the plugin folder to the committed allow list
-(`scripts/guards/citation-allow.json`: the hook's 4 mentions of `CLAUDE.md`),
+(`scripts/guards/citation-allow.json`, empty since the hook went),
 always-on.md's citations and the "must not diverge" sentences to 0, rule numbers outside golden bodies to 0, path
 violations (a reference not in its owner's folder among them, since 6(d2)) and swaps to 0, paths left to check by hand to 0, every topic and reference path to a file that exists, and
 every bare `*.md` name in prose to a plugin file, a customer's `*.local.md` or an entry of
@@ -247,7 +248,7 @@ names its restatements, and the ceiling falls as each becomes a pointer); `eval/
 bodies over the line limit to a ratchet (since 6(c): none outside `scripts/guards/over-lines-allow.json`, which names
 each with its reason, and no more than its ceiling, 2) and the bodies over the word limit to the same kind of ratchet
 (since 6(d): `scripts/guards/over-words-allow.json`, ceiling 8); `eval/part-c.test.ts` holds every description to the
-word range (since 6(e)); and the hook test in plugin-and-state holds the hook's output. The listing's total reports against
+word range (since 6(e)). The listing's total reports against
 `scripts/guards/listing.json`'s ceiling, which blocks since 6(e) at 9,631, the figure the cold-start listing step
 measured with no brain skill without its description in chat; a change that raises the total needs that step again. Claude Code at a 200K
 window lists every brain skill by name only whatever the descriptions say (step 6(e) measured why), so the limit is the

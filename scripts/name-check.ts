@@ -44,7 +44,7 @@ export const SYNTHETIC_VIEW_IDS = new Set(["5600"]);
 /** The synthetic filter ids the skills, goldens and docs' examples use. */
 export const SYNTHETIC_FILTER_IDS = new Set(["1234567", "7654321"]);
 /** Attribution addresses that are not report links. */
-const ALLOWED_URL = /^https?:\/\/(?:mcp\.attributionapp\.com\/mcp|dashboard\.attributionapp\.com\/onboarding|docs\.attributionapp\.com\/|(?:www\.)?attributionapp\.com\/?$)/;
+const ALLOWED_URL = /^https?:\/\/(?:mcp\.attributionapp\.com\/mcp|dashboard\.attributionapp\.com\/onboarding|docs\.attributionapp\.com\/|(?:www\.)?attributionapp\.com(?:\/|\/privacy\/?)?$)/;
 
 export type Finding = { where: string; problem: string };
 

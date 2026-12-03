@@ -1,7 +1,6 @@
 ---
 name: recap
 description: A write-up of where things stand to share upward - what this session learned and what the saved plan is running, for a boss, a CEO or the board, with a one-page board page with charts on request. Use it for "recap this for my boss," "write this up for my CEO," "summarize what we've learned and what's running," "give me something to send leadership," "where do our tests stand," "a one-pager for the board." Do not use for a new analysis.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report mcp__plugin_attribution-brain_attribution__get_dashboard_comparison
 metadata:
   brain: "shared"
   version: "1.0.0"

@@ -89,6 +89,11 @@ click **Check for updates**.
 services" means the plugin talks only to the Attribution connector. "Can run
 code without asking" means the brain's own page renderer and calculations run
 in Claude's workspace, never on your computer.
+**To stop Claude asking before each report:** open the
+[Attribution MCP permissions](https://claude.ai/plugins/id/plugin_01UyU5CGY7pDcxtCHphS1dSa/permissions)
+(or **Plugins** in the left sidebar, then **Attribution MCP**, then
+**Permissions**), set **Read-only tools** to **Always allow**, and leave
+**Write/delete tools** (Log Out) on **Needs approval**.
 
 ## 4. Your first chat
 

@@ -1,27 +1,23 @@
 /**
- * The always-on rules file as data, for the guards that read it (eval/plugin-and-state.test.ts, the Part C report): the hook's
- * output budget, the marked gate spans and the read line the hook prints after them, the check that a span names no
- * file path, and the skill listing's report against scripts/guards/listing.json.
+ * The always-on rules file as data, for the guards that read it (eval/plugin-and-state.test.ts, the Part C report): the
+ * marked gate spans, the check that a span names no file path, and the skill listing's report against
+ * scripts/guards/listing.json.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { n as fmt, shippedSkills, sum, wordCount } from "./lib.js";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
-export const HOOK_LIMIT = 9500;
 
 export const OPEN = "<!-- gate -->";
 export const SHUT = "<!-- /gate -->";
-/** The hook's last line, after the gate spans: the read, with the tool named, since a shell read of the file is cut. */
-export const readLine = (rulesPath: string) =>
-  `Before you answer anything, read the whole rules file at ${rulesPath} with the Read tool, not a shell command: it is about 40 KB and a shell read is cut short.`;
 
 /** A line break, its indentation and any blockquote marker read as one space. */
 const flat = (t: string) => t.replace(/\n[ \t]*(?:>[ \t]*)*/g, " ").replace(/\s+/g, " ").trim();
 /** The start of the numbered rules: a gate marker before it is outside the rule text. */
 const rulesStart = (t: string) => t.search(/^1\. \*\*/m);
 
-/** The marked spans, extracted as the hook extracts them: indentation and blockquote markers dropped, lines joined. */
+/** The marked spans: indentation and blockquote markers dropped, lines joined. */
 export function gateSpans(text: string): { spans: string[]; ok: boolean; outside: boolean } {
   const joined = text.split("\n").map((l) => l.replace(/^[ \t]*(>[ \t]*)*/, "")).join(" ");
   const spans: string[] = [];

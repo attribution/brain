@@ -1,7 +1,6 @@
 ---
 name: profit-leak-finder
 description: Finds the money-losing campaigns, keywords and ad sets - every line with negative profit, worst first, the clearest zero-return leaks highlighted and recent lines still settling marked to watch. Use it for "where are my leaks," "what should I kill," "which campaigns are bleeding," "where am I losing money," "show me the worst performers." Do not use for a keyword-by-keyword search check, which keyword-leak-report runs.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "dtc-ecommerce"
   version: "2.0.0"

@@ -1,7 +1,6 @@
 ---
 name: dashboard
 description: One printable page to run the account from - headline boxes with six-month charts, a box per paid channel with each campaign's status, unpaid sources and what stands out, every figure sourced. Use it for "make me a dashboard," "give me an operator view," "one page with my channels," "a board I can print." Built in Claude chat. Do not use for a write-up to send upward, which the recap writes.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report mcp__plugin_attribution-brain_attribution__get_dashboard_comparison mcp__plugin_attribution-brain_attribution__get_cohort_report mcp__plugin_attribution-brain_attribution__get_first_time_purchasers_report
 metadata:
   brain: "shared"
   version: "2.0.0"

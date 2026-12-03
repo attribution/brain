@@ -1,7 +1,6 @@
 ---
 name: closed-won-revenue-attribution
 description: Where closed-won revenue came from, channel by channel, in a B2B pipeline - revenue, return and profit per channel on the deal-won event, with the share no source claims shown plainly. Use it for "where did our closed-won revenue come from," "which channels drove won deals," "closed-won revenue by channel," "what's my deal attribution," "how much pipeline revenue came from each source." Do not use for what an opportunity costs, which cost-per-opportunity answers.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "b2b-enterprise-slg"
   version: "1.0.0"

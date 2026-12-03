@@ -1,7 +1,6 @@
 ---
 name: cost-per-opportunity
 description: What it costs to generate a sales opportunity, channel by channel, and how that cost is trending in a B2B pipeline. Use it for "what's my cost per opportunity," "CPO by channel," "which channels generate the cheapest opportunities," "how is cost per opp trending this quarter," "cost per pipeline opportunity." Do not use for where closed-won revenue came from, which closed-won-revenue-attribution answers.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "b2b-enterprise-slg"
   version: "1.0.1"

@@ -1,7 +1,6 @@
 ---
 name: winning-creative-amplifier
 description: Finds the paid winners worth scaling - lines with spend ranked by profit, best first, with return against the customer's target as a label, and never a forecast of what scaling would earn. Use it for "what's working," "where should I spend more," "show me my winners," "what should I scale," "where's the room to grow." Do not use for cutting the losers, which profit-leak-finder finds.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "dtc-ecommerce"
   version: "2.0.0"

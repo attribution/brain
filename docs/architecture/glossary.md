@@ -33,9 +33,8 @@ ecommerce brain) and b2b-enterprise-slg (the B2B brain, closed-won).
 
 **Brain folder.** A customer working folder holding brain state (a saved setup or plan file under `brains/<brain>/`)
 or the brain's own files: where the first-contact gate fires on any first message (the gate in
-`plugin/attribution-brain/always-on.md`). The SessionStart hook is narrower: it prints only where a setup or plan file
-exists, and not in this repository or where the folder's `CLAUDE.md` already carries the block
-(`plugin/attribution-brain/hooks/session-start.sh`).
+`plugin/attribution-brain/always-on.md`). The plugin ships no hook, so the rules reach a session in a brain folder as
+they reach Claude chat: through each skill's step 0.
 
 **The brain's calculation.** The label on a figure the code-execution tool computed, with its inputs and method
 shown; the buyer validates it. Only produced in the cloud container. The no-math rule in `plugin/attribution-brain/always-on.md`;
@@ -60,9 +59,11 @@ brain keeps that account's settings doc and plan doc there, and every chat in it
 session. The code-execution tool and the page renderer run only here. Its opposite is a local surface. The no-math rule
 in `plugin/attribution-brain/always-on.md`.
 
-**Gate.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`, which the
-SessionStart hook prints verbatim in a brain folder, followed by one line telling the model to read the whole rules
-file with the Read tool before it answers: the rules that must bind before anything is read. It replaced the compact edition in step 5(a).
+**Gate.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`: the rules
+that must bind before anything is read or written, each recorded in `scripts/guards/floor-inventory.json`. A
+SessionStart hook printed them in a brain folder from step 5(a) until it was removed for the Claude directory, which
+refuses command hooks from an organization it has not Verified; they now reach the model with the rest of the file, at
+each skill's step 0.
 
 **Config-write gate.** Nothing is written to the setup file, the plan or a Project doc until the exact write is shown
 and the customer says yes. "Through the gate" means through it. The ask-then-write rule in `plugin/attribution-brain/always-on.md`;
@@ -134,7 +135,7 @@ reading of money; a skill that uses a marked value says so. `plugin/attribution-
 (How the loud marker works).
 
 **Maintainer marker.** `maintainer.local.md` at this repository's root, gitignored. With it present, a first message
-that does not name the brain is maintainer work, and the hook stays silent. The first-contact gate in
+that does not name the brain is maintainer work. The first-contact gate in
 `plugin/attribution-brain/always-on.md`.
 
 **Materiality floor.** The minimum (a spend floor, or a deal-count floor) below which a finding gets a watch or a test,

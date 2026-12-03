@@ -1,7 +1,6 @@
 ---
 name: weekly-pacing-review
 description: A weekly check-in on marketing performance - the last seven days against the seven before, both date ranges named, with spend, revenue, profit, visits and conversions and the days still settling flagged; also the morning check and the Monday summary. Use it for "how did last week go," "weekly pacing review," "what's the week look like vs last week," "show me this week vs prior," "morning check." Do not use for the whole picture, which the briefing gives.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_comparison mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "dtc-ecommerce"
   version: "2.0.0"

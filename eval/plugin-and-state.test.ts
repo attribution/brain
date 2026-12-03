@@ -6,9 +6,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { FolderBackend, VendorStub, chooseBackend, formatVersionOf, proposeMigration, vendorFlag } from "./helpers/state-backend.js";
-import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, pluginToolName, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, skillPath, withTopics } from "../scripts/plugin-paths.js";
 import toolSurface from "../scripts/mcp-tool-surface.json" with { type: "json" };
-import { HOOK_LIMIT, gateSpans, pointers, readLine } from "../scripts/guards/rules.js";
+import { gateSpans, pointers } from "../scripts/guards/rules.js";
 
 // The plugin, with Claude chat as the first surface. Since W2e the committed plugin folder is
 // the source and these tests read it directly; nothing here writes into it or creates a repository. Synthetic names only.
@@ -41,10 +41,11 @@ describe("The plugin folder: layout, manifest, version", () => {
     const files = walk(OUT);
     // The plugin's own marketplace.json is gone; the repository's marketplace serves it.
     expect(files.includes(".claude-plugin/marketplace.json")).toBe(false);
-    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "hooks/hooks.json", "hooks/session-start.sh", "always-on.md", "README.md", "LICENSE", "QUICKSTART.md"]) {
+    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE", "QUICKSTART.md"]) {
       expect(files.includes(f), f).toBe(true);
     }
-    expect(files.includes("always-on.compact.md")).toBe(false); // retired in step 5(a): the hook prints the gate
+    expect(files.includes("always-on.compact.md")).toBe(false); // retired in step 5(a)
+    expect(files.filter((f) => f.startsWith("hooks/"))).toEqual([]); // no hook: each skill's step 0 reads the rules
     expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(21);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {
       expect(files.filter((f) => bad.test(f)), String(bad)).toEqual([]);
@@ -60,7 +61,7 @@ describe("The plugin folder: layout, manifest, version", () => {
     expect(existsSync(path.join(OUT, "VERSION"))).toBe(false);
     expect(pluginSkills().filter((s) => existsSync(path.join(s.dir, "VERSION"))).map((s) => s.name)).toEqual(["orientation"]);
     expect(m.skills).toBeUndefined(); // the default skills/ scan
-    expect(m.hooks).toBeUndefined(); // hooks/hooks.json loads by default; listing it is warned against
+    expect(m.hooks).toBeUndefined(); // the plugin declares no hook
   });
 
   // Superseded. The marketplace is the repository's (eval/settings-and-accounts.test.ts), one entry at the
@@ -133,9 +134,8 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
       const required = String(fm.metadata.required_tools).split(", ").filter(Boolean);
       expect(required.length > 0 && required.every((t) => (toolSurface as { tools: string[] }).tools.includes(t)), s.name).toBe(true);
       expect(String(fm.description).length <= 1024, s.name).toBe(true);
-      for (const t of required) expect(String(fm["allowed-tools"]).includes(pluginToolName(t)), `${s.name} ${t}`).toBe(true);
+      expect(fm["allowed-tools"], `${s.name}: a skill pre-approves no tool`).toBeUndefined();
     }
-    expect(pluginToolName("get_dashboard_report")).toBe("mcp__plugin_attribution-brain_attribution__get_dashboard_report");
     // No other host's name, which would pre-approve any server so named.
     for (const s of skills) {
       const mcp = String((matter(P(`skills/${s.name}/SKILL.md`)).data as any)["allowed-tools"]).split(" ").filter((t) => t.startsWith("mcp__"));
@@ -159,7 +159,8 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
   });
 
   test("the renderer ships once, in the dashboard skill's scripts/, run as ../dashboard/scripts/render.py from a skill's folder", () => {
-    expect((statSync(path.join(OUT, "skills/dashboard/scripts/render.py")).mode & 0o111) !== 0).toBe(true);
+    // Run through python3, never as a program: no executable bit, no #! line (the Claude directory refuses one).
+    expect((statSync(path.join(OUT, "skills/dashboard/scripts/render.py")).mode & 0o111) === 0).toBe(true);
     expect(existsSync(path.join(OUT, "render.py"))).toBe(false);
     for (const n of ["recap", "dashboard", "orientation", "briefing"]) expect(existsSync(path.join(OUT, `skills/${n}/render.py`)), n).toBe(false);
     expect(P("visual-exports.md").includes("python3 ../dashboard/scripts/render.py")).toBe(true);
@@ -188,7 +189,7 @@ describe("Directory rules: what the plugin directory would hold for review or re
   });
 });
 
-describe("The always-on rules: one file, the gate in the scoped hook", () => {
+describe("The always-on rules: one file, read at every skill's step 0", () => {
   test("the one always-on.md, at the plugin root, with no per-skill copies", () => {
     expect(P("always-on.md").startsWith("## ALWAYS-ON disciplines")).toBe(true);
     for (const s of pluginSkills()) expect(existsSync(path.join(OUT, "skills", s.name, "always-on.md")), s.name).toBe(false);
@@ -206,52 +207,14 @@ describe("The always-on rules: one file, the gate in the scoped hook", () => {
     }
   });
 
-  function runHook(dir: string, root = OUT) {
-    return spawnSync("bash", [path.join(root, "hooks/session-start.sh")], { env: { ...process.env, CLAUDE_PLUGIN_ROOT: root, CLAUDE_PROJECT_DIR: dir }, encoding: "utf8" });
-  }
-  const mk = (name: string, files: Record<string, string>) => {
-    const d = path.join(TMP, name);
-    for (const [f, c] of Object.entries(files)) { mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); writeFileSync(path.join(d, f), c); }
-    mkdirSync(d, { recursive: true });
-    return d;
-  };
-
-  test("scoped: silent in an unrelated folder, in the source repository, and in a folder setup", () => {
-    expect(runHook(mk("unrelated", { "src/app.ts": "x" })).stdout).toBe("");
-    expect(runHook(mk("source-repo", { "maintainer.local.md": "m", "brains/dtc-ecommerce/plan.local.md": "p" })).stdout).toBe("");
-    expect(runHook(mk("folder-setup", { "CLAUDE.md": `# A folder setup\n\n${alwaysOnBlock()}`, "brains/dtc-ecommerce/plan.local.md": "p" })).stdout).toBe("");
-  });
-
-  // The gate (step 5(a)): the marked spans of the rules file, verbatim, then the read line, under every awk on the
-  // PATH. macOS has its own awk; CI (ubuntu) has mawk, and gawk where installed. Each implementation is its own test,
-  // named with its version, so the run records which ran where.
+  // The gate spans: the rules marked <!-- gate --> ... <!-- /gate --> in always-on.md, each recorded in the floor
+  // inventory. The SessionStart hook that printed them is gone (the Claude directory refuses command hooks from an
+  // organization it has not Verified); the marks stay as the record of the rules that guard a read or a write.
   const RULES = P("always-on.md");
   // The recorded current text of each gate span, in file order: scripts/guards/floor-inventory.json, each unit's gate.
   const INVENTORY = "scripts/guards/floor-inventory.json";
   const inv = JSON.parse(readFileSync(path.join(REPO_ROOT, INVENTORY), "utf8")) as Record<string, { gate?: { text: string }[] }>;
   const RECORDED = ["r3", "r10.2", "r11.1", "r11.2", "r13"].map((id) => ({ id, text: inv[id].gate![0].text }));
-  const awks = ["awk", "gawk", "mawk", "original-awk", "busybox"].flatMap((name) => {
-    const at = spawnSync("sh", ["-c", `command -v ${name}`], { encoding: "utf8" }).stdout.trim();
-    if (!at) return [];
-    // An implementation counts only if it runs a program: a BusyBox built without the awk applet says so in a message
-    // that contains "awk", so its help text proves nothing.
-    const args = (prog: string[]) => (name === "busybox" ? ["awk", ...prog] : prog);
-    if (spawnSync(at, args(["BEGIN { print 1 }"]), { encoding: "utf8" }).stdout.trim() !== "1") return [];
-    const v = spawnSync(at, name === "busybox" ? ["awk", "--help"] : name === "mawk" ? ["-W", "version"] : ["--version"], { encoding: "utf8" });
-    return [{ name, at, version: ((v.stdout || v.stderr).split("\n")[0] || "version unknown").trim() }];
-  });
-  const shim = (a: { name: string; at: string }) => {
-    const d = path.join(TMP, `awk-${a.name}`);
-    mkdirSync(d, { recursive: true });
-    writeFileSync(path.join(d, "awk"), a.name === "busybox" ? `#!/bin/sh\nexec "${a.at}" awk "$@"\n` : `#!/bin/sh\nexec "${a.at}" "$@"\n`, { mode: 0o755 });
-    return d;
-  };
-
-  test("the awk implementations this run checks the hook with are listed in its output", () => {
-    // The record of which implementations ran where: macOS's own awk locally, mawk and gawk on CI's ubuntu runner.
-    console.log(`hook test awks (${process.platform}): ${awks.map((a) => `${a.name} at ${a.at} (${a.version})`).join("; ")}`);
-    expect(awks.length).toBeGreaterThan(0);
-  });
 
   test("the rules file marks the five gate spans, each its recorded current text, inside a numbered rule", () => {
     const g = gateSpans(RULES);
@@ -259,47 +222,6 @@ describe("The always-on rules: one file, the gate in the scoped hook", () => {
     expect(g.spans.length, `marked spans against the ${RECORDED.length} recorded in ${INVENTORY}`).toBe(RECORDED.length);
     RECORDED.forEach((r, i) => expect(g.spans[i], `gate span ${r.id} differs from its recorded text in ${INVENTORY} (${r.id}.gate): a change inside a <!-- gate --> pair updates that record in the same commit`).toBe(r.text));
     for (const sp of g.spans) expect(pointers(sp), sp.slice(0, 60)).toEqual([]);
-  });
-
-  for (const a of awks) {
-    test(`in a brain folder it prints the gate, then the read line, under 9,500 characters, with ${a.name} (${a.version})`, () => {
-      const dir = mk("brain-folder", { "brains/b2b-enterprise-slg/brain-config.local.md": "- format_version: `1`" });
-      const r = spawnSync("bash", [path.join(OUT, "hooks/session-start.sh")], { env: { ...process.env, PATH: `${shim(a)}:${process.env.PATH}`, CLAUDE_PLUGIN_ROOT: OUT, CLAUDE_PROJECT_DIR: dir }, encoding: "utf8" });
-      expect(r.status).toBe(0);
-      const read = readLine(path.join(OUT, "always-on.md"));
-      expect(read).toMatch(/with the Read tool, not a shell command/);
-      expect(r.stdout, `the hook prints the spans recorded in ${INVENTORY}, then the read line`).toBe([...RECORDED.map((x) => x.text), read].join("\n") + "\n");
-      expect([...r.stdout.split(path.join(OUT, "always-on.md")).join("{{PATH}}")].length).toBeLessThanOrEqual(HOOK_LIMIT);
-      expect(/\$\{/.test(r.stdout)).toBe(false);
-    });
-  }
-
-  test("the root comes from CLAUDE_PLUGIN_ROOT, or else from the script's own folder", () => {
-    const dir = mk("brain-folder", { "brains/b2b-enterprise-slg/brain-config.local.md": "- format_version: `1`" });
-    const env = { ...process.env, CLAUDE_PROJECT_DIR: dir };
-    delete (env as Record<string, string | undefined>).CLAUDE_PLUGIN_ROOT;
-    const r = spawnSync("bash", [path.join(OUT, "hooks/session-start.sh")], { env, encoding: "utf8" });
-    expect(r.stdout.trimEnd().endsWith(readLine(path.join(OUT, "always-on.md")))).toBe(true);
-  });
-
-  test("a rules file with no marked span prints the warning, not a bare read line", () => {
-    const broken = path.join(TMP, "unmarked-plugin");
-    mkdirSync(path.join(broken, "hooks"), { recursive: true });
-    writeFileSync(path.join(broken, "hooks/session-start.sh"), P("hooks/session-start.sh"));
-    writeFileSync(path.join(broken, "always-on.md"), RULES.replace(/<!-- \/?gate -->/g, ""));
-    const r = runHook(mk("brain-folder", { "brains/dtc-ecommerce/plan.local.md": "p" }), broken);
-    expect(/^WARNING \(attribution-brain\)/.test(r.stdout)).toBe(true);
-  });
-
-  test("fails loud when its files are missing; wired on every context-building SessionStart source", () => {
-    const broken = path.join(TMP, "broken-plugin");
-    mkdirSync(path.join(broken, "hooks"), { recursive: true });
-    writeFileSync(path.join(broken, "hooks/session-start.sh"), P("hooks/session-start.sh"));
-    const r = runHook(path.join(TMP, "brain-folder"), broken);
-    expect(/^WARNING \(attribution-brain\)/.test(r.stdout)).toBe(true);
-    const h = JSON.parse(P("hooks/hooks.json"));
-    expect(h.hooks.SessionStart[0].matcher).toBe("startup|resume|clear|compact");
-    expect(h.hooks.SessionStart[0].hooks[0].command).toBe('"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh"');
   });
 
 });

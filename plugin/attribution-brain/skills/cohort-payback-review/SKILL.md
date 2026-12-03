@@ -1,7 +1,6 @@
 ---
 name: cohort-payback-review
 description: CAC payback and cohort quality for a DTC brand - how long each month's newly acquired visitors take to earn back the spend that brought them, compared at the same age. Use it for "how long until my cohorts pay back," "are recent cohorts worse than older ones," "what's my payback by acquisition month," "cohort ROAS over time," "when does spend break even." Do not use for B2B deal payback by channel, which break-even-payback-by-channel reads.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_cohort_report
 metadata:
   brain: "dtc-ecommerce"
   version: "1.1.0"

@@ -1,7 +1,6 @@
 ---
 name: new-vs-returning-split
 description: New versus returning customers, channel by channel - whether the marketing wins new customers or recaptures existing ones, with first-time revenue, new-customer CAC and first-time ROAS. Use it for "are we acquiring new customers or just recapturing existing ones," "new vs returning," "first-time buyers by channel," "what's my new-customer CAC," "how much revenue is from repeat customers," "which channels bring in new customers." Do not use for cohort payback over time, which cohort-payback-review reads.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_first_time_purchasers_report
 metadata:
   brain: "dtc-ecommerce"
   version: "1.0.0"
