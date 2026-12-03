@@ -347,7 +347,7 @@ describe("B11. Keyword leak report", () => {
     expect(/Pause-test the three keywords with no orders or leads for 30 days - as a test, not a cut/.test(G)).toBe(true);
     expect(/Whether these compete depends on their match settings, which I can't see/.test(G)).toBe(true);
     expect(/\bcut (?:them|it|these)\b/i.test(customerSurface(G))).toBe(false);
-    expect(/Attribution warrants the data/.test(G), "not the session's first analysis: no repeated warranty").toBe(false);
+    expect(/Attribution is not responsible for recommendations/.test(G), "not the session's first analysis: no repeated warranty").toBe(false);
   });
 
   test("the briefing offers it when search spend is material; the B2B golden carries the offer", () => {
@@ -369,7 +369,7 @@ describe("B12. Team hand-off lists", () => {
   });
 
   test("golden: both files shown whole before the yes; the markdown carries the warranty; nothing written yet", () => {
-    expect(/```markdown[\s\S]*Attribution warrants the data[\s\S]*```/.test(G)).toBe(true);
+    expect(/```markdown[\s\S]*Attribution is not responsible for recommendations[\s\S]*```/.test(G)).toBe(true);
     expect(/```csv\nitem,channel,campaign,period,spend,result,change,question,read,link,section\n/.test(G)).toBe(true);
     expect(/Nothing is written until you say yes\./.test(G)).toBe(true);
     expect(unGatedSavedClaims(G)).toEqual([]);

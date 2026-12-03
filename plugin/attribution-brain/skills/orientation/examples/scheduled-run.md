@@ -42,9 +42,9 @@ Checking last week against the week before - then a short morning check.
 
 > **Analysis: weekly pacing review (morning check)**
 >
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 - **[R1] Oct 12 to 18 against Oct 5 to 11, 2026**
   [Open this read in Attribution](https://app.attributionapp.com/reports/EXAMPLE-AM-R1?comparison_report_id=EXAMPLEAMR1)

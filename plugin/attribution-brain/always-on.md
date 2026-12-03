@@ -91,9 +91,9 @@ directory plus the script's relative path as the skill or document writes it.
    export, the export's README) **always** carry the full boundary: a
    forwarded reader never saw the session. **Direct reads and non-analysis
    answers are exempt** (the skill-mode labeling rule's direct-read self-label carries no warranty line). The boundary text:
-   > <!-- gate -->Attribution warrants the data and any executed actions. Attribution does
-   > NOT warrant the decisions a brain produces. The brain is the buyer's
-   > responsibility to tune, test, and validate.<!-- /gate -->
+   > <!-- gate -->Attribution is not responsible for recommendations made by the brain with AI.
+   > You can tune, test and validate the brain by saving preferences to your project
+   > or forking it from the [GitHub repo](https://github.com/attribution/brain).<!-- /gate -->
 
 4. **Paths conversions never mix with dashboard conversions.** `get_paths_report`
    reports **whole journeys**; `get_dashboard_report` reports **fractional

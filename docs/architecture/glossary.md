@@ -230,6 +230,6 @@ in the audit line; the surface describes it in plain words (`plugin/attribution-
 translation layer). The no-semantics rule in `plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/look-forward-attribution.md`
 (section 1).
 
-**Warranty boundary.** The fixed statement of what Attribution warrants and what it does not: the data and any
-executed actions, not the brain's decisions. Its text and placement are the warranty rule in
+**Warranty boundary.** The fixed statement that Attribution is not responsible for the brain's AI recommendations,
+and how a buyer tunes, tests and validates the brain: saved preferences, or a fork of the repository. Its text and placement are the warranty rule in
 `plugin/attribution-brain/always-on.md`.

@@ -1,8 +1,8 @@
 Analysis: MMM export
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 This export is attributed credit on one basis - validate it against your own
 system of record before modeling on it.
@@ -86,9 +86,9 @@ Companion README (written beside the CSV, same yes):
 ```markdown
 # MMM export: 2026-08-31 to 2026-09-13
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 What this is: weekly attributed spend, revenue, and conversions by channel,
 from the "Default view" saved view (backward, linear attribution, Order Paid),

@@ -1,9 +1,9 @@
 <!-- Pinned reference: the two-beat first briefing on the SYNTHETIC store Acme (project 1234), no saved account. Beat 1 stops after section 3 and its close; the assumptions are numbered; the recent-change check flags two lines at window level, and the customer is asked only whether the changes were theirs and why, never when. The customer's reply carries context and a question. Beat 2 opens with what changed because of the reply, answers the question, dates both changes from the comparison reads (figures from eval/synthetic-fixtures/spend-steps/daily.json), and offers one bundled save: account, setup, context, the dated changes and the plan. Beat 2 opens its sections with "In short" (at most five lines, each a figure or verdict that appears again below with its read tag, the open item a statement), and the close names the recap and the team hand-off lists by what they are for, since the briefing judged lines in more than one paid channel. -->
 > **Analysis: your marketing briefing for Acme (project 1234)** (built from: profit leaks, winners, weekly pacing)
 >
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## 1. What I studied
 

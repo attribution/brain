@@ -241,7 +241,7 @@ describe("The customer docs: seven sections in order, nothing else first, no fol
     for (const f of CUSTOMER_DOCS) {
       const t = read(f);
       const s6 = flat(t.slice(t.indexOf("## 6. What it will never do"), t.indexOf("## 7. Feedback")));
-      for (const x of ["https://mcp.attributionapp.com/mcp", "Invent a number.", "Claude's own memory is your setting", "Attribution warrants the data"]) expect(s6.includes(x), `${f}: ${x}`).toBe(true);
+      for (const x of ["https://mcp.attributionapp.com/mcp", "Invent a number.", "Claude's own memory is your setting", "Attribution is not responsible for recommendations"]) expect(s6.includes(x), `${f}: ${x}`).toBe(true);
       expect(t.includes("## What you can ask")).toBe(false);
     }
     for (const f of ["README.md", "plugin/attribution-brain/README.md"]) {

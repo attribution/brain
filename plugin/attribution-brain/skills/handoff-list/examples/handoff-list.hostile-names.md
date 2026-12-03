@@ -17,7 +17,7 @@ For: your search team. What to do with it: answer the question on each item befo
 
 Reads: [R1] https://app.attributionapp.com/reports/EXAMPLE-KW-R1?dashboard_report_id=EXAMPLEKWR1
 
-Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate.
+Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain).
 ```
 
 ```csv

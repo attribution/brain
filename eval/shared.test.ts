@@ -715,14 +715,14 @@ describe("Action box discipline", () => {
     test(`${a.golden}: one canonical warranty, in the fixed position (label, warranty, audit line)`, () => {
       const g = readUtf8(goldenPath(a.golden));
       const flatG = g.replace(/\n>\s?/g, " ").replace(/\s+/g, " ");
-      expect(flatG.includes("Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate."),
+      expect(flatG.includes("Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain)."),
         `${a.golden}: the canonical three-sentence boundary`).toBe(true);
-      expect((g.match(/Attribution warrants the data/g) ?? []).length, `${a.golden}: exactly one warranty`).toBe(1);
+      expect((g.match(/Attribution is not responsible for recommendations/g) ?? []).length, `${a.golden}: exactly one warranty`).toBe(1);
       expect(/the brain does not warrant the decision|calls to make, not facts/i.test(g),
         `${a.golden}: the retired adapted rendering`).toBe(false);
       const lines = g.split("\n");
       const label = lines.findIndex((l) => /^\**Analysis: /.test(l));
-      const w = lines.findIndex((l) => /warrants the data/.test(l));
+      const w = lines.findIndex((l) => /not responsible for recommendations/.test(l));
       const audit = lines.findIndex((l) => /^`?Audit:/.test(l));
       const box = lines.findIndex((l) => l.startsWith("### Do this now"));
       expect(label, `${a.golden}: the label`).toBe(0);
@@ -1503,7 +1503,7 @@ describe("Output-formatting: translation layer, audit line, once-per-session, su
   });
   test("the warranty section is the canonical three sentences, no short form", () => {
     const w = RAW.slice(RAW.indexOf("## Warranty boundary"), RAW.indexOf("## Default-reliance disclosure"));
-    expect(/NOT warrant the decisions a brain produces/.test(w.replace(/\s+>?\s*/g, " "))).toBe(true);
+    expect(/tune, test and validate the brain by saving preferences/.test(w.replace(/\s+>?\s*/g, " "))).toBe(true);
     expect(/the brain does not warrant the decision/i.test(RAW), "the retired short rendering must not reappear").toBe(false);
   });
   test("surface contract: timeframe, how-to standard, one closing question, rounding, no promises", () => {
@@ -1601,7 +1601,7 @@ describe("Skill templates: one warranty rendering, once per session, audit line"
       expect(/the brain does not warrant the decision/i.test(raw), "retired short-form warranty").toBe(false);
       expect(/adapted to the bullets/i.test(raw), "retired adapted-warranty instruction").toBe(false);
       expect(/Audit:/.test(raw), "the audit line replaces the jargon header").toBe(true);
-      expect(/NOT warrant the decisions a brain produces/.test(raw.replace(/\n>\s?/g, " ").replace(/\s+/g, " ")),
+      expect(/tune, test and validate the brain by saving preferences/.test(raw.replace(/\n>\s?/g, " ").replace(/\s+/g, " ")),
         "the canonical three-sentence boundary").toBe(true);
     });
   }
@@ -1658,8 +1658,8 @@ describe("Pinned briefing golden (synthetic B2B study, eval/synthetic-fixtures/b
 
   test("the label names what it was built from, and the warranty appears exactly once, at the head", () => {
     expect(G.split("\n")[0].startsWith("> **Analysis: your marketing briefing for Acme (project 1234)** (built from:")).toBe(true);
-    expect((G.match(/Attribution warrants the data/g) ?? []).length).toBe(1);
-    expect(G.indexOf("Attribution warrants the data") < G.indexOf("## 1. What I studied")).toBe(true);
+    expect((G.match(/Attribution is not responsible for recommendations/g) ?? []).length).toBe(1);
+    expect(G.indexOf("Attribution is not responsible for recommendations") < G.indexOf("## 1. What I studied")).toBe(true);
   });
 
   test("one question per beat: the beat 1 close and section 7's heading; the offers are statements", () => {
@@ -1814,7 +1814,7 @@ describe("Briefing presentation (both briefing goldens) and the question-led gol
 
     test("same shape as the get-started briefing: label, one warranty, seven sections, one question", () => {
       expect(G.split("\n")[0].startsWith("> **Analysis: your marketing briefing for Acme (project 1234)** (built from:")).toBe(true);
-      expect((G.match(/Attribution warrants the data/g) ?? []).length).toBe(1);
+      expect((G.match(/Attribution is not responsible for recommendations/g) ?? []).length).toBe(1);
       const heads = [1, 2, 3, 4, 5, 6, 7].map((n) => G.indexOf(`## ${n}. `));
       expect(heads.every((i) => i > -1) && [...heads].sort((a, b) => a - b).join() === heads.join()).toBe(true);
       expect((SURFACE.match(/\?/g) ?? []).length).toBe(2); // one question per beat

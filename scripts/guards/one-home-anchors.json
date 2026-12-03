@@ -72,7 +72,7 @@
    "name": "warranty positional",
    "anchors": [
     {
-     "re": "NOT\\s+warrant\\s+the\\s+decisions\\s+a\\s+brain\\s+produces",
+     "re": "tune,\\s+test\\s+and\\s+validate\\s+the\\s+brain\\s+by\\s+saving\\s+preferences",
      "flags": "i",
      "restatement": [
       "brains/b2b-enterprise-slg/brain-config.md",

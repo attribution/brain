@@ -426,9 +426,9 @@ writing). Each entry is in the customer's words, dated. Empty by default.
 
 ## Disclaimers
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ---
 

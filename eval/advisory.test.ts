@@ -467,14 +467,14 @@ describe("Artifacts that leave the session: the forwarded register", () => {
     const body = G.split(/^Calculations \(/m)[0];
     expect(/DF-[A-Z]+|DF = your decision framework/.test(G)).toBe(false);
     expect(/brain-derived|code tool/.test(body)).toBe(false);
-    expect(G.includes("> NOT warrant the decisions a brain produces. The brain is the buyer's")).toBe(true);
+    expect(G.includes("> You can tune, test and validate the brain by saving preferences to your project")).toBe(true);
   });
 
   test("MMM companion README: no framework codes, no code-tool provenance, full warranty", () => {
     const readme = MMM.slice(MMM.indexOf("```markdown"), MMM.indexOf("```", MMM.indexOf("```markdown") + 3));
     expect(readme.length).toBeGreaterThan(0);
     expect(/DF-[A-Z]+|code tool|brain-derived/.test(readme)).toBe(false);
-    expect(/NOT warrant the decisions a brain produces/.test(readme)).toBe(true);
+    expect(/tune, test and validate the brain by saving preferences/.test(readme)).toBe(true);
   });
 });
 
@@ -543,11 +543,11 @@ describe("Pinned recap golden (synthetic ledger + session)", () => {
   test("label first, the full warranty directly beneath the body's title, above the audit line (rule 3 position; label in chat, audit below the body)", () => {
     expect(lines[0].startsWith("**Analysis: recap for leadership**")).toBe(true);
     const title = lines.findIndex((l) => l.startsWith("# Marketing recap for "));
-    const w = lines.findIndex((l) => /warrants the data/.test(l));
+    const w = lines.findIndex((l) => /not responsible for recommendations/.test(l));
     const sep = lines.indexOf("---");
     const b = lines.findIndex((l) => /^`?Audit:/.test(l));
     // A recap leaves the session, so it ALWAYS carries the full boundary.
-    expect(lines[w]).toBe("> Attribution warrants the data and any executed actions. Attribution does");
+    expect(lines[w]).toBe("> Attribution is not responsible for recommendations made by the brain with AI.");
     expect(title).toBe(2);
     expect(w).toBe(4);
     expect(b).toBe(sep + 2); // the chat-only part opens with the audit line

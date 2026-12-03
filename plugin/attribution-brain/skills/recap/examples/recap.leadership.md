@@ -9,9 +9,9 @@
 
 # Marketing recap for Acme, Sep 2 to Oct 1, 2026
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 The plan behind this recap is kept in this account's Claude Project, as acme/plan.md.
 

@@ -118,7 +118,7 @@ describe("What can you do?", () => {
       for (const n of names) expect(reply.includes(n), `${g}: ${n}`).toBe(false);
       expect(/\bskill\b|\bRun \d|\bSPEC\b|\brule \d|DF-[A-Z]/.test(reply), g).toBe(false);
       expect(bannedOnSurface(reply), g).toEqual([]);
-      expect(/Analysis:|Attribution warrants the data/.test(reply), `${g}: not an analysis`).toBe(false);
+      expect(/Analysis:|Attribution is not responsible for recommendations/.test(reply), `${g}: not an analysis`).toBe(false);
     }
   });
   test("golden: as the first message, the usual reply without the help line, then the list in place of beat 1, then the briefing offer", () => {

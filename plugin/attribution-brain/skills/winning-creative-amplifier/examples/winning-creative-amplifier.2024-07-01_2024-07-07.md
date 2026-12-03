@@ -1,8 +1,8 @@
 Analysis: scale candidates
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_dashboard_report · "Default view" · linear · Order Paid · 2024-07-01 to 2024-07-07 · why: the primary event over a settled week
 

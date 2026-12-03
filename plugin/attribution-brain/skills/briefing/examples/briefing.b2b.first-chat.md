@@ -1,9 +1,9 @@
 <!-- Pinned reference: a first B2B briefing in Claude chat on the SYNTHETIC account Northwind (project 5678), as of Oct 22, 2026, after the identity yes. One window with the dashboard: the last full quarter, Jul 1 to Sep 30, still maturing inside the 90-day sales cycle (../dashboard/examples/dashboard.b2b.md reuses R1, R2 and R4). Beat 1 runs the status rules through the renderer's status mode, so the LinkedIn lines carry "zero" before the customer's reply; its close asks the B2B goal question beside the payback target. The reply holds LinkedIn for tracking on the customer's word and sets two settings, so beat 2 opens with the B2B read-back block, every item yours or generic. Audit lines cite settings by their labels ("Test threshold 20% (generic)"), the framework line says "framework rules", and no line names the connection. The close lists the scheduled tasks (none) and offers the weekly briefing only: the morning check is ecommerce only. -->
 > **Analysis: your marketing briefing for Northwind (project 5678)** (built from: where your won deals came from, cost per opportunity)
 >
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## 1. What I studied
 

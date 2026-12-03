@@ -596,7 +596,7 @@ describe("Sparkline labels, comparison links, the trend legend and the leadershi
       expect(body.length, f).toBeGreaterThan(200);
       expect(/Analysis:|Audit:|no plan has been saved/i.test(body), f).toBe(false);
       expect(/Owner: you\b| - you, re-(?:check|read)/.test(body), f).toBe(false);
-      expect(/^> Attribution warrants the data/m.test(body.split("\n").slice(0, 4).join("\n")), `${f}: the warranty directly beneath the title`).toBe(true);
+      expect(/^> Attribution is not responsible for recommendations/m.test(body.split("\n").slice(0, 4).join("\n")), `${f}: the warranty directly beneath the title`).toBe(true);
     });
   }
   test("(e) the board page is described by the parts it prints, by their printed titles", () => {

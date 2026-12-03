@@ -25,7 +25,8 @@ const HOSTILE = JSON.parse(read("eval/synthetic-fixtures/security/hostile-names.
   bad_links: string[];
 };
 const FIXTURES = ["board.dtc", "board.b2b-no-payback", "trend.dtc", "dashboard.dtc", "dashboard.b2b", "dashboard.large.dtc"];
-const REPORT_LINK = /^https:\/\/(?:dashboard|app)\.attributionapp\.com\//;
+// The report links, and the one fixed link the warranty carries (the brain's GitHub repository).
+const REPORT_LINK = /^https:\/\/(?:(?:dashboard|app)\.attributionapp\.com\/|github\.com\/attribution\/brain$)/;
 
 type Data = Record<string, any>;
 const load = (n: string): Data => JSON.parse(readFileSync(path.join(FX, `${n}.json`), "utf8"));

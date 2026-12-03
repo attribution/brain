@@ -199,9 +199,9 @@ Per `../../output-formatting.md`, with this structure:
 Analysis: journey patterns
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_paths_report · "<view name>" (<view id>) · <model> (sent, not used by paths) · <conversion event> · <start> to <end> · labels: <channels|filters> · why: <lens and period reason>
 (Live report — no polling link for this one; the report call above is its record.)

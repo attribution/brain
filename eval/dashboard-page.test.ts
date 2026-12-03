@@ -17,6 +17,8 @@ const REPO_ROOT = path.resolve(path.dirname(__filename), "..");
 const RENDER = path.join(REPO_ROOT, RENDER_PATH);
 const FX = path.join(REPO_ROOT, "eval", "synthetic-fixtures", "visual", "dashboard.dtc.json");
 const SNAP = path.join(REPO_ROOT, "eval", "visual-snapshots");
+// The warranty on an HTML page: its Markdown link drawn as a link.
+const warrHtml = (w: string) => w.replace(/\[([^\]]+)\]\((https:[^)]+)\)/, '<a href="$2">$1</a>');
 const read = (p: string) => withTopics(readFileSync(path.join(REPO_ROOT, p), "utf8"), p);
 const flat = (s: string) => s.replace(/[*`_]/g, "").replace(/\s+/g, " ");
 
@@ -324,7 +326,7 @@ describe("A static page: print, phone, light, fonts, plain words", () => {
   test("no script, no controls, no Google Fonts link or any fetched asset; the only links are the appendix's report links", () => {
     expect(/<script|<button|<input|<select|<label|cursor:pointer/i.test(base.html)).toBe(false);
     expect(/fonts\.googleapis|fonts\.gstatic|<link\b|@import|url\(|\bsrc=/i.test(base.html)).toBe(false);
-    expect(/<a\b/.test(mainPart(base.html))).toBe(false);
+    expect(/<a\b/.test(mainPart(base.html).replace(warrHtml(load().warranty), ""))).toBe(false);
     const links = [...appendix(base.html).matchAll(/<a href="([^"]+)">open the report<\/a>/g)].map((m) => m[1]);
     const fx = load();
     expect(links.length).toBe(fx.reads.length);
@@ -332,7 +334,7 @@ describe("A static page: print, phone, light, fonts, plain words", () => {
     expect(part2.length).toBe(fx.reads.filter((r: any) => r.url2).length); // a comparison's second report
     links.push(...part2);
     for (const l of links) expect(/^https:\/\/dashboard\.attributionapp\.com\/reports\/poll\/example-0\d+$/.test(l), l).toBe(true);
-    expect((base.html.match(/<a\b/g) ?? []).length).toBe(links.length);
+    expect((base.html.replace(new RegExp(`<a href="https://github\\.com/attribution/brain">`, "g"), "").match(/<a\b/g) ?? []).length).toBe(links.length);
   });
 
   test("print: no gradient (a thin teal rule), no shadows, the appendix on a new page only when little remains", () => {
@@ -374,7 +376,7 @@ describe("A static page: print, phone, light, fonts, plain words", () => {
 
   test("the full warranty in the footer and the markdown twin", () => {
     const W = load().warranty;
-    expect(decode(base.html).includes(`<p class="warr">${W}</p>`)).toBe(true);
+    expect(decode(base.html).includes(`<p class="warr">${warrHtml(W)}</p>`)).toBe(true);
     expect(base.md.includes(W)).toBe(true);
   });
 });

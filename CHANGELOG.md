@@ -14,6 +14,9 @@
   Quickstart"), not long web addresses.
 - **The steps to connect Attribution in Claude chat follow the current app:** click **+** next to the message box,
   choose **Plugins**, then **Add or manage plugins**, search for **Attribution MCP** and click **Add**.
+- **New warranty wording:** "Attribution is not responsible for recommendations made by the brain with AI. You can
+  tune, test and validate the brain by saving preferences to your project or forking it from the GitHub repo," with
+  the repo linked, in every analysis and on every page.
 
 ## 1.4.3 (2026-12-01)
 

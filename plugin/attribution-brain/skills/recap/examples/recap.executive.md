@@ -8,6 +8,6 @@
 Sources: [1] https://app.attributionapp.com/reports/EXAMPLE-RECAP-R1?cohort_report_id=EXAMPLERECAPR100000000000000000000 - get_cohort_report · view "B2B Look-Forward (Marketer Spend)" · linear · Won Deal (synthetic) · cohorts 2026-03-01 to 2026-07-31 · period Month; [2] https://app.attributionapp.com/reports/EXAMPLE-RECAP-R2?dashboard_report_id=EXAMPLERECAPR200000000000000000000 - get_dashboard_report · same view / model / event · 2026-06-01 to 2026-08-31; [9] https://app.attributionapp.com/reports/EXAMPLE-RECAP-A1?dashboard_report_id=EXAMPLERECAPA100000000000000000000 - get_dashboard_report · same view / model / event · 2026-03-01 to 2026-05-31 · display segment; [10] https://app.attributionapp.com/reports/EXAMPLE-RECAP-A2?dashboard_report_id=EXAMPLERECAPA200000000000000000000 - get_dashboard_report · same view / model / event · 2026-06-15 to 2026-09-13 · display segment
 Prepared from Attribution data read on 2026-10-20 (no new data pulled).
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).

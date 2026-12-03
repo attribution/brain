@@ -153,7 +153,7 @@ describe("The two-beat briefing", () => {
     const a = beat1.slice(beat1.indexOf("## 2."), beat1.indexOf("## 3.")).split("\n").filter((l) => /^\d+\. \*\*/.test(l));
     expect(a.length).toBeGreaterThanOrEqual(5);
     a.forEach((l, i) => expect(l.startsWith(`${i + 1}. **`)).toBe(true));
-    expect((G.match(/Attribution warrants the data/g) ?? []).length).toBe(1);
+    expect((G.match(/Attribution is not responsible for recommendations/g) ?? []).length).toBe(1);
   });
 
   test("one question per beat", () => {
@@ -425,7 +425,7 @@ describe("What we are watching; the five-line executive version", () => {
     const cited = new Set([...g.split("Sources:")[0].matchAll(/\[(\d+(?:, \d+)*)\]/g)].flatMap((m) => m[1].split(", ")));
     for (const n of cited) expect(new RegExp(`\\[${n}\\] https://\\S+ - get_`).test(g), n).toBe(true);
     expect(/Prepared from Attribution data read on 2026-10-20 \(no new data pulled\)\./.test(g)).toBe(true);
-    expect(g.includes("> NOT warrant the decisions a brain produces. The brain is the buyer's")).toBe(true);
+    expect(g.includes("> You can tune, test and validate the brain by saving preferences to your project")).toBe(true);
     expect(bannedOnSurface(g)).toEqual([]);
     expect(/I can also make this a one-page board summary with charts, or a five-line\s+version for an executive/.test(read(skillPath("recap")))).toBe(true);
   });

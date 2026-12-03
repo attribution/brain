@@ -1,8 +1,8 @@
 Analysis: weekly pacing review
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_dashboard_comparison + get_dashboard_report (per window) · "Default view" · linear · Order Paid · A 2024-07-01→07-07 vs B 2024-06-24→06-30 · as-of 2024-07-14 · why: the last complete week against the week before, past the settling horizon
 

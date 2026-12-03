@@ -178,9 +178,9 @@ Per `../../output-formatting.md`. In this order:
    session's earlier warranty, so the once-per-session allowance never applies
    here. No adapted clause:
 
-   > Attribution warrants the data and any executed actions. Attribution does
-   > NOT warrant the decisions a brain produces. The brain is the buyer's
-   > responsibility to tune, test, and validate.
+   > Attribution is not responsible for recommendations made by the brain with AI.
+   > You can tune, test and validate the brain by saving preferences to your project
+   > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 3. **No audit line in the body.** The basis (view, model,
    event, the reads' dates, the as-of date) travels in the Sources list's
    report calls (item 10), where a reader who needs it finds it; the audit

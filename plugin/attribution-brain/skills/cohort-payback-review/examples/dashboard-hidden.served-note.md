@@ -1,9 +1,9 @@
 <!-- Pinned reference (output-formatting, Figures not shown in the Attribution dashboard): the head of a cohort payback read on the SYNTHETIC store Acme (project 1234), the first analysis of the session. The served report ends with the vendor's note (the note's figure list here is synthetic): "Not in the Attribution dashboard: paid-back count, newest-vs-prior trend." The note wins over the fixed list. With the served note, the brain quotes it and adds "computed by Attribution's reporting connection, not by the brain" once per output, in place of the per-figure label (the quote sits beside the first figure it covers; the docs put the note under the Summary); the median payback age, on the fixed list but not named by this note, carries nothing; Break-Even age is on the dashboard (the BE column on the cohort page) and carries none. The audit line quotes the note's figure names. The rest of the read follows cohort-payback-review.2024-04_2024-07.md. -->
 Analysis: cohort payback review
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to your project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_cohort_report · "DTC Look-Forward View" · forward · Date range scope · linear · revenue: All Revenue · cohorts 2024-04-01 to 2024-07-31 · not in the dashboard, per the report: paid-back count, newest-vs-prior trend · section: cohort Summary
 

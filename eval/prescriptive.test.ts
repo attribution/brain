@@ -577,7 +577,7 @@ describe("Pinned MMM export golden: schema assertions", () => {
   test("skill label, then the canonical warranty directly beneath it, then the audit line; no action box", () => {
     const top = G.split("\n");
     expect(top[0]).toBe("Analysis: MMM export");
-    expect(top[2]).toBe("> Attribution warrants the data and any executed actions. Attribution does");
+    expect(top[2]).toBe("> Attribution is not responsible for recommendations made by the brain with AI.");
     expect(G.indexOf("> Attribution warrants") < G.indexOf("Audit: get_dashboard_report")).toBe(true);
     expect(/the brain does not warrant the decision/.test(G)).toBe(false);
     expect(/### Do this now/.test(G)).toBe(false);
@@ -585,7 +585,7 @@ describe("Pinned MMM export golden: schema assertions", () => {
 
   test("the companion README carries the full warranty (written to leave the session)", () => {
     const readme = G.slice(G.indexOf("```markdown"), G.indexOf("```", G.indexOf("```markdown") + 3));
-    expect(/NOT warrant the decisions a brain produces/.test(readme)).toBe(true);
+    expect(/tune, test and validate the brain by saving preferences/.test(readme)).toBe(true);
   });
 
   test("positioning and the gated write appear in the output", () => {

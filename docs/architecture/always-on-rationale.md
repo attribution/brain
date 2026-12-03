@@ -80,8 +80,8 @@ with the richer routing in `plugin/attribution-brain/skills/pick-conversion-even
 
 ### Warranty disclaimer
 
-Attribution stands behind the data and any action it executes; it does not stand behind the decisions the brain
-draws from that data. A buyer acting on a recommendation needs to know who is responsible for it, and a reader who
+Attribution is not responsible for the recommendations the brain makes with AI; the buyer tunes, tests and
+validates it, through saved preferences or a fork of the repository. A buyer acting on a recommendation needs to know who is responsible for it, and a reader who
 receives a forwarded file never saw the chat that said it. The placement is a trade between visibility and
 fatigue: a boundary repeated on every answer becomes boilerplate nobody reads, while one in a fixed, predictable
 place, and on everything that leaves the session, stays read. A labeled analysis that silently drops it is wrong in
