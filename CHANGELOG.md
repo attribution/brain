@@ -10,7 +10,8 @@
 - **The plugin's page says what it connects to, sends, saves and runs,** and links Attribution's privacy policy.
 - **In Claude Code and Cowork, the brain's rules now load when its first skill runs,** as they always have in Claude
   chat. The plugin no longer runs a setup script when a session starts.
-- **The free-trial link in the setup steps is a short "Start a free trial" link,** not a long web address.
+- **The free-trial and Quickstart links in the first replies are short links** ("Start a free trial", "Read the
+  Quickstart"), not long web addresses.
 - **The steps to connect Attribution in Claude chat follow the current app:** click **+** next to the message box,
   choose **Plugins**, then **Add or manage plugins**, search for **Attribution MCP** and click **Add**.
 

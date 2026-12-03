@@ -48,7 +48,7 @@ takes `main` as it stands, so before a release `main` is the candidate
    >
    > No saved settings in this Project, so I'm using generic starting values.
    >
-   > New here? The Quickstart is at https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md.
+   > New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).
    >
    > Need help? Ask me 'what can you do'.
    >

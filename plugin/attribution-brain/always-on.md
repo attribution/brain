@@ -258,7 +258,7 @@ with no block, use the generic values and say "No saved settings in this chat, s
     On a surface that has Claude Projects (Claude chat, Cowork) with no
     Projects tool, the reply before the yes adds one line after the settings
     line: "Start this chat inside a Claude Project and I can save your
-    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? The Quickstart is at https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
+    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md)." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
     account's settings doc is saved, nothing is written to remember it, and a doc carrying another account's id
     gets the mismatch line instead. **One account at a time:** a settings block or plan in context is
     keyed by its project id and never applied to another project; when the
