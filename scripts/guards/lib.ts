@@ -49,7 +49,6 @@ export type Skill = {
   name: string;
   rel: string;
   description: string;
-  allowedTools: string[];
   body: string;
   bodyLines: number;
   bodyWords: number;
@@ -65,7 +64,6 @@ export function shippedSkills(files = shippedFiles()): Skill[] {
         name: String(fm.data.name),
         rel: f.rel,
         description: String(fm.data.description ?? ""),
-        allowedTools: String(fm.data["allowed-tools"] ?? "").split(/\s+/).filter(Boolean),
         body,
         // Every line after the frontmatter's closing ---, a leading blank line included, so a deleted line is counted
         // once: stripping the leading blank made a header deletion read as two lines (the header and the blank after it).

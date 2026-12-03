@@ -103,7 +103,7 @@ describe("Shipped runtime files never point at an excluded path", () => {
       for (const line of readFileSync(path.join(PLUGIN_DIR, f), "utf8").split("\n")) {
         const noUrls = line.replace(/https?:\/\/\S+/g, " ");
         if (/source repository only/i.test(noUrls)) continue;
-        for (const m of noUrls.matchAll(REF)) bad.push(m[1]);
+        for (const m of noUrls.matchAll(REF)) if (!shipped.includes(m[1])) bad.push(m[1]);
       }
       expect(bad, `${f} points at excluded paths`).toEqual([]);
     });
@@ -165,7 +165,7 @@ describe("App-first connection wording and the get-started entry", () => {
   test("the empty-state golden is app-first, keeps the Terminal line, and keeps the trial link byte-for-byte", () => {
     const g = readUtf8(golden("orientation", "empty-state.md"));
     expect(g.indexOf("Connectors") > -1 && g.indexOf("Connectors") < g.indexOf("Terminal")).toBe(true);
-    expect(g.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state")).toBe(true);
+    expect(g.includes("https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin")).toBe(true);
   });
 
   // The folder's own server survives a Settings disconnect.

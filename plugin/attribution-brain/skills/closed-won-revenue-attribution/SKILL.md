@@ -1,7 +1,6 @@
 ---
 name: closed-won-revenue-attribution
 description: Where closed-won revenue came from, channel by channel, in a B2B pipeline - revenue, return and profit per channel on the deal-won event, with the share no source claims shown plainly. Use it for "where did our closed-won revenue come from," "which channels drove won deals," "closed-won revenue by channel," "what's my deal attribution," "how much pipeline revenue came from each source." Do not use for what an opportunity costs, which cost-per-opportunity answers.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "b2b-enterprise-slg"
   version: "1.0.0"
@@ -171,9 +170,9 @@ Per `../../output-formatting.md`, with this structure:
 Analysis: closed-won revenue by channel
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 [Open this read in Attribution](<URL — passed through verbatim>)
 Audit: get_dashboard_report · "<view name>" (<view id>) · <direction> · <window, backward lenses only> · <model> · <deal-won event> · revenue: <revenue group, verified won-only or not> · <date range> · why: <lens and period reason>

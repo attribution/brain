@@ -1,7 +1,6 @@
 ---
 name: new-vs-returning-split
 description: New versus returning customers, channel by channel - whether the marketing wins new customers or recaptures existing ones, with first-time revenue, new-customer CAC and first-time ROAS. Use it for "are we acquiring new customers or just recapturing existing ones," "new vs returning," "first-time buyers by channel," "what's my new-customer CAC," "how much revenue is from repeat customers," "which channels bring in new customers." Do not use for cohort payback over time, which cohort-payback-review reads.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_first_time_purchasers_report
 metadata:
   brain: "dtc-ecommerce"
   version: "1.0.0"
@@ -240,9 +239,9 @@ fractional explainer applies to the conversions (the register rule in `../../alw
 Analysis: new vs returning customers
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 [R1] First-time and repeat buyers, <start> to <end>
 [Open this read in Attribution](<polling url>)

@@ -3,8 +3,7 @@
  *
  * Mirrors: every "must not diverge" sentence in the source repository and in the shipped plugin, and the
  * carriers of the always-on block (files that hold a full or condensed copy of it).
- * Surfaces: per shipped skill, how much of its text explains a surface branch to the model, and which MCP
- * tool-name prefix its allowed-tools names.
+ * Surfaces: per shipped skill, how much of its text explains a surface branch to the model.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
@@ -77,25 +76,11 @@ export function surfaceReport(): string {
     const counts = BRANCHES.map((b) => (t.match(b.re) ?? []).length);
     return { name: s.name, counts, total: sum(counts) };
   }).sort((a, b) => b.total - a.total);
-  const prefixes = new Map<string, number>();
-  let renderAllows = 0;
-  for (const s of skills) {
-    for (const t of s.allowedTools) {
-      if (t.startsWith("mcp__")) {
-        const p = t.replace(/__[^_]+(?:_[^_]+)*$/, "__*");
-        prefixes.set(p, (prefixes.get(p) ?? 0) + 1);
-      } else if (t.includes("render.py")) renderAllows++; // none today
-    }
-  }
   const roots = shippedFiles().filter((f) => !f.rel.startsWith("skills/") && f.rel.endsWith(".md"));
   const rootBranch = sum(roots.map((f) => sum(BRANCHES.map((b) => (normalize(f.text).match(b.re) ?? []).length))));
   return [
     `Surface-branch mentions in skill bodies: ${sum(rows.map((r) => r.total))}; in root documents: ${rootBranch}.`,
     "",
     mdTable(["Skill", ...BRANCHES.map((b) => b.label), "Total"], rows.map((r) => [r.name, ...r.counts, r.total])),
-    "",
-    "allowed-tools entries by prefix (every skill's frontmatter):",
-    "",
-    mdTable(["Prefix", "Entries"], [...prefixes.entries(), ["Bash(python3 ${CLAUDE_SKILL_DIR}/../../render.py ...)", renderAllows]]),
   ].join("\n");
 }

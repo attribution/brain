@@ -17,9 +17,9 @@ you through it a section at a time.
   plugin file.
 - **An Attribution account with the Attribution MCP connector.** No account
   yet? Start a free trial:
-  https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=quickstart_plugin
-  To connect it, open **Customize**, then **Connectors**, find **Attribution
-  MCP** and click **Connect**. Sign in to Attribution and click **Allow**. If
+  https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
+  To connect it, click **+** next to the message box, choose **Plugins**, then
+  **Add or manage plugins**, search for **Attribution MCP** and click **Add**. Sign in to Attribution and click **Allow**. If
   you have more than one Attribution project, choose your project on the
   **Authorize Claude** screen, then **Approve**. On a Team or Enterprise plan,
   an Owner of your Claude organization adds the connector for everyone first.
@@ -75,6 +75,11 @@ click **Check for updates**.
 services" means the plugin talks only to the Attribution connector. "Can run
 code without asking" means the brain's own page renderer and calculations run
 in Claude's workspace, never on your computer.
+**To stop Claude asking before each report:** open the
+[Attribution MCP permissions](https://claude.ai/plugins/id/plugin_01UyU5CGY7pDcxtCHphS1dSa/permissions)
+(or **Plugins** in the left sidebar, then **Attribution MCP**, then
+**Permissions**), set **Read-only tools** to **Always allow**, and leave
+**Write/delete tools** (Log Out) on **Needs approval**.
 
 ## 4. Your first chat
 
@@ -207,9 +212,9 @@ brain never reads or saves anything there; if you'd rather Claude not
 remember this work, turn memory off there. The plugin can't change your
 setting.
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## 7. Feedback
 

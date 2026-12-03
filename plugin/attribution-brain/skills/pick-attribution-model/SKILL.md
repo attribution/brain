@@ -1,7 +1,6 @@
 ---
 name: pick-attribution-model
 description: Re-reads an analysis with credit shared another way - first-touch, last-touch, linear, time-decay or position-based - to see whether the answer holds. Use it for "what would this look like under first-touch," "compare last-touch vs linear," "try time-decay," "show me this under position-based." Do not use for changing which conversion counts, such as first-time buyers instead of all orders, which pick-conversion-event handles.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context
 metadata:
   brain: "shared"
   version: "1.0.0"

@@ -241,7 +241,7 @@ describe("The customer docs: seven sections in order, nothing else first, no fol
     for (const f of CUSTOMER_DOCS) {
       const t = read(f);
       const s6 = flat(t.slice(t.indexOf("## 6. What it will never do"), t.indexOf("## 7. Feedback")));
-      for (const x of ["https://mcp.attributionapp.com/mcp", "Invent a number.", "Claude's own memory is your setting", "Attribution warrants the data"]) expect(s6.includes(x), `${f}: ${x}`).toBe(true);
+      for (const x of ["https://mcp.attributionapp.com/mcp", "Invent a number.", "Claude's own memory is your setting", "Attribution is not responsible for recommendations"]) expect(s6.includes(x), `${f}: ${x}`).toBe(true);
       expect(t.includes("## What you can ask")).toBe(false);
     }
     for (const f of ["README.md", "plugin/attribution-brain/README.md"]) {
@@ -260,7 +260,7 @@ describe("The customer docs: seven sections in order, nothing else first, no fol
 });
 
 describe("The first reply: New here?, while the Project has no settings doc for the account", () => {
-  const LINE = "New here? The Quickstart is at https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md.";
+  const LINE = "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).";
   test("rule 10 carries it in the rules file", () => {
     for (const f of ["plugin/attribution-brain/always-on.md"]) {
       const t = flat(read(f));
@@ -371,7 +371,7 @@ describe("The stranger install test", () => {
     const T = read("docs/acceptance/stranger-install-test.md");
     expect(T.includes("Type **attribution/brain** and click **Sync**")).toBe(true);
     const order = ["Connected to **[account] (project [id])**", "This connection can run every analysis in the brain; brain version [version] ([commit])",
-      "No saved settings in this Project, so I'm using generic starting values.", "New here? The Quickstart is at https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md.",
+      "No saved settings in this Project, so I'm using generic starting values.", "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).",
       "Need help? Ask me 'what can you do'.", "Is **[account] (project [id])** the account you want to analyze?"];
     const at = order.map((l) => T.indexOf(l));
     for (let i = 0; i < order.length; i++) expect(at[i], order[i]).toBeGreaterThan(-1);

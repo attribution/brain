@@ -7,9 +7,10 @@ in plain language, never as an error:
 - "I need access to your Attribution data first — it takes about two minutes."
 - Narrate the steps **for the surface in use**. **In Claude chat:**
 
-  1. Open **Customize** and choose **Connectors**.
-     <!-- VERIFY-IN-APP: the chat path to Connectors (Customize > Connectors, or the plugin's own Connectors tab, where a bundled connector shows Not connected). -->
-  2. Find **Attribution MCP** and click **Connect**.
+  1. Click **+** next to the message box, choose **Plugins**, then **Add or
+     manage plugins**.
+     <!-- VERIFY-IN-APP: the chat path to the connector (+ > Plugins > Add or manage plugins, then search; confirmed on the web app). -->
+  2. Search for **Attribution MCP** and click **Add**.
   3. A browser window opens: sign in to Attribution and click **Allow**.
      With more than one Attribution project, choose your project on the
      **Authorize Claude** screen, then **Approve**.
@@ -59,8 +60,9 @@ in plain language, never as an error:
   cold-start test has not yet confirmed; never say them, quote them, or mention
   them to the person.
 - **Always** include the trial link, every time, in the same response as the
-  steps: https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state
-  (say it plainly: "No Attribution account yet? Start a free trial here.")
+  steps: https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
+  (as a link, never the bare URL: "No Attribution account yet?
+  [Start a free trial](<the link>).")
 - **Both halves are non-discretionary.** You cannot know whether the person
   already has an account, so context inference - they sound like an existing
   customer, they mentioned their team, they seem technical - is **not grounds

@@ -1,7 +1,6 @@
 ---
 name: pick-conversion-event
 description: Switches the conversion an analysis counts when the question implies a different one than the brain's default - new customers, first-time buyers, all customers, blended revenue or repeat orders. Use it for "new-customer acquisition," "first-time buyers," "total sales across all customers," "blended revenue," "repeat orders." Do not use for comparing attribution models such as first-touch against linear, which pick-attribution-model handles.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_event_names
 metadata:
   brain: "shared"
   version: "1.0.0"

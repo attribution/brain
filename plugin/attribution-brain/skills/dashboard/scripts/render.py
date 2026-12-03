@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Render a brain's page data (JSON) into one self-contained HTML page and its markdown twin.
 
 Standard library only. The brain writes the data file; this script draws
@@ -50,9 +49,16 @@ import os
 import re
 
 WARRANTY = (
-    "Attribution warrants the data and any executed actions. Attribution does NOT warrant the "
-    "decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate."
+    "Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate "
+    "the brain by saving preferences to a Claude Project or forking it from the "
+    "[GitHub repo](https://github.com/attribution/brain)."
 )
+_MD_LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
+
+
+def warr_html(t):
+    """The warranty for a page: escaped, its Markdown link made a link."""
+    return _MD_LINK.sub(r'<a href="\2">\1</a>', esc(t))
 KINDS = ("board", "dashboard", "trend")
 PREVIEW_DIR = "exports/.preview"  # the one place a file may exist before the customer's yes (the ask-then-write rule)
 BOARD_CAPS = (("tiles", 5), ("charts", 3), ("wins", 3), ("actions", 4), ("watching", 4), ("unknowns", 4))
@@ -844,7 +850,7 @@ def appendix_html(d, notes):
 
 
 def footer_html(d):
-    return (f'<footer class="board-foot"><p>{esc(d["meta"]["label"])}</p><p>{esc(d["warranty"])}</p></footer>')
+    return (f'<footer class="board-foot"><p>{esc(d["meta"]["label"])}</p><p>{warr_html(d["warranty"])}</p></footer>')
 
 
 # ----------------------------------------------------------------------------- the one-page board
@@ -3005,7 +3011,7 @@ def dash_appendix(P):
     # Print: the last calculation and a copy of the footer, warranty included, print as one block, so the
     # footer never lands alone on a page (the screen footer below the appendix is hidden in print).
     tail = (f'<div class="keep"><dl class="src-list calcs">{calcs[-1]}</dl><div class="foot-print" aria-hidden="true">'
-            f'<b>Powered by Attribution</b><p>{esc(dash_footer_note(P))}</p><p>{esc(P.d["warranty"])}</p></div></div>')
+            f'<b>Powered by Attribution</b><p>{esc(dash_footer_note(P))}</p><p>{warr_html(P.d["warranty"])}</p></div></div>')
     extra = "".join(f'<p class="sub">{esc(n)}</p>' for n in dash_extra_notes(P))
     # Print: the heading and the settings paragraph are one block that carries a quarter page of empty
     # padding pulled back by a negative margin, so the appendix moves to a new page only when less than that remains.
@@ -3083,7 +3089,7 @@ def dash_html(d):
 <footer class="foot">
 <b>Powered by Attribution</b>
 <span>{esc(dash_footer_note(P))}</span>
-<p class="warr">{esc(d["warranty"])}</p>
+<p class="warr">{warr_html(d["warranty"])}</p>
 <p class="pdf-note">{PDF_NOTE}</p>
 </footer>
 </main>

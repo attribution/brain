@@ -1,7 +1,6 @@
 ---
 name: platform-vs-attributed-credit-check
 description: Compares what an ad platform reports with what Attribution shows, from figures the user pastes - channel by channel, over the same window, with the gap and its direction, never inventing a platform number. Use it for "Meta says I drove $50k but Attribution shows less," "is Google overstating ROAS," "reconcile the platform numbers." Do not use for comparing attribution models, which pick-attribution-model handles.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.1.0"
@@ -230,9 +229,9 @@ Per `../../output-formatting.md`:
 Analysis: platform vs Attribution credit check (platform: <platform name as user named it>)
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 [Open this read in Attribution](<URL — passed through verbatim>)
 Audit: get_dashboard_report · "<view name>" (<view id>) · <direction> · <window, backward lenses only> · <model> · <conversion event> · <start> to <end> · why: <lens and period reason>

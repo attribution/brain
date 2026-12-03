@@ -20,7 +20,10 @@ const SNAP = path.join(REPO_ROOT, "eval", "visual-snapshots");
 const NAMES = ["board.dtc", "board.b2b-no-payback", "trend.dtc"];
 const ALL = [...NAMES, "dashboard.dtc"];
 const WARRANTY =
-  "Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate.";
+  "Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).";
+// On the HTML page the warranty's Markdown link is a link: its one fixed outbound address.
+const REPO = "https://github.com/attribution/brain";
+const WARRANTY_HTML = WARRANTY.replace(`[GitHub repo](${REPO})`, `<a href="${REPO}">GitHub repo</a>`);
 
 type Data = Record<string, any>;
 const load = (n: string): Data => JSON.parse(readFileSync(path.join(FX, `${n}.json`), "utf8"));
@@ -95,15 +98,15 @@ describe("The renderer: snapshots and the page's own guarantees", () => {
         expect(/<script/i.test(r.html)).toBe(false);
         expect(/\bsrc=|@import|url\(|<link\b/i.test(r.html)).toBe(false);
         const hrefs = [...r.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-        for (const h of hrefs) expect(/^#src-\d+$|^https:\/\/dashboard\.attributionapp\.com\//.test(h), h).toBe(true);
-        const external = hrefs.filter((h) => h.startsWith("https://"));
+        for (const h of hrefs) expect(/^#src-\d+$|^https:\/\/dashboard\.attributionapp\.com\//.test(h) || h === REPO, h).toBe(true);
+        const external = hrefs.filter((h) => h.startsWith("https://") && h !== REPO);
         expect(external.length).toBe((data.reads as { url?: string }[]).filter((x) => x.url).length);
-        expect(r.html.indexOf("https://")).toBeGreaterThan(r.html.indexOf('<section class="appendix">'));
+        expect(r.html.replace(REPO, "").indexOf("https://")).toBeGreaterThan(r.html.indexOf('<section class="appendix">'));
       });
 
       test("the full warranty, word for word, in the HTML footer and in the markdown", () => {
-        expect(decode(r.html).includes(WARRANTY)).toBe(true);
-        expect(/<footer class="board-foot">[\s\S]*Attribution warrants the data/.test(r.html)).toBe(true);
+        expect(decode(r.html).includes(WARRANTY_HTML)).toBe(true);
+        expect(/<footer class="board-foot">[\s\S]*Attribution is not responsible for recommendations/.test(r.html)).toBe(true);
         expect(r.md.includes(WARRANTY)).toBe(true);
       });
 
@@ -237,7 +240,7 @@ describe("The board page reads like a board page", () => {
   test("the footer is worded for an outside reader, then the full warranty", () => {
     for (const n of boards) {
       const r = render(load(n));
-      expect(decode(r.html).includes("<footer class=\"board-foot\"><p>Prepared from Attribution data read on 2026-10-08 (no new data pulled).</p><p>" + WARRANTY + "</p></footer>")).toBe(true);
+      expect(decode(r.html).includes("<footer class=\"board-foot\"><p>Prepared from Attribution data read on 2026-10-08 (no new data pulled).</p><p>" + WARRANTY_HTML + "</p></footer>")).toBe(true);
     }
   });
 });
@@ -253,7 +256,7 @@ describe("Refusals: a data file not fit to render writes nothing", () => {
   test("a figure with no listed source", () => { const d = base(); d.figures.rev.source = "R9"; refuses(d, /figure rev: its source R9 is not a listed/); });
   test("a display that doesn't match its value", () => { const d = base(); d.figures.rev.display = "$412,880.00"; refuses(d, /figure rev: shows \$412,880\.00 but its value is/); });
   test("a number typed into text", () => { const d = base(); d.wins[0] = "Revenue rose 17% this quarter."; refuses(d, /wins: a number typed into text must be a figure/); });
-  test("the warranty changed", () => { const d = base(); d.warranty = d.warranty.replace("NOT ", ""); refuses(d, /the warranty text is not the canonical boundary/); });
+  test("the warranty changed", () => { const d = base(); d.warranty = d.warranty.replace("not ", ""); refuses(d, /the warranty text is not the canonical boundary/); });
   test("more than three wins on a board", () => { const d = base(); d.wins.push("Another win.", "And another.");  refuses(d, /board: at most 3 wins/); });
   test("a win that repeats the headline", () => { const d = base(); d.wins.push("Revenue reached {F:rev} in Q3 2026."); refuses(d, /a win repeats the headline's figure rev/); });
   test("the fractional-count line under Still unknown", () => { const d = load("board.b2b-no-payback"); d.unknowns.push("Deal counts can be fractional."); refuses(d, /fractional-count line belongs in chat and the appendix/); });

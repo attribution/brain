@@ -1,7 +1,6 @@
 ---
 name: break-even-payback-by-channel
 description: Payback by acquisition channel in a B2B pipeline - how long each channel's spend takes to come back in closed-won revenue, and whether recent deal cohorts pay back slower. Use it for "how long until each channel earns back its spend in closed-won revenue," "which channels pay back fastest," "are recent deal cohorts paying back slower," "break-even by channel," "payback by acquisition month." Do not use for DTC customer cohorts, which cohort-payback-review reads.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_cohort_report mcp__plugin_attribution-brain_attribution__get_dashboard_report mcp__plugin_attribution-brain_attribution__whoami
 metadata:
   brain: "b2b-enterprise-slg"
   version: "1.0.1"
@@ -332,9 +331,9 @@ Per `../../output-formatting.md`, with this structure:
 Analysis: break-even payback by channel
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 [Open this read in Attribution](<cohort report URL — passed through verbatim>)
 Audit: get_cohort_report · "<spend-forward view name>" (<view id>) · <direction> · <scope> · <model> · revenue: <revenue group> · cohorts <start> to <end> · why: <lens and period reason>

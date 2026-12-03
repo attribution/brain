@@ -1,7 +1,6 @@
 ---
 name: journey-patterns
 description: What converting journeys look like - the common paths to a purchase, which channels assist, and how many touches come before the sale. Use it for "what does the path to conversion look like," "which channels assist," "how many touches before they buy," "most common path to purchase," "show me the conversion paths," "what's the assist picture." Do not use for re-reading an analysis under another attribution model, which pick-attribution-model does.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_paths_report
 metadata:
   brain: "shared"
   version: "1.1.0"
@@ -200,9 +199,9 @@ Per `../../output-formatting.md`, with this structure:
 Analysis: journey patterns
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_paths_report · "<view name>" (<view id>) · <model> (sent, not used by paths) · <conversion event> · <start> to <end> · labels: <channels|filters> · why: <lens and period reason>
 (Live report — no polling link for this one; the report call above is its record.)

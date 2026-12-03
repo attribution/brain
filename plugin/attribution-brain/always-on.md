@@ -91,9 +91,9 @@ directory plus the script's relative path as the skill or document writes it.
    export, the export's README) **always** carry the full boundary: a
    forwarded reader never saw the session. **Direct reads and non-analysis
    answers are exempt** (the skill-mode labeling rule's direct-read self-label carries no warranty line). The boundary text:
-   > <!-- gate -->Attribution warrants the data and any executed actions. Attribution does
-   > NOT warrant the decisions a brain produces. The brain is the buyer's
-   > responsibility to tune, test, and validate.<!-- /gate -->
+   > <!-- gate -->Attribution is not responsible for recommendations made by the brain with AI.
+   > You can tune, test and validate the brain by saving preferences to a Claude Project
+   > or forking it from the [GitHub repo](https://github.com/attribution/brain).<!-- /gate -->
 
 4. **Paths conversions never mix with dashboard conversions.** `get_paths_report`
    reports **whole journeys**; `get_dashboard_report` reports **fractional
@@ -258,7 +258,7 @@ with no block, use the generic values and say "No saved settings in this chat, s
     On a surface that has Claude Projects (Claude chat, Cowork) with no
     Projects tool, the reply before the yes adds one line after the settings
     line: "Start this chat inside a Claude Project and I can save your
-    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? The Quickstart is at https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
+    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md)." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
     account's settings doc is saved, nothing is written to remember it, and a doc carrying another account's id
     gets the mismatch line instead. **One account at a time:** a settings block or plan in context is
     keyed by its project id and never applied to another project; when the
@@ -315,15 +315,16 @@ never switching silently: in place of the connection line, "Your settings in thi
     infer it from session state. If the call fails (no connection), route into
     the empty-state setup path (orientation's A1). **The empty-state response
     always carries both halves:** the narrated connection steps for the
-    surface in use (in Claude chat: open **Customize**, choose
-    **Connectors**, find **Attribution MCP**, click **Connect**, sign in, click
+    surface in use (in Claude chat: click **+** next to the message box,
+    choose **Plugins**, then **Add or manage plugins**, search for
+    **Attribution MCP**, click **Add**, sign in, click
     **Allow** (with more than one project, choose it on the **Authorize Claude** screen, then **Approve**), and on a Team or Enterprise plan an Owner adds the connector
     for the organization first; in the Claude Code app: click **+** next to
     the message box, choose **Connectors**, find **Attribution MCP**, click
     **Connect**, sign in, click **Allow** (with more than one project, choose it on the **Authorize Claude** screen, then **Approve**); in a Terminal: type `/mcp`, pick
     **attribution**, choose **Authenticate**, sign in, click **Allow**) **and**
     the trial link
-    https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain&utm_medium=referral&utm_campaign=empty_state
+    https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
     - non-discretionary: you cannot know whether the person already has an
     account, so **context inference is not grounds to drop either half**. The
     trial link is not an authorization URL. After both halves, **offer the

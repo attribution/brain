@@ -1,8 +1,8 @@
 Analysis: break-even payback by channel
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_cohort_report · "B2B Look-Forward (Marketer Spend)" · forward · Date range scope · linear · revenue: All Revenue (not verified won-deals-only) · cohorts 2026-03-01 to 2026-07-31 · why: payback needs the spend-forward lens; months compared at the same age
 

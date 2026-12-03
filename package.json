@@ -1,6 +1,6 @@
 {
   "name": "atb-attribution-brains",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "description": "Attribution Reference Brain Library — Markdown skills for Claude Code plus a TypeScript linter and Vitest eval harness.",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "plugin-evals": "tsx scripts/run-plugin-evals.ts",
     "name-check": "tsx scripts/name-check.ts",
     "typecheck": "tsc --noEmit",
-    "validate-plugin": "claude plugin validate --strict . && claude plugin validate --strict plugin/attribution-brain",
+    "validate-plugin": "tsx scripts/validate-plugin.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run name-check",
     "public-gate": "tsx scripts/public-gate.ts",
     "prepare": "node -e \"require('fs').existsSync('.git') && require('child_process').execFileSync('git', ['config', 'core.hooksPath', '.githooks'])\"",

@@ -57,7 +57,7 @@ own words) is the surest way to get that analysis.
 `scripts/mcp-tool-surface.json` is the single list of tools a skill may name.
 It holds only tools from the vendor's stable catalog. `scripts/lint-skills.ts`
 fails a skill whose `metadata.required_tools` names a tool that is not on the
-list, or one that its `allowed-tools` does not pre-approve. Two preview-catalog
+list. Two preview-catalog
 tools (`get_timeframe_report`, `get_channel_performance_report`) are listed as
 optional: no skill may require them, and the briefing uses one only when it
 appears on the session's own tool list. The attribution models come back from
@@ -380,11 +380,8 @@ a number. It does not forbid derived metrics. It is enforced at four levels:
 - **The always-on rule** in `plugin/attribution-brain/always-on.md` binds
   every turn, whether or not a skill is selected. The rule against
   recomputing a served ratio and the rule to lead with the server's Summary
-  apply it at the tool boundary. In Claude Code or Cowork, in a folder holding
-  brain state, the session-start hook
-  (`plugin/attribution-brain/hooks/session-start.sh`) prints the gate, the
-  rules file's marked spans, and a line to read the whole file. Each skill's
-  first step reads the full file in any case.
+  apply it at the tool boundary. Each skill's first step reads the full
+  file, on every surface.
 - **The canonical doc**, `plugin/attribution-brain/no-math-discipline.md`,
   sets three things. The permitted sources: served, or computed by the code
   tool with inputs and method shown. The surface label, "the brain's

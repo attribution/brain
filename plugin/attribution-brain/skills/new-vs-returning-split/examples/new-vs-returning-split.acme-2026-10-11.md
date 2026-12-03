@@ -5,9 +5,9 @@
 
 **Analysis: new vs returning customers**
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 - **[R1] First-time and repeat buyers, Sep 12 to Oct 11, 2026**
   [Open this read in Attribution](https://app.attributionapp.com/reports/EXAMPLE-EVAL-F?first_time_purchasers_report_id=EXAMPLEEVALF000000000000000000000000)

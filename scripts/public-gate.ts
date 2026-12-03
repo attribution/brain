@@ -13,6 +13,7 @@
  * string (the name check names a file, a line and a class only), and exits 1 when anything fails.
  */
 import { execFileSync, spawnSync } from "node:child_process";
+import { validateTarget } from "./validate-plugin.js";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -36,9 +37,11 @@ const RETIRED = [/^SPEC\.md$/, /^codex\//, /^ops\//, /^scripts\/operator-drive\.
  * name is excused, and only from the local-note rule. */
 const SYNTHETIC_PLAN = /^eval\/synthetic-fixtures\/(?:[^/]+\/)*plan\.local\.md$/;
 const LOCAL_NOTE = FORBIDDEN[1];
+/** The plugin's icon, the one image the tree carries: the Claude directory shows it on the plugin's listing. */
+export const ICON = `${PLUGIN}/.claude-plugin/icon.png`;
 /** True when a tracked path must not be in the tree. */
 export const forbidden = (p: string) =>
-  FORBIDDEN.some((f) => f.test(p) && !(f === LOCAL_NOTE && SYNTHETIC_PLAN.test(p))) || RETIRED.some((r) => r.test(p));
+  p !== ICON && (FORBIDDEN.some((f) => f.test(p) && !(f === LOCAL_NOTE && SYNTHETIC_PLAN.test(p))) || RETIRED.some((r) => r.test(p)));
 /** Probes the .gitignore must ignore, so a forbidden file can never be added by accident. */
 const IGNORE_PROBES = ["docs/design/page.md", "notes.local.md", "brains/dtc-ecommerce/brain-config.local.md",
   "brains/dtc-ecommerce/REAL-RUN-NOTES.md", "exports/acme.csv", "runs/session.md"];
@@ -47,7 +50,7 @@ const ROLE_ALIAS = /^(?:support|security)@attributionapp\.com$/i;
 const SYNTHETIC_EMAIL = /@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$/i;
 /** Words that are not a customer's: run and requirement codes, spec citations, rule codes, the repository's own notes. */
 const NOT_CUSTOMER_WORDS = /\bRun \d|\bSPEC\b|§|\bR\d{1,2}\b|\bDF-[A-Z]+|outside this repository|\bmaintainer|\bgolden|\bfixture|\.ts\b|\.py\b/;
-const CHANGELOG_VERSIONS = ["1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
+const CHANGELOG_VERSIONS = ["1.4.4", "1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
 
 /** The CHANGELOG's problems: an optional "## Unreleased" section, first; each pinned version's entry, in order; the
  * history before the public release, last; every line of them in customer words. */
@@ -211,7 +214,7 @@ export function treeChecks(dir: string, opts: { requireDenyList: boolean }) {
     return { problems: n > PLUGIN_FILE_GUARD ? [`${n} files`] : [], notes: [`${n} files in ${PLUGIN}`] };
   });
 
-  check("every file under 256 KiB; no binaries", () => {
+  check("every file under 256 KiB; no binaries but the icon", () => {
     const problems: string[] = [];
     let biggest = ["", 0] as [string, number];
     for (const p of files) {
@@ -219,7 +222,7 @@ export function treeChecks(dir: string, opts: { requireDenyList: boolean }) {
       const size = statSync(abs).size;
       if (size > biggest[1]) biggest = [p, size];
       if (size > MAX_BYTES) problems.push(`${p} is ${Math.round(size / 1024)} KiB`);
-      if (isBinary(abs)) problems.push(`${p} is binary`);
+      if (p !== ICON && isBinary(abs)) problems.push(`${p} is binary`);
     }
     return { problems, notes: [`largest: ${biggest[0]}, ${Math.round(biggest[1] / 1024)} KiB`] };
   });
@@ -228,10 +231,11 @@ export function treeChecks(dir: string, opts: { requireDenyList: boolean }) {
     const problems: string[] = [];
     const notes: string[] = [];
     for (const target of [".", PLUGIN]) {
-      const r = run("claude", ["plugin", "validate", "--strict", target], dir);
-      const out = `${r.stdout}${r.stderr}`.trim().split("\n").filter(Boolean);
-      notes.push(`${target}: ${out[out.length - 1] ?? "(no output)"}`);
-      if (r.status !== 0) problems.push(`${target}: ${r.error ? r.error.message : `exit ${r.status}`}`);
+      // The same verdict as npm run validate-plugin, its one tolerated warning included (scripts/validate-plugin.ts).
+      const v = validateTarget(target, dir);
+      const out = v.out.trim().split("\n").filter(Boolean);
+      notes.push(`${target}: ${v.tolerated ? "passed, privacyPolicyUrl and icon tolerated" : (out[out.length - 1] ?? "(no output)")}`);
+      if (!v.ok) problems.push(`${target}: ${v.error ? v.error.message : "failed"}`);
     }
     return { problems, notes };
   });

@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: "Attribution warrants the data and any executed actions\\. Attribution does\\s*(>\\s*)?NOT warrant the decisions a brain produces"
+pattern: "Attribution is not responsible for recommendations made by the brain with AI\\.\\s*(>\\s*)?You can tune, test and validate the brain"
 ---

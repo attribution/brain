@@ -59,7 +59,7 @@ Keep Meta prospecting at its current budget until the keyword test is judged on 
 
 Prepared from Attribution data read on 2026-10-08 (no new data pulled).
 
-Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain produces. The brain is the buyer's responsibility to tune, test, and validate.
+Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## Appendix: where every figure comes from
 

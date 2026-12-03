@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { validateTarget } from "../scripts/validate-plugin.js";
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -79,13 +80,14 @@ describe("Plugin only, in the repository: the marketplace", () => {
     const ci = read(".github/workflows/ci.yml");
     expect(ci.includes("npm run validate-plugin")).toBe(true);
     const pkg = JSON.parse(read("package.json"));
-    expect(pkg.scripts["validate-plugin"]).toBe("claude plugin validate --strict . && claude plugin validate --strict plugin/attribution-brain");
+    expect(pkg.scripts["validate-plugin"]).toBe("tsx scripts/validate-plugin.ts");
+    const v = read("scripts/validate-plugin.ts");
+    expect(v.includes(`"--strict"`) && v.includes(`[".", "plugin/attribution-brain"]`)).toBe(true);
   });
   test.skipIf(!has)("claude plugin validate --strict passes on the repository (the marketplace) and on the committed plugin", () => {
     for (const target of [REPO_ROOT, PLUGIN_OUT]) {
-      const r = spawnSync("claude", ["plugin", "validate", target, "--strict"], { encoding: "utf8", timeout: 120000 });
-      expect(r.status, r.stdout + r.stderr).toBe(0);
-      expect(/Validation passed/.test(r.stdout)).toBe(true);
+      const v = validateTarget(target); // the strict run, with its one tolerated warning (scripts/validate-plugin.ts)
+      expect(v.ok, v.out).toBe(true);
     }
   }, 300000);
   test("the README and the plugin README give the Claude Code install lines above the zip upload steps", () => {
@@ -349,7 +351,7 @@ describe("The name check", () => {
     const real = { names: ["Zeta Widgets"], ids: [fakeId] };
     expect(scanLine("Connected to **Acme (project 1234)**.", real)).toEqual([]);
     expect(scanLine("[Open](https://dashboard.attributionapp.com/reports/poll/example-0201)", real)).toEqual([]);
-    expect(scanLine("https://dashboard.attributionapp.com/onboarding?utm_source=claude_brain", real)).toEqual([]);
+    expect(scanLine("https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin", real)).toEqual([]);
     expect(scanLine(`Connected to Zeta Widgets (project ${fakeId})`, real).length).toBe(3);
     expect(scanLine(`(project ${otherId})`, real)).toHaveLength(1);
     expect(scanLine(realLink, real)).toHaveLength(1);

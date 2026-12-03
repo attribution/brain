@@ -1,7 +1,6 @@
 ---
 name: handoff-list
 description: A short list for one team - the items from this session's analyses, each with its figures and the one question for that team, as a list and a CSV. Use it for "make a list for the search team," "give me 10 keywords for the search team," "hand-off list for the paid social team," "send the agency the campaigns to look at," "export this list as a CSV." Do not use for a summary for leadership, which the recap writes.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.0.0"

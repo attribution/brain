@@ -6,8 +6,9 @@ the one plugin: DTC ecommerce and B2B Enterprise SLG (its closed-won half). For 
 
 The warranty boundary holds for every fork:
 
-> Attribution warrants the data and any executed actions. Attribution does NOT warrant the decisions a brain
-> produces. The brain is the buyer's responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Every verdict, threshold and prescription a brain makes is yours to tune, test and validate before you ship it.
 

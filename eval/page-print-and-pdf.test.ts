@@ -13,6 +13,8 @@ import { docPath, golden, RENDER_PATH, skillPath, withTopics } from "../scripts/
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), "..");
+// The warranty on an HTML page: its Markdown link drawn as a link.
+const warrHtml = (w: string) => w.replace(/\[([^\]]+)\]\((https:[^)]+)\)/, '<a href="$2">$1</a>');
 const RENDER = path.join(REPO_ROOT, RENDER_PATH);
 const FX = path.join(REPO_ROOT, "eval", "synthetic-fixtures", "visual", "dashboard.dtc.json");
 const read = (p: string) => withTopics(readFileSync(path.join(REPO_ROOT, p), "utf8"), p);
@@ -68,7 +70,7 @@ describe("Print: its own layout, dense, whole cards, the page margin", () => {
     expect(print.includes(".keep{break-inside:avoid}") && print.includes(".foot{display:none}")).toBe(true);
     const keep = base.html.slice(base.html.indexOf('<div class="keep">'), base.html.indexOf("</section>", base.html.indexOf('<div class="keep">')));
     const last = load().reads ? base.html.match(/<dt>(D\d+)<\/dt>/g)!.pop()! : "";
-    expect(keep.includes(last) && keep.includes('<div class="foot-print"') && decode(keep).includes(load().warranty)).toBe(true);
+    expect(keep.includes(last) && keep.includes('<div class="foot-print"') && decode(keep).includes(warrHtml(load().warranty))).toBe(true);
   });
 
   test("the page margin: the as-of date and page n of N; the save-as-PDF line on screen only", () => {

@@ -133,7 +133,7 @@ describe("B2B-CONFIG. Config template", () => {
 
   test("carries the warranty boundary text", () => {
     expect(
-      /Attribution warrants the data[\s\S]{0,200}does\s+NOT\s+warrant/i.test(B2B_CONFIG_FLAT),
+      /Attribution is not responsible for recommendations[\s\S]{0,200}forking it from the/i.test(B2B_CONFIG_FLAT),
       "the warranty boundary must be present",
     ).toBe(true);
   });

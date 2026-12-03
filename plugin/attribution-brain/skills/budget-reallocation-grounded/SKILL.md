@@ -1,7 +1,6 @@
 ---
 name: budget-reallocation-grounded
 description: Whether and how to move budget - three cut depths across every money-losing line, each with the spend it frees and the revenue at stake, never a forecast of what the moved money would earn. Use it for "should I cut Meta," "where should I reallocate spend," "what's the budget shift recommendation," "can I move money from Google to Meta." Do not use for finding the money-losing lines themselves, which profit-leak-finder does.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "dtc-ecommerce"
   version: "3.0.0"
@@ -318,9 +317,9 @@ Per `../../output-formatting.md`, with this structure:
 Analysis: budget reallocation scenarios
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 [Open this read in Attribution](<URL — passed through verbatim>)
 Audit: get_dashboard_report · "<view name>" (<view id>) · <direction> · <window, backward lenses only> · <model> · <conversion event> · <start> to <end> · why: <lens and period reason>

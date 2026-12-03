@@ -15,9 +15,9 @@ The always-on rules are `plugin/attribution-brain/always-on.md`, their one home.
 
 ## Warranty boundary
 
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 What the brain never changes is stated for the model in `plugin/attribution-brain/always-on.md` and for people in the
 Quickstart's "What it will never do". Its skills are advisory.
@@ -156,10 +156,8 @@ committed and is the source; this repository is its marketplace (`.claude-plugin
 **attribution**, one entry), validated in CI. The repository root carries no plugin manifest or hook of its own, so
 two copies can never load together.
 
-Each skill's first step reads `always-on.md` at the plugin root when it is not in context (the only carrier in Claude
-chat, where hooks do not run), and in Claude Code and Cowork a scoped `SessionStart` hook, in brain folders only,
-prints the gate (the spans the rules file marks, verbatim) and a line to read the whole file before answering, under
-9,500 characters, inside the hook output cap.
+Each skill's first step reads `always-on.md` at the plugin root when it is not in context. It is how the rules
+reach the model on every surface.
 
 **Updates, and the labels claude.ai shows (the same lines are in the plugin Quickstart):**
 
@@ -175,11 +173,11 @@ in Claude's workspace, never on your computer.
 
 **Paste the rules yourself** when you load the skills some other way (a
 skills-directory install, which loads skills only), or in a locked-down
-environment where hooks are disabled: paste `plugin/attribution-brain/always-on.md`
+Claude Code or Cowork folder where you want the rules bound before the first skill runs: paste `plugin/attribution-brain/always-on.md`
 into the consuming project's `.claude/CLAUDE.md` (or your global
 `~/.claude/CLAUDE.md`). The universal tool-call floor (use server ratios as-is,
 never invent numbers, warranty boundary) is also enforced by the Attribution MCP
 server's own instructions, which every client receives when it connects. But the
 **brain-specific** rules are not the server's to enforce (the same server powers
 cohort deployments where new-vs-returning *is* answerable), so they have to reach
-context via the hook or via that paste. Paste the file again when you update.
+context through a skill's step 0 or through that paste. Paste the file again when you update.

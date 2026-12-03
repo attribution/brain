@@ -1,7 +1,6 @@
 ---
 name: orientation
 description: First stop on a session's first message - "Attribution brain, get started," "Attribution, get started," "start the Attribution brain," "open my Attribution brain," "hi," "go," "what can you do," "help," "what else can I ask," "what do you do," "remember my setup" - or its first question about this project's marketing, spend or channels; later, re-reads a saved plan item on request ("re-read the Meta test"). Confirms the account, then hands off. Do not use for any other later question; its analysis skill answers it.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__whoami mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.3.0"

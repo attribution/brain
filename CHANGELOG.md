@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 1.4.4 (2026-12-03)
+
+- **The brain can be listed in Claude's plugin directory.** It now ships only text, Markdown and JSON files and its
+  page renderer, as the directory requires of a plugin from an organization it has not Verified.
+- **Claude asks before the brain uses each Attribution tool, until you allow it.** The brain no longer pre-approves
+  its own reads. To stop the asking, open the Attribution MCP's **Permissions** in Claude and set **Read-only tools**
+  to **Always allow**; the Quickstart has the steps.
+- **The plugin has the Attribution logo as its icon** in Claude's plugin directory.
+- **The plugin's page says what it connects to, sends, saves and runs,** and links Attribution's privacy policy.
+- **In Claude Code and Cowork, the brain's rules now load when its first skill runs,** as they always have in Claude
+  chat. The plugin no longer runs a setup script when a session starts.
+- **The free-trial and Quickstart links in the first replies are short links** ("Start a free trial", "Read the
+  Quickstart"), not long web addresses.
+- **The steps to connect Attribution in Claude chat follow the current app:** click **+** next to the message box,
+  choose **Plugins**, then **Add or manage plugins**, search for **Attribution MCP** and click **Add**.
+- **New warranty wording:** "Attribution is not responsible for recommendations made by the brain with AI. You can
+  tune, test and validate the brain by saving preferences to a Claude Project or forking it from the GitHub repo," with
+  the repo linked, in every analysis and on every page.
+
 ## 1.4.3 (2026-12-01)
 
 - **The publisher is named Attribution, Inc.** The plugin's listing and its license now carry the company's legal

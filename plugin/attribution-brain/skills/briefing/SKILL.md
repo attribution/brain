@@ -1,7 +1,6 @@
 ---
 name: briefing
 description: The whole picture, for a marketer who doesn't know where to start - "brief me," "how's my marketing doing," "what should I do," "give me the big picture," "what's working and what isn't." Studies every channel and tracking health, then briefs in plain language - on a first session in two beats, beat 2 on an answer or "go on"; later sessions get a one-beat update. Do not use for one named analysis such as leaks, winners or payback; that skill answers it.
-allowed-tools: mcp__plugin_attribution-brain_attribution__get_project_context mcp__plugin_attribution-brain_attribution__list_project_views mcp__plugin_attribution-brain_attribution__get_dashboard_report
 metadata:
   brain: "shared"
   version: "1.1.0"
@@ -700,9 +699,9 @@ beat 1 close or the "continued" label):
 ```
 > **Analysis: your marketing briefing for <Name> (project <id>)**<, the account saved in your setup> (built from: <the composed analyses, in plain words>)
 >
-> Attribution warrants the data and any executed actions. Attribution does
-> NOT warrant the decisions a brain produces. The brain is the buyer's
-> responsibility to tune, test, and validate.
+> Attribution is not responsible for recommendations made by the brain with AI.
+> You can tune, test and validate the brain by saving preferences to a Claude Project
+> or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## 1. What I studied
 I read <n> reports across your paid, organic, referral and AI-assistant channels, plus your tracking health. Every figure below links back to one of these.

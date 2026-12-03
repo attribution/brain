@@ -11,8 +11,8 @@ how the plugin reaches customers. Terms are defined in the [glossary](glossary.m
 ```
 plugin/attribution-brain/
 ├── .claude-plugin/plugin.json   the manifest: name, version, description, author, homepage, repository, license, keywords
+├── .claude-plugin/icon.png      the icon the Claude directory shows on the listing
 ├── .mcp.json                    the Attribution MCP server (HTTP, one server named "attribution")
-├── hooks/                       hooks.json and session-start.sh: the SessionStart hook, which prints the gate
 ├── always-on.md                 the always-on rules, their one home; the gate spans are marked in it
 ├── <name>.md                    the shared root documents (below)
 ├── <doc>/<topic>.md             the topic files of four of them, each read when its index line names the situation
@@ -27,8 +27,6 @@ plugin/attribution-brain/
   `package-lock.json` and orientation's `VERSION`, and the tests fail when they disagree.
 - **`.mcp.json`** declares the server, not its tools. The tools a skill may depend on are listed in
   `scripts/mcp-tool-surface.json` (below).
-- **`hooks/`** holds `hooks/hooks.json`, which runs `hooks/session-start.sh` on startup, resume, clear and compact.
-  It is the one place in the folder that uses `${CLAUDE_PLUGIN_ROOT}`; everything else uses relative paths.
 - **The root documents** are the shared Markdown files every skill reaches the same way. Each holds one subject,
   once, and the skills point at it rather than restate it:
 
@@ -129,25 +127,17 @@ commit.
 1. **Session start.** The harness lists every skill by the `name` and `description` in its frontmatter; that listing
    is all the model sees of a skill until it selects one, so the description carries the real trigger phrases (W2f:
    60 to 85 words, leading with what the skill gives, its quoted trigger phrases, one "Do not use for" line, no
-   protocol detail; orientation's names first messages only). In
-   Claude Code and Cowork the SessionStart hook runs: in a brain folder it prints the gate, the spans of
-   `always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`, extracted with awk at run time, then one line telling
-   the model to read `always-on.md`, at its absolute path, with the Read tool (a shell read of it is cut short), before
-   it answers. It prints nothing outside a brain
-   folder, in this repository (the maintainer marker) or where the folder's `CLAUDE.md` already carries the block.
-   Hook output is capped by the harness, which is why the hook carries the gate and not the rules themselves; the
-   hook test in `eval/plugin-and-state.test.ts` keeps it under 9,500 characters. Claude chat runs no hooks.
+   protocol detail; orientation's names first messages only). A first message reaches the rules when it selects a skill.
 2. **A skill is selected.** Its whole SKILL.md loads, with the harness's "Base directory for this skill" line. Its
    step 0 reads `always-on.md` when the always-on block is not already in context, so every skill run carries the
-   rules on every surface, hook or no hook.
+   rules on every surface.
 3. **A step names a document.** Root documents and brain documents never load by themselves: the model reads one
    with the file tool at the step that names it, resolving the path against the running skill's base directory.
    A document that names another document or a script is written from a skill's folder too. A split document's
    index names each topic file with the situation it is for, so a run reads the index and the topics its steps or
    their situations name, not the whole document.
 4. **A step runs the renderer.** Only in the cloud container, at the absolute path composed from the base directory
-   (`visual-exports.md` has the command forms). Nothing pre-approves it in `allowed-tools`; it runs under the
-   session's normal permission flow.
+   (`visual-exports.md` has the command forms), as `python3 ...`, under the session's normal permission flow.
 5. **Never at runtime:** the skills' examples folders, `plugin/evals/`, and everything else in this repository
    outside the plugin folder. What the brain does read outside it is the customer's own state: the folder's setup and
    plan files, or the Project's docs (`plugin/attribution-brain/state.md`).
@@ -171,8 +161,7 @@ headers) falls in one of two classes:
   `brains/<brain>/<name>.local.md`.
 
 The template form `../../brains/<brain>/<name>.md` and the state form `brains/<brain>/<name>.local.md` never swap.
-`${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_SKILL_DIR}`, `shared/<name>` and any absolute path are violations; the one exemption is
-`hooks/`. A topic or reference path names a file that exists, and a bare `<name>.md` in prose names a plugin file, a
+`${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_SKILL_DIR}`, `shared/<name>` and any absolute path are violations. A topic or reference path names a file that exists, and a bare `<name>.md` in prose names a plugin file, a
 customer's `*.local.md` or an entry of `scripts/guards/bare-name-allow.json` (`eval/part-c.test.ts`). How the model
 resolves a path is the Paths paragraph at the top of `always-on.md`.
 Variables such as `${CLAUDE_SKILL_DIR}` are not used, because one of Claude chat's loaders does not substitute them.
@@ -184,14 +173,13 @@ and Claude Code; Cowork and chat on the desktop are not yet probed.
 `scripts/lint-skills.ts` (`npm run lint`) is the contract; read it before adding or reshaping a skill. It checks every
 SKILL.md under `plugin/attribution-brain/skills/`:
 
-- **Frontmatter keys** are the ones claude.ai accepts: `name`, `description`, `allowed-tools` and `metadata` are
-  required, `license` and `compatibility` allowed, nothing else. `name` is kebab-case and matches the folder;
+- **Frontmatter keys:** `name`, `description` and `metadata` are required, `license` and `compatibility` allowed.
+  `name` is kebab-case and matches the folder;
   `description` is 1 to 1024 characters.
 - **`metadata`** carries the repository's own keys: `brain` (`shared`, `dtc-ecommerce` or `b2b-enterprise-slg`),
   `version` (MAJOR.MINOR.PATCH, the skill's own) and `required_tools`, a comma-separated list of the MCP tools the
   skill calls. Each tool must be in `scripts/mcp-tool-surface.json`, which lists the vendor's stable catalog only, so a
-  preview tool can never be a dependency, and each must be pre-approved in `allowed-tools` under the plugin's server
-  name (`mcp__plugin_attribution-brain_attribution__<tool>`). Orientation's entitlement statement reads
+  preview tool can never be a dependency. Orientation's entitlement statement reads
   `required_tools` to say which analyses this connection can run. Non-MCP tools, such as the code-execution tool, go
   in the prose only.
 - **Step 0**, the blockquote that reads `always-on.md` when the block is not in context, opens every body.
@@ -219,14 +207,13 @@ runs and what it can keep:
 | | Claude chat | Cowork | Claude Code |
 | --- | --- | --- | --- |
 | Runs in | the cloud container | the cloud, or locally with a connected folder | locally; the cloud in a web session |
-| Rules reach the model through | each skill's step 0 | the hook in a brain folder, and step 0 | the hook in a brain folder, and step 0 |
+| Rules reach the model through | each skill's step 0 | each skill's step 0 | each skill's step 0 |
 | Calculations and pages | yes | in the cloud only | in a web session only |
 | State | the Claude Project (with the Projects tool), else none | the Project, or the folder | the folder |
 
 What the brain does on a local surface is the no-math rule's surface clause and the ask-then-write rule in
 `always-on.md`; the backends are in `state.md`. This repository is the dev harness: load the plugin with
-`claude --plugin-dir plugin/attribution-brain`; the hook is silent here (the maintainer marker), and the rules arrive
-when a skill's step 0 reads them. A headless session here is a local surface.
+`claude --plugin-dir plugin/attribution-brain`; the rules arrive when a skill's step 0 reads them. A headless session here is a local surface.
 
 ## Distribution
 

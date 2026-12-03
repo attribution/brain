@@ -62,7 +62,7 @@ describe("The connector's name in the app is Attribution MCP (rule 10 amended in
   test("the carriers' app steps name it; the Terminal keeps attribution", () => {
     for (const f of ["plugin/attribution-brain/always-on.md"]) {
       const t = read(f).replace(/\s+/g, " ");
-      expect((t.match(/find \*\*Attribution MCP\*\*, click/g) ?? []).length, f).toBe(2);
+      expect((t.match(/(find|search for) \*\*Attribution MCP\*\*, click/g) ?? []).length, f).toBe(2);
       expect(/find \*\*Attribution\*\*, click/.test(t), f).toBe(false);
       expect(/pick \*\*attribution\*\*/.test(t), f).toBe(true);
     }

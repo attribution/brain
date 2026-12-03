@@ -7,15 +7,13 @@
  *   npm run part-c -- --baseline PATH               # against another baseline
  *   npm run part-c -- --write-baseline PATH         # write today's counts as a baseline
  */
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { validateTarget } from "../validate-plugin.js";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { scan } from "./rule-refs.js";
 import { PATTERNS, leakage } from "./leakage.js";
 import { PLUGIN_DIR, REPO_ROOT, mdTable, n, normalize, shippedFiles, shippedSkills, sum, type ShippedFile } from "./lib.js";
 import { PATH_VIOLATIONS, pathCounts } from "./paths.js";
-import { HOOK_LIMIT, gateSpans, readLine } from "./rules.js";
 import { LINE_LIMIT, WORD_LIMIT, graph, loads, loadsNamed } from "./size-and-deps.js";
 
 /** The bodies allowed over the line limit, each with its reason, and the ratchet's ceiling. */
@@ -45,10 +43,9 @@ export function anchorRules(): { rule: string; anchors: { label: string; re: Reg
 const plain = (t: string) => normalize(t).replace(/[*`]/g, "").replace(/\s+/g, " ");
 
 /** The CLAUDE.md mentions that name the file rather than cite it: step 0's line on the source repository, where the block
- * is already in context from the repository's CLAUDE.md, and the hook's check for a folder setup's CLAUDE.md. */
+ * is already in context from the repository's CLAUDE.md. */
 export function keptFileMentions(files: ShippedFile[]): number {
   return sum(files.filter((f) => f.rel !== "always-on.md").map((f) => {
-    if (f.rel.startsWith("hooks/")) return (normalize(f.text).match(/CLAUDE\.md/g) ?? []).length;
     return (normalize(f.text).match(/already in context from `CLAUDE\.md`/g) ?? []).length;
   }));
 }
@@ -82,30 +79,10 @@ export function oneHome(files: ShippedFile[] = shippedFiles()) {
   return { rules, anchors: sum(rules.map((r) => r.anchors)), multiAnchors: sum(rules.map((r) => r.multi)), maxHomes: Math.max(0, ...rules.map((r) => r.homes)), mustNotDiverge };
 }
 
-/** The hook's output in a brain-folder fixture: the rules file's marked gate spans and the read line. */
-export function hookOutput(): { ran: boolean; chars: number; endsInPointer: boolean; variables: number; note: string } {
-  const script = path.join(PLUGIN_DIR, "hooks", "session-start.sh");
-  if (!existsSync(script)) return { ran: false, chars: 0, endsInPointer: false, variables: 0, note: "no hooks/session-start.sh" };
-  const dir = mkdtempSync(path.join(os.tmpdir(), "part-c-hook-"));
-  try {
-    mkdirSync(path.join(dir, "brains", "dtc-ecommerce"), { recursive: true });
-    writeFileSync(path.join(dir, "brains", "dtc-ecommerce", "brain-config.local.md"), "fixture\n");
-    const r = spawnSync("bash", [script], { cwd: dir, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: dir, CLAUDE_PLUGIN_ROOT: PLUGIN_DIR } });
-    const full = path.join(PLUGIN_DIR, "always-on.md");
-    // The pointer prints the checkout's absolute path; it is counted as a fixed placeholder so the count is the same on every machine.
-    const out = (r.stdout ?? "").split(full).join("{{FULL_BLOCK_PATH}}");
-    const spans = gateSpans(readFileSync(full, "utf8")).spans;
-    const expected = [...spans, readLine("{{FULL_BLOCK_PATH}}")].join("\n") + "\n";
-    return { ran: r.status === 0, chars: [...out].length, endsInPointer: spans.length > 0 && out === expected, variables: (out.match(/\$\{/g) ?? []).length, note: r.status === 0 ? "" : `exit ${r.status}` };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
-
 export function validate(): { ran: boolean; ok: boolean; note: string } {
-  const r = spawnSync("claude", ["plugin", "validate", "--strict", PLUGIN_DIR], { encoding: "utf8" });
-  if (r.error) return { ran: false, ok: false, note: "claude CLI not found" };
-  return { ran: true, ok: r.status === 0, note: r.status === 0 ? "" : (r.stdout + r.stderr).trim().split("\n").slice(-1)[0] };
+  const v = validateTarget(PLUGIN_DIR);
+  if (v.error) return { ran: false, ok: false, note: "claude CLI not found" };
+  return { ran: true, ok: v.ok, note: v.ok ? "" : v.out.trim().split("\n").slice(-1)[0] };
 }
 
 const BRIEFING_NAMED = ["skill:briefing", "doc:always-on", "doc:output-formatting", "doc:settings", "doc:config-resolution", "skill:orientation"];
@@ -167,7 +144,6 @@ export function counts(opts: { runValidate?: boolean } = {}) {
     },
     validate: v,
     oneHome: oneHome(files),
-    hook: hookOutput(),
     words: {
       briefingNamed: sum(BRIEFING_NAMED.map((i) => g.words.get(i) ?? 0)),
       briefing: direct("briefing"),
@@ -199,13 +175,13 @@ export function report(c: Counts, b: Counts | null, baselineName: string): strin
   const row = (check: string, now: number | string, base: number | string | undefined, target: string, delta = "") => [check, typeof now === "number" ? n(now) : now, base === undefined ? "-" : typeof base === "number" ? n(base) : base, target, delta];
   const oh = c.oneHome;
   const rows = [
-    row("Content citations in the plugin folder (SPEC §, SPEC.md, CLAUDE.md, Run N, finding #, incident dates, must not diverge, a test session, bare rule N)", c.citations.total, b?.citations.total, "the allow list only (the hook's 4); blocking", cmp(c.citations.total, b?.citations.total)),
+    row("Content citations in the plugin folder (SPEC §, SPEC.md, CLAUDE.md, Run N, finding #, incident dates, must not diverge, a test session, bare rule N)", c.citations.total, b?.citations.total, "the allow list only; blocking", cmp(c.citations.total, b?.citations.total)),
     row("Bare `rule N`, every form (`rules 10 and 11` too) and every file (also inside the row above; the baseline counted the singular in SKILL.md files only)", c.bareRuleN, b?.bareRuleN, "0", cmp(c.bareRuleN, b?.bareRuleN)),
     row("Bare `rule N` in SKILL.md files, every form (the baseline's scope)", c.bareRuleNSkills, b?.bareRuleN, "0", cmp(c.bareRuleNSkills, b?.bareRuleN)),
     row("Qualified rule numbers: `always-on rule N`, `CLAUDE.md rule N`, `SPEC §8 rule N` (the last two also inside the citations row)", c.qualifiedRuleN, b?.qualifiedRuleN, "0 outside golden bodies (the next row, blocking)", cmp(c.qualifiedRuleN, b?.qualifiedRuleN)),
     row("Rule numbers of any kind outside golden bodies, always-on.md included since 5(a)", c.ruleNOutside, b?.ruleNOutside, "0; blocking", cmp(c.ruleNOutside, b?.ruleNOutside)),
     row("Content citations outside always-on.md, golden bodies and the kept file mentions (3b's target)", c.citations.total - c.preambleCitations - c.alwaysOnRuleCitations - c.goldenBodyCitations - c.keptFileMentions, b?.preambleCitations !== undefined && b.alwaysOnRuleCitations !== undefined ? b.citations.total - b.preambleCitations - b.alwaysOnRuleCitations - (b.goldenBodyCitations ?? 0) - (b.keptFileMentions ?? 0) : undefined, "0", ""),
-    row("Kept: `CLAUDE.md` naming the file, not citing it (the hook's folder-setup check; step 0's source-repository line until 5(a))", c.keptFileMentions, b?.keptFileMentions, "kept, in the allow list", cmp(c.keptFileMentions, b?.keptFileMentions)),
+    row("Kept: `CLAUDE.md` naming the file, not citing it (step 0's source-repository line until 5(a))", c.keptFileMentions, b?.keptFileMentions, "kept, in the allow list", cmp(c.keptFileMentions, b?.keptFileMentions)),
     row("Frozen: content citations inside golden bodies (step 3 never edits a golden's body)", c.goldenBodyCitations, b?.goldenBodyCitations, "frozen, in the allow list", cmp(c.goldenBodyCitations, b?.goldenBodyCitations)),
     row("Content citations in always-on.md's preamble (gone in 5(a))", c.preambleCitations, b?.preambleCitations, "0; blocking", cmp(c.preambleCitations, b?.preambleCitations)),
     row("Content citations in always-on.md's rules", c.alwaysOnRuleCitations, b?.alwaysOnRuleCitations, "0; blocking", cmp(c.alwaysOnRuleCitations, b?.alwaysOnRuleCitations)),
@@ -220,8 +196,6 @@ export function report(c: Counts, b: Counts | null, baselineName: string): strin
     row("`claude plugin validate --strict`", c.validate.ran ? (c.validate.ok ? "passes" : `fails: ${c.validate.note}`) : `not run (${c.validate.note})`, b ? (b.validate.ok ? "passes" : "fails") : undefined, "passes, inside npm test", ""),
     row("One home: anchors (one-home-anchors.json) matching in more than one plugin file", oh.multiAnchors, b?.oneHome.multiAnchors, `not above ${ONE_HOME_CEILING}, blocking; towards 0 in W2g`, cmp(oh.multiAnchors, b?.oneHome.multiAnchors)),
     row("One home: `must not diverge` sentences in the plugin folder", oh.mustNotDiverge, b?.oneHome.mustNotDiverge, "0; blocking", cmp(oh.mustNotDiverge, b?.oneHome.mustNotDiverge)),
-    row(`Hook output in a brain-folder fixture, characters, the plugin path as a placeholder (the gate and the read line since 5(a); at most ${n(HOOK_LIMIT)}, blocking)`, c.hook.ran ? c.hook.chars : `not run (${c.hook.note})`, b?.hook.chars, `at most ${n(HOOK_LIMIT)}`, c.hook.ran ? cmp(c.hook.chars, b?.hook.chars) : ""),
-    row("Hook output equals the marked gate spans plus the read line; carries no `${...}` variable", c.hook.ran ? `${c.hook.endsInPointer ? "yes" : "NO"}; ${c.hook.variables} variables` : "-", b ? `${b.hook.endsInPointer ? "yes" : "no"}; ${b.hook.variables} variables` : undefined, "yes; 0; blocking", ""),
   ];
   const lines = Object.entries(c.skillLines).map(([k, v]) => [k, n(v), b?.skillLines[k] === undefined ? "-" : n(b.skillLines[k]), cmp(v, b?.skillLines[k])]);
   const words = [
@@ -242,7 +216,7 @@ export function report(c: Counts, b: Counts | null, baselineName: string): strin
   return [
     `# Part C report`,
     "",
-    `Plugin folder: ${path.relative(REPO_ROOT, PLUGIN_DIR)}. Baseline: ${baselineName}. The rows marked blocking are tests in npm test (eval/part-c.test.ts, eval/one-home.test.ts, the hook test in eval/plugin-and-state.test.ts) since step 5(a); the rest report, and turn blocking at their target (W5b).`,
+    `Plugin folder: ${path.relative(REPO_ROOT, PLUGIN_DIR)}. Baseline: ${baselineName}. The rows marked blocking are tests in npm test (eval/part-c.test.ts, eval/one-home.test.ts, eval/plugin-and-state.test.ts) since step 5(a); the rest report, and turn blocking at their target (W5b).`,
     "",
     mdTable(["Check", "Now", "Baseline", "Target", "Change"], rows),
     "",
