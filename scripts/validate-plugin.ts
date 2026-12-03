@@ -27,23 +27,27 @@ export function onlyTolerated(report: string): boolean {
   return items.length > 0 && items.every((l) => TOLERATED.test(l));
 }
 
-function validate(target: string, strict: boolean): { ok: boolean; out: string } {
-  const r = spawnSync("claude", ["plugin", "validate", ...(strict ? ["--strict"] : []), target], { encoding: "utf8" });
-  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.stderr ?? ""}` };
+function validate(target: string, strict: boolean, cwd?: string): { ok: boolean; out: string; error?: Error } {
+  const r = spawnSync("claude", ["plugin", "validate", ...(strict ? ["--strict"] : []), target], { encoding: "utf8", cwd });
+  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.stderr ?? ""}`, error: r.error };
+}
+
+/** One target's verdict, the tolerance included: the one validation every caller (this script, the release gate, the
+ * Part C report) runs. `error` is set when the CLI could not be started. */
+export function validateTarget(target: string, cwd?: string): { ok: boolean; tolerated: boolean; out: string; error?: Error } {
+  const strict = validate(target, true, cwd);
+  if (strict.ok || strict.error) return { ok: strict.ok, tolerated: false, out: strict.out, error: strict.error };
+  const tolerated = validate(target, false, cwd).ok && onlyTolerated(strict.out);
+  return { ok: tolerated, tolerated, out: strict.out };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(spawnSync("claude", ["--version"], { encoding: "utf8" }).stdout.trim());
   let failed = false;
   for (const target of [".", "plugin/attribution-brain"]) {
-    const strict = validate(target, true);
-    if (strict.ok) { console.log(`passed: ${target}`); continue; }
-    if (validate(target, false).ok && onlyTolerated(strict.out)) {
-      console.log(`passed: ${target} (tolerated: privacyPolicyUrl unknown to this Claude Code)`);
-    } else {
-      console.log(`FAILED: ${target}\n${strict.out}`);
-      failed = true;
-    }
+    const v = validateTarget(target);
+    if (v.ok) console.log(`passed: ${target}${v.tolerated ? " (tolerated: privacyPolicyUrl unknown to this Claude Code)" : ""}`);
+    else { console.log(`FAILED: ${target}\n${v.out}`); failed = true; }
   }
   if (failed) process.exit(1);
 }

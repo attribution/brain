@@ -13,6 +13,7 @@
  * string (the name check names a file, a line and a class only), and exits 1 when anything fails.
  */
 import { execFileSync, spawnSync } from "node:child_process";
+import { validateTarget } from "./validate-plugin.js";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -228,10 +229,11 @@ export function treeChecks(dir: string, opts: { requireDenyList: boolean }) {
     const problems: string[] = [];
     const notes: string[] = [];
     for (const target of [".", PLUGIN]) {
-      const r = run("claude", ["plugin", "validate", "--strict", target], dir);
-      const out = `${r.stdout}${r.stderr}`.trim().split("\n").filter(Boolean);
-      notes.push(`${target}: ${out[out.length - 1] ?? "(no output)"}`);
-      if (r.status !== 0) problems.push(`${target}: ${r.error ? r.error.message : `exit ${r.status}`}`);
+      // The same verdict as npm run validate-plugin, its one tolerated warning included (scripts/validate-plugin.ts).
+      const v = validateTarget(target, dir);
+      const out = v.out.trim().split("\n").filter(Boolean);
+      notes.push(`${target}: ${v.tolerated ? "passed, privacyPolicyUrl tolerated" : (out[out.length - 1] ?? "(no output)")}`);
+      if (!v.ok) problems.push(`${target}: ${v.error ? v.error.message : "failed"}`);
     }
     return { problems, notes };
   });

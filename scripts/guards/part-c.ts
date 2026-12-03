@@ -7,7 +7,7 @@
  *   npm run part-c -- --baseline PATH               # against another baseline
  *   npm run part-c -- --write-baseline PATH         # write today's counts as a baseline
  */
-import { spawnSync } from "node:child_process";
+import { validateTarget } from "../validate-plugin.js";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { scan } from "./rule-refs.js";
@@ -80,9 +80,9 @@ export function oneHome(files: ShippedFile[] = shippedFiles()) {
 }
 
 export function validate(): { ran: boolean; ok: boolean; note: string } {
-  const r = spawnSync("claude", ["plugin", "validate", "--strict", PLUGIN_DIR], { encoding: "utf8" });
-  if (r.error) return { ran: false, ok: false, note: "claude CLI not found" };
-  return { ran: true, ok: r.status === 0, note: r.status === 0 ? "" : (r.stdout + r.stderr).trim().split("\n").slice(-1)[0] };
+  const v = validateTarget(PLUGIN_DIR);
+  if (v.error) return { ran: false, ok: false, note: "claude CLI not found" };
+  return { ran: true, ok: v.ok, note: v.ok ? "" : v.out.trim().split("\n").slice(-1)[0] };
 }
 
 const BRIEFING_NAMED = ["skill:briefing", "doc:always-on", "doc:output-formatting", "doc:settings", "doc:config-resolution", "skill:orientation"];
