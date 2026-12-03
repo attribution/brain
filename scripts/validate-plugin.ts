@@ -1,8 +1,8 @@
 // `claude plugin validate --strict` on the marketplace and the plugin folder, with one tolerated warning: a Claude
-// Code release that does not yet know `privacyPolicyUrl` calls it an unknown field it ignores at load time. The
-// Claude directory refuses a plugin without that field, so it stays, and only that warning is let through. A target
-// that fails without --strict has an error and fails; one that fails only with --strict passes only when every
-// warning it lists is that one. Reads the text report, which every CLI release prints (older ones have no --json).
+// Code release that calls `privacyPolicyUrl` an unknown field it ignores at load time. The Claude directory reads the
+// field, so only that warning is let through. A target that fails without --strict has an error and fails; one that
+// fails only with --strict passes only when every warning it lists is that one. Reads the text report, which every
+// CLI release prints.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 

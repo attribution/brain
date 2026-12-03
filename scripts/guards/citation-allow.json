@@ -1,4 +1,4 @@
 {
- "description": "The content citations the plugin folder may keep (Part C), by file: none since the SessionStart hook, whose mentions of CLAUDE.md named the file a folder setup carries, was removed. eval/part-c.test.ts fails on a citation in any file not listed here, or on more than a file's count.",
+ "description": "The content citations the plugin folder may keep (Part C), by file. eval/part-c.test.ts fails on a citation in any file not listed here, or on more than a file's count.",
  "files": {}
 }

@@ -1,8 +1,5 @@
-// The Claude directory's rules for a plugin from an organization Anthropic has not Verified, as its portal states
-// them, checked over the plugin folder (the folder submitted, not the repository root). Each test holds one rule the
-// portal blocked or refused on, so none comes back: a command hook, an allowed-tools grant, a file type outside the
-// list, a file that starts with #!, a field outside the manifest's or the MCP file's lists. The portal is the
-// authority; a passing suite here is a floor, not its verdict.
+// The Claude directory's submission checks, over the plugin folder (the folder submitted, not the repository root).
+// The portal's Validate is the authority; a passing suite here is a floor, not its verdict.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -23,7 +20,7 @@ const TEXT = /\.(md|txt|json|ya?ml)$/i;
 // page renderer, plain Python text that the portal's file-type check names nothing against.
 const BY_NAME = new Set(["LICENSE", "skills/orientation/VERSION", "skills/dashboard/scripts/render.py"]);
 
-describe("The Claude directory's rules for a plugin from an organization that is not Verified", () => {
+describe("The Claude directory's submission checks on the plugin folder", () => {
   test("no hook of any type: no hooks folder, no hooks.json, no hooks field in the manifest", () => {
     expect(FILES.filter((f) => f === "hooks" || f.startsWith("hooks/") || /(^|\/)hooks\.json$/.test(f))).toEqual([]);
     expect(JSON.parse(bytes(".claude-plugin/plugin.json").toString("utf8")).hooks).toBeUndefined();

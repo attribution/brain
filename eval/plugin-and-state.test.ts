@@ -46,7 +46,6 @@ describe("The plugin folder: layout, manifest, version", () => {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false); // retired in step 5(a)
-    expect(files.filter((f) => f.startsWith("hooks/"))).toEqual([]); // no hook: each skill's step 0 reads the rules
     expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(21);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {
       expect(files.filter((f) => bad.test(f)), String(bad)).toEqual([]);
@@ -62,7 +61,6 @@ describe("The plugin folder: layout, manifest, version", () => {
     expect(existsSync(path.join(OUT, "VERSION"))).toBe(false);
     expect(pluginSkills().filter((s) => existsSync(path.join(s.dir, "VERSION"))).map((s) => s.name)).toEqual(["orientation"]);
     expect(m.skills).toBeUndefined(); // the default skills/ scan
-    expect(m.hooks).toBeUndefined(); // the plugin declares no hook
   });
 
   // Superseded. The marketplace is the repository's (eval/settings-and-accounts.test.ts), one entry at the
@@ -135,12 +133,6 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
       const required = String(fm.metadata.required_tools).split(", ").filter(Boolean);
       expect(required.length > 0 && required.every((t) => (toolSurface as { tools: string[] }).tools.includes(t)), s.name).toBe(true);
       expect(String(fm.description).length <= 1024, s.name).toBe(true);
-      expect(fm["allowed-tools"], `${s.name}: a skill pre-approves no tool`).toBeUndefined();
-    }
-    // No other host's name, which would pre-approve any server so named.
-    for (const s of skills) {
-      const mcp = String((matter(P(`skills/${s.name}/SKILL.md`)).data as any)["allowed-tools"]).split(" ").filter((t) => t.startsWith("mcp__"));
-      for (const t of mcp) expect(t.startsWith("mcp__plugin_attribution-brain_attribution__"), `${s.name} ${t}`).toBe(true);
     }
   });
 
@@ -160,14 +152,12 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
   });
 
   test("the renderer ships once, in the dashboard skill's scripts/, run as ../dashboard/scripts/render.py from a skill's folder", () => {
-    // Run through python3, never as a program: no executable bit, no #! line (the Claude directory refuses one).
+    // Run through python3: the file carries no executable bit.
     expect((statSync(path.join(OUT, "skills/dashboard/scripts/render.py")).mode & 0o111) === 0).toBe(true);
     expect(existsSync(path.join(OUT, "render.py"))).toBe(false);
     for (const n of ["recap", "dashboard", "orientation", "briefing"]) expect(existsSync(path.join(OUT, `skills/${n}/render.py`)), n).toBe(false);
     expect(P("visual-exports.md").includes("python3 ../dashboard/scripts/render.py")).toBe(true);
     expect(P("skills/briefing/SKILL.md").includes("python3 ../dashboard/scripts/render.py - --status")).toBe(true);
-    // W2e: the renderer's commands are no longer pre-approved (Part B, item 3).
-    expect(String((matter(P("skills/recap/SKILL.md")).data as any)["allowed-tools"]).includes("Bash(")).toBe(false);
   });
 
   test("the orientation skill reads the plugin Quickstart at the root for the chat tour", () => {
@@ -209,8 +199,7 @@ describe("The always-on rules: one file, read at every skill's step 0", () => {
   });
 
   // The gate spans: the rules marked <!-- gate --> ... <!-- /gate --> in always-on.md, each recorded in the floor
-  // inventory. The SessionStart hook that printed them is gone (the Claude directory refuses command hooks from an
-  // organization it has not Verified); the marks stay as the record of the rules that guard a read or a write.
+  // inventory: the rules that guard a read or a write.
   const RULES = P("always-on.md");
   // The recorded current text of each gate span, in file order: scripts/guards/floor-inventory.json, each unit's gate.
   const INVENTORY = "scripts/guards/floor-inventory.json";

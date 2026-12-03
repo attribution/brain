@@ -33,8 +33,7 @@ ecommerce brain) and b2b-enterprise-slg (the B2B brain, closed-won).
 
 **Brain folder.** A customer working folder holding brain state (a saved setup or plan file under `brains/<brain>/`)
 or the brain's own files: where the first-contact gate fires on any first message (the gate in
-`plugin/attribution-brain/always-on.md`). The plugin ships no hook, so the rules reach a session in a brain folder as
-they reach Claude chat: through each skill's step 0.
+`plugin/attribution-brain/always-on.md`). The rules reach it through each skill's step 0.
 
 **The brain's calculation.** The label on a figure the code-execution tool computed, with its inputs and method
 shown; the buyer validates it. Only produced in the cloud container. The no-math rule in `plugin/attribution-brain/always-on.md`;
@@ -60,10 +59,8 @@ session. The code-execution tool and the page renderer run only here. Its opposi
 in `plugin/attribution-brain/always-on.md`.
 
 **Gate.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`: the rules
-that must bind before anything is read or written, each recorded in `scripts/guards/floor-inventory.json`. A
-SessionStart hook printed them in a brain folder from step 5(a) until it was removed for the Claude directory, which
-refuses command hooks from an organization it has not Verified; they now reach the model with the rest of the file, at
-each skill's step 0.
+that must bind before anything is read or written, each recorded in `scripts/guards/floor-inventory.json`. They reach
+the model with the rest of the file, at each skill's step 0.
 
 **Config-write gate.** Nothing is written to the setup file, the plan or a Project doc until the exact write is shown
 and the customer says yes. "Through the gate" means through it. The ask-then-write rule in `plugin/attribution-brain/always-on.md`;

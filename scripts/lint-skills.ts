@@ -121,8 +121,7 @@ function lintFile(file: string): Finding[] {
   const fm = parsed.data as Record<string, unknown>;
   const folder = basename(dirname(file));
 
-  // Every skill's first step loads the always-on rules when they are not in context (their only
-  // carrier on every surface: the plugin ships no hook).
+  // Every skill's first step loads the always-on rules when they are not in context.
   // The heading may also carry a run tag; either form is step 0.
   if (!/> \*\*Step 0, the always-on rules\.\*\* If the `## ALWAYS-ON disciplines`/.test(raw)) {
     findings.push({ file, level: "error", message: "missing step 0 (read always-on.md from this skill's folder when the always-on block is not in context)" });
@@ -134,10 +133,7 @@ function lintFile(file: string): Finding[] {
       findings.push({ file, level: "error", message: `missing frontmatter: ${key}` });
     }
   }
-  if ("allowed-tools" in fm) {
-    findings.push({ file, level: "error", message: "allowed-tools is refused by the Claude directory from an organization it has not Verified: a skill pre-approves no tool" });
-  }
-  for (const key of Object.keys(fm).filter((k) => !ALLOWED_FRONTMATTER.has(k) && k !== "allowed-tools")) {
+  for (const key of Object.keys(fm).filter((k) => !ALLOWED_FRONTMATTER.has(k))) {
     findings.push({ file, level: "error", message: `frontmatter key "${key}" is not one claude.ai accepts (ours go under metadata)` });
   }
   const meta = (fm.metadata && typeof fm.metadata === "object" ? fm.metadata : {}) as Record<string, unknown>;

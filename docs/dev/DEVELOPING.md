@@ -156,9 +156,8 @@ committed and is the source; this repository is its marketplace (`.claude-plugin
 **attribution**, one entry), validated in CI. The repository root carries no plugin manifest or hook of its own, so
 two copies can never load together.
 
-Each skill's first step reads `always-on.md` at the plugin root when it is not in context. It is the only carrier on
-every surface: the plugin ships no hook, because the Claude directory refuses a command hook from an organization it
-has not Verified (`eval/directory-rules.test.ts` holds that and the directory's other rules for the plugin folder).
+Each skill's first step reads `always-on.md` at the plugin root when it is not in context. It is how the rules
+reach the model on every surface.
 
 **Updates, and the labels claude.ai shows (the same lines are in the plugin Quickstart):**
 

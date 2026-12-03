@@ -26,9 +26,6 @@ plugin/attribution-brain/
   `package-lock.json` and orientation's `VERSION`, and the tests fail when they disagree.
 - **`.mcp.json`** declares the server, not its tools. The tools a skill may depend on are listed in
   `scripts/mcp-tool-surface.json` (below).
-- **No hook.** The folder ships no hooks folder: the Claude directory refuses a command hook, of any type, from an
-  organization it has not Verified. The rules reach the model at each skill's step 0, on every surface.
-  `eval/directory-rules.test.ts` holds this and the directory's other rules for the folder.
 - **The root documents** are the shared Markdown files every skill reaches the same way. Each holds one subject,
   once, and the skills point at it rather than restate it:
 
@@ -129,8 +126,7 @@ commit.
 1. **Session start.** The harness lists every skill by the `name` and `description` in its frontmatter; that listing
    is all the model sees of a skill until it selects one, so the description carries the real trigger phrases (W2f:
    60 to 85 words, leading with what the skill gives, its quoted trigger phrases, one "Do not use for" line, no
-   protocol detail; orientation's names first messages only). Nothing else loads: the plugin ships no hook, so on
-   every surface a first message reaches the rules only when it selects a skill.
+   protocol detail; orientation's names first messages only). A first message reaches the rules when it selects a skill.
 2. **A skill is selected.** Its whole SKILL.md loads, with the harness's "Base directory for this skill" line. Its
    step 0 reads `always-on.md` when the always-on block is not already in context, so every skill run carries the
    rules on every surface.
@@ -140,8 +136,7 @@ commit.
    index names each topic file with the situation it is for, so a run reads the index and the topics its steps or
    their situations name, not the whole document.
 4. **A step runs the renderer.** Only in the cloud container, at the absolute path composed from the base directory
-   (`visual-exports.md` has the command forms), always as `python3 ...` (it has no executable bit and no `#!` line).
-   Nothing pre-approves it; it runs under the session's normal permission flow.
+   (`visual-exports.md` has the command forms), as `python3 ...`, under the session's normal permission flow.
 5. **Never at runtime:** the skills' examples folders, `plugin/evals/`, and everything else in this repository
    outside the plugin folder. What the brain does read outside it is the customer's own state: the folder's setup and
    plan files, or the Project's docs (`plugin/attribution-brain/state.md`).
@@ -177,9 +172,8 @@ and Claude Code; Cowork and chat on the desktop are not yet probed.
 `scripts/lint-skills.ts` (`npm run lint`) is the contract; read it before adding or reshaping a skill. It checks every
 SKILL.md under `plugin/attribution-brain/skills/`:
 
-- **Frontmatter keys** are the ones claude.ai accepts, less one: `name`, `description` and `metadata` are required,
-  `license` and `compatibility` allowed, nothing else. `allowed-tools` is an error: the Claude directory refuses it from
-  an organization it has not Verified, so a skill pre-approves no tool and the customer allows the connector's tools. `name` is kebab-case and matches the folder;
+- **Frontmatter keys:** `name`, `description` and `metadata` are required, `license` and `compatibility` allowed.
+  `name` is kebab-case and matches the folder;
   `description` is 1 to 1024 characters.
 - **`metadata`** carries the repository's own keys: `brain` (`shared`, `dtc-ecommerce` or `b2b-enterprise-slg`),
   `version` (MAJOR.MINOR.PATCH, the skill's own) and `required_tools`, a comma-separated list of the MCP tools the

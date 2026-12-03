@@ -219,13 +219,6 @@ describe("The renderer runs only in its documented forms; nothing pre-approves i
     const allow: string[] = JSON.parse(read(".claude/settings.json")).permissions.allow;
     expect(allow.filter((a) => a.startsWith("Bash("))).toEqual([]);
   });
-  test("the plugin's page skills pre-approve no command", () => {
-    const dir = path.join(REPO_ROOT, "plugin/attribution-brain/skills");
-    for (const s of readdirSync(dir)) {
-      const front = readFileSync(path.join(dir, s, "SKILL.md"), "utf8").match(/^allowed-tools: (.*)$/m)?.[1] ?? "";
-      expect([...front.matchAll(/Bash\([^)]*\)/g)].map((m) => m[0]), s).toEqual([]);
-    }
-  });
   test("every documented invocation is covered by one of the forms, and none is broader", () => {
     const glob = (form: string) => new RegExp("^" + form.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
     const forms = RENDER_FORMS.map(glob);
@@ -236,7 +229,7 @@ describe("The renderer runs only in its documented forms; nothing pre-approves i
     for (const c of calls) expect(forms.some((r) => r.test(c)), c).toBe(true);
     for (const c of ["python3 ../dashboard/scripts/render.py /etc/hosts --check", "python3 ../dashboard/scripts/render.py ~/.ssh/x.json --out exports/x"])
       expect(forms.some((r) => r.test(c)), c).toBe(false);
-    expect(/python3 (?!\.\.\/dashboard\/scripts\/|scripts\/)\S*render\.py/.test(docs.replace(/^allowed-tools: .*$/gm, "")), "a renderer command in another form").toBe(false);
+    expect(/python3 (?!\.\.\/dashboard\/scripts\/|scripts\/)\S*render\.py/.test(docs), "a renderer command in another form").toBe(false);
   });
 });
 

@@ -145,8 +145,7 @@ export function projectMethodErrors(file: string, text: string): string[] {
 // What the retired generator enforced while it built the plugin, kept here for the tests that now guard the
 // committed folder directly.
 
-/** The frontmatter keys a skill may carry: the ones claude.ai accepts, less `allowed-tools`, which the Claude
- * directory refuses from an organization it has not Verified (a skill pre-approves no tool; the customer allows them). */
+/** The frontmatter keys a skill may carry. */
 export const ALLOWED_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata"]);
 
 /** The renderer's documented command forms: its data file

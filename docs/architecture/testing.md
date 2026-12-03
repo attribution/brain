@@ -97,11 +97,10 @@ suite guards them more tightly than any skill:
   unit's `gate` field in `scripts/guards/floor-inventory.json`, sit inside a numbered rule and carry no file path. Like
   a snapshot test, a change inside a gate pair updates that record in the same commit; until it does, the test fails
   and names the span's id and the file.
-- **The Claude directory's rules** (`eval/directory-rules.test.ts`). The portal's rules for a plugin from an
-  organization it has not Verified, over the plugin folder: no hook, no `allowed-tools`, only Markdown, text, JSON,
-  YAML and images besides the licence, orientation's `VERSION` and the renderer, no file that starts with `#!`, the
-  manifest's and the MCP file's fields on the portal's lists, a privacy policy URL, and the size limits. The portal's
-  Validate, run on the plugin folder, is the authority; the test keeps a refused item from coming back.
+- **The Claude directory's submission checks** (`eval/directory-rules.test.ts`), over the plugin folder: the file
+  types (Markdown, text, JSON, YAML and images, besides the licence, orientation's `VERSION` and the renderer), the
+  manifest's and the MCP file's fields, a privacy policy URL, and the size limits. The portal's Validate, run on the
+  plugin folder, is the authority.
 
 Why these rules are always-on rather than skill-level is in [always-on rationale](always-on-rationale.md).
 
@@ -238,7 +237,7 @@ always exits 0, and CI prints it to the run summary on every pull request in a s
 
 Since step 5(a) the rows at their target block, through tests in `npm test` rather than through the report:
 `eval/part-c.test.ts` holds content citations in the plugin folder to the committed allow list
-(`scripts/guards/citation-allow.json`, empty since the hook went),
+(`scripts/guards/citation-allow.json`),
 always-on.md's citations and the "must not diverge" sentences to 0, rule numbers outside golden bodies to 0, path
 violations (a reference not in its owner's folder among them, since 6(d2)) and swaps to 0, paths left to check by hand to 0, every topic and reference path to a file that exists, and
 every bare `*.md` name in prose to a plugin file, a customer's `*.local.md` or an entry of

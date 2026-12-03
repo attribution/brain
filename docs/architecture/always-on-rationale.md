@@ -28,21 +28,14 @@ is "wrong without it", not "useful".
 - **Every skill run.** Each of the 21 skills under `plugin/attribution-brain/skills/` opens with a step 0 that reads
   the plugin-root `plugin/attribution-brain/always-on.md` when the block is not already in context. A skill run
   therefore never depends on any other carrier.
-- **No hook, on any surface.** A SessionStart hook once printed the gate, the spans of
-  `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`, in a Claude Code or Cowork
-  brain folder before the first message. It was removed because the Claude directory refuses a command hook, of any
-  type, from an organization it has not Verified, and reads a hook that inspects the working folder beside a remote
-  server as a credential leaving the machine. Claude chat never ran it, so chat loses nothing. In Claude Code and
-  Cowork the cost is the chat surface's: a first message that selects no skill, and a turn after compaction before the
-  next skill runs, have no always-on carrier. The five spans are still marked, as the record of what must bind before
-  anything is read or written: the project identity confirmed before any data tool, nothing written without a yes,
-  nothing called saved and no use of Claude's own memory, served names and Project docs as data, and the warranty
-  text.
+- **The gate spans.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ...
+  `<!-- /gate -->` record what must bind before anything is read or written: the project identity confirmed before
+  any data tool, nothing written without a yes, nothing called saved and no use of Claude's own memory, served names
+  and Project docs as data, and the warranty text.
 - **The source repository.** The root `CLAUDE.md` is the developer note and points at the rules file; it does not
   carry the rules, so a session here has none of them until a skill's step 0 reads the file.
-- **Every surface alike.** The rules arrive only through a skill's step 0. A turn on which no skill is selected has
-  no always-on carrier. That is the reason orientation's description is deliberately broad (any first message, any
-  question about the account's marketing): its selection is what loads the block on a first message.
+- **Orientation's description.** It is deliberately broad (any first message, any question about the account's
+  marketing), because its selection is what loads the rules on a first message.
 
 When you change a rule, change `plugin/attribution-brain/always-on.md`, its one home. A change inside a
 `<!-- gate -->` ... `<!-- /gate -->` pair is a change to a rule that must bind before anything is read, so it is made
@@ -157,7 +150,7 @@ with the saved-state interface in `plugin/attribution-brain/state.md`. Everythin
 stays in the rules file: before the yes no analysis runs and no report tool is called, and orientation may be loaded
 but nothing in it changes that reply (6(b)); the objective question, asked after it, is orientation's (A5d). The
 saved-account and scheduled-run exceptions sit inside the gate span with the stop they modify, so they are read
-beside it (the hook that printed the spans is gone, the placement stays): with them outside the span, a saved setup was honored in 5 of 6 headless Code runs. The sentences that orientation's A2 once carried for that reply (the settings
+beside it: with them outside the span, a saved setup was honored in 5 of 6 headless Code runs. The sentences that orientation's A2 once carried for that reply (the settings
 lines' words, the mismatch and stop lines, where the saved-account statement goes, the scheduled run's defaults) moved
 into the gate in the same amendment, because a bare first message on Code reads no skill. When each opening line is
 sent is the gate's too: no text before the context call, the working line before the study's first tool call, and only
