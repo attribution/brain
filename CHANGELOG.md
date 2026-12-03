@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.4.4 (2026-12-03)
+
 - **The brain can be listed in Claude's plugin directory.** It now ships only text, Markdown and JSON files and its
   page renderer, as the directory requires of a plugin from an organization it has not Verified.
 - **Claude asks before the brain uses each Attribution tool, until you allow it.** The brain no longer pre-approves

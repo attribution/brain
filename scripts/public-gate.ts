@@ -48,7 +48,7 @@ const ROLE_ALIAS = /^(?:support|security)@attributionapp\.com$/i;
 const SYNTHETIC_EMAIL = /@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$/i;
 /** Words that are not a customer's: run and requirement codes, spec citations, rule codes, the repository's own notes. */
 const NOT_CUSTOMER_WORDS = /\bRun \d|\bSPEC\b|§|\bR\d{1,2}\b|\bDF-[A-Z]+|outside this repository|\bmaintainer|\bgolden|\bfixture|\.ts\b|\.py\b/;
-const CHANGELOG_VERSIONS = ["1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
+const CHANGELOG_VERSIONS = ["1.4.4", "1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
 
 /** The CHANGELOG's problems: an optional "## Unreleased" section, first; each pinned version's entry, in order; the
  * history before the public release, last; every line of them in customer words. */
