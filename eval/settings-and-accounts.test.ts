@@ -79,7 +79,9 @@ describe("Plugin only, in the repository: the marketplace", () => {
     const ci = read(".github/workflows/ci.yml");
     expect(ci.includes("npm run validate-plugin")).toBe(true);
     const pkg = JSON.parse(read("package.json"));
-    expect(pkg.scripts["validate-plugin"]).toBe("claude plugin validate --strict . && claude plugin validate --strict plugin/attribution-brain");
+    expect(pkg.scripts["validate-plugin"]).toBe("tsx scripts/validate-plugin.ts");
+    const v = read("scripts/validate-plugin.ts");
+    expect(v.includes(`"--strict", "--json", target`) && v.includes(`[".", "plugin/attribution-brain"]`)).toBe(true);
   });
   test.skipIf(!has)("claude plugin validate --strict passes on the repository (the marketplace) and on the committed plugin", () => {
     for (const target of [REPO_ROOT, PLUGIN_OUT]) {
