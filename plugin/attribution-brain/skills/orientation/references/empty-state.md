@@ -7,9 +7,10 @@ in plain language, never as an error:
 - "I need access to your Attribution data first — it takes about two minutes."
 - Narrate the steps **for the surface in use**. **In Claude chat:**
 
-  1. Open **Customize** and choose **Connectors**.
-     <!-- VERIFY-IN-APP: the chat path to Connectors (Customize > Connectors, or the plugin's own Connectors tab, where a bundled connector shows Not connected). -->
-  2. Find **Attribution MCP** and click **Connect**.
+  1. Click **+** next to the message box, choose **Plugins**, then **Add or
+     manage plugins**.
+     <!-- VERIFY-IN-APP: the chat path to the connector (+ > Plugins > Add or manage plugins, then search; confirmed on the web app). -->
+  2. Search for **Attribution MCP** and click **Add**.
   3. A browser window opens: sign in to Attribution and click **Allow**.
      With more than one Attribution project, choose your project on the
      **Authorize Claude** screen, then **Approve**.

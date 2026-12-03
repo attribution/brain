@@ -344,9 +344,9 @@ describe("The surface, the probe order, the connection, the two connections", ()
   test("connection steps per surface, the Team and Enterprise branch, VERIFY flags for maintainers", () => {
     const raw = read(skillPath("orientation"));
     const a1 = flat(raw.slice(raw.indexOf("### A1."), raw.indexOf("### A2.")));
-    expect(/In Claude chat: 1\. Open Customize and choose Connectors\./.test(a1)).toBe(true);
+    expect(/In Claude chat: 1\. Click \+ next to the message box, choose Plugins, then Add or manage plugins\./.test(a1)).toBe(true);
     expect(/an Owner of your Claude organization adds it first/.test(a1) && /installing the plugin doesn't add it/.test(a1)).toBe(true);
-    expect(/VERIFY-IN-APP: the chat path to Connectors/.test(raw)).toBe(true);
+    expect(/VERIFY-IN-APP: the chat path to the connector/.test(raw)).toBe(true);
   });
   test("two connections open: the account connector is preferred and named nowhere (not even the audit line)", () => {
     expect(/Two connections open\. In Claude Code the account's connector and the plugin's own Attribution server/.test(O) && /the account connector when both are live/.test(O) && /It is named nowhere/.test(O)).toBe(true);
@@ -368,7 +368,7 @@ describe("Rule amendments (always-on rules 1, 10, 11, 13, 15, 16)", () => {
       const t = flat(read(f));
       expect(/python3, then perl, then node/.test(t), "rule 1").toBe(true);
       expect(/Where it applies:/.test(t) && /brain folder/.test(t), "rule 10 scope").toBe(true);
-      expect(/Customize/.test(t) && /an Owner adds the connector/.test(t), "rule 10 connection").toBe(true);
+      expect(/Add or manage plugins/.test(t) && /an Owner adds the connector/.test(t), "rule 10 connection").toBe(true);
       expect(/not available (in chat )?yet/.test(t) && /sandbox scratch/.test(t), "rule 11").toBe(true);
       expect(/for the surface in use/.test(t), "rule 13").toBe(true);
       expect(/sandbox's plugin folder, its skill folders and the plugin root/.test(t), "rule 15 (the plugin root)").toBe(true);

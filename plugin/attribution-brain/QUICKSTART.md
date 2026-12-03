@@ -18,8 +18,8 @@ you through it a section at a time.
 - **An Attribution account with the Attribution MCP connector.** No account
   yet? Start a free trial:
   https://dashboard.attributionapp.com/onboarding?utm_source=claude&utm_campaign=plugin
-  To connect it, open **Customize**, then **Connectors**, find **Attribution
-  MCP** and click **Connect**. Sign in to Attribution and click **Allow**. If
+  To connect it, click **+** next to the message box, choose **Plugins**, then
+  **Add or manage plugins**, search for **Attribution MCP** and click **Add**. Sign in to Attribution and click **Allow**. If
   you have more than one Attribution project, choose your project on the
   **Authorize Claude** screen, then **Approve**. On a Team or Enterprise plan,
   an Owner of your Claude organization adds the connector for everyone first.

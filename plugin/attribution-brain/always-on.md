@@ -315,8 +315,9 @@ never switching silently: in place of the connection line, "Your settings in thi
     infer it from session state. If the call fails (no connection), route into
     the empty-state setup path (orientation's A1). **The empty-state response
     always carries both halves:** the narrated connection steps for the
-    surface in use (in Claude chat: open **Customize**, choose
-    **Connectors**, find **Attribution MCP**, click **Connect**, sign in, click
+    surface in use (in Claude chat: click **+** next to the message box,
+    choose **Plugins**, then **Add or manage plugins**, search for
+    **Attribution MCP**, click **Add**, sign in, click
     **Allow** (with more than one project, choose it on the **Authorize Claude** screen, then **Approve**), and on a Team or Enterprise plan an Owner adds the connector
     for the organization first; in the Claude Code app: click **+** next to
     the message box, choose **Connectors**, find **Attribution MCP**, click
