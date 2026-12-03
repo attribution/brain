@@ -207,7 +207,7 @@ Sep 2 to Oct 1, 2026
 
 Figures served for Acme as of Oct 8, 2026. Each section names its own dates. The paid return target 2.5x is a default until you set one.
 
-Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain).
+Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## Where every figure comes from
 

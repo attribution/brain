@@ -19,7 +19,7 @@ September is still settling: late orders are still being matched to the visits t
 
 Analysis: six-month trend (six reads, run on request)
 
-Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain).
+Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## Appendix: where every figure comes from
 

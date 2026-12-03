@@ -1,7 +1,7 @@
 Analysis: cost per opportunity
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_dashboard_report · "B2B Default View" · linear · New Opportunity (synthetic) · last 90 days · why: the opportunity event over a full sales cycle

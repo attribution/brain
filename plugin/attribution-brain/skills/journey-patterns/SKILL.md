@@ -200,7 +200,7 @@ Analysis: journey patterns
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_paths_report · "<view name>" (<view id>) · <model> (sent, not used by paths) · <conversion event> · <start> to <end> · labels: <channels|filters> · why: <lens and period reason>

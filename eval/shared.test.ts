@@ -715,7 +715,7 @@ describe("Action box discipline", () => {
     test(`${a.golden}: one canonical warranty, in the fixed position (label, warranty, audit line)`, () => {
       const g = readUtf8(goldenPath(a.golden));
       const flatG = g.replace(/\n>\s?/g, " ").replace(/\s+/g, " ");
-      expect(flatG.includes("Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain)."),
+      expect(flatG.includes("Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain)."),
         `${a.golden}: the canonical three-sentence boundary`).toBe(true);
       expect((g.match(/Attribution is not responsible for recommendations/g) ?? []).length, `${a.golden}: exactly one warranty`).toBe(1);
       expect(/the brain does not warrant the decision|calls to make, not facts/i.test(g),

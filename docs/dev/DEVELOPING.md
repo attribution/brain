@@ -16,7 +16,7 @@ The always-on rules are `plugin/attribution-brain/always-on.md`, their one home.
 ## Warranty boundary
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 What the brain never changes is stated for the model in `plugin/attribution-brain/always-on.md` and for people in the

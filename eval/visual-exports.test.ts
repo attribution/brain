@@ -20,7 +20,7 @@ const SNAP = path.join(REPO_ROOT, "eval", "visual-snapshots");
 const NAMES = ["board.dtc", "board.b2b-no-payback", "trend.dtc"];
 const ALL = [...NAMES, "dashboard.dtc"];
 const WARRANTY =
-  "Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain).";
+  "Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).";
 // On the HTML page the warranty's Markdown link is a link: its one fixed outbound address.
 const REPO = "https://github.com/attribution/brain";
 const WARRANTY_HTML = WARRANTY.replace(`[GitHub repo](${REPO})`, `<a href="${REPO}">GitHub repo</a>`);

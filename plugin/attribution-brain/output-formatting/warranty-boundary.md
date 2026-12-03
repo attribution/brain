@@ -5,7 +5,7 @@ position: directly beneath the label of the session's first skill-labeled
 analysis output (or the briefing head), above its audit line.
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Once per session; repeated if the earlier one is no longer visible in context;

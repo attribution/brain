@@ -2,7 +2,7 @@
 Analysis: cohort payback review
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_cohort_report · "DTC Look-Forward View" · forward · Date range scope · linear · revenue: All Revenue · cohorts 2024-04-01 to 2024-07-31 · not in the dashboard, per the report: paid-back count, newest-vs-prior trend · section: cohort Summary

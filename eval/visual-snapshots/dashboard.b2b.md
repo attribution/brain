@@ -129,7 +129,7 @@ Jul 1 to Sep 30, 2026
 
 Figures served for Northwind as of Oct 22, 2026. Each section names its own dates.
 
-Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to your project or forking it from the [GitHub repo](https://github.com/attribution/brain).
+Attribution is not responsible for recommendations made by the brain with AI. You can tune, test and validate the brain by saving preferences to a Claude Project or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## Where every figure comes from
 

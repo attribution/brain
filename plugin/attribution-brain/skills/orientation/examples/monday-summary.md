@@ -10,7 +10,7 @@ Checking your last 7 days against the week before and the same week last year - 
 > **Analysis: weekly pacing review (Monday summary)**
 >
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 - **[R1] Sep 29 to Oct 5 against Sep 22 to 28**

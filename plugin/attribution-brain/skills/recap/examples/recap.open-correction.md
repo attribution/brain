@@ -4,7 +4,7 @@
 # Marketing recap for Acme, as of 2026-10-14
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ### Do this now

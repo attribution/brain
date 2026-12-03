@@ -1,7 +1,7 @@
 Analysis: journey patterns
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_paths_report · "Default view" · linear (sent, not used by paths) · Order Paid · 2024-07-01 to 2024-07-31 · labels: channels · why: a full settled month of converting journeys

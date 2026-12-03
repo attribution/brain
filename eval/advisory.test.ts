@@ -467,7 +467,7 @@ describe("Artifacts that leave the session: the forwarded register", () => {
     const body = G.split(/^Calculations \(/m)[0];
     expect(/DF-[A-Z]+|DF = your decision framework/.test(G)).toBe(false);
     expect(/brain-derived|code tool/.test(body)).toBe(false);
-    expect(G.includes("> You can tune, test and validate the brain by saving preferences to your project")).toBe(true);
+    expect(G.includes("> You can tune, test and validate the brain by saving preferences to a Claude Project")).toBe(true);
   });
 
   test("MMM companion README: no framework codes, no code-tool provenance, full warranty", () => {

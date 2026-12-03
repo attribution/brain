@@ -1,7 +1,7 @@
 Analysis: profit-leak scan
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 Audit: get_dashboard_report · "Default view" · linear · Order Paid · 2024-07-01 to 2024-07-07 · why: the primary event over a settled week

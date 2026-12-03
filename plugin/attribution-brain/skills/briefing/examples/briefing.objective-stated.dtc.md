@@ -18,7 +18,7 @@ Studying your last few settled weeks across paid, organic, referral and AI-assis
 > **Analysis: your marketing briefing for Acme (project 1234)** (built from: your leaks, your winners, your weekly pace and your payback)
 >
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 ## 1. What I studied

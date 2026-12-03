@@ -1,7 +1,7 @@
 Analysis: MMM export
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 This export is attributed credit on one basis - validate it against your own
@@ -87,7 +87,7 @@ Companion README (written beside the CSV, same yes):
 # MMM export: 2026-08-31 to 2026-09-13
 
 > Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to your project
+> You can tune, test and validate the brain by saving preferences to a Claude Project
 > or forking it from the [GitHub repo](https://github.com/attribution/brain).
 
 What this is: weekly attributed spend, revenue, and conversions by channel,
