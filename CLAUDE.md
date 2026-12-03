@@ -74,6 +74,20 @@ as public.
   found it. `eval/session-citations.test.ts` catches the operator harness's usual words for one; review catches the
   rest.
 
+## Writing and review
+
+These follow the house rules in attribution/attribution's
+[AGENTS.md](https://github.com/attribution/attribution/blob/master/AGENTS.md), the full source.
+
+- **Docs and comments describe what is,** not how it got there. History belongs in the commit, the pull request or
+  `CHANGELOG.md`. No claim that holds only today, and no reference to code, files or behaviour that no longer exist.
+- **Every review finding gets the developer's verdict** before you act on it.
+- **Never resolve a human reviewer's thread;** they resolve their own. Resolve a Copilot thread only after the
+  developer's ruling on it.
+- **An agent's GitHub comment opens with 🤖.**
+- **Request human review once Copilot reports no open issues.**
+- **Warn when a pull request passes 30 files or 2,000 lines,** unless the change is mechanical.
+
 ## How a release is cut
 
 `docs/dev/RELEASING.md` is the procedure. Three rules hold:
