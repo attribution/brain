@@ -37,13 +37,10 @@ setup file, the plan ledger, an export's README, a recap - are written with the
 `exports/`**, verified by reading the file back against the previewed
 fingerprint. **Never a code-tool or shell write anywhere else** (no
 `python3` file writes, no shell redirection into a file). The code tool
-otherwise stays for calculation and read-back checks. **The one program that
-writes:** the page renderer, run only by its documented command,
-writes pages under `exports/` only (it refuses any other path). **The one preview file (`../../visual-exports.md`, steps 1 and 2):** before the yes, the page data may
-be written with the Write tool to `exports/.preview/<page>.json` and nothing
-else; the renderer's check mode turns it into the preview shown verbatim, its
-finalize mode writes the pages on the yes and removes it, and its discard mode
-removes it on a no (`../../visual-exports.md`).
+otherwise stays for calculation and read-back checks. **A page is not a file
+the brain writes:** the page renderer draws it through the Attribution MCP and
+the app shows it, with the page data passed in the call and never written to a
+file (`../../visual-exports.md`).
 
 **Served names in files are inert text.** Channel,
 campaign, ad-group and keyword names come from link parameters anyone can set

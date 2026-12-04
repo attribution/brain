@@ -28,11 +28,12 @@ const GUARD = 300;
 const LIMIT = 512;
 
 describe("Every shared document ships once, at the plugin root", () => {
-  test("each shared document, the brain templates and the renderer are at the root, once", () => {
+  test("each shared document and the brain templates are at the root, once; the plugin ships no code", () => {
     expect(ROOT_DOCS.length).toBe(13);
     // decision-framework.md is also each brain's own template (brains/<brain>/), a different document.
     for (const d of ROOT_DOCS) expect(FILES.filter((f) => path.basename(f) === `${d}.md` && !f.startsWith("brains/")), d).toEqual([`${d}.md`]);
-    expect(FILES.filter((f) => path.basename(f) === "render.py")).toEqual(["skills/dashboard/scripts/render.py"]);
+    // The renderer runs behind the Attribution MCP: the plugin is text, images and its manifest.
+    expect(FILES.filter((f) => /\.(py|sh|js|mjs|cjs|ts|rb|pl)$/.test(f) || f.includes("/scripts/"))).toEqual([]);
     for (const b of ["dtc-ecommerce", "b2b-enterprise-slg"]) for (const n of ["brain-config.md", "decision-framework.md"])
       expect(FILES.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n}`).toEqual([`brains/${b}/${n}`]);
     expect(FILES.filter((f) => path.basename(f) === "QUICKSTART.md")).toEqual(["QUICKSTART.md"]);
@@ -41,7 +42,7 @@ describe("Every shared document ships once, at the plugin root", () => {
     const copies = new Map(ROOT_DOCS.map((d) => [read(docPath(d)), d]));
     for (const s of pluginSkills()) {
       const dir = path.join(PLUGIN_OUT, "skills", s.name);
-      expect(walk(dir).filter((f) => f !== "SKILL.md" && !f.startsWith("examples/") && !f.startsWith("references/") && !(s.name === "orientation" && f === "VERSION") && !(s.name === "dashboard" && f === "scripts/render.py")), s.name).toEqual([]);
+      expect(walk(dir).filter((f) => f !== "SKILL.md" && !f.startsWith("examples/") && !f.startsWith("references/") && !(s.name === "orientation" && f === "VERSION")), s.name).toEqual([]);
       for (const f of walk(dir)) expect(copies.has(readFileSync(path.join(dir, f), "utf8")), `${s.name}/${f}`).toBe(false);
     }
     expect(FILES.some((f) => f.includes("/reference/"))).toBe(false);
@@ -63,9 +64,10 @@ describe("Every shared document ships once, at the plugin root", () => {
     expect(n).toBeGreaterThan(300);
     expect(bad).toEqual([]);
   });
-  test("the status mode runs the dashboard skill's renderer; no skill pre-approves it", () => {
+  test("the status mode is the renderer's tool; no skill runs or pre-approves a script for it", () => {
     const B = withTopics(readFileSync(path.join(PLUGIN_OUT, "skills/briefing/SKILL.md"), "utf8"), path.join(PLUGIN_OUT, "skills/briefing/SKILL.md"));
-    expect(B.includes("python3 ../dashboard/scripts/render.py - --status")).toBe(true);
+    expect(B.includes("`get_brain_status_words`")).toBe(true);
+    expect(/python3 \S*render\.py/.test(B)).toBe(false);
     for (const n of ["dashboard", "recap"]) expect(withTopics(readFileSync(path.join(PLUGIN_OUT, `skills/${n}/SKILL.md`), "utf8"), path.join(PLUGIN_OUT, `skills/${n}/SKILL.md`)).includes("Bash(python3"), n).toBe(false);
   });
   test("no folder-edition sentence the generator used to translate is in the plugin", () => {

@@ -58,7 +58,7 @@ describe("The tracking hold is a rule", () => {
       /its parent campaign's served orders \(won deals\) are above zero/, /a sibling line under the same parent has served spend of \$0\.00 and served orders \(won deals\) above zero/]) {
       expect(re.test(S), String(re)).toBe(true);
     }
-    expect(/The briefing runs them through the page's status rules/.test(S) && /on a local surface, where no script runs, the briefing says the test was not run there/.test(S)).toBe(true);
+    expect(/The briefing runs them through the page's status rules/.test(S) && /where the connection does not offer the status tool, the briefing says the test was not run there/.test(S)).toBe(true);
     expect(S.indexOf("The tracking hold, by rule") < S.indexOf("Tracking holds come first (")).toBe(true);
   });
   test("held lines keep their spend under Held for tracking; the hold ends at a dated re-check; never a test", () => {

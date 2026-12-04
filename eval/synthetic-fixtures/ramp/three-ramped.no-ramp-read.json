@@ -8,7 +8,7 @@
   },
   "brain": "dtc-ecommerce",
   "as_of": "2026-10-08",
-  "window_line": "window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days)"
+  "window_line": "window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days)"
  },
  "settings": {
   "source": "generic (none saved)",

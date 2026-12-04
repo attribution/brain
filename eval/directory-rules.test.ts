@@ -18,7 +18,7 @@ const IMAGE = /\.(png|jpe?g|gif|webp|ico)$/i;
 const TEXT = /\.(md|txt|json|ya?ml)$/i;
 // The plugin's own files that pass by name: the licence, orientation's VERSION (plain text the access line reads) and the
 // page renderer, plain Python text that the portal's file-type check names nothing against.
-const BY_NAME = new Set(["LICENSE", "skills/orientation/VERSION", "skills/dashboard/scripts/render.py"]);
+const BY_NAME = new Set(["LICENSE", "skills/orientation/VERSION"]);
 
 describe("The Claude directory's submission checks on the plugin folder", () => {
   test("no hook of any type: no hooks folder, no hooks.json, no hooks field in the manifest", () => {

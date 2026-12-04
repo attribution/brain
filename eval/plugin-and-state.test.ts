@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { FolderBackend, VendorStub, chooseBackend, formatVersionOf, proposeMigration, vendorFlag } from "./helpers/state-backend.js";
-import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, RENDER_PATH, RENDER_TOOLS, skillPath, withTopics } from "../scripts/plugin-paths.js";
 import toolSurface from "../scripts/mcp-tool-surface.json" with { type: "json" };
 import { gateSpans, pointers } from "../scripts/guards/rules.js";
 
@@ -151,13 +151,19 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
     }
   });
 
-  test("the renderer ships once, in the dashboard skill's scripts/, run as ../dashboard/scripts/render.py from a skill's folder", () => {
-    // Run through python3: the file carries no executable bit.
-    expect((statSync(path.join(OUT, "skills/dashboard/scripts/render.py")).mode & 0o111) === 0).toBe(true);
+  test("the renderer does not ship in the plugin: it sits beside it, and the skills reach it through the Attribution MCP's tools", () => {
+    // Run through python3 by its own tests: the file carries no executable bit.
+    expect((statSync(path.join(REPO_ROOT, RENDER_PATH)).mode & 0o111) === 0).toBe(true);
+    expect(RENDER_PATH.startsWith("plugin/")).toBe(false);
     expect(existsSync(path.join(OUT, "render.py"))).toBe(false);
-    for (const n of ["recap", "dashboard", "orientation", "briefing"]) expect(existsSync(path.join(OUT, `skills/${n}/render.py`)), n).toBe(false);
-    expect(P("visual-exports.md").includes("python3 ../dashboard/scripts/render.py")).toBe(true);
-    expect(P("skills/briefing/SKILL.md").includes("python3 ../dashboard/scripts/render.py - --status")).toBe(true);
+    for (const n of ["recap", "dashboard", "orientation", "briefing"]) {
+      expect(existsSync(path.join(OUT, `skills/${n}/render.py`)), n).toBe(false);
+      expect(existsSync(path.join(OUT, `skills/${n}/scripts`)), n).toBe(false);
+    }
+    for (const tool of RENDER_TOOLS) expect(P("visual-exports.md").includes(`\`${tool}\``), tool).toBe(true);
+    expect(P("skills/briefing/SKILL.md").includes("`get_brain_status_words`")).toBe(true);
+    for (const f of ["visual-exports.md", "basis-selection.md", "skills/briefing/SKILL.md", "skills/dashboard/SKILL.md", "skills/recap/SKILL.md", "skills/orientation/SKILL.md", "README.md"])
+      expect(/render\.py|python3 \S*scripts\//.test(P(f)), f).toBe(false);
   });
 
   test("the orientation skill reads the plugin Quickstart at the root for the chat tour", () => {
@@ -299,15 +305,17 @@ describe("Read-only chat: the lines, the gate, the attached plan, the pages", ()
     expect(/a plan file the customer attached in the brain's own format/.test(O) && /Nothing else is imported\./.test(O)).toBe(true);
     expect(/A file in any other format is not imported/.test(flat(read(docPath("state"))))).toBe(true);
   });
-  test("pages in chat: the preview is sandbox scratch, the finalize names the output folder, the renderer refuses anything else", () => {
+  test("pages: no file of the brain's; the renderer's own command line still hands over only the page and its twin, and refuses anything else", () => {
     const V = flat(read(docPath("visual-exports")));
-    expect(/In Claude chat \(no preview beat\)/.test(V) && /--finalize <name> --outdir <output folder>/.test(V)).toBe(true);
+    expect(/The brain writes no file for a page, so the ask-then-write rule has nothing to guard: the page is built and shown on the request, in the same turn, with no preview and no "say yes"/.test(V)).toBe(true);
+    expect(/It goes in the tool call and is never written to a file/.test(V)).toBe(true);
+    expect(/--finalize|--outdir|exports\/\.preview/.test(V)).toBe(false);
     const out = path.join(TMP, "sandbox-out");
     const work = path.join(TMP, "sandbox-work");
     mkdirSync(path.join(work, "exports/.preview"), { recursive: true });
     mkdirSync(out, { recursive: true });
     writeFileSync(path.join(work, "exports/.preview/dashboard.json"), read("eval/synthetic-fixtures/visual/dashboard.dtc.json"));
-    const render = path.join(OUT, "skills/dashboard/scripts/render.py") /* W2e: in the dashboard skill's scripts/ */;
+    const render = path.join(REPO_ROOT, RENDER_PATH);
     const bad = spawnSync("python3", [render, "exports/.preview/dashboard.json", "--finalize", "../elsewhere", "--outdir", out], { cwd: work, encoding: "utf8" });
     expect(bad.status).toBe(2);
     const ok = spawnSync("python3", [render, "exports/.preview/dashboard.json", "--finalize", "acme-dashboard-2026-10-08a", "--outdir", out], { cwd: work, encoding: "utf8" });

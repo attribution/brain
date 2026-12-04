@@ -1,22 +1,24 @@
 """Render a brain's page data (JSON) into one self-contained HTML page and its markdown twin.
 
-Standard library only. The brain writes the data file; this script draws
+Standard library only. It does not ship in the plugin: Attribution's MCP server runs it, in its --api mode, behind the
+Brain tools (get_brain_windows, get_brain_status_words, check_brain_page, render_brain_page), and this repository's
+tests run its command-line modes. The brain builds the page data; this script draws
 it. It never computes a number that appears on the page: every figure is shown exactly as the data
 file gives it. Bar lengths, line positions and sort orders are geometry, computed here from each
 figure's value; no axis numbers are drawn, and every bar is labeled with its own figure.
 
 Usage (the one preview file):
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --check
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --preview   (in a folder)
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize exports/<kind>s/<name>
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --discard
-  python3 ../dashboard/scripts/render.py exports/<kind>s/<name>.json --out exports/<kind>s/<name>
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder>   (in Claude chat)
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder> --pdf
-  python3 ../dashboard/scripts/render.py --pdf-probe   (names the PDF tool this machine has, or none; writes nothing)
-  python3 ../dashboard/scripts/render.py - --status   (the page's status words for a briefing's rows, read from standard input; writes nothing)
-  python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>   (the session's window dates; writes nothing)
-  python3 ../dashboard/scripts/render.py --api   (for a server holding the data in memory: one JSON request on standard input, one JSON answer on standard output; reads and writes no file)
+  python3 renderer/render.py exports/.preview/<page>.json --check
+  python3 renderer/render.py exports/.preview/<page>.json --preview   (in a folder)
+  python3 renderer/render.py exports/.preview/<page>.json --finalize exports/<kind>s/<name>
+  python3 renderer/render.py exports/.preview/<page>.json --discard
+  python3 renderer/render.py exports/<kind>s/<name>.json --out exports/<kind>s/<name>
+  python3 renderer/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder>   (in Claude chat)
+  python3 renderer/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder> --pdf
+  python3 renderer/render.py --pdf-probe   (names the PDF tool this machine has, or none; writes nothing)
+  python3 renderer/render.py - --status   (the page's status words for a briefing's rows, read from standard input; writes nothing)
+  python3 renderer/render.py --window <as-of> --brain <brain> --horizon <days>   (the session's window dates; writes nothing)
+  python3 renderer/render.py --api   (for a server holding the data in memory: one JSON request on standard input, one JSON answer on standard output; reads and writes no file)
 
 --check validates and prints the markdown twin; it writes nothing. --preview (in a folder)
 validates and draws the page beside the preview file, exports/.preview/<page>.html: that rendered page
@@ -1327,7 +1329,7 @@ def window_line(as_of, horizon, brain="dtc-ecommerce"):
     and the renderer refuses a page whose line differs. B2B names the sales cycle where ecommerce names the horizon."""
     W = dash_windows(as_of, horizon, brain)
     bound = f"sales cycle {horizon} days" if brain == "b2b-enterprise-slg" else f"horizon {horizon} days"
-    return f"window: {_iso(W['window'])}, python3 (as of {as_of.isoformat()}, {bound})"
+    return f"window: {_iso(W['window'])}, calculated by Attribution (as of {as_of.isoformat()}, {bound})"
 
 
 def window_text(as_of, brain="dtc-ecommerce", horizon=None):
@@ -1349,7 +1351,7 @@ def window_text(as_of, brain="dtc-ecommerce", horizon=None):
     W = dash_windows(as_of, h, brain)
     b2b = brain == "b2b-enterprise-slg"
     return None, [
-        f"Study window (the brain's calculation, python3, from the session's as-of date and the {label}"
+        f"Study window (calculated by Attribution from the session's as-of date and the {label}"
         "). Every read this session uses these dates:",
         f"- as of: {as_of.isoformat()}",
         f"- {label}: {h} days",

@@ -28,7 +28,7 @@ I read 5 reports across your paid, organic, referral and AI-assistant channels, 
   [Open this read in Attribution](https://dashboard.attributionapp.com/reports/poll/example-b2b-05)
   `Audit: get_dashboard_report · "Won Deals 90d" (5678) · backward · lookback 90 days · linear · Deal Created (override) · 2026-07-01 to 2026-09-30 · why: pipeline volume`
 
-`Audit: window: 2026-07-01 to 2026-09-30, python3 (as of 2026-10-22, sales cycle 90 days)`
+`Audit: window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-22, sales cycle 90 days)`
 `Audit: Study reads: 5 of 5 (presence check: the main read [R1], already the widest backward view that counts revenue this way; tie-breaker: none, no other backward view counts revenue this way). Figures: served figures exact, as served; only the brain's percentages are rounded, by the brain's calculation. Calculations: python3. Settings: generic (none saved); yours: none. Status words: the page's status rules, run by the renderer, over [R1] campaign rows, [R4] recent spend, [R2] prior-quarter won deals. Dating reads: 0 of 3.`
 
 ## 2. My assumptions (each one is yours to correct by number)

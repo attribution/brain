@@ -256,7 +256,7 @@ describe("The tile, the targets, the fold", () => {
     // The B2B window is the briefing's, the last full calendar quarter, and the quarter before it.
     d.window = { start: "2026-07-01", end: "2026-09-30" };
     d.prior = { start: "2026-04-01", end: "2026-06-30" };
-    d.meta.window_line = "window: 2026-07-01 to 2026-09-30, python3 (as of 2026-10-08, sales cycle 90 days)";
+    d.meta.window_line = "window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-08, sales cycle 90 days)";
     const r = ok(d);
     expect(r.html.includes("Cost to win a new customer")).toBe(false);
     expect(r.html.includes('<p class="kl">Won deals</p>') && r.html.includes('<div class="card strip s3">')).toBe(true);

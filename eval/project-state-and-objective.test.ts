@@ -609,8 +609,7 @@ describe("Sparkline labels, comparison links, the trend legend and the leadershi
 
 describe("A folder is named only on a local surface", () => {
   // Goldens pinned on a local surface (a folder on the customer's computer, the folder edition, the source repository).
-  // Every other golden is a chat surface, where the word "folder" never appears. dashboard.dtc.md pins both: only its
-  // "## In a folder" section is local.
+  // Every other golden is a chat surface, where the word "folder" never appears.
   const LOCAL_SURFACE: Record<string, string> = {
     "after-briefing-context.md": "a saved account in a brain folder",
     "empty-state.md": "the Claude Code app's connection step",
@@ -618,7 +617,6 @@ describe("A folder is named only on a local surface", () => {
     "handoff-list.search-team.md": "the folder edition's gated preview",
     "handoff-list.hostile-names.md": "the folder edition's gated preview",
     "mmm-export.2026-08-31_2026-09-13.md": "the folder edition's gated write",
-    "recap.board-page.md": "the folder edition's page preview",
     "setup-preview.md": "the setup file in a brain folder",
     "standing-instructions.md": "the setup file in a brain folder",
     "monday-summary.md": "the folder setup",

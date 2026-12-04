@@ -87,7 +87,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own page renderer and calculations run
+code without asking" means the brain's own calculations run
 in Claude's workspace, never on your computer.
 **To stop Claude asking before each report:** open the
 [Attribution MCP permissions](https://claude.ai/plugins/id/plugin_01UyU5CGY7pDcxtCHphS1dSa/permissions)

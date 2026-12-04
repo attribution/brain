@@ -54,7 +54,9 @@ own words) is the surest way to get that analysis.
 
 ## The tool surface
 
-`scripts/mcp-tool-surface.json` is the single list of tools a skill may name.
+`scripts/mcp-tool-surface.json` is the single list of tools a skill may name in its `required_tools`. (The page
+renderer's four tools, `RENDER_TOOLS` in `scripts/plugin-paths.ts`, are named in prose only until they are in the
+vendor's stable catalog: a skill has a fallback for each, so none is required.)
 It holds only tools from the vendor's stable catalog. `scripts/lint-skills.ts`
 fails a skill whose `metadata.required_tools` names a tool that is not on the
 list. Two preview-catalog
@@ -397,7 +399,7 @@ a number. It does not forbid derived metrics. It is enforced at four levels:
   never a forecast; the verdict-bearing skills their re-check dates;
   orientation its tracking share. The study window's dates come from the
   renderer's window mode
-  (`plugin/attribution-brain/skills/dashboard/scripts/render.py`, described in
+  (`renderer/render.py`, reached as the `get_brain_windows` tool and described in
   `plugin/attribution-brain/basis-selection.md`). Each skill's protocol says
   what it calculates.
 - **The tests.** `eval/helpers/number-extractor.ts` pulls every numeric token

@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SYNTHETIC_FILTER_IDS, scanIds } from "../scripts/name-check.js";
-import { golden, goldenPath, RENDER_FORMS, withTopics } from "../scripts/plugin-paths.js";
+import { golden, goldenPath, withTopics } from "../scripts/plugin-paths.js";
 import { docPath, pluginSkills, RENDER_PATH, skillPath } from "../scripts/plugin-paths.js";
 
-// The window's dates come from the code tool; shares are computed before they are printed;
+// The window's dates come from the renderer's window tool; shares are computed before they are printed;
 // zero outranks settling; scope ids are mechanical; independent reads go out together.
 
 const __filename = fileURLToPath(import.meta.url);
@@ -47,7 +47,7 @@ describe("The study window is computed, not reasoned", () => {
       "- recent change: A 2026-09-24 to 2026-10-07 vs B 2026-09-10 to 2026-09-23 (the last 14 complete days against the 14 before)",
       "- year ago: A 2026-09-02 to 2026-10-01 vs B 2025-09-03 to 2025-10-02 (the window's dates 364 days back, Monday against Monday)",
       "- calendar months: 2026-04, 2026-05, 2026-06, 2026-07, 2026-08, 2026-09"]) expect(L, want).toContain(want);
-    expect(L[L.length - 1]).toBe("window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days)");
+    expect(L[L.length - 1]).toBe("window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days)");
     expect(readdirSync(dir)).toEqual([]);
   });
   test("B2B: the last full quarter, the same quarter a year back, and the sales cycle in the line", () => {
@@ -55,7 +55,7 @@ describe("The study window is computed, not reasoned", () => {
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout.includes("- sales cycle: 90 days")).toBe(true);
     expect(r.stdout.includes("- year ago: A 2026-07-01 to 2026-09-30 vs B 2025-07-01 to 2025-09-30 (the same quarter last year)")).toBe(true);
-    expect(r.stdout.trim().split("\n").pop()).toBe("window: 2026-07-01 to 2026-09-30, python3 (as of 2026-10-22, sales cycle 90 days)");
+    expect(r.stdout.trim().split("\n").pop()).toBe("window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-22, sales cycle 90 days)");
     expect(/horizon/.test(r.stdout.trim().split("\n").pop()!)).toBe(false);
   });
   test("a bad date, brain or horizon is refused, with nothing calculated", () => {
@@ -82,7 +82,7 @@ describe("The study window is computed, not reasoned", () => {
     }
   });
   test("the renderer refuses a page whose window line differs from the session's, or has none", () => {
-    for (const bad of ["window: 2026-09-01 to 2026-09-30, python3 (as of 2026-10-08, horizon 7 days)", undefined]) {
+    for (const bad of ["window: 2026-09-01 to 2026-09-30, calculated by Attribution (as of 2026-10-08, horizon 7 days)", undefined]) {
       const d = load("dashboard.dtc");
       if (bad === undefined) delete d.meta.window_line; else d.meta.window_line = bad;
       const r = render(d);
@@ -91,30 +91,37 @@ describe("The study window is computed, not reasoned", () => {
       expect(r.html).toBe("");
     }
   });
-  test("the local surface: not calculated, and the dates are confirmed before any read", () => {
+  test("with no window tool: not calculated, and the dates are confirmed before any read", () => {
     const g = noComments(read(golden("briefing", "briefing.window.dtc.md")));
     const local = g.slice(g.indexOf("## Part 2"));
-    expect(local.includes("`Audit: window: not calculated (local surface)")).toBe(true);
+    expect(local.includes("`Audit: window: not calculated (no window tool)`")).toBe(true);
+    expect(/local surface|python3/.test(local)).toBe(false);
     expect(/these dates are not calculated/.test(local) && /Shall I use Sep 2 to Oct 1, 2026/.test(local)).toBe(true);
     expect(/\[R\d+\]|Open this read/.test(local)).toBe(false);
   });
   test("the skill text: basis-selection, the briefing, the dashboard and the README", () => {
     const BS = flat(read(docPath("basis-selection")));
     expect(/### Computed, not reasoned\n/.test(read(docPath("basis-selection")))).toBe(true);
-    expect(BS.includes("python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>")).toBe(true);
-    expect(BS.includes("every read in the session uses those printed dates")).toBe(true);
-    expect(BS.includes("window: <start> to <end>, python3 (as of <date>, horizon <n> days)")).toBe(true);
+    // One call to the Attribution MCP, on every surface: the plugin runs no script for it.
+    expect(flatU(read(docPath("basis-selection"))).includes("one call to the Attribution MCP, on every surface: get_brain_windows with as_of (the session's as-of date")).toBe(true);
+    expect(/python3|render\.py/.test(BS)).toBe(false);
+    expect(BS.includes("every read in the session uses those returned dates")).toBe(true);
+    expect(BS.includes("window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)")).toBe(true);
     expect(BS.includes("the renderer refuses a page whose window line differs")).toBe(true);
-    expect(BS.includes("window: not calculated (local surface)") && BS.includes("asks the customer to confirm the dates")).toBe(true);
+    expect(BS.includes("window: not calculated (no window tool)") && BS.includes("asks the customer to confirm the dates")).toBe(true);
+    expect(/With no window tool \(the connection does not offer getbrainwindows, or the call still fails after one more try; the session's own code tool does not stand in for it/.test(BS)).toBe(true);
     const B = flat(read(skillPath("briefing")));
     expect(/The window is computed, not reasoned \(\.\.\/\.\.\/basis-selection\.md, Computed, not reasoned\)/.test(B)).toBe(true);
-    expect(B.includes("Audit: window: <start> to <end>, python3 (as of <date>, horizon <n> days)")).toBe(true);
+    expect(B.includes("Audit: window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)")).toBe(true);
     const D = flatU(read(skillPath("dashboard")));
     expect(/The dates are the session's window mode's \(\.\.\/\.\.\/basis-selection\.md, Computed, not reasoned\)/.test(D) && D.includes("meta.window_line")).toBe(true);
-    expect(/The window mode writes nothing and reads no data file/.test(flat(read(docPath("visual-exports"))))).toBe(true);
+    expect(/The window mode reads no page data: getbrainwindows with asof, brain and horizondays returns the session's dates/.test(flat(read(docPath("visual-exports"))))).toBe(true);
+    expect(flatU(read(skillPath("briefing"))).includes("call get_brain_windows with as_of, brain and horizon_days")).toBe(true);
   });
-  test("the window mode is a documented form in the plugin", () => {
-    expect(RENDER_FORMS).toContain("python3 ../dashboard/scripts/render.py --window *");
+  test("the window mode is one of the renderer's tools in the plugin, on a local surface too", () => {
+    const V = read(docPath("visual-exports"));
+    expect(V.includes("| the window mode | `get_brain_windows` | `as_of`, `brain`, `horizon_days` |")).toBe(true);
+    expect(/The window mode and the status mode are reads, so they run there as everywhere/.test(flat(V))).toBe(true);
   });
 });
 
@@ -238,7 +245,7 @@ describe("Independent reads go out together", () => {
     expect(flat(read(skillPath("briefing"))).includes("Reads issued together: <n> (<the read keys in the largest batch>)")).toBe(true);
   });
   test("goldens: the dashboard audit lines carry the count and the session's window line", () => {
-    expect(read(golden("briefing", "briefing-then-dashboard.dtc.md")).includes("· window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days), the briefing's · ")).toBe(true);
+    expect(read(golden("briefing", "briefing-then-dashboard.dtc.md")).includes("· window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days), the briefing's · ")).toBe(true);
     expect(read(golden("briefing", "briefing-then-dashboard.dtc.md")).includes("· reads issued together: 9 (R3, R4, R6 to R12) ·")).toBe(true);
     expect(read(golden("dashboard", "dashboard.b2b.md")).includes("· reads issued together: 7 (R3, R5 to R10) ·")).toBe(true);
   });

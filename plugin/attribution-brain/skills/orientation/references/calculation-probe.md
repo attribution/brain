@@ -12,17 +12,6 @@ runtimes in order, python3 first, and prints the first that answers:
 python3 -c 'print("python3")' 2>/dev/null || perl -e 'print "perl\n"' 2>/dev/null || node -e 'console.log("node")' 2>/dev/null || echo none
 ```
 
-**The PDF tool.** In the same probe, when python3 answered, run
-the renderer's PDF check, `python3 ../dashboard/scripts/render.py --pdf-probe`,
-run at its composed absolute path
-(it writes nothing, installs nothing and fetches nothing). It prints the first
-PDF tool the container already has (a headless Chromium or Chrome on the
-PATH, then the WeasyPrint library; never wkhtmltopdf) or `pdf: print from the browser (no fit tool in this session)`. Record
-it for the session; the first read's audit line carries it ("pdf:
-google-chrome" or "pdf: print from the browser (no fit tool in this session)"), and a page asked for as a PDF uses it
-(`../dashboard/references/pdf.md`). With no python3 there is no renderer, so "pdf: print from the browser (no fit tool in this session)". A
-scheduled run makes no pages and skips this check.
-
 **A scheduled run** probes each runtime on its own, so its audit
 line can say which ones the scheduled container carries, not just the first
 that answered:
@@ -36,8 +25,8 @@ and its audit line names
 what was found and why that one: "calculations: perl (scheduled run: python3
 not found, perl found; perl, the first that answered)" or "calculations:
 python3 (scheduled run: python3 found, perl found; python3, first in the
-cloud order)". This is how the record learns whether the scheduled container
-has python3 (the page renderer needs it; a read-only run does not).
+cloud order)". This is how the record learns which runtimes the scheduled
+container has.
 
 Write every calculation this session in the runtime it printed, and name it in
 the briefing's audit note ("calculations: perl"). Never narrate the probe on

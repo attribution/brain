@@ -91,7 +91,7 @@ describe("One B2B window: the last full quarter, in the briefing and on the page
     const r1 = (t: string) => (t.match(/\*\*\[R1\][^\n]*\n[^\n]*\n\s*`Audit: get_dashboard_report[^`]*· (\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}) · why: the main read/) ?? [])[1];
     expect(r1(B)).toBe(win);
     expect(r1(D)).toBe(win);
-    expect(D.includes(`window: ${win}, python3 (as of 2026-10-22, sales cycle 90 days), the briefing's · reused from the briefing: R1, R2, R4`)).toBe(true); // the window line
+    expect(D.includes(`window: ${win}, calculated by Attribution (as of 2026-10-22, sales cycle 90 days), the briefing's · reused from the briefing: R1, R2, R4`)).toBe(true); // the window line
     expect(B2B.reads.filter((r: Data) => r.reused === "briefing").map((r: Data) => r.key)).toEqual(["R1", "R2", "R4"]);
     expect(/settling horizon/i.test(noComments(B) + noComments(D))).toBe(false);
   });

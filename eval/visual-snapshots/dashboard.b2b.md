@@ -135,7 +135,7 @@ Attribution is not responsible for recommendations made by the brain with AI. Yo
 
 Reads are served by Attribution. Calculations are the brain's own, shown with their inputs.
 
-window: 2026-07-01 to 2026-09-30, python3 (as of 2026-10-22, sales cycle 90 days)
+window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-22, sales cycle 90 days)
 
 Settings in force, generic (none saved): verdict minimum spend $5,000.00 (generic); sales cycle 90 days (generic); spend-change flag line 50% (generic); tracking alert line 25% (generic).
 

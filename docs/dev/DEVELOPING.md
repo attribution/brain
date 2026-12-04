@@ -33,6 +33,7 @@ plugin/attribution-brain/            the plugin: the only copy of every skill an
   <name>.md                          the shared documents, at the root
   brains/<brain>/                    each brain's config template and decision framework
 .claude-plugin/marketplace.json      this repository's marketplace, one entry: the plugin folder
+renderer/render.py                   the page renderer: Attribution's MCP server runs it; the plugin does not ship it
 plugin/evals/                        the plugin eval cases (npm run plugin-evals)
 eval/                                the Vitest suite, its helpers, fixtures and page snapshots
 scripts/                             the tooling: the skill lint, the name check, the release gate, the builders
@@ -168,7 +169,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own page renderer and calculations run
+code without asking" means the brain's own calculations run
 in Claude's workspace, never on your computer.
 
 **Paste the rules yourself** when you load the skills some other way (a

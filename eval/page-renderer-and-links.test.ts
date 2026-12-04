@@ -60,13 +60,14 @@ describe("The browser is the renderer", () => {
     expect(readdirSync(path.join(work, "out")).sort()).toEqual(["acme-dashboard-2026-10-08a.html", "acme-dashboard-2026-10-08a.md"]);
     expect(r.stdout.includes(`no PDF made (${NONE}). ${LINE}`)).toBe(true);
   });
-  test("golden and the skills: the line, the audit words, the container's tool", () => {
+  test("golden and the skills: the browser line, word for word as the renderer's own; no PDF tool is named", () => {
     const g = read(golden("dashboard", "dashboard.dtc.md"));
-    const noTool = g.slice(g.indexOf("## In Claude chat, as a PDF (no PDF tool in the session)"), g.indexOf("## In Claude chat, rebuilt the same day"));
-    expect(noTool.includes(LINE) && noTool.includes(NONE)).toBe(true);
-    expect(/The browser is the renderer\. The probe looks for a headless Chromium or Chrome, then WeasyPrint/.test(flat(read(skillPath("dashboard"))))).toBe(true);
-    expect(/then the WeasyPrint library; never wkhtmltopdf\) or pdf: print from the browser/.test(flat(read(skillPath("orientation"))))).toBe(true);
-    expect(/wkhtmltopdf's output is never acceptable for this page, and the Claude chat container carries it alone\./.test(flat(read(skillPath("dashboard"))))).toBe(true);
+    const asPdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));
+    expect(asPdf.includes(LINE)).toBe(true);
+    expect(g.includes("pdf:")).toBe(false);
+    const D = flat(read(skillPath("dashboard")));
+    expect(/The browser makes the PDF\. The page prints through its own print stylesheet/.test(D) && D.includes(LINE)).toBe(true);
+    expect(read(docPath("visual-exports")).includes(LINE)).toBe(true);
   });
 });
 
