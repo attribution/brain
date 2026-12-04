@@ -213,7 +213,7 @@ Attribution is not responsible for recommendations made by the brain with AI. Yo
 
 Reads are served by Attribution. Calculations are the brain's own, shown with their inputs.
 
-window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days)
+window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days)
 
 Settings in force, generic (none saved): paid return target 2.5x (generic); review line a $100.00 loss (generic); verdict minimum spend $25.00 (generic); settling horizon 7 days (generic); spend-change flag line 50% (generic); tracking alert line 25% (generic); ramp band 10% (generic); goal blended (generic); summary channels left out: All Paid (filter).
 

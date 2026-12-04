@@ -79,7 +79,7 @@ different project than the confirmed one is not used.
 
 **On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
 customer's computer or Cowork with a connected folder, the brain builds no page or
-file, because it runs no script there (orientation, Cloud or local). The
+file (orientation, Cloud or local). The
 request gets one line, "Pages and files are built in Claude chat; ask there and
 I will build it from the same reads.", and nothing is written.
 
@@ -111,9 +111,9 @@ I will build it from the same reads.", and nothing is written.
 4b. Read `../recap/references/contradiction-sweep.md` (4b. The contradiction sweep) when the draft claims a saved test, change or watch, or carries a share of spend (chat, Cowork, a folder or Code).
 5. **Assemble** in the shape under Output format.
 6. **Offer the file.** **In Claude chat:** there is no folder to write into, so there is no gate and no
-   preview beat: on the request, the recap file (and a board page, through
-   the renderer's `--outdir`) is produced in the sandbox's output folder and
-   handed over in the same turn; the plan comes from the state interface or an
+   preview beat: on the request, the recap file is produced in the sandbox's output folder and
+   handed over in the same turn (a board page is the renderer's, shown in the
+   conversation: `../recap/references/board-page.md`); the plan comes from the state interface or an
    attached plan file (`../../state.md`). Since the request is for the recap,
    the recap file is made with it; a board page is made when asked for. Each
    file is named by its file name only, never with a folder path,
@@ -272,8 +272,8 @@ charts"), or offered in one line among the chat-only lines after the recap
 ("I can also make this a one-page board summary with charts, or a five-line
 version for an executive."), the recap
 becomes a printable page drawn by the renderer. Read
-`../../visual-exports.md` first: it holds the data contract and the
-write steps. The page restates; it never adds an analysis. **It uses this
+`../../visual-exports.md` first: it holds the data contract and how the
+page is drawn. The page restates; it never adds an analysis. **It uses this
 session's reads only.** The one way a new read happens is the trend pack
 (its order, `../recap/references/board-page.md`); when the session lacks the read a tile needs, the tile is left out
 and Still unknown says why ("Spend against last quarter isn't on this page:

@@ -92,7 +92,7 @@ the test that would resolve it.
   All four compare served values with each other or with a setting. **The briefing runs them through the page's status rules**
   (`../briefing/SKILL.md`, Status words, by the page's rules), the renderer's
   status mode, as the brain's calculation, so the briefing and the page agree
-  row for row; on a local surface, where no script runs, the briefing says
+  row for row; where the connection does not offer the status tool, the briefing says
   the test was not run there. The output names the
   catch-all line and the parent in one sentence ("Brand Exact and Brand Phrase
   spent with no orders, while Search Catch-all, a no-spend line under the

@@ -207,12 +207,13 @@ page, the dashboard, the recap, and the MMM export as a download. What changes:
     the session, then `b`, `c` for each rebuild after one was handed over, so
     a file handed over is never overwritten and two versions never share a
     name. A file is handed over when a reply names it: a draft corrected
-    before the reply is not a version, keeps its letter (the renderer's
-    `--replace` writes over it) and is never mentioned. The files of one build
-    share their letter: `blue-fern-dashboard-2026-10-22a.html`, `...22a.pdf`
+    before the reply is not a version, keeps its letter and is never mentioned
+    (a page is corrected at the check, before it is drawn; once drawn it is
+    shown, so a page drawn again takes the next letter). The files of one build
+    share their letter: `blue-fern-dashboard-2026-10-22a.html`
     and `...22a.md`; a rebuild the same day is `...22b`.
-  The page renderer enforces it in chat (`../../visual-exports.md`); every other
-  file follows it by this rule. The reply names the files it hands over; the first file of a kind in a
+  The page renderer checks a page's name against its account, kind and date (`../../visual-exports.md`); the letter is this
+  rule's, and every other file follows it by this rule. The reply names the files it hands over; the first file of a kind in a
   session says nothing of earlier versions.
 - **A file offer in chat is made on the ask.** Where a skill offers
   its output as a file, the chat wording is "If you want this as a file, ask

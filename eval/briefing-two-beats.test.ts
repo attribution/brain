@@ -65,10 +65,10 @@ describe("Open corrections: a later read outranks an earlier claim", () => {
     expect(/Decided: none yet\./.test(G) && !/Adjudicat/.test(G)).toBe(true);
   });
 
-  test("the protocols: recap, board page and dashboard sweep before the preview; hand-off, keyword report and check-in carry it", () => {
+  test("the protocols: recap, board page and dashboard sweep before the page is drawn; hand-off, keyword report and check-in carry it", () => {
     const R = flat(read(skillPath("recap")));
     expect(/4b\. The contradiction sweep \([^)]*(?:always-on rule 16|the open-corrections rule)[^)]*\)/.test(R)).toBe(true);
-    expect(/The contradiction sweep \(Protocol step 4b\) runs before the board page's preview too/.test(R)).toBe(true);
+    expect(/The contradiction sweep \(Protocol step 4b\) runs before the board page is drawn too/.test(R)).toBe(true);
     expect(/The one exception is an open correction/.test(R)).toBe(true);
     expect(/Tests and problems, swept \([^)]*(?:always-on rule 16|the open-corrections rule)[^)]*\)/.test(flat(read(skillPath("dashboard"))))).toBe(true);
     expect(/Sweep against the latest read \([^)]*(?:always-on rule 16|the open-corrections rule)[^)]*\)/.test(flat(read(skillPath("handoff-list"))))).toBe(true);

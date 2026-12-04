@@ -7,7 +7,7 @@
    "id": "5678"
   },
   "brain": "b2b-enterprise-slg",
-  "as_of": "2026-10-22", "window_line": "window: 2026-07-01 to 2026-09-30, python3 (as of 2026-10-22, sales cycle 90 days)"
+  "as_of": "2026-10-22", "window_line": "window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-22, sales cycle 90 days)"
  },
  "settings": {
   "source": "generic (none saved)",

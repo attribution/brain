@@ -317,7 +317,8 @@ describe("File names: <account-slug>-<kind>-<as-of date><letter>", () => {
     const S = flat(read(docPath("state")));
     expect(/File names\. Every file the brain hands over, in chat or into a folder, is named <account-slug>-<kind>-<as-of date><letter>\.<ext>/.test(S)).toBe(true);
     for (const k of ["dashboard", "board", "trend", "handoff-<team>", "recap", "settings", "plan"]) expect(S.includes(`${k}`), k).toBe(true);
-    expect(/blue-fern-dashboard-2026-10-22a\.html, \.\.\.22a\.pdf and \.\.\.22a\.md; a rebuild the same day is \.\.\.22b/.test(S)).toBe(true);
+    expect(/blue-fern-dashboard-2026-10-22a\.html and \.\.\.22a\.md; a rebuild the same day is \.\.\.22b/.test(S)).toBe(true);
+    expect(/\.pdf/.test(S), "no PDF file is named: the renderer makes none").toBe(false);
     expect(/acme-handoff-search-team-2026-10-08a\.md/.test(flat(read(skillPath("handoff-list"))))).toBe(true);
     expect(/acme-recap-2026-10-08a\.md/.test(flat(read(skillPath("recap"))))).toBe(true);
     expect(/<account-slug>-settings-<as-of date><letter>\.md/.test(flat(read(docPath("settings"))))).toBe(true);
@@ -337,17 +338,22 @@ describe("File names: <account-slug>-<kind>-<as-of date><letter>", () => {
   });
 });
 
-describe("The PDF in chat: recorded, and every file named", () => {
-  test("the dashboard reply names every file the renderer handed over; the PDF case names three", () => {
+describe("The page's files: both named; a PDF is the browser's to make", () => {
+  test("the dashboard reply names the page's two files by their names; asked for a PDF, it names the same two and gives the browser line", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/The reply names every file the renderer handed over, read from its "wrote \.\.\." and "printed \.\.\." lines/.test(D)).toBe(true);
-    expect(/named with the other two, all three named in the reply/.test(D)).toBe(true);
+    expect(/The reply follows the first line of the tool's result \(step 4 there\): when the page was shown, one line naming its two files by their file names only, no folder path \(name the files and stop\); when it was not, that step's line and no file names/.test(D)).toBe(true);
+    expect(/Two files: the page \(\.html\) and its markdown twin \(\.md\)/.test(D)).toBe(true);
     const g = read(golden("dashboard", "dashboard.dtc.md"));
-    const pdf = g.slice(g.indexOf("## In Claude chat, as a PDF (a PDF tool in the session)"), g.indexOf("## In Claude chat, as a PDF (no PDF tool"));
-    for (const ext of ["pdf", "html", "md"]) expect(pdf.includes(`acme-dashboard-2026-10-08a.${ext}`), ext).toBe(true);
+    const pdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));
+    for (const ext of ["html", "md"]) expect(pdf.includes(`acme-dashboard-2026-10-08a.${ext}`), ext).toBe(true);
+    expect(pdf.includes("acme-dashboard-2026-10-08a.pdf"), "no PDF file is claimed").toBe(false);
+    expect(pdf.includes("To save a PDF, open the page in your browser, print it, and choose Save as PDF (Letter, background graphics on).")).toBe(true);
   });
-  test("the dashboard skill: the chat container has wkhtmltopdf only, never acceptable for this page", () => {
-    expect(/wkhtmltopdf's output is never acceptable for this page, and the Claude chat container carries it alone\./.test(flat(read(skillPath("dashboard"))))).toBe(true);
+  test("the dashboard skill: the renderer makes no PDF, and the brain never makes one in its place", () => {
+    const D = flat(read(skillPath("dashboard")));
+    expect(/the renderer makes no PDF, and the brain never makes one in its place\./.test(D)).toBe(true);
+    expect(/Never install a PDF tool, never fetch one\./.test(D)).toBe(true);
+    expect(/wkhtmltopdf|WeasyPrint|Chromium/.test(D)).toBe(false);
   });
 });
 

@@ -32,10 +32,11 @@ describe("Rules 10 and 11 amended in place in every carrier, the count unchanged
   }
   // 5(b): pages in chat and the rendered preview left the rules file for the page renderer's reference, which the
   // dashboard and the recap read to run the renderer.
-  test("the renderer's reference: pages in chat, the rendered preview", () => {
+  test("the renderer's reference: pages built and shown on the request, the renderer's own drawing", () => {
     const t = flat(read("plugin/attribution-brain/visual-exports.md"));
-    expect(/built and delivered on the request/.test(t), "pages in chat").toBe(true);
-    expect(/exports\/\.preview\/<page>\.html/.test(t), "the rendered preview").toBe(true);
+    expect(/the page is built and shown on the request, in the same turn, with no preview and no "say yes"/.test(t), "pages on the request").toBe(true);
+    expect(/the renderer's own drawing, verbatim, never retyped and never a text description of it/.test(t), "the page, never a retelling").toBe(true);
+    expect(/exports\/\.preview/.test(t), "no preview file any more").toBe(false);
   });
   test("the count is 17 (rule 17, fixed lines, since the floor amendment)", () => {
     expect(/^16\. \*\*Open corrections/m.test(alwaysOnBlock()) && /^17\. \*\*Fixed lines/m.test(alwaysOnBlock()) && !/^18\. \*\*/m.test(alwaysOnBlock())).toBe(true);
@@ -85,13 +86,15 @@ describe("App steps first, everywhere", () => {
 });
 
 describe("Pages and lists in chat: no preview beat; the folder's preview is the rendered page", () => {
-  test("the skills: chat builds and delivers on the request; the folder shows the rendered page", () => {
+  test("the skills: a page is built and shown on the request, with no file of the brain's; lists keep their own routes", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/In Claude chat: built and delivered on the request/.test(D) && /no preview, no "say yes"/.test(D)).toBe(true);
-    expect(/In a folder: the rendered preview, then the yes, then the write/.test(D)).toBe(true);
+    expect(/Built and shown on the request \(in Claude chat, Cowork in the cloud, a Claude Code web session, and for a scheduled run's prompt; a local surface builds none\)/.test(D) && /no preview, no "say yes"/.test(D)).toBe(true);
+    // The folder route went with the preview file: the page is no longer a file the brain writes.
+    expect(/In a folder: the rendered preview/.test(D)).toBe(false);
+    expect(existsSync(path.join(REPO_ROOT, "plugin/attribution-brain/skills/dashboard/references/folder-route.md"))).toBe(false);
     expect(/In Claude chat(?: \(the ask-then-write rule in \.\.\/\.\.\/always-on\.md\))?: no preview and no yes/.test(flat(read(skillPath("handoff-list"))))).toBe(true);
     const R = flat(read(skillPath("recap")));
-    expect(/there is no gate and no preview beat/.test(R) && /preview mode/.test(R)).toBe(true);
+    expect(/there is no gate and no preview beat/.test(R) && /a board page is the renderer's, shown in the conversation/.test(R)).toBe(true);
     expect(/no preview and no yes, since chat has no folder to write into/.test(flat(read(skillPath("mmm-export"))))).toBe(true);
     expect(/the plan file keeps its gate/i.test(flat(read("plugin/attribution-brain/state.md")))).toBe(true); // 5(b): state.md, Read-only mode
   });

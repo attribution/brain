@@ -177,7 +177,7 @@ describe("The briefing's status words come from the renderer", () => {
     expect(/The renderer runs them, never the brain(?: \([^)]*\))?\. The status words come only from running the renderer's status mode over the session's rows\. The brain never re-implements the rules in its own code/.test(B)).toBe(true);
     expect(B.includes(`"the page's status rules, run by the renderer, over [R4] campaign and ad-group rows, [R5] recent spend, [R6] presence"`)).toBe(true);
     expect(/the audit line says "status rules not run", the briefing carries no status words/.test(B)).toBe(true);
-    expect(/another runtime cannot stand in for it/.test(B)).toBe(true);
+    expect(/the session's own code tool cannot stand in for the renderer/.test(B)).toBe(true);
     expect(/labeled the brain's calculation with the inputs named \("the brain's calculation: the page's status rules over \[R4\]/.test(B)).toBe(false);
   });
   test("golden: the audit line names the renderer; without it, 'status rules not run' and no status words", () => {

@@ -44,7 +44,7 @@ Your goal is growth, so revenue and orders lead: a line that makes money with it
 
 Here's your dashboard for Sep 2 to Oct 1, 2026: acme-dashboard-2026-10-08a.html (the page), with the same content in acme-dashboard-2026-10-08a.md. Your goal is growth, so its headline boxes lead with total revenue, then orders, then profit after ad spend and ROAS; ad spend moves to the second row. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
 
-`Audit: marketing dashboard · as of 2026-10-08 (this session's date) · reads R1 to R13, each in the page's appendix · calculations: python3 · pdf: none · settings: said in this chat; yours: goal growth (yours)`
+`Audit: marketing dashboard · as of 2026-10-08 (this session's date) · reads R1 to R13, each in the page's appendix · calculations: python3 · settings: said in this chat; yours: goal growth (yours)`
 
 ## Part 3 - the morning check carries the goal
 

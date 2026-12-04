@@ -212,7 +212,8 @@ the customer's own computer). **A local surface:** Claude Code on the
 customer's computer and Cowork with a connected folder (a working folder on a
 Mac or Windows path). When unsure, it is local. Off the cloud container the
 brain calls no interpreter and runs no script, ever: no probe (A3b), no
-calculation, no renderer. Reads and prose work as normal; every derived
+calculation. Reads and prose work as normal, the renderer's window and status
+modes among them (they are calls to the Attribution MCP); every other derived
 figure (a share, a sum, a date, a change, an against-target result) is
 written "not calculated", never done in your head; and the audit line carries
 "calculator: none (local surface)" ("surface: Claude Code (local); calculator:
@@ -363,15 +364,6 @@ the escalation **before** the marketer invests in binding — e.g. "your
 Attribution admin needs to widen this connection's access to include cohort
 reporting" (name the missing capability). A widened claim takes effect on the
 next re-authentication.
-
-**A stale page preview (the ask-then-write rule in `../../always-on.md`; folder only).** After the identity
-yes (or the saved-account statement), look for `exports/.preview/*.json` with
-the Glob tool, that exact pattern. A file there is a page preview an earlier
-session never finished: end the first reply with one line offering to discard
-it ("There's an unfinished page preview from an earlier session in
-exports/.preview; want me to discard it?"), and on a yes run the renderer's
-discard mode (`../../visual-exports.md`). The read-only Monday session
-mentions it and acts on nothing.
 
 Read `../orientation/references/calculation-probe.md` (A3b. Calculation runtime probe) when the session's first calculation is due, or the surface is local and nothing can be calculated.
 

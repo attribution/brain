@@ -26,7 +26,7 @@ describe("A draft corrected before the reply is not a version", () => {
       [plugin("visual-exports.md"), /The name follows \.\.\/\.\.\/state\.md, File names/],
       [plugin("output-formatting/file-producing-outputs.md"), /Every file the brain hands over is named by \.\.\/\.\.\/state\.md, File names/],
       [skillPath("recap"), /by the file-name rule \(\.\.\/\.\.\/state\.md, File names\)/],
-      [skillPath("dashboard"), /The file names \(\.\.\/\.\.\/state\.md, File names\)\. The finalize name is the rule's, kind dashboard/],
+      [skillPath("dashboard"), /The file names \(\.\.\/\.\.\/state\.md, File names\)\. The page's name is the rule's, kind dashboard/],
     ] as const) {
       expect(re.test(flat(read(f))), f).toBe(true);
       expect(/for a rebuild after (one was handed over|a hand-over)/.test(flat(read(f))), `${f}: no restatement left`).toBe(false);
@@ -76,7 +76,7 @@ describe("The board page before the trend offer, in chat", () => {
   test("in chat the page is handed over in the reply that asks for it, the offer after it; in a folder before building", () => {
     const B = flat(read(plugin("skills/recap/references/board-page.md")));
     expect(/In Claude chat the page comes first: it is built from this session's reads and handed over in the reply that asks for it, and the offer follows it, once/.test(B)).toBe(true);
-    expect(/In a folder it is asked once before building, and so always before any preview/.test(B)).toBe(true);
+    expect(/In a folder it is asked once before building \(never after the page\)/.test(B)).toBe(true);
   });
 });
 
