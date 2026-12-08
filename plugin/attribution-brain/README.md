@@ -52,8 +52,7 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 - **In Claude chat, inside a Claude Project:** two docs per account in that
   Project, your settings and your plan, each written only after you say yes.
 - **Pages** (a dashboard, a board page) are drawn by Attribution's page
-  renderer and shown in your conversation when you ask for one; a page
-  cannot be downloaded or printed yet. **Lists and exports** (a hand-off list, a CSV) are built in
+  renderer and shown in your conversation when you ask for one. **Lists and exports** (a hand-off list, a CSV) are built in
   Claude's own workspace for you to download.
 - **In Claude Code or Cowork with a folder:** your settings and plan as text
   files in that folder (`brains/<brain>/brain-config.local.md`,

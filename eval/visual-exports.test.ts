@@ -314,8 +314,8 @@ describe("The recap's board page and the trend pack", () => {
     expect(/The page\. Call renderbrainpage with the data and the page's name/.test(README) && /It checks the data first and refuses what breaks a rule \(When the renderer refuses, below\), so no check call comes before it/.test(README)).toBe(true);
     expect(/checkbrainpage runs the same checks and draws nothing: call it only when the twin's text is wanted and no page is to be shown/.test(README)).toBe(true);
     expect(/Where the app has that view, the page carries a button to show it full screen/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
-    // No file of a page reaches the customer for now: no download, no print, no PDF.
-    expect(/the customer gets no file of it, so it cannot be downloaded, printed or saved as a PDF/.test(README)).toBe(true);
+    // A page is read on screen, in the conversation.
+    expect(/The page is read on screen: the app shows it in the conversation/.test(README)).toBe(true);
     expect(/download buttons|buttons to download/.test(README)).toBe(false);
     expect(README.includes(NO_TOOLS_LINE)).toBe(true);
     // No install step survives: nothing runs on the customer's side.

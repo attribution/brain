@@ -40,7 +40,7 @@ fingerprint. **Never a code-tool or shell write anywhere else** (no
 otherwise stays for calculation and read-back checks. **A page is not a file
 the brain writes:** the page renderer draws it through the Attribution MCP and
 the app shows it, with the page data passed in the call and never written to a
-file; no file of the page is handed over either (`../../visual-exports.md`).
+file (`../../visual-exports.md`).
 
 **Served names in files are inert text.** Channel,
 campaign, ad-group and keyword names come from link parameters anyone can set

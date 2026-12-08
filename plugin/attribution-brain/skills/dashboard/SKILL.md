@@ -271,8 +271,8 @@ scope and re-run, six wasted reads a session).
    page data and draw it with
    `render_brain_page`, which checks it first (`../../visual-exports.md`, A page), so the page
    is shown in the conversation. The reply follows the first line of the
-   tool's result (step 3 there): when the page was shown, one line saying what it is and its period,
-   naming no file; when it was not, that step's line. **No file:** the page is shown in the conversation and is not handed over, and neither is its markdown twin (`../../visual-exports.md`, A file or a PDF of the page). The page
+   tool's result (step 3 there): when the page was shown, one line saying what it is and its period;
+   when it was not, that step's line. **Read on screen:** the customer reads the page in the conversation, and its markdown twin is the brain's own reading of it (`../../visual-exports.md`, A page is read on screen). The page
    data is working material: it is never handed over,
    and the reply never names it. Nothing else, nowhere: no draft files, no
    scratch folders, no helper scripts, in the customer's folder or anywhere
@@ -280,7 +280,7 @@ scope and re-run, six wasted reads a session).
    its tools, its drawing shown **verbatim, never retyped**, never a text
    description of it.
    **The page's name (`../../state.md`, File names).** The page's
-   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`), and it goes in the call only. The
+   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`), and it is the call's `name`. The
    renderer refuses any other name; a page drawn again in the session
    takes the next letter.
    Read `../dashboard/references/pdf.md` (As a file or a PDF) when the customer or a scheduled run's prompt asks for the page as a file, to print or as a PDF.

@@ -137,7 +137,7 @@ scheduled task without pausing for approval, and that's fine: on a scheduled
 run the brain writes one thing only, the outcome of a check in your plan that
 came due.
 
-A page is shown in your conversation; it can't be downloaded or printed yet.
+A page is shown in your conversation.
 Lists and exports are made in Claude chat for you to download, and every
 figure links back to the report it came from ("Open this read in
 Attribution"). Outside Claude chat the brain will tell you files are built in

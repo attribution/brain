@@ -237,13 +237,13 @@ describe("A PDF from a tool the machine already has; chat gets the page and no f
     expect(readdirSync(path.join(dir, "exports/dashboards")).sort()).toEqual(["d.html", "d.json", "d.md"]);
   });
 
-  test("golden: chat names no file of the page and no data file; a PDF ask gets the page and the one no-file line; no audit names a PDF tool", () => {
+  test("golden: chat names no file of the page and no data file; a PDF ask gets the page and the one on-screen line; no audit names a PDF tool", () => {
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const chatPart = g.slice(g.indexOf("## In Claude chat"));
     expect(/\.json/.test(chatPart)).toBe(false);
     const sec = (h: string) => chatPart.slice(chatPart.indexOf(h), chatPart.indexOf("## ", chatPart.indexOf(h) + 3) > 0 ? chatPart.indexOf("## ", chatPart.indexOf(h) + 3) : undefined);
     const asPdf = sec("## In Claude chat, as a PDF");
-    expect(asPdf.includes("The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet.")).toBe(true);
+    expect(asPdf.includes("The page is for reading on screen: it is shown here in the conversation.")).toBe(true);
     expect(asPdf.includes("To save a PDF"), "the browser line needs a file the customer does not have").toBe(false);
     expect(/acme-dashboard-|\.html\b|\.pdf\b/.test(asPdf)).toBe(false);
     expect(/pdf: /.test(g)).toBe(false);
@@ -253,7 +253,7 @@ describe("A PDF from a tool the machine already has; chat gets the page and no f
     const O = flat(read(skillPath("orientation")));
     expect(/The PDF tool|--pdf-probe|pdf: /.test(O)).toBe(false);
     const D = flat(read(skillPath("dashboard")));
-    expect(/No file: the page is shown in the conversation and is not handed over/.test(D) && /The page data is working material: it is never handed over, and the reply never names it/.test(D) && /As a file or a PDF\. On "make me a dashboard as a PDF"/.test(D)).toBe(true);
+    expect(/Read on screen: the customer reads the page in the conversation/.test(D) && /The page data is working material: it is never handed over, and the reply never names it/.test(D) && /As a file or a PDF\. On "make me a dashboard as a PDF"/.test(D)).toBe(true);
     expect(/Never install a PDF tool, never fetch one/.test(D) && /"pdf: <the tool> \| none"/.test(D) === false).toBe(true);
   });
 });

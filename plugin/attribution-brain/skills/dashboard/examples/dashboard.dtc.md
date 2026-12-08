@@ -22,7 +22,7 @@ Next: Prospecting - Broad is losing on the page; ask me for a profit leak review
 
 This needs a few more reads: the six calendar months, the recent-change read, the prior window's total, the presence check and the first-time read. Running them now.
 
-Here's your dashboard for Sep 2 to Oct 1, 2026. The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
+Here's your dashboard for Sep 2 to Oct 1, 2026. The page is for reading on screen: it is shown here in the conversation. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
 
 `Audit: marketing dashboard · reads R1 to R13, each in the page's appendix · calculations: python3 · settings: generic (none saved)`
 

@@ -170,7 +170,7 @@ describe("Chat delivery wording", () => {
     expect(/Files are named, never located\. A list or file handed over in chat is named by its file name/.test(flat(read(docPath("state"))))).toBe(true);
     expect(/In Claude chat: name the files and stop\./.test(flat(read(docPath("output-formatting"))))).toBe(true);
     // A page is shown, never handed over, so the dashboard names no file at all.
-    expect(/one line saying what it is and its period, naming no file/.test(flat(read(skillPath("dashboard"))))).toBe(true);
+    expect(/one line saying what it is and its period; when it was not/.test(flat(read(skillPath("dashboard"))))).toBe(true);
     for (const f of [skillPath("handoff-list"), skillPath("recap"), skillPath("mmm-export")]) {
       expect(/(?:by their file names? only|by its file names? only|named by their file names only|by file name only)/.test(flat(read(f))), f).toBe(true);
     }

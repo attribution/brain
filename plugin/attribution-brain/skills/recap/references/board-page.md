@@ -80,12 +80,12 @@ tools, and the brain never stands in for it.
 the page data with `render_brain_page`, which checks it first. The page is shown
 in the conversation, the renderer's drawing
 **verbatim, never retyped**, never a text description of it, under the name
-the file-name rule gives (`acme-board-2026-10-08a`, in the call only). The reply follows the
+the file-name rule gives (`acme-board-2026-10-08a`, the call's `name`). The reply follows the
 first line of the tool's result (`../../visual-exports.md`, A page, step 3):
-when the page was shown, one line saying so and naming no file; when it was
-not, that step's line. **No file of the page** is handed over for now: asked
+when the page was shown, one line saying so; when it was
+not, that step's line. **The page is read on screen:** asked
 to download it, to print it or for a PDF, add the one line
-`../../visual-exports.md` gives (A file or a PDF of the page). **No page tools** (the
+`../../visual-exports.md` gives (A page is read on screen). **No page tools** (the
 connection does not offer them): say so in the one line
 `../../visual-exports.md` gives, and offer the recap's text version through
 its normal gate; never fail silently.

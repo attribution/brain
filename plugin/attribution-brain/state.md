@@ -211,8 +211,8 @@ page, the dashboard, the recap, and the MMM export as a download. What changes:
     (a page is corrected at the check, before it is drawn; once drawn it is
     shown, so a page drawn again takes the next letter). The files of one build
     share their letter: `blue-fern-handoff-search-team-2026-10-22a.md`
-    and `...22a.csv`; a rebuild the same day is `...22b`. A page has a name and
-    no file: its name goes in the renderer's call, and no reply shows it.
+    and `...22a.csv`; a rebuild the same day is `...22b`. A page's name is
+    the `name` in the renderer's call.
   The page renderer checks a page's name against its account, kind and date (`../../visual-exports.md`); the letter is this
   rule's, and every other file follows it by this rule. The reply names the files it hands over; the first file of a kind in a
   session says nothing of earlier versions.

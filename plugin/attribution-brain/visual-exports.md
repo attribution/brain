@@ -22,9 +22,8 @@ From one page data object, the same content twice:
 - the markdown twin: the page's content as text. It is the tool's answer to
   the brain, so the brain knows what the page says.
 
-The page is shown in the conversation and nowhere else for now: the customer
-gets no file of it, so it cannot be downloaded, printed or saved as a PDF (A
-file or a PDF of the page, below). The brain writes no file for it either.
+The page is read on screen: the app shows it in the conversation (A page is
+read on screen, below). The brain writes no file for it.
 
 ## How the brain runs it
 
@@ -72,9 +71,9 @@ built and shown on the request, in the same turn, with no preview and no
    when the twin's text is wanted and no page is to be shown.
 3. **The reply** follows the first line of the tool's result:
    - *shown inline:* one line saying what the page is and its period
-     ("Here's your dashboard for Sep 2 to Oct 1, 2026."), naming no file, and
-     the no-file line when a file, a print or a PDF was asked for (A file or a
-     PDF of the page, below);
+     ("Here's your dashboard for Sep 2 to Oct 1, 2026."), and the on-screen
+     line when a file, a print or a PDF was asked for (A page is read on
+     screen, below);
    - *a client that draws inline pages shows it* (the tool cannot tell which
      app this is): the same line, then "If you don't see the page here, open
      this conversation in Claude on the web or in the desktop app.";
@@ -95,14 +94,13 @@ first analysis (`../../basis-selection.md`, Computed, not reasoned).
 
 **The name** follows `../../state.md`, File names, the page's kind
 dashboard, board or trend (`acme-dashboard-2026-10-08a`); the renderer refuses
-any other name. The name goes in the call only: no file of the page is handed
-over, so no reply shows it. A page drawn again in the session takes the next
-letter.
+any other name. It is the call's `name`. A page drawn again in the session
+takes the next letter.
 
-**A file or a PDF of the page.** There is none for now: the page is shown in
-the conversation and is not handed over. When the customer asks to download
+**A page is read on screen.** The app shows it in the conversation, and the
+customer reads it there. When the customer asks to download
 the page, to print it or for a PDF ("a dashboard I can print", "send me the
-file", "as a PDF"), draw the page as always and add one line: "The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet." Never make
+file", "as a PDF"), draw the page as always and add one line: "The page is for reading on screen: it is shown here in the conversation." Never make
 a file in the renderer's place: no page written out by hand, no screenshot, no
 PDF tool, and the twin is never handed over as the page.
 

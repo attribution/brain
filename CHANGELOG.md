@@ -9,9 +9,8 @@
   Cowork with a connected folder too. The dates line in a briefing now reads "calculated by Attribution".
 - **A page is shown in the conversation as soon as you ask,** with a button to show it full screen where your app
   has one. There is no preview and no "say yes" for a page any more, and nothing is written to your folder for it.
-- **A page cannot be downloaded or printed for now.** A dashboard or a board page is shown in the conversation
-  only: the brain no longer hands over its files and no longer makes a PDF of it, and asked for either it says so
-  in one line.
+- **A page is read on screen.** A dashboard or a board page is shown in the conversation. The two page files and the
+  PDF are gone: asked for either, the brain shows the page and says it is for reading on screen.
 - **Pages are no longer limited to Claude chat.** Asked for a dashboard or a board page in Claude Code on your
   computer or in Cowork with a connected folder, the brain now builds it there, and it is shown wherever your app
   shows pages. Files (a recap file, a hand-off list, the export) are still built in Claude chat.
@@ -19,7 +18,7 @@
 - **If your Attribution connection does not have the page tools,** the brain says so in one line and says who can
   turn them on. If it cannot calculate your study dates either, it asks you to confirm the dates before reading.
 - **Page files are no longer saved into your folder.** In a session with a folder, a dashboard or board page used to
-  be written under your exports folder after a yes; it is now shown in the conversation only. A page data file is no longer kept, so a page is rebuilt from fresh reads, not redrawn from a saved file.
+  be written under your exports folder after a yes; it is now shown in the conversation. A page data file is no longer kept, so a page is rebuilt from fresh reads, not redrawn from a saved file.
 - **Where the app you are using does not show pages,** the brain says so in one line and points you to Claude on the
   web or the desktop app.
 
