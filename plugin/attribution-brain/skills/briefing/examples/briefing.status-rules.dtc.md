@@ -1,4 +1,4 @@
-<!-- Pinned reference (../briefing/SKILL.md, Status words, by the page's rules): on the SYNTHETIC store Acme (project 1234), the visual fixture's rows. The brain never re-implements the status rules in its own code, so the briefing and the page cannot diverge. Part 1: the cloud container has python3; the status words are the renderer's status mode run over the session's rows, and the audit line says so. Part 2: the probe found perl and no python3; the renderer cannot run and nothing stands in for it, so the audit line says "status rules not run" and the briefing carries no status words. Beat 1 excerpts only. -->
+<!-- Pinned reference (../briefing/SKILL.md, Status words, by the page's rules): on the SYNTHETIC store Acme (project 1234), the visual fixture's rows. The brain never re-implements the status rules in its own code, so the briefing and the page cannot diverge. Part 1: the status words are the renderer's status mode (get_brain_status_words) run over the session's rows, and the audit line says so. Part 2: the connection does not offer the status tool; the renderer cannot run and nothing stands in for it, not even the session's own code tool, so the audit line says "status rules not run" and the briefing carries no status words. Beat 1 excerpts only. -->
 ## Part 1 - the renderer ran
 
 **From "What your data says":**
@@ -14,4 +14,4 @@
 
 The hold, zero and stopped tests were not run here, so no line is judged on them.
 
-`Audit: status words · status rules not run (calculator: perl; the renderer needs python3)`
+`Audit: status words · status rules not run (no status tool on this connection)`

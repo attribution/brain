@@ -394,8 +394,10 @@ never switching silently: in place of the connection line, "Your settings in thi
     memory setting, which the brain never writes to; then answer from this
     session's reads. Never describe what an earlier session read, judged or
     said. **A local surface:** a
-    page or file request gets one line, "Pages and files are built in Claude
-    chat; ask there and I will build it from the same reads."; anything the
+    file request gets one line, "Files are built in Claude
+    chat; ask there and I will build it from the same reads."; a page is no
+    file (the renderer's tool draws it and the app shows it, on any surface);
+    anything the
     brain does write into a local folder (the plan or the settings block, as
     text) takes the gate.
 

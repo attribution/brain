@@ -26,7 +26,7 @@ each problem framed as an action already in hand, with its owner and date;
 nothing open is hidden: what has no action yet goes under Still unknown. An
 open correction (the open-corrections rule in `../../always-on.md`) is a problem: "<test>: the reason this
 test was set no longer holds; correction pending your yes." The contradiction
-sweep (Protocol step 4b) runs before the board page's preview too.
+sweep (Protocol step 4b) runs before the board page is drawn too.
 Exactly one ask. The footer is worded for an outside reader ("Prepared from
 Attribution data read on <date> (no new data pulled).") with the full warranty
 beneath it. The appendix (every figure with its full value, then the reads
@@ -45,11 +45,11 @@ renderer's), never a colour. The dashboard and the trend-pack table keep full
 precision.
 
 **The trend pack (opt-in).** In Claude chat the page comes first: it is
-built from this session's reads and handed over in the reply that asks for
+built from this session's reads and shown in the reply that asks for
 it, and the offer follows it, once: "I can add a
 six-month trend against the same months last year. It takes six more reads.
-Want it?" In a folder it is asked once before building, and so always before
-any preview (never after one). On a yes, six `get_dashboard_comparison` reads in parallel, one per
+Want it?" In a folder it is asked once before building (never after the
+page). On a yes, six `get_dashboard_comparison` reads in parallel, one per
 settled month, A the month this year and B the same month last year, on the
 session's basis; the dates by the code tool. The trend reads each Total row
 only; a read scoped to one filter to shorten it says so in its appendix entry
@@ -70,30 +70,25 @@ never "your boss". A read that used a channel scope says so in the data's
 `scope` field, so the appendix call text carries it. The renderer refuses
 guess words and chat phrasing.
 
-**The one preview file (`../../visual-exports.md`, steps 1 and 2).** Before the yes, exactly one file
-may exist: the page data at `exports/.preview/<page>.json`, written with the
-Write tool, and the page the renderer draws beside it as the preview. Nothing else, nowhere else: no draft files, no scratch folders, no
-helper scripts, in the customer's folder or anywhere else (no /tmp, no temp
-directories). The renderer runs only by its one documented command, never
-imported from another script, and the brain never deletes a file itself
-(`../../visual-exports.md`).
+**No file of the brain's (`../../visual-exports.md`, A page).** The page data
+goes in the tool call and is never written to a file: no draft files, no
+scratch folders, no helper scripts, in the customer's folder or anywhere else
+(no /tmp, no temp directories). The renderer is reached only through its
+tools, and the brain never stands in for it.
 
-**Writing it.** Write the preview file and run the renderer's preview mode
-on it: the preview is the rendered page itself,
-`exports/.preview/<page>.html`, the renderer's drawing **verbatim, never
-retyped**, never a text description of it. Give the customer the link to open
-it, the paths (`exports/recaps/<name>.html`, `.md` and `.json`, the name by
-the file-name rule, `acme-board-2026-10-08a`) and the one
-disclosure line: "I've prepared this as a working copy in exports/.preview; it becomes the page only if you say yes, and is removed if you say no."
-On the yes, the renderer's finalize mode writes the pages from that same file
-and removes it; on a no, or a change of mind, its discard mode removes it.
-Confirm in one line. **No python3** (the README's step 0, before any preview
-file): say the page can't be drawn on this computer yet, give the README's
-install line, and offer the recap's text version through its normal gate;
-never fail silently. **In Claude chat:** no preview and no yes:
-on the request, the page is drawn straight into the sandbox's output folder
-(`--finalize <name> --outdir <output folder>`) and handed over in the same
-turn, named by its file names only, never with a folder path.
+**Drawing it.** No preview and no yes: on the request, on every surface, draw
+the page data with `render_brain_page`, which checks it first. The page is shown
+in the conversation, the renderer's drawing
+**verbatim, never retyped**, never a text description of it, under the name
+the file-name rule gives (`acme-board-2026-10-08a`, the call's `name`). The reply follows the
+first line of the tool's result (`../../visual-exports.md`, A page, step 3):
+when the page was shown, one line saying so; when it was
+not, that step's line. **The page is read on screen:** asked
+to download it, to print it or for a PDF, add the one line
+`../../visual-exports.md` gives (A page is read on screen). **No page tools** (the
+connection does not offer them): say so in the one line
+`../../visual-exports.md` gives, and offer the recap's text version through
+its normal gate; never fail silently.
 **Its pages, as they print.** Describing the page in chat names
 its parts by the titles the page prints, and only the ones it printed: "the
 summary page"; "More detail", only when the renderer moved content there;

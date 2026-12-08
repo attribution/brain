@@ -157,18 +157,14 @@ full report).
    the code tool. Record each choice and its reason for the read's audit line.
    **The window is computed, not reasoned (`../../basis-selection.md`,
    Computed, not reasoned).** Before the study's first report call, run the
-   renderer's window mode once, one code-tool call (in a scheduled run too):
-
-   ```
-   python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>
-   ```
-
-   Every read uses the dates it printed (the window, the prior window, the
+   renderer's window mode once (in a scheduled run too): call
+   `get_brain_windows` with `as_of`, `brain` and `horizon_days`.
+   Every read uses the dates it returned (the window, the prior window, the
    recent-change pair, the year-ago pair, the calendar months), and its last
    line, the window line, goes word for word into section 1's audit. With no
-   python3 (a local surface, or a probe that found another runtime), the
-   window line reads "window: not calculated (local surface)" (or "(no
-   python3)"), and before the first report call the brain proposes the dates,
+   window tool (the connection does not offer it, or the call fails), the
+   window line reads "window: not calculated (no window tool)", and before
+   the first report call the brain proposes the dates,
    labeled not calculated, and asks the customer to confirm them; it reads
    only on the dates confirmed.
    Read `../briefing/references/b2b-window.md` (The B2B window) when the brain is B2B.
@@ -198,7 +194,7 @@ full report).
    **The B2B priority list** (unchanged), highest first when the budget pinches; the DTC plan's order follows it where both name a read:
    1. tracking health (the primary event, last complete month);
    2. **the topline against the same period last year** (the comparison, on
-      the main read's lens and period; B dates by the code tool);
+      the main read's lens and period; B dates from the window mode);
    3. **the topline against the prior period** (the comparison's default
       baseline; this replaces the old pacing read);
    4. the settled verdict read (the revenue-bearing event, a full cycle);
@@ -293,7 +289,7 @@ whose condition holds always runs; one whose condition fails is named in
 section 1's audit note with the reason, never left out silently:
 1. tracking health: the primary event, last complete month. Always.
 2. the topline against the same period last year (the comparison, on the
-   main read's lens and period; B dates by the code tool). Always, when
+   main read's lens and period; B dates from the window mode). Always, when
    this connection has the comparison tool.
 3. the topline against the prior period (the comparison's default
    baseline). Always, when this connection has the comparison tool.
@@ -453,12 +449,10 @@ in the page data file's shape (`../../visual-exports.md`, the
 dashboard's data file: every paid channel's campaign rows of the main read,
 each with its served lines one level under it, its two recent 14-day spends,
 its prior-window orders and its presence-check orders; the settings in
-force; the presence read) and pipe them to the renderer's status mode, which
-writes nothing:
-
-```
-python3 ../dashboard/scripts/render.py - --status
-```
+force; the presence read) and pass them, as `rows`, to the renderer's status
+mode, `get_brain_status_words`, which reads no Attribution data and keeps
+nothing. `rows` is one JSON object: `meta` (the brain and the as-of date),
+`settings`, `presence`, `channels` and `held_for_purpose`.
 
 Paste its lines for "Held for tracking", "no orders on any read" (zero) and
 "stopped", with the inputs named in the audit line: "the page's status rules,
@@ -470,9 +464,10 @@ only from running the renderer's status mode over the session's rows. The
 brain never re-implements the rules in its own code, however simple they look:
 an audit line that reads "the brain's calculation over [R4] ..., not the page
 renderer" marks a copy of the rules that can drift from the page's, which is the
-divergence this section exists to prevent. **When the mode cannot run** (a
-local surface, where no script runs; or a session with no python3, since the
-renderer is a Python program and another runtime cannot stand in for it), the
+divergence this section exists to prevent. **When the mode cannot run** (the
+connection does not offer `get_brain_status_words`, or the call still fails
+for a reason that is not the rows after one more try; the
+session's own code tool cannot stand in for the renderer), the
 audit line says "status rules not run", the briefing carries no status words
 (no hold, zero or stopped finding) and judges no line on them, and it says the
 hold, zero and stopped tests were not run here.
@@ -709,7 +704,7 @@ I read <n> reports across your paid, organic, referral and AI-assistant channels
   [Open this read in Attribution](<URL, verbatim>)
   `Audit: <tool> · "<view>" (<id>) · <direction> · <window, backward lenses only> · <model> · <event> · <dates> · why: <reason>`
 - ...
-`Audit: window: <start> to <end>, python3 (as of <date>, horizon <n> days)` (the window mode's last line, word for word; B2B "sales cycle <n> days"; "window: not calculated (local surface)" with no python3)
+`Audit: window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)` (the window mode's last line, word for word; B2B "sales cycle <n> days"; "window: not calculated (no window tool)" with no window tool)
 `Audit: Study reads: <n> of <m> (presence check: <[Rk] on "<view>" | the main read, already the widest backward view on this revenue setting | none, no backward view counts revenue this way>; tie-breaker: <[Rk] | none, no other <type> view counts revenue this way>). Figures: served figures exact, as served; only the brain's percentages are rounded, by the code tool. Shares and sums: code tool, inputs shown inline. Calculations: <runtime from the probe | calculator: none (local surface)>. Reads issued together: <n> (<the read keys in the largest batch>). Settings: <from this Project | from the attached file | from the task prompt | said in this chat | generic (none saved)>; yours: <the items set, each "(yours)", or none>. Dating reads: <n> of 3.`
 
 ## 2. My assumptions (each one is yours to correct by number)

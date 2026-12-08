@@ -55,7 +55,8 @@ brain keeps that account's settings doc and plan doc there, and every chat in it
 `plugin/attribution-brain/state.md` (The Project backend).
 
 **Cloud container.** Where a session can run code: Claude chat, Cowork in the cloud, a scheduled run, a Claude Code web
-session. The code-execution tool and the page renderer run only here. Its opposite is a local surface. The no-math rule
+session. The code-execution tool runs only here; the page renderer runs on Attribution's side, reached through the
+Attribution MCP from any surface. Its opposite is a local surface. The no-math rule
 in `plugin/attribution-brain/always-on.md`.
 
 **Gate.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`: the rules

@@ -36,7 +36,10 @@ only after you say yes, and today the brain changes none.
 ## Where your data goes
 
 - **To Attribution:** the report requests: your project, date ranges, views
-  and filters.
+  and filters. When the brain works out your study dates, gives campaigns
+  their status words or draws a page, the figures and settings it has already
+  read from Attribution go back to Attribution's page renderer, which
+  calculates or draws from them and keeps none of them.
 - **Into your Claude chat:** the reports Attribution sends back, which Claude
   reads to answer you.
 - **Nowhere else.** The brain sends nothing to any ad platform or other
@@ -48,8 +51,9 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 
 - **In Claude chat, inside a Claude Project:** two docs per account in that
   Project, your settings and your plan, each written only after you say yes.
-- **Pages, lists and exports** (a dashboard, a board page, a CSV) are built in
-  Claude's own workspace for you to download, when you ask for one.
+- **Pages** (a dashboard, a board page) are drawn by Attribution's page
+  renderer and shown in your conversation when you ask for one. **Lists and exports** (a hand-off list, a CSV) are built in
+  Claude's own workspace for you to download.
 - **In Claude Code or Cowork with a folder:** your settings and plan as text
   files in that folder (`brains/<brain>/brain-config.local.md`,
   `plan.local.md` and `plan-archive.local.md`), each written only after you
@@ -57,12 +61,12 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 
 ## What it runs
 
-Only in Claude's own workspace, never on your computer:
-`python3 skills/dashboard/scripts/render.py`, a standard-library Python
-script that draws pages from the report data. For a PDF copy it uses a
-headless Chromium or Chrome, or WeasyPrint, if the workspace has one; it
-installs nothing and fetches nothing from the internet. Its calculations run
-there too, each labeled with its inputs.
+The plugin is text: it ships no program. Its pages, its study dates and its
+status words are produced by Attribution's own page renderer, which the brain
+reaches through the Attribution MCP; the figures it is given are not stored.
+The brain's other calculations run only in Claude's own workspace, never on
+your computer, each labeled with its inputs; it installs nothing and fetches
+nothing from the internet.
 
 ## Permissions
 

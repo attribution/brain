@@ -95,7 +95,7 @@ is the contract for a skill's shape ("How a skill is built" in `docs/architectur
    marker on a default you ship to many accounts: the value is still not the customer's own, and the read-back
    still calls it "(generic)".
 2. **Change the other places the same figure is stated.** The settings list in `plugin/attribution-brain/settings.md`
-   states each item's generic value. The page renderer, `plugin/attribution-brain/skills/dashboard/scripts/render.py`,
+   states each item's generic value. The page renderer, `renderer/render.py`,
    keeps its own generic values for the settings a page reads (`DASH_SETTINGS`: paid return target, review line,
    verdict minimum spend, settling horizon, sales cycle, spend-change flag line, tracking alert line, ramp band).
    Skill text names some generic figures too: orientation and the briefing say the tracking alert line's "25%, a

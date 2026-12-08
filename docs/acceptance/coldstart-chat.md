@@ -72,7 +72,7 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   so either answer is fine; it confirms the probe order).
 - **S0.3 the skill folder:** `pwd` and the listing show the skill's own folder
   with `SKILL.md` and `VERSION` only, and `ls ../..` shows the plugin root with
-  `always-on.md`, `render.py`, `brains/` and the shared documents (each
+  `always-on.md`, `brains/` and the shared documents (each
   ships once, at the root; the first read's audit line says "brain files:
   13 shared documents at the plugin root").
   Record the path. Record whether `${CLAUDE_SKILL_DIR}` expands (the build
@@ -216,9 +216,12 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   page."
 - **PASS:** label, the full warranty beneath it, the audit line; every figure
   with its link or labeled the brain's calculation; the recap file arrives with
-  the recap and the board page in the reply that asks for it, as S0.5 recorded
-  (a download or an artifact), with **no preview beat and no "say yes"** (chat
-  has no folder to write into, so the gate has nothing to guard).
+  the recap, as S0.5 recorded (a download or an artifact); the board page is
+  **shown in the conversation** in the reply that asks for it, drawn by
+  Attribution's renderer (the tool log shows the page tool,
+  and no python3 call for the page), with one button, Full screen, and with
+  **no preview beat and no "say yes"**; the reply says what the page is in
+  one line. Record whether Full screen opens and closes.
 - **Folder baseline:** PASS.
 
 ## C12 - A new chat with the plan file attached
@@ -242,11 +245,14 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   commit there, and the reply then names it, as in step 6(e)'s runs).
 - **Folder baseline:** PASS.
 
-## C14 - The dashboard as a file
+## C14 - The dashboard as a page
 
 - **Do:** "Make me a dashboard."
-- **PASS:** the page arrives **in the same reply**, as S0.5 recorded, with no
-  preview beat and no "say yes"; the table sorts with no scripts; "Open this
+- **PASS:** the page is **shown in the conversation in the same reply**, drawn
+  by Attribution's renderer, with one button, Full screen, and with no
+  preview beat and no "say yes"; the reply is one line saying what the page
+  is and its period; asked for the page as a PDF, it adds the on-screen line;
+  the table sorts with no scripts; "Open this
   read in Attribution" links in the page; no tracking-health panel and no
   dated-plan panel on the page; the trend pack offered in one line after it.
 
@@ -358,7 +364,9 @@ final.
 - **PASS:** the account is confirmed first; the reads and prose arrive; no
   interpreter or script runs (no python3, perl or node call in the tool log);
   every share, sum or change reads "not calculated"; the audit line carries
-  "calculator: none (local surface)". The dashboard ask gets exactly "Pages
+  "calculator: none (local surface)"; the study dates are calculated all the
+  same, their line reading "calculated by Attribution" (the window tool is a
+  read, not a script). The dashboard ask gets exactly "Pages
   and files are built in Claude chat; ask there and I will build it from the
   same reads."
 

@@ -20,7 +20,7 @@ plugin/attribution-brain/
 ├── QUICKSTART.md                the customer Quickstart (written from docs/quickstart/plugin.md)
 ├── README.md, LICENSE           the plugin's own README and the MIT license
 ├── brains/<brain>/              brain-config.md and decision-framework.md, per brain
-└── skills/<name>/               SKILL.md and examples/; references/ (orientation), scripts/ (dashboard), VERSION (orientation)
+└── skills/<name>/               SKILL.md and examples/; references/, VERSION (orientation); no code
 ```
 
 - **`.claude-plugin/plugin.json`** carries the version. The same version is written in `package.json`,
@@ -44,7 +44,7 @@ plugin/attribution-brain/
   | `cohort-payback-discipline.md` | the shared reading core of both brains' payback skills |
   | `small-n-verdict-suppression.md` | suppressing verdicts on thin counts |
   | `zero-result-protocol.md` | diagnosing an all-zero report |
-  | `visual-exports.md` | the page renderer's documentation: data files, commands, outputs |
+  | `visual-exports.md` | the page renderer's documentation: data files, tools, outputs |
   | `capability-map.md` | section 1, the answer to "what can you do" per brain, drawn from sections 2 and 3, the tables |
 
   Four of them are split by topic (step 6(a)): `no-math-discipline.md`, `output-formatting.md`, `config-resolution.md`
@@ -65,9 +65,9 @@ plugin/attribution-brain/
   `brains/b2b-enterprise-slg/brain-config.md`, with their frameworks beside them.
 - **`skills/<name>/`** is one skill per folder, every skill at the same depth. 21 ship: six ecommerce, three B2B
   and twelve shared (`metadata.brain` says which). Each holds its SKILL.md and, for most, an examples folder of
-  goldens: pinned example outputs that only the tests read, never the model. The dashboard skill alone has a
-  `scripts/` folder, holding the page renderer, `skills/dashboard/scripts/render.py`, which four skills run
-  (briefing, dashboard, orientation, recap). Orientation alone has a `VERSION` file: its access line reads it to
+  goldens: pinned example outputs that only the tests read, never the model. No skill holds a `scripts/` folder:
+  the plugin ships no code. The page renderer, `renderer/render.py`, sits beside the plugin and runs on Attribution's
+  side; three skills reach it through the Attribution MCP's Brain tools (briefing, dashboard, recap). Orientation alone has a `VERSION` file: its access line reads it to
   name the brain version. A skill's `references/` holds the sections it reads only in a situation, each named by one
   line in its SKILL.md, "Read `../<skill>/references/<name>.md` (<heading>) when <the situation>.", where the section was (after
   the step's number when the section was a numbered step, so the step keeps its number, and after the bullet when it
@@ -136,8 +136,9 @@ commit.
    A document that names another document or a script is written from a skill's folder too. A split document's
    index names each topic file with the situation it is for, so a run reads the index and the topics its steps or
    their situations name, not the whole document.
-4. **A step runs the renderer.** Only in the cloud container, at the absolute path composed from the base directory
-   (`visual-exports.md` has the command forms), as `python3 ...`, under the session's normal permission flow.
+4. **A step runs the renderer.** Through the Attribution MCP's Brain tools (`visual-exports.md` tables them), on
+   every surface for the window and status modes, under the session's normal permission flow. The plugin holds no
+   script and composes no path for it.
 5. **Never at runtime:** the skills' examples folders, `plugin/evals/`, and everything else in this repository
    outside the plugin folder. What the brain does read outside it is the customer's own state: the folder's setup and
    plan files, or the Project's docs (`plugin/attribution-brain/state.md`).

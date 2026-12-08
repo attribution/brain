@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { golden, RENDER_FORMS, withTopics } from "../scripts/plugin-paths.js";
+import { golden, pluginSkills, RENDER_TOOLS, withTopics } from "../scripts/plugin-paths.js";
 import { DENY_LIST_ENV, denyListEntries, insideRepo, realNames, scanLine } from "../scripts/name-check.js";
 import { RENDER_PATH, docPath, skillPath } from "../scripts/plugin-paths.js";
 
@@ -219,17 +219,22 @@ describe("The renderer runs only in its documented forms; nothing pre-approves i
     const allow: string[] = JSON.parse(read(".claude/settings.json")).permissions.allow;
     expect(allow.filter((a) => a.startsWith("Bash("))).toEqual([]);
   });
-  test("every documented invocation is covered by one of the forms, and none is broader", () => {
-    const glob = (form: string) => new RegExp("^" + form.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
-    const forms = RENDER_FORMS.map(glob);
+  test("no document in the plugin runs the renderer as a command: it is reached through its four tools, and through nothing broader", () => {
     const docs = ["visual-exports.md", "basis-selection.md", "skills/briefing/SKILL.md", "skills/dashboard/SKILL.md", "skills/recap/SKILL.md", "skills/orientation/SKILL.md"]
       .map((f) => read(`plugin/attribution-brain/${f}`)).join("\n");
-    const calls = [...docs.matchAll(/python3 (?:\.\.\/dashboard\/)?scripts\/render\.py [^`\n]*/g)].map((m) => m[0].trim().replace(/[.,;]$/, ""));
-    expect(calls.length).toBeGreaterThan(4);
-    for (const c of calls) expect(forms.some((r) => r.test(c)), c).toBe(true);
-    for (const c of ["python3 ../dashboard/scripts/render.py /etc/hosts --check", "python3 ../dashboard/scripts/render.py ~/.ssh/x.json --out exports/x"])
-      expect(forms.some((r) => r.test(c)), c).toBe(false);
-    expect(/python3 (?!\.\.\/dashboard\/scripts\/|scripts\/)\S*render\.py/.test(docs), "a renderer command in another form").toBe(false);
+    expect(/render\.py/.test(docs), "a renderer command").toBe(false);
+    expect(/python3 \S*(?:scripts\/|\.py)/.test(docs), "a script run with python3").toBe(false);
+    // And nowhere else in the plugin: every Markdown file it ships, its references and examples included.
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith(".md") ? [path.join(dir, e.name)] : []);
+    const shipped = walk(path.join(REPO_ROOT, "plugin/attribution-brain"));
+    expect(shipped.length).toBeGreaterThan(200);
+    for (const f of shipped) expect(/render\.py|python3 \S*scripts\//.test(readFileSync(f, "utf8")), path.relative(REPO_ROOT, f)).toBe(false);
+    // Each mode is one named tool; no document names another tool as the renderer's.
+    const named = new Set([...docs.matchAll(/`((?:get|check|render)_brain_[a-z_]+)`/g)].map((m) => m[1]));
+    expect([...named].sort()).toEqual([...RENDER_TOOLS].sort());
+    // Nothing pre-approves a command or a tool: no skill carries allowed-tools.
+    for (const s of pluginSkills()) expect(/^allowed-tools:/m.test(readFileSync(s.file, "utf8")), s.name).toBe(false);
   });
 });
 

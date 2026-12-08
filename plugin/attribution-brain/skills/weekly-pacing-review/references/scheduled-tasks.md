@@ -96,7 +96,7 @@ it takes the yes gate like any other write:
    **The weekly briefing carries the page.** Its prompt ends "and
    build the dashboard": the run builds the dashboard on the settled 30 days
    (`../../basis-selection.md`, The study window) from its own reads, its
-   working data sandbox scratch, and hands it over inside its own session
+   page data passed to the renderer's tools, and hands it over inside its own session
    (the ask-then-write rule in `../../always-on.md`, a scheduled run); the push line names it in the same
    sentence as its one figure, the settled window's revenue with its change
    as the comparison serves it ("Acme weekly briefing: revenue $77,556.25 in

@@ -170,7 +170,7 @@ store. The cost is more confirmation turns; the alternative is a brain that chan
 `plugin/attribution-brain/always-on.md`, with the write gate in `plugin/attribution-brain/config-resolution.md`,
 storage per surface in `plugin/attribution-brain/state.md` (saving to a Project, and the plan file in chat) and
 settings in `plugin/attribution-brain/settings.md` with orientation's A7. The parts a skill acts on live where it
-acts: the one preview file in `plugin/attribution-brain/visual-exports.md`, a page or list in chat in each output
+acts: how a page is drawn (no file of the brain's) in `plugin/attribution-brain/visual-exports.md`, a page or list in chat in each output
 skill's chat step, and the existing tasks first and which Project a task reads in the set-up steps of
 `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`.
 

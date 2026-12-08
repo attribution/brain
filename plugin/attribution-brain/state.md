@@ -36,7 +36,7 @@ settings doc (below), and the customer adds nothing by hand.
    audit line says "state: from this Project".
 2. **Folder** - when the session has file tools on a working folder (Claude
    Code, Cowork with a connected folder; a local surface, where the brain runs no script and builds no
-   page, but may write these text files through the gate; and the dev harness). The files are `brains/<brain>/brain-config.local.md`,
+   file of its own, but may write these text files through the gate; and the dev harness). The files are `brains/<brain>/brain-config.local.md`,
    `brains/<brain>/plan.local.md` and `brains/<brain>/plan-archive.local.md`,
    read with the Read tool at those exact paths and written with the Write tool
    (the first-contact gate and the filesystem-scope rule in `../../always-on.md`).
@@ -184,7 +184,7 @@ page, the dashboard, the recap, and the MMM export as a download. What changes:
   the plugin, the account named in the prompt, read-only.
 - **Context the customer gives** (goals, line purposes, standing instructions)
   is obeyed for the chat and included in the plan file, never called saved.
-- **Files are named, never located.** A page, list or file handed
+- **Files are named, never located.** A list or file handed
   over in chat is named by its file name only ("Here are both files:
   acme-handoff-search-team-2026-10-08a.md and
   acme-handoff-search-team-2026-10-08a.csv."), never by a
@@ -207,12 +207,14 @@ page, the dashboard, the recap, and the MMM export as a download. What changes:
     the session, then `b`, `c` for each rebuild after one was handed over, so
     a file handed over is never overwritten and two versions never share a
     name. A file is handed over when a reply names it: a draft corrected
-    before the reply is not a version, keeps its letter (the renderer's
-    `--replace` writes over it) and is never mentioned. The files of one build
-    share their letter: `blue-fern-dashboard-2026-10-22a.html`, `...22a.pdf`
-    and `...22a.md`; a rebuild the same day is `...22b`.
-  The page renderer enforces it in chat (`../../visual-exports.md`); every other
-  file follows it by this rule. The reply names the files it hands over; the first file of a kind in a
+    before the reply is not a version, keeps its letter and is never mentioned
+    (a page is corrected at the check, before it is drawn; once drawn it is
+    shown, so a page drawn again takes the next letter). The files of one build
+    share their letter: `blue-fern-handoff-search-team-2026-10-22a.md`
+    and `...22a.csv`; a rebuild the same day is `...22b`. A page's name is
+    the `name` in the renderer's call.
+  The page renderer checks a page's name against its account, kind and date (`../../visual-exports.md`); the letter is this
+  rule's, and every other file follows it by this rule. The reply names the files it hands over; the first file of a kind in a
   session says nothing of earlier versions.
 - **A file offer in chat is made on the ask.** Where a skill offers
   its output as a file, the chat wording is "If you want this as a file, ask

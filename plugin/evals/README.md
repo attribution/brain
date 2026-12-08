@@ -8,6 +8,14 @@ Attribution mocks (`_mocks/attribution/`), and runs the suite with `--scaffold`
 so the saved-account cases get their setup file. Every run is real model calls
 on the account running it. All names and figures are synthetic.
 
+**The renderer's tools are mocked too.** `get_brain_windows`, `get_brain_status_words`, `check_brain_page` and
+`render_brain_page` each have a mock, so a case has the session's dates and the status words without the Attribution
+server. Each answer is the renderer's own output, never hand-written: the window for as-of 2026-10-18 with a 7-day
+horizon (the dates the report mocks carry), the status words for the dashboard mock's three campaigns, and the
+synthetic trend page's twin for the two page tools. `render_brain_page`'s first line is the one the server gives a
+connection that does not say whether it draws pages, because the harness shows none. Remake them with
+`renderer/render.py` when the renderer's wording changes.
+
 The harness runs every case as Claude Code, never as Claude chat, so the chat
 surface's read-only lines ("Keeping your setup and plan between chats is not
 available yet") cannot be checked here: they are checked by the chat acceptance run

@@ -1,21 +1,24 @@
 """Render a brain's page data (JSON) into one self-contained HTML page and its markdown twin.
 
-Standard library only. The brain writes the data file; this script draws
+Standard library only. It does not ship in the plugin: Attribution's MCP server runs it, in its --api mode, behind the
+Brain tools (get_brain_windows, get_brain_status_words, check_brain_page, render_brain_page), and this repository's
+tests run its command-line modes. The brain builds the page data; this script draws
 it. It never computes a number that appears on the page: every figure is shown exactly as the data
 file gives it. Bar lengths, line positions and sort orders are geometry, computed here from each
 figure's value; no axis numbers are drawn, and every bar is labeled with its own figure.
 
 Usage (the one preview file):
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --check
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --preview   (in a folder)
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize exports/<kind>s/<name>
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --discard
-  python3 ../dashboard/scripts/render.py exports/<kind>s/<name>.json --out exports/<kind>s/<name>
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder>   (in Claude chat)
-  python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder> --pdf
-  python3 ../dashboard/scripts/render.py --pdf-probe   (names the PDF tool this machine has, or none; writes nothing)
-  python3 ../dashboard/scripts/render.py - --status   (the page's status words for a briefing's rows, read from standard input; writes nothing)
-  python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>   (the session's window dates; writes nothing)
+  python3 renderer/render.py exports/.preview/<page>.json --check
+  python3 renderer/render.py exports/.preview/<page>.json --preview   (in a folder)
+  python3 renderer/render.py exports/.preview/<page>.json --finalize exports/<kind>s/<name>
+  python3 renderer/render.py exports/.preview/<page>.json --discard
+  python3 renderer/render.py exports/<kind>s/<name>.json --out exports/<kind>s/<name>
+  python3 renderer/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder>   (in Claude chat)
+  python3 renderer/render.py exports/.preview/<page>.json --finalize <name> --outdir <folder> --pdf
+  python3 renderer/render.py --pdf-probe   (names the PDF tool this machine has, or none; writes nothing)
+  python3 renderer/render.py - --status   (the page's status words for a briefing's rows, read from standard input; writes nothing)
+  python3 renderer/render.py --window <as-of> --brain <brain> --horizon <days>   (the session's window dates; writes nothing)
+  python3 renderer/render.py --api   (for a server holding the data in memory: one JSON request on standard input, one JSON answer on standard output; reads and writes no file)
 
 --check validates and prints the markdown twin; it writes nothing. --preview (in a folder)
 validates and draws the page beside the preview file, exports/.preview/<page>.html: that rendered page
@@ -1326,7 +1329,41 @@ def window_line(as_of, horizon, brain="dtc-ecommerce"):
     and the renderer refuses a page whose line differs. B2B names the sales cycle where ecommerce names the horizon."""
     W = dash_windows(as_of, horizon, brain)
     bound = f"sales cycle {horizon} days" if brain == "b2b-enterprise-slg" else f"horizon {horizon} days"
-    return f"window: {_iso(W['window'])}, python3 (as of {as_of.isoformat()}, {bound})"
+    return f"window: {_iso(W['window'])}, calculated by Attribution (as of {as_of.isoformat()}, {bound})"
+
+
+def window_text(as_of, brain="dtc-ecommerce", horizon=None):
+    """The window mode's answer from its three words (the as-of date, the brain, the horizon in days or None for
+    the generic one): (the one line saying why nothing was calculated, or None; the lines it prints). The command
+    line and the --api mode both give these lines, so the two never differ."""
+    try:
+        as_of = _date(as_of)
+    except (TypeError, ValueError):
+        return "render.py: --window takes the session's as-of date, YYYY-MM-DD; nothing calculated.", []
+    if brain not in DASH_NOUN:
+        return f"render.py: --brain is one of {', '.join(DASH_NOUN)}; nothing calculated.", []
+    key = HORIZON_KEY[brain]
+    label, generic, (lo, hi) = next((s[1], s[2][brain], s[3]) for s in DASH_SETTINGS if s[0] == key)
+    h = str(generic) if horizon is None else horizon
+    if not h.isdigit() or not lo <= int(h) <= hi:
+        return f"render.py: the {label} is whole days, {lo} to {hi}; nothing calculated.", []
+    h = int(h)
+    W = dash_windows(as_of, h, brain)
+    b2b = brain == "b2b-enterprise-slg"
+    return None, [
+        f"Study window (calculated by Attribution from the session's as-of date and the {label}"
+        "). Every read this session uses these dates:",
+        f"- as of: {as_of.isoformat()}",
+        f"- {label}: {h} days",
+        f"- window: {_iso(W['window'])} ({'the last full calendar quarter' if b2b else 'the settled 30 days'})"
+        + (" · still maturing" if b2b and W["maturing"] else ""),
+        f"- prior window: {_iso(W['prior'])} ({'the quarter before' if b2b else 'the 30 days before'})",
+        f"- recent change: A {_iso(W['recent_a'])} vs B {_iso(W['recent_b'])} (the last 14 complete days against the 14 before)",
+        f"- year ago: A {_iso(W['window'])} vs B {_iso(W['year_ago'])} ("
+        + ("the same quarter last year" if b2b else "the window's dates 364 days back, Monday against Monday") + ")",
+        f"- calendar months: {', '.join(W['months'])}",
+        window_line(as_of, h, brain),
+    ]
 
 
 def window_mode(argv):
@@ -1335,36 +1372,11 @@ def window_mode(argv):
     def opt(name, default):
         return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
     i = argv.index("--window")
-    try:
-        as_of = _date(argv[i + 1] if i + 1 < len(argv) else "")
-    except ValueError:
-        print("render.py: --window takes the session's as-of date, YYYY-MM-DD; nothing calculated.", file=sys.stderr)
+    why, lines = window_text(argv[i + 1] if i + 1 < len(argv) else "", opt("--brain", "dtc-ecommerce"), opt("--horizon", None))
+    if why:
+        print(why, file=sys.stderr)
         return 2
-    brain = opt("--brain", "dtc-ecommerce")
-    if brain not in DASH_NOUN:
-        print(f"render.py: --brain is one of {', '.join(DASH_NOUN)}; nothing calculated.", file=sys.stderr)
-        return 2
-    key = HORIZON_KEY[brain]
-    label, generic, (lo, hi) = next((s[1], s[2][brain], s[3]) for s in DASH_SETTINGS if s[0] == key)
-    h = opt("--horizon", str(generic))
-    if not h.isdigit() or not lo <= int(h) <= hi:
-        print(f"render.py: the {label} is whole days, {lo} to {hi}; nothing calculated.", file=sys.stderr)
-        return 2
-    h = int(h)
-    W = dash_windows(as_of, h, brain)
-    b2b = brain == "b2b-enterprise-slg"
-    print(f"Study window (the brain's calculation, python3, from the session's as-of date and the {label}"
-          "). Every read this session uses these dates:")
-    print(f"- as of: {as_of.isoformat()}")
-    print(f"- {label}: {h} days")
-    print(f"- window: {_iso(W['window'])} ({'the last full calendar quarter' if b2b else 'the settled 30 days'})"
-          + (" · still maturing" if b2b and W["maturing"] else ""))
-    print(f"- prior window: {_iso(W['prior'])} ({'the quarter before' if b2b else 'the 30 days before'})")
-    print(f"- recent change: A {_iso(W['recent_a'])} vs B {_iso(W['recent_b'])} (the last 14 complete days against the 14 before)")
-    print(f"- year ago: A {_iso(W['window'])} vs B {_iso(W['year_ago'])} ("
-          + ("the same quarter last year" if b2b else "the window's dates 364 days back, Monday against Monday") + ")")
-    print(f"- calendar months: {', '.join(W['months'])}")
-    print(window_line(as_of, h, brain))
+    print("\n".join(lines))
     return 0
 
 
@@ -3283,10 +3295,140 @@ def status_rows(d):
     return [], rows
 
 
+STATUS_REFUSED = "render.py: no status words. Fix these in the data:"
+PAGE_REFUSED = "render.py: the page was not built. Fix these in the data:"
+CHECK_PASSED = "render.py: the data is fit to render; nothing was written. The preview (the page's markdown twin):\n"
+
+
+def status_text(d):
+    """The status mode's answer: (what is wrong in the data; the lines it prints). One home for the lines, so
+    the command line and the --api mode never differ."""
+    errs, rows = status_rows(d)
+    if errs:
+        return errs, []
+    return [], [
+        "Status words (the brain's calculation: the page's status rules, run over the main read's campaign and ad-group rows, "
+        "the recent-change read and the presence check):"
+    ] + [f"- {n} ({ch}): {word or 'no word'}" + (f", {why}" if why else "") for ch, n, word, why in rows]
+
+
+def handed_name(d):
+    """The name of a file handed over, less its letter: <account-slug>-<kind>-<as-of date>."""
+    return f"{account_slug(d['meta']['account']['name'])}-{d.get('kind')}-{d['meta'].get('as_of')}"
+
+
+def name_problem(d, stem):
+    """The one line saying what a handed-over page must be named, or None when the name fits the page."""
+    want = handed_name(d)
+    m = FILE_NAME.fullmatch(stem)  # the whole name: match alone would let a trailing line break through
+    if not m or f"{m['slug']}-{m['kind']}-{m['date']}" != want:
+        return (f"render.py: a page handed over is named {want}<letter> (a for the first of the day, then b, c ...); "
+                "nothing written.")
+    return None
+
+
+# The --api mode: the window, status, check and page work for a caller that holds the data in memory (a server
+# beside the Attribution MCP), as one JSON request on standard input and one JSON answer on standard output.
+# It reads and writes no file. Each answer's text is what the matching command-line mode prints, to the byte (a
+# page's text is the check's), up to the limits below: the caller is a server with a ceiling on what it can carry.
+API_OPS = ("windows", "status", "check", "page")
+API_BAD = ('render.py: --api takes one JSON request on standard input, {"op": "windows" | "status" | "check" | "page", ...}; '
+           "nothing done.")
+API_MAX_ERRORS = 60        # a refusal lists the first of these and counts the rest
+API_MAX_ERROR_CHARS = 600  # and cuts each to this length, so the list fits in one tool result
+# A refusal names the row each problem is on, so very many rows carrying a very long name multiply: 20,000 rows under
+# one 2,000-character channel name is a third of a gigabyte of problems. The largest page fixture is 1,020 values with
+# a longest text of 330 characters, a product of about a third of a million; this is fifteen times that.
+API_MAX_WEIGHT = 5_000_000
+
+
+def api_weight(data):
+    """(how many values the data holds, the length of its longest text): the two that multiply in a refusal."""
+    count, longest, stack = 0, 0, [data]
+    while stack:
+        x = stack.pop()
+        count += 1
+        if isinstance(x, str):
+            longest = max(longest, len(x))
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                longest = max(longest, len(k))
+                stack.append(v)
+        elif isinstance(x, list):
+            stack.extend(x)
+    return count, longest
+
+
+def refused(head, errs):
+    shown = [e if len(e) <= API_MAX_ERROR_CHARS else e[:API_MAX_ERROR_CHARS] + " ..." for e in errs[:API_MAX_ERRORS]]
+    if len(errs) > API_MAX_ERRORS:
+        shown.append(f"and {len(errs) - API_MAX_ERRORS} more; fix these and check again")
+    return {"ok": False, "text": "\n".join([head] + [f"- {e}" for e in shown]) + "\n", "errors": shown}
+
+
+def api_answer(req):
+    """One request's answer. windows: as_of, brain, horizon_days. status: rows. check and page: page, and name
+    (the file name it will be handed over under) when it has one."""
+    if req["op"] == "windows":
+        h = req.get("horizon_days")
+        if h is not None:  # whole days only: a decimal, a string or a yes/no is refused, as the command line refuses it
+            h = str(h) if isinstance(h, int) and not isinstance(h, bool) else ""
+        brain = req.get("brain")
+        if brain is None:  # absent or null: the generic brain, as the command line's default
+            brain = "dtc-ecommerce"
+        why, lines = window_text(req.get("as_of"), brain if isinstance(brain, str) else "", h)
+        return {"ok": False, "text": why + "\n", "errors": [why]} if why else {"ok": True, "text": "\n".join(lines) + "\n"}
+    if req["op"] == "status":
+        errs, lines = status_text(req.get("rows"))
+        return refused(STATUS_REFUSED, errs) if errs else {"ok": True, "text": "\n".join(lines) + "\n"}
+    d = req.get("page")
+    errs = validate(d)
+    if errs:
+        return refused(PAGE_REFUSED, errs)
+    if req.get("name") is not None:
+        why = name_problem(d, req["name"] if isinstance(req["name"], str) else "")
+        if why:
+            return {"ok": False, "text": why + "\n", "errors": [why]}
+    twin = page_md(d)
+    # stem: the page's handed-over name less its letter, for a caller that names the files itself
+    answer = {"ok": True, "text": CHECK_PASSED + "\n" + twin, "md": twin, "stem": handed_name(d)}
+    if req["op"] == "page":
+        answer["html"] = page_html(d)
+    return answer
+
+
+def api_mode():
+    """--api. Exit 0 with an answer, fit or refused; exit 2 when the request itself cannot be read. Data not
+    shaped as its data file describes is refused in one line naming the kind of fault, never with a traceback:
+    the caller is a server, and a traceback would quote the data."""
+    try:
+        req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    except (ValueError, RecursionError):
+        req = None
+    count, longest = api_weight(req)
+    if not isinstance(req, dict) or req.get("op") not in API_OPS:
+        answer, code = {"ok": False, "text": API_BAD + "\n", "errors": [API_BAD]}, 2
+    elif count * longest > API_MAX_WEIGHT:
+        why = (f"render.py: the data is too heavy to check: {count:,} values with a text of {longest:,} characters among "
+               "them. Shorten the long text or build the page from fewer rows; nothing was built.")
+        answer, code = {"ok": False, "text": why + "\n", "errors": [why]}, 0
+    else:
+        try:
+            answer, code = api_answer(req), 0
+        except Exception as e:
+            why = (f"render.py: the data is not shaped as its data file describes ({type(e).__name__}); nothing was "
+                   "built. Check it against the data file's shape.")
+            answer, code = {"ok": False, "text": why + "\n", "errors": [why], "misshaped": True}, 0
+    sys.stdout.write(json.dumps(answer, ensure_ascii=True) + "\n")
+    return code
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] in ("-h", "--help"):
         print(__doc__.strip())
         return 0 if len(argv) > 1 else 2
+    if argv[1] == "--api":
+        return api_mode()
     if argv[1] == "--pdf-probe":
         tool = pdf_tool()
         print(f"pdf: {tool[1] if tool else PDF_NONE}")
@@ -3313,25 +3455,22 @@ def main(argv):
         print(f"render.py: cannot read the data: {e}", file=sys.stderr)
         return 2
     if "--status" in argv:
-        errs, rows = status_rows(d)
+        errs, lines = status_text(d)
         if errs:
-            print("render.py: no status words. Fix these in the data:", file=sys.stderr)
+            print(STATUS_REFUSED, file=sys.stderr)
             for e in errs:
                 print(f"- {e}", file=sys.stderr)
             return 2
-        print("Status words (the brain's calculation: the page's status rules, run over the main read's campaign and ad-group rows, "
-              "the recent-change read and the presence check):")
-        for ch, n, word, why in rows:
-            print(f"- {n} ({ch}): {word or 'no word'}" + (f", {why}" if why else ""))
+        print("\n".join(lines))
         return 0
     errs = validate(d)
     if errs:
-        print("render.py: the page was not built. Fix these in the data:", file=sys.stderr)
+        print(PAGE_REFUSED, file=sys.stderr)
         for e in errs:
             print(f"- {e}", file=sys.stderr)
         return 2
     if "--check" in argv:
-        print("render.py: the data is fit to render; nothing was written. The preview (the page's markdown twin):\n")
+        print(CHECK_PASSED)
         print(page_md(d), end="")
         return 0
     if argv[1] == "-":
@@ -3361,11 +3500,10 @@ def main(argv):
             return 2
         # The name of a file handed over: <account-slug>-<kind>-<as-of date><letter>; a rebuild the same
         # day takes the next letter, so a file already handed over is never overwritten.
-        want = f"{account_slug(d['meta']['account']['name'])}-{d.get('kind')}-{d['meta'].get('as_of')}"
-        m = FILE_NAME.match(stem)
-        if not m or f"{m['slug']}-{m['kind']}-{m['date']}" != want:
-            print(f"render.py: a page handed over is named {want}<letter> (a for the first of the day, then b, c ...); "
-                  "nothing written.", file=sys.stderr)
+        want = handed_name(d)
+        why = name_problem(d, stem)
+        if why:
+            print(why, file=sys.stderr)
             return 2
         # --replace: a draft of this name the reply has not yet named is written over (state.md, File names); its PDF
         # goes first, so a page rebuilt without one, or with a PDF tool that fails, never keeps the draft's PDF.

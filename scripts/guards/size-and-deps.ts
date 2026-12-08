@@ -72,7 +72,7 @@ export function graph(files = shippedFiles()): Graph {
     const topic = /^([a-z0-9-]+)\/([a-z0-9-]+)\.md$/.exec(f.rel);
     const ref = /^skills\/([a-z0-9-]+)\/references\/([a-z0-9-]+)\.md$/.exec(f.rel);
     const id = doc ? `doc:${doc}` : brain ? `brain:${brain[1]}/${brain[2]}` : topic && topic[1] !== "brains" && topic[1] !== "skills" && topic[1] !== "hooks" ? `topic:${topic[1]}/${topic[2]}`
-      : ref ? `ref:${ref[1]}/${ref[2]}` : f.rel === "skills/dashboard/scripts/render.py" ? "render" : null;
+      : ref ? `ref:${ref[1]}/${ref[2]}` : null;
     if (!id) continue;
     words.set(id, f.words);
     // A reference is its skill's text, so its own `references/` mentions resolve to that skill (step 6).

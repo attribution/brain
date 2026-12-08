@@ -1,6 +1,6 @@
 ---
 name: dashboard
-description: One printable page to run the account from - headline boxes with six-month charts, a box per paid channel with each campaign's status, unpaid sources and what stands out, every figure sourced. Use it for "make me a dashboard," "give me an operator view," "one page with my channels," "a board I can print." Built in Claude chat. Do not use for a write-up to send upward, which the recap writes.
+description: One page to run the account from - headline boxes with six-month charts, a box per paid channel with each campaign's status, unpaid sources and what stands out, every figure sourced. Use it for "make me a dashboard," "give me an operator view," "one page with my channels," "a board I can print." Do not use for a write-up to send upward, which the recap writes.
 metadata:
   brain: "shared"
   version: "2.0.0"
@@ -53,10 +53,12 @@ Do NOT trigger:
 - `get_first_time_purchasers_report` - the cost to win a new customer,
   ecommerce only, on the session's view (forward or backward), by
   `new-vs-returning-split`'s rules.
-- The **Write tool** for the data file, then the renderer (its one
-  documented command, `../../visual-exports.md`). The renderer is
-  the code-execution run for the page: it does the page's calculations and
-  lists each in the appendix.
+- The renderer's page tool, `render_brain_page`
+  (`../../visual-exports.md`, How the brain runs it): the page data goes in
+  the call and no file is written. The renderer does the page's calculations
+  and lists each in the appendix. **Before the page's reads, look at the
+  session's tool list:** when it does not offer `render_brain_page`, give the
+  missing-tool line (`../../visual-exports.md`) and run no read.
 
 ## Required configuration
 
@@ -71,11 +73,11 @@ summary channels and, ecommerce only, the goal and the ramp band.
 
 ## Protocol
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file, because it runs no script there (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written.
+**On every surface.** The page is a call to the renderer's tool: no script
+the brain runs and no file it writes. So it is built on a local surface
+(Claude Code on the customer's computer, Cowork with a connected folder) as
+everywhere, and whether it is shown follows the first line of the tool's
+result (`../../visual-exports.md`, A page).
 
 **Scoped reads.** A channel or campaign row is a
 filter group (`filter_group_ids`); a keyword or ad-group row is a filter
@@ -264,25 +266,25 @@ scope and re-run, six wasted reads a session).
      words come from this session's latest reads. When a read this session
      contradicts something said earlier, that correction is said in chat
      with the page, never on it.
-5. Read `../dashboard/references/folder-route.md` (5. In a folder) when the page is built in a folder (in Claude chat and for a scheduled run's prompt it takes step 6; a local surface builds none).
-6. **In Claude chat: built and delivered on the request.** Chat
-   has no folder to write into, so the yes gate has nothing to guard: no preview, no "say yes". In the same turn, write the
-   data file in the sandbox's working folder (sandbox scratch), test it with
-   the check mode, and finalize straight into the sandbox's output folder with
-   `--outdir` (`../../visual-exports.md`, In Claude chat), so the page
-   arrives as files from the chat, with one line naming them by their file
-   names only, no folder path (name the files and stop). **Two files:** the page (`.html`) and its markdown twin (`.md`). The data
-   file is working scratch: with `--outdir` the renderer hands over no `.json`,
-   and the reply never names one.
-   **The file names (`../../state.md`, File names).** The finalize
-   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`). The
-   renderer refuses any other name with `--outdir`, and refuses a name already
-   in the output folder, naming the next letter, unless `--replace` says it is
-   a draft this reply corrects. **The reply names every file the renderer
-   handed over**, read from its "wrote ..." and "printed ..." lines, so a PDF
-   it printed is never left unnamed.
-   Read `../dashboard/references/pdf.md` (As a PDF) when the customer or a scheduled run's prompt asks for the page as a PDF, in Claude chat, Cowork or a folder (a local surface builds none).
-7. Read `../dashboard/references/plan-mention.md` (7. The plan is not on this page) when the reply with the page mentions the plan, on a page built in Claude chat, Cowork, a folder or for a scheduled run's prompt.
+5. **Built and shown on the request, on every surface.** The brain writes
+   no file, so the yes gate has nothing to guard: no preview, no "say yes". In the same turn, build the
+   page data and draw it with
+   `render_brain_page`, which checks it first (`../../visual-exports.md`, A page), so the page
+   is shown in the conversation. The reply follows the first line of the
+   tool's result (step 3 there): when the page was shown, one line saying what it is and its period;
+   when it was not, that step's line. **Read on screen:** the customer reads the page in the conversation, and its markdown twin is the brain's own reading of it (`../../visual-exports.md`, A page is read on screen). The page
+   data is working material: it is never handed over,
+   and the reply never names it. Nothing else, nowhere: no draft files, no
+   scratch folders, no helper scripts, in the customer's folder or anywhere
+   else (no /tmp, no temp directories); the renderer is reached only through
+   its tools, its drawing shown **verbatim, never retyped**, never a text
+   description of it.
+   **The page's name (`../../state.md`, File names).** The page's
+   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`), and it is the call's `name`. The
+   renderer refuses any other name; a page drawn again in the session
+   takes the next letter.
+   Read `../dashboard/references/pdf.md` (As a file or a PDF) when the customer or a scheduled run's prompt asks for the page as a file, to print or as a PDF.
+6. Read `../dashboard/references/plan-mention.md` (6. The plan is not on this page) when the reply with the page mentions the plan.
 
 ## Status words and What stands out (17.5)
 
@@ -333,8 +335,7 @@ the warranty in `../../always-on.md`). Plain words on the page; no source marks:
 links appear (a comparison's second report is a second "open part 2" link
 under its entry, never a raw link in the settings line). No instructions on
 the page; no guesses. The one exception, on screen only: the footer's "To
-save as PDF: open this page in a browser and print.", hidden in print. The
-audit line names the PDF tool: "pdf: <the tool> | none" (from the probe).
+save as PDF: open this page in a browser and print.", hidden in print.
 
 ## Closing
 

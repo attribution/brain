@@ -9,9 +9,9 @@ itself, and never carries a customer's data.
 - **TypeScript on Node 20+**, run with `tsx`; tests in **Vitest**. Dependencies are kept minimal (`gray-matter`,
   `marked`, TypeScript, Vitest): plain Node, conventional patterns, no build step, written so a person can debug it
   under pressure.
-- **python3** for the suite's renderer tests and the export copy-check tests. The plugin's one Python script,
-  `plugin/attribution-brain/skills/dashboard/scripts/render.py`, is standard-library Python, and the tests spawn it.
-  It is the only script that ships.
+- **python3** for the suite's renderer tests and the export copy-check tests. The repository's one Python script,
+  `renderer/render.py`, is standard-library Python, and the tests spawn it.
+  It does not ship in the plugin: Attribution's MCP server runs it behind the Brain tools.
 - **The `claude` CLI** for manifest validation and the plugin evals.
 
 `package.json`'s scripts:
@@ -98,7 +98,7 @@ suite guards them more tightly than any skill:
   a snapshot test, a change inside a gate pair updates that record in the same commit; until it does, the test fails
   and names the span's id and the file.
 - **The Claude directory's submission checks** (`eval/directory-rules.test.ts`), over the plugin folder: the file
-  types (Markdown, text, JSON, YAML and images, besides the licence, orientation's `VERSION` and the renderer), the
+  types (Markdown, text, JSON, YAML and images, besides the licence and orientation's `VERSION`; no code file), the
   manifest's and the MCP file's fields, a privacy policy URL, and the size limits. The portal's Validate, run on the
   plugin folder, is the authority.
 

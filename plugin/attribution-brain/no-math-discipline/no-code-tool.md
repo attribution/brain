@@ -36,7 +36,8 @@ with no code tool it never appears ("not calculated"). Never print a figure and
 then retract it: a retraction line is not a fix, the number must not appear. Every analysis skill's no-math section carries this
 paragraph.
 
-**The window's dates** are derived figures too: they come from one
-run of the renderer's window mode at the start of the session's first analysis
-(`../../basis-selection.md`, The study window: computed, not reasoned), never
-from the model's own date arithmetic.
+**The window's dates** are never the model's own date arithmetic either:
+they come from one run of the renderer's window mode at the start of the
+session's first analysis (`../../basis-selection.md`, The study window:
+computed, not reasoned). That mode is a call to the Attribution MCP, not the
+code tool, so it runs on a local surface too.

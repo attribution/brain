@@ -215,7 +215,7 @@ weeks", "the last few weeks" or "the last 28 days" for the main read.
   before, as of the as-of date (the dating and "settling" rules).
 - **The calendar-month charts:** the last six full calendar months.
 - **The same period last year:** the settled window's dates a year back (the
-  code tool's dates).
+  window mode's dates).
 
 The B2B brain's channel verdicts, its briefing and its dashboard share one
 period, the last full quarter (the period table).
@@ -224,21 +224,17 @@ period, the last full quarter (the period table).
 
 The dates above are never worked out in the model's head. **At the start of
 the session's first analysis (and in a scheduled run)** the brain runs the
-renderer's window mode once, a single code-tool call:
-
-```
-python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>
-```
-
-(`<as-of>` the session's as-of date, `../orientation/SKILL.md`; `<days>` the
-settling horizon in force, or your sales cycle on B2B.) It prints the as-of
+renderer's window mode once, one call to the Attribution MCP, on every surface:
+`get_brain_windows` with `as_of` (the session's as-of date,
+`../orientation/SKILL.md`), `brain` and `horizon_days` (the settling horizon in
+force, or your sales cycle on B2B). It returns the as-of
 date, the settling horizon (B2B: the sales cycle), the window's start and end,
 the prior window, the recent-change pair, the year-ago pair (ecommerce: the
 window's dates 364 days back, Monday against Monday; B2B: the same quarter last
 year) and the six calendar months, and **every read in the session uses those
-printed dates**. Its last line is **the window line**, word for word:
+returned dates**. Its last line is **the window line**, word for word:
 
-`window: <start> to <end>, python3 (as of <date>, horizon <n> days)`
+`window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)`
 
 (B2B: "sales cycle <n> days" in place of "horizon <n> days"). The briefing's
 study audit carries it as its own audit line, and the page's appendix carries
@@ -246,13 +242,17 @@ the same line: the dashboard's data file holds it (`meta.window_line`) and the
 renderer refuses a page whose window line differs from the one its own dates
 give, so a page can never sit on a different window from the session's.
 
-**With no python3** (a local surface, where no script runs; or a cloud session
-whose probe found another runtime, since the window mode is the renderer's and
-another runtime does not stand in for it, as with the status mode), the window
-line reads "window: not calculated (local surface)" (or "(no python3)"), and
+**With no window tool** (the connection does not offer `get_brain_windows`, or
+the call still fails after one more try; the session's own code tool does not
+stand in for it, as with
+the status mode), the window
+line reads "window: not calculated (no window tool)", and
 **before reading** the brain asks the customer to confirm the dates: it names
 the window by its definition and the as-of date, proposes the dates, labeled
-not calculated, and reads only on the dates the customer confirms or gives.
+not calculated, and reads only on the dates the customer confirms or gives. A
+scheduled run, which cannot ask, reads nothing on dates it was not given: its
+summary says the window tool was missing and that the next chat will run the
+study.
 
 ### One window, so the reads are shared
 
@@ -266,5 +266,5 @@ three reads on 30 days instead of the briefing's 28 can overturn a keyword
 verdict). The page's audit line names
 the reads it reused ("reused from the briefing: R1, R2, R5, R6") and the
 appendix marks each one "reused from the briefing". The renderer
-(`../dashboard/scripts/render.py`, `dash_windows`) is the code form of
+is the code form of
 these dates and refuses a page whose windows don't match its as-of date.

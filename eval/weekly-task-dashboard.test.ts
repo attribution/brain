@@ -55,7 +55,8 @@ describe("The dashboard on the weekly task", () => {
     const last = p1.trimEnd().split("\n").pop()!;
     expect(last).toBe("Acme weekly briefing: revenue $77,556.25 in the settled 30 days, up 33.0% on the 30 before; the dashboard is in this run.");
     expect(last.length).toBeLessThan(200);
-    expect(p1.includes("acme-dashboard-2026-10-08a.html (the page)") && p1.includes("scheduled run: nothing written or saved")).toBe(true);
+    expect(p1.includes("Here's your dashboard for Sep 2 to Oct 1, 2026.\n") && p1.includes("scheduled run: nothing written or saved")).toBe(true);
+    expect(/acme-dashboard-|\.html\b/.test(p1), "a page is shown, never handed over: no file is named").toBe(false);
     const p2 = G.slice(G.indexOf("## Part 2"), G.indexOf("## Part 3")).trimEnd().split("\n").pop()!;
     expect(p2).toBe("Acme weekly briefing: the dashboard was built but could not be delivered here; ask for it in a chat and I'll build it from the same reads.");
     const p3 = G.slice(G.indexOf("## Part 3"));
@@ -77,7 +78,7 @@ describe("One window, defined once; the page reuses the briefing's reads", () =>
     const brief = g.slice(g.indexOf("## Part 1"), g.indexOf("## Part 2"));
     const page = g.slice(g.indexOf("## Part 2"));
     const bDates = brief.match(/(\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})/)!;
-    expect(page.includes(`window: ${bDates[1]} to ${bDates[2]}, python3 (as of 2026-10-08, horizon 7 days), the briefing's`)).toBe(true); // the window line
+    expect(page.includes(`window: ${bDates[1]} to ${bDates[2]}, calculated by Attribution (as of 2026-10-08, horizon 7 days), the briefing's`)).toBe(true); // the window line
     expect(page.includes("reused from the briefing: R1, R2, R5, R13")).toBe(true);
     // The window the renderer computes for the session's as-of date is the briefing's main read.
     const d = load();
@@ -159,12 +160,13 @@ describe("The briefing's status words come from the page's rules", () => {
     expect(r.status).toBe(2);
     expect(r.stderr.includes("Search / Search - Brand: orders must be the served number")).toBe(true);
   });
-  test("the briefing pastes the status lines as the brain's calculation; a local surface says the tests were not run", () => {
+  test("the briefing pastes the status lines as the brain's calculation; a connection without the status tool says the tests were not run", () => {
     const B = flat(read(skillPath("briefing")));
     expect(/## Status words, by the page's rules(?: \([^)]*\))?\n/.test(read(skillPath("briefing")))).toBe(true);
-    expect(B.includes("python3 ../dashboard/scripts/render.py - --status")).toBe(true);
+    expect(/pass them, as rows, to the renderer's status mode, getbrainstatuswords, which reads no Attribution data/.test(B)).toBe(true);
+    expect(/python3|render\.py/.test(B.slice(B.indexOf("## Status words, by the page's rules"), B.indexOf("Beat 2 re-runs the status rules")))).toBe(false);
     // The renderer runs the rules; when it cannot, nothing stands in for it.
-    expect(/When the mode cannot run \(a local surface, where no script runs;/.test(B) && /it says the hold, zero and stopped tests were not run here/.test(B)).toBe(true);
+    expect(/When the mode cannot run \(the connection does not offer getbrainstatuswords, or the call still fails for a reason that is not the rows after one more try;/.test(B) && /it says the hold, zero and stopped tests were not run here/.test(B)).toBe(true);
     expect(/The briefing runs them through the page's status rules \(\.\.\/briefing\/SKILL\.md, Status words, by the page's rules\), the renderer's status mode, as the brain's calculation/.test(flat(read(docPath("small-n-verdict-suppression"))))).toBe(true);
   });
 });

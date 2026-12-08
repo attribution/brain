@@ -44,7 +44,7 @@ Here's what I can do with your Attribution data:
 
 - A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one printable page to run the account from. Try: "Make me a dashboard."
+- A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 - An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 

@@ -283,7 +283,7 @@ describe("Refusals: a data file not fit to render writes nothing", () => {
 
 const DISCLOSE = "I've prepared this as a working copy in exports/.preview; it becomes the page only if you say yes, and is removed if you say no.";
 const flat = (s: string) => s.replace(/[*`_]/g, "").replace(/\s+/g, " ");
-const INSTALL_LINE = "The visual page needs a one-time install: on a Mac, open Terminal, type xcode-select --install and follow the prompts (elsewhere, install Python 3 from python.org); then ask me to make the page again.";
+const NO_TOOLS_LINE = "This connection to Attribution does not have the page tools; your Attribution admin can widen its access, then ask me to make the page again.";
 
 describe("The recap's board page and the trend pack", () => {
   const R = flat(withTopics(readFileSync(path.join(REPO_ROOT, skillPath("recap")), "utf8"), skillPath("recap")));
@@ -300,29 +300,42 @@ describe("The recap's board page and the trend pack", () => {
     expect(/the comparison Summary's served change, or a code-tool calculation listed in the appendix; never typed/.test(R)).toBe(true);
   });
 
-  test("the renderer's README names it the product's only code; the recap makes the opt-in trend pack the one exception to no new data", () => {
-    expect(/It is the product's only code, standard-library Python 3/.test(README) && /a bar the model drew by hand would be a number the model invented/.test(README)).toBe(true);
+  test("the renderer's README says why it is code, and that the plugin ships none; the recap makes the opt-in trend pack the one exception to no new data", () => {
+    expect(/It is code, never the model, because chart geometry is numbers/.test(README) && /a bar the model drew by hand would be a number the model invented/.test(README)).toBe(true);
+    expect(/It runs on Attribution's side, behind the Attribution MCP: the plugin ships no code, and the brain runs no script for a page, a window or a status word/.test(README)).toBe(true);
     // In chat the page comes first and the offer follows it; in a folder it is asked before building.
     expect(/The trend pack \(opt-in\)\. In Claude chat the page comes first/.test(R) && /In a folder it is asked once before building/.test(R) && /no new data pulled beyond a six-month trend, six reads run on request/.test(R)).toBe(true);
   });
 
-  test("the README: the exact command, the preview-then-yes order, the install line", () => {
-    expect(README.includes("python3 ../dashboard/scripts/render.py exports/<folder>/<name>.json --out exports/<folder>/<name>")).toBe(true);
-    expect(/The preview file\./.test(README) && /It writes nothing and prints the page's markdown twin/.test(README) && /Never fail silently/.test(README)).toBe(true);
-    expect(README.includes(INSTALL_LINE)).toBe(true);
+  test("the README: the four tools, the page with no check call before it, and the line when a tool is missing", () => {
+    const raw = readFileSync(path.join(REPO_ROOT, docPath("visual-exports")), "utf8");
+    for (const row of ["| the window mode | `get_brain_windows` |", "| the status mode | `get_brain_status_words` |", "| the check mode | `check_brain_page` |", "| the page | `render_brain_page` |"])
+      expect(raw.includes(row), row).toBe(true);
+    expect(/The page\. Call renderbrainpage with the data and the page's name/.test(README) && /It checks the data first and refuses what breaks a rule \(When the renderer refuses, below\), so no check call comes before it/.test(README)).toBe(true);
+    expect(/checkbrainpage runs the same checks and draws nothing: call it only when the twin's text is wanted and no page is to be shown/.test(README)).toBe(true);
+    expect(/Where the app has that view, the page carries a button to show it full screen/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
+    // A page is read on screen, in the conversation.
+    expect(/The page is read on screen: the app shows it in the conversation/.test(README)).toBe(true);
+    expect(/download buttons|buttons to download/.test(README)).toBe(false);
+    expect(README.includes(NO_TOOLS_LINE)).toBe(true);
+    // No install step survives: nothing runs on the customer's side.
+    expect(/xcode-select|install Python|python3/.test(README)).toBe(false);
   });
 
-  test("golden: the trend pack asked once, the preview is the rendered page opened by its link, one gate line, then the fallback", () => {
-    expect(G.includes("[exports/.preview/board.html](exports/.preview/board.html)")).toBe(true);
-    expect(G.includes("## At a glance")).toBe(false); // the page is opened, never retold in chat
+  test("golden: the trend pack asked once, the page shown and no file of it named, no preview and no gate line, then the no-tools ending", () => {
+    expect(G.includes("Here's the board page.\n")).toBe(true);
+    expect(/acme-board-2026-10-08[a-z]\.(?:html|md|pdf)/.test(G), "a page is shown, never handed over").toBe(false);
+    expect(G.includes("## At a glance")).toBe(false); // the page is shown, never retold in chat
     expect((G.match(/It takes six more reads\. Want it\?/g) ?? []).length).toBe(1);
-    expect((G.match(new RegExp(DISCLOSE.replace(/[.?]/g, "\\$&"), "g")) ?? []).length).toBe(1);
-    // The gate line stays only where it is still true: the text version offered when python3 is missing.
-    const before = G.slice(0, G.indexOf("## Ending 3"));
-    expect(before.includes("Nothing is written until you say yes")).toBe(false);
-    expect(G.slice(G.indexOf("## Ending 3")).includes("Nothing is written until you say yes.")).toBe(true);
-    expect(/The working copy in exports\/\.preview is removed\./.test(G) && /## Ending 2 - the customer says no/.test(G)).toBe(true);
-    expect(flat(G).includes(INSTALL_LINE)).toBe(true);
+    // The brain writes no file for the page: no preview, no working copy, no yes.
+    const before = G.slice(0, G.indexOf("## Ending 2"));
+    expect(/exports\/|working copy|Nothing is written until you say yes|If you say yes/.test(before)).toBe(false);
+    // The gate line stays only where it is still true: the recap's text file, offered when the page tools are missing.
+    const ending2 = G.slice(G.indexOf("## Ending 2"));
+    expect(/## Ending 2 - the connection has no page tools/.test(G) && ending2.includes(NO_TOOLS_LINE)).toBe(true);
+    expect(ending2.includes("`exports/recaps/acme-recap-2026-10-08a.md`") && ending2.includes("Nothing is written until you say yes.")).toBe(true);
+    expect(/acme-board-2026-10-08a/.test(ending2), "no page is claimed where none was drawn").toBe(false);
+    expect(/xcode-select|python/i.test(G)).toBe(false);
   });
 });
 
@@ -336,19 +349,21 @@ describe("The dashboard skill", () => {
     expect(/Two panels are not on it: tracking health stays in the briefing and orientation, and the plan's dated items stay in the check-in and the recap; the page draws neither\./.test(D)).toBe(true);
     expect(/every re-check: date/.test(D) || /the chart's note says fixing tracking/.test(D)).toBe(false);
     expect(/trend pack/i.test(D)).toBe(false); // the six calendar-month charts are the dashboard's own reads
-    expect(D.includes(DISCLOSE)).toBe(true);
+    expect(D.includes("working copy in exports/.preview")).toBe(false); // no preview file, so no disclosure line
     const snap = readFileSync(path.join(SNAP, "dashboard.dtc.md"), "utf8");
     expect(/Tracking health|Dated items/.test(snap)).toBe(false);
   });
 
-  test("golden (folder): the preview is the rendered page, opened by its link; one gate line; paths under exports/dashboards/", () => {
-    expect(/preview mode/.test(D) && /never a text description of it/.test(D)).toBe(true);
-    expect(G.includes("[exports/.preview/dashboard.html](exports/.preview/dashboard.html)")).toBe(true);
+  test("golden: the page is the renderer's drawing, shown and never retold; no file of it is named; no path, no gate line", () => {
+    expect(/verbatim, never retyped, never a text description of it/.test(D)).toBe(true);
+    expect(G.includes("Here's your dashboard for Sep 2 to Oct 1, 2026. It shows the account against")).toBe(true);
+    expect(/acme-dashboard-2026-10-08[a-z]\.(?:html|md|pdf)/.test(G), "a page is shown, never handed over").toBe(false);
     expect(G.includes("## At a glance")).toBe(false); // no markdown retelling of the page in chat
-    expect(G.includes(DISCLOSE) && !G.includes("Nothing is written until you say yes")).toBe(true);
-    const paths = [...G.matchAll(/`(exports\/[^`]+)`/g)].map((m) => m[1]);
-    expect(paths.length).toBeGreaterThan(0);
-    for (const p of paths) expect(p.startsWith("exports/dashboards/"), p).toBe(true);
+    expect(/exports\/|working copy|Nothing is written until you say yes|If you say yes/.test(G)).toBe(false);
+    // Where the app shows no inline page: the one line and nothing else.
+    const none = G.slice(G.indexOf("## Where the app shows no inline page"), G.indexOf("## In Claude chat, rebuilt the same day"));
+    expect(none.includes("This app does not show pages; ask in Claude on the web or in the desktop app and I will build it from the same reads.")).toBe(true);
+    expect(/acme-dashboard|Audit:/.test(none)).toBe(false);
   });
 });
 
@@ -411,9 +426,9 @@ describe("No files before the yes: the check mode reads standard input and write
     for (const f of [skillPath("recap"), skillPath("dashboard"), docPath("visual-exports")]) {
       const t = flat(withTopics(readFileSync(path.join(REPO_ROOT, f), "utf8"), f));
       expect(/no draft files, no scratch folders, no helper scripts, in the customer's folder or anywhere else \(no \/tmp, no temp directories\)/i.test(t), f).toBe(true);
-      expect(/never imported/.test(t), f).toBe(true);
+      expect(/the renderer is reached only through its tools/i.test(t), f).toBe(true);
     }
-    expect(flat(readFileSync(path.join(REPO_ROOT, docPath("visual-exports")), "utf8")).includes("python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --check")).toBe(true);
+    expect(/It goes in the tool call and is never written to a file/.test(flat(readFileSync(path.join(REPO_ROOT, docPath("visual-exports")), "utf8")))).toBe(true);
   });
 
 });
@@ -497,12 +512,12 @@ describe("The board page", () => {
     expect(r.md.includes("rows scoped to Direct Traffic (1234), totals all channels")).toBe(true);
   });
 
-  test("the recap: the session's reads only, a missing tile named, the trend offer after the page in chat and before any preview in a folder", () => {
+  test("the recap: the session's reads only, a missing tile named, the trend offer after the page in chat and before building in a folder", () => {
     const R = flat(withTopics(readFileSync(path.join(REPO_ROOT, skillPath("recap")), "utf8"), skillPath("recap")));
     expect(/It uses this session's reads only\. The one way a new read happens is the trend pack/.test(R)).toBe(true);
-    expect(/handed over in the reply that asks for it, and the offer follows it, once/.test(R)).toBe(true);
+    expect(/shown in the reply that asks for it, and the offer follows it, once/.test(R)).toBe(true);
     expect(/the tile is left out and Still unknown says why/.test(R)).toBe(true);
-    expect(/always before any preview \(never after one\)/.test(R)).toBe(true);
+    expect(/asked once before building \(never after the page\)/.test(R)).toBe(true);
     expect(/Never for the board page/.test(R)).toBe(true);
   });
 });
@@ -561,20 +576,18 @@ describe("The one preview file: check, finalize, discard (rule 11 amended in pla
     expect(existsSync(path.join(dir, "exports/.preview/board.json"))).toBe(true);
   });
 
-  test("the renderer's reference carries the one preview file; the recap, dashboard and README the disclosure line and the verbatim preview", () => {
-    // 5(b): the one preview file left rule 11 for visual-exports.md, steps 1 to 4 and "Nothing else before the yes".
+  test("no preview file any more: the page data goes in the call; the recap, dashboard and README keep the verbatim page", () => {
     const V = flat(readFileSync(path.join(REPO_ROOT, docPath("visual-exports")), "utf8"));
-    expect(/exports\/\.preview\/<page>\.json \(.*?the one file allowed before the yes\)/.test(V)).toBe(true);
-    expect(/On the yes: run python3 \.\.\/dashboard\/scripts\/render\.py exports\/\.preview\/<page>\.json --finalize/.test(V) && /On a no, or a change of mind: run python3 \.\.\/dashboard\/scripts\/render\.py exports\/\.preview\/<page>\.json --discard/.test(V)).toBe(true);
-    expect(/Nothing else before the yes:/.test(V)).toBe(true);
+    expect(/exports\/\.preview|--finalize|--discard|before the yes/.test(V)).toBe(false);
+    expect(/The brain writes no file for a page, so the ask-then-write rule has nothing to guard/.test(V)).toBe(true);
     for (const f of [skillPath("recap"), skillPath("dashboard"), docPath("visual-exports")]) {
       const t = flat(withTopics(readFileSync(path.join(REPO_ROOT, f), "utf8"), f));
-      expect(t.includes(DISCLOSE), f).toBe(true);
+      expect(t.includes(DISCLOSE), f).toBe(false);
       expect(/verbatim, never retyped/.test(t), f).toBe(true);
-      expect(/never deletes? (a )?files? itself/.test(t), f).toBe(true);
     }
+    // Nothing is left for orientation to find or discard at session start.
     const O = flat(withTopics(readFileSync(path.join(REPO_ROOT, skillPath("orientation")), "utf8"), skillPath("orientation")));
-    expect(/look for exports\/\.preview\/\.json with the Glob tool/.test(O) && /offering to discard it/.test(O)).toBe(true);
+    expect(/exports\/\.preview|stale page preview/.test(O)).toBe(false);
   });
 });
 

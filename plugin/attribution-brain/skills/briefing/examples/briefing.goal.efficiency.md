@@ -41,6 +41,6 @@ Your goal is efficiency, so return on ad spend leads: each line is judged on its
 
 **Brain:**
 
-Here's your dashboard for Sep 2 to Oct 1, 2026: acme-dashboard-2026-10-08a.html (the page), with the same content in acme-dashboard-2026-10-08a.md. Your goal is efficiency, so its headline boxes lead with ROAS, then total revenue, profit after ad spend and ad spend. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
+Here's your dashboard for Sep 2 to Oct 1, 2026. Your goal is efficiency, so its headline boxes lead with ROAS, then total revenue, profit after ad spend and ad spend. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
 
-`Audit: marketing dashboard · as of 2026-10-08 (this session's date) · reads R1 to R13, each in the page's appendix · calculations: python3 · pdf: none · settings: said in this chat; yours: goal efficiency (yours)`
+`Audit: marketing dashboard · as of 2026-10-08 (this session's date) · reads R1 to R13, each in the page's appendix · calculations: python3 · settings: said in this chat; yours: goal efficiency (yours)`

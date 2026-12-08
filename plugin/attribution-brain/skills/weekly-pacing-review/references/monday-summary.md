@@ -23,7 +23,7 @@ config-write gate. It ends, above the offer, with one statement for the
 surface in use:
 
 - **On a local surface (Claude Code on the customer's computer,
-  Cowork with a connected folder):** "Pages and files are built in Claude
+  Cowork with a connected folder):** "Files are built in Claude
   chat; ask there and I will build it from the same reads." (The brain builds
   no file there; orientation, Cloud or local.)
 - **In Claude chat:** "If you want this as a file, ask me and I'll make the

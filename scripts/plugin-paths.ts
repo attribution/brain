@@ -27,8 +27,9 @@ export const brainDocPath = (brain: string, name: string) => `${PLUGIN_REL}/brai
 /** A golden (a pinned example output, read only by tests) in its skill's examples/: the skill it exercises, or for one
  * spanning skills, the skill whose step produces its opening line. */
 export const golden = (skill: string, name: string) => `${PLUGIN_REL}/skills/${skill}/examples/${name}`;
-/** The page renderer, in the dashboard skill's scripts/. */
-export const RENDER_PATH = `${PLUGIN_REL}/skills/dashboard/scripts/render.py`;
+/** The page renderer. It runs on Attribution's server, behind the Attribution MCP's Brain tools, so it sits outside the
+ * plugin: the plugin ships no code. Its own tests run it here. */
+export const RENDER_PATH = "renderer/render.py";
 
 export type PluginSkill = { name: string; brain: string; dir: string; file: string };
 
@@ -148,11 +149,10 @@ export function projectMethodErrors(file: string, text: string): string[] {
 /** The frontmatter keys a skill may carry. */
 export const ALLOWED_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata"]);
 
-/** The renderer's documented command forms: its data file
- * under exports/ (check, preview, finalize, discard, out), the status mode on standard input, the window mode, the PDF
- * probe and the help, as the skills and visual-exports.md write them, from a skill's folder. Nothing pre-approves them:
- * no skill carries allowed-tools. */
-export const RENDER_FORMS = ["exports/*", "- --status", "--window *", "--pdf-probe", "--help"].map((a) => `python3 ../dashboard/scripts/render.py ${a}`);
+/** The renderer's modes as the plugin reaches them: tools of the Attribution MCP (the window mode, the status mode, the
+ * check mode and the page), as visual-exports.md tables them. The plugin runs the renderer no other way: no skill
+ * carries a command for it. */
+export const RENDER_TOOLS = ["get_brain_windows", "get_brain_status_words", "check_brain_page", "render_brain_page"] as const;
 
 export function packageVersion(): string {
   return (JSON.parse(readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")) as { version: string }).version;

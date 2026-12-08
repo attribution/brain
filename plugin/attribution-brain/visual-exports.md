@@ -1,132 +1,125 @@
 # Visual exports: the page renderer
 
 The board recap (`../recap/SKILL.md`), the dashboard (`../dashboard/SKILL.md`) and the
-trend pack draw their pages with one program: `../dashboard/scripts/render.py`.
-It is the product's only code, standard-library Python 3 so
-it needs nothing installed beyond `python3`. It exists because chart geometry
+trend pack draw their pages with one program: the renderer. It is code, never
+the model, because chart geometry
 is numbers: a bar the model drew by hand would be a number the model invented
-(the no-math rule in `../../always-on.md`). The brain writes a **data file**; the renderer draws it.
+(the no-math rule in `../../always-on.md`). It runs on Attribution's side, behind
+the Attribution MCP: the plugin ships no code, and the brain runs no script for
+a page, a window or a status word. The brain builds the **page data**; the renderer draws it.
+("The data file" below is the name this document keeps for the page data's
+shape: it is passed in a call and never written to a file.)
 
 ## What it makes
 
-From one data file, two files with the same content:
+From one page data object, the same content twice:
 
-- `<name>.html`: one self-contained page. Inline styles and inline SVG
-  charts, no scripts, no external fonts, stylesheets or images; it opens
-  offline and prints cleanly (a board summary fits one Letter or A4 page; the
+- the page: one self-contained HTML page. Inline styles and inline SVG
+  charts, no scripts, no external fonts, stylesheets or images; it is laid
+  out for print too (a board summary fits one Letter or A4 page; the
   appendix starts on a new page). The dashboard is its own design,
   with its own data file: see The dashboard's data file, below.
-- `<name>.md`: the markdown twin, for email or a document.
+- the markdown twin: the page's content as text. It is the tool's answer to
+  the brain, so the brain knows what the page says.
 
-Both go under `exports/` only; the renderer refuses any other path.
+The page is read on screen: the app shows it in the conversation (A page is
+read on screen, below). The brain writes no file for it.
 
 ## How the brain runs it
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file, because it runs no script there (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written.
+The renderer's modes are tools of the Attribution MCP. None reads Attribution
+data and none keeps what it is given: the page data and the rows live for the
+one call.
 
-0. **Python first.** Run `python3 ../dashboard/scripts/render.py --help`
-   (it writes nothing). If python3 is missing, write no preview file: see
-   When python3 is missing, below.
-1. **The preview file.** Write the page data with the **Write tool** to
-   `exports/.preview/<page>.json` (the one file allowed before the yes).
-2. **The preview: the rendered page.** Run
-   `python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --preview`.
-   It checks the data and draws the page itself beside the preview file,
-   `exports/.preview/<page>.html`: the preview is that page, the renderer's
-   own drawing, **verbatim, never retyped** and never a text description of
-   it. Give the customer a link to open it ("Open the preview:
-   [exports/.preview/<page>.html](exports/.preview/<page>.html)"), the paths it
-   would be saved to, and the disclosure line: "I've prepared this as a working copy in exports/.preview; it becomes the page only if you say yes, and is removed if you say no."
-   The check mode,
-   `python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --check`,
-   tests the data first. It writes nothing and prints the page's markdown twin,
-   which is never shown as the preview.
-3. **On the yes:** run
-   `python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize exports/<folder>/<name>`.
-   It writes `<name>.html`, `<name>.md` and `<name>.json` from that same file
-   and removes the preview file and its preview page. Confirm in one line
-   where each file is.
-4. **On a no, or a change of mind:** run
-   `python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --discard`.
-   It removes the preview file and its preview page and nothing else, plus the `exports/.preview`
-   and `exports/` folders when that leaves them empty (the preview made them).
+| Mode | Tool | Takes | Gives |
+|---|---|---|---|
+| the window mode | `get_brain_windows` | `as_of`, `brain`, `horizon_days` | the session's dates and, last, the window line |
+| the status mode | `get_brain_status_words` | `rows` | each campaign's status word |
+| the check mode | `check_brain_page` | `page`, `name` | the markdown twin, or what is wrong; it draws nothing |
+| the page | `render_brain_page` | `page`, `name` | the page, shown in the conversation; its text is the twin |
 
-All four are the renderer's documented forms (the renderer with its
-data file under `exports/`, plus the status mode, the window mode, the PDF probe
-and the help); run nothing
-broader.
+**On every surface.** The renderer's tools are calls to the Attribution MCP:
+no script the brain runs and no file it writes. So the window mode, the status
+mode and the page run on a local surface (Claude Code on the customer's
+computer, Cowork with a connected folder) as everywhere. Whether a page is
+shown depends on the app, never on the surface: the first line of the tool's
+result says it, and the reply follows that line (step 3 below). A file is a
+different thing: on a local surface a file request still gets the one line the
+ask-then-write rule gives (`../../always-on.md`).
 
-**The window mode** writes nothing and reads no data file:
-`python3 ../dashboard/scripts/render.py --window <as-of> --brain <brain> --horizon <days>`
-prints the session's dates (the as-of date, the settling horizon or the sales
+**A page.** The brain writes no file for a page, so the
+ask-then-write rule has nothing to guard: the page is
+built and shown on the request, in the same turn, with no preview and no
+"say yes".
+
+1. **The page data.** Build it as one JSON object (The data file, below). It
+   goes in the tool call and is never written to a file: no draft files, no
+   scratch folders, no helper scripts, in the customer's folder or anywhere
+   else (no /tmp, no temp directories). The renderer is reached only through
+   its tools, and the brain never stands in for it.
+2. **The page.** Call `render_brain_page` with the data and the page's `name`
+   (`../../state.md`, File names: `acme-dashboard-2026-10-08a`). It checks the
+   data first and refuses what breaks a rule (When the renderer refuses,
+   below), so no check call comes before it. The
+   renderer draws the page and the app shows it in the conversation: the renderer's own
+   drawing, **verbatim, never retyped** and never a text description of it.
+   Where the app has that view, the page carries a button to show it full
+   screen (a dashboard is tall, and full screen gives it the room).
+   The tool's text is the twin, so you know what the page says; it is never
+   pasted as the page.
+   `check_brain_page` runs the same checks and draws nothing: call it only
+   when the twin's text is wanted and no page is to be shown.
+3. **The reply** follows the first line of the tool's result:
+   - *shown inline:* one line saying what the page is and its period
+     ("Here's your dashboard for Sep 2 to Oct 1, 2026."), and the on-screen
+     line when a file, a print or a PDF was asked for (A page is read on
+     screen, below);
+   - *a client that draws inline pages shows it* (the tool cannot tell which
+     app this is): the same line, then "If you don't see the page here, open
+     this conversation in Claude on the web or in the desktop app.";
+   - *this client does not draw inline pages:* one line, "This app does not
+     show pages; ask in Claude on the web or in the desktop app and I will
+     build it from the same reads." (a scheduled run: its own line, the
+     ask-then-write rule in `../../always-on.md`), and nothing else: the twin
+     never stands in for the page.
+
+**The window mode** reads no page data: `get_brain_windows` with `as_of`,
+`brain` and `horizon_days`
+returns the session's dates (the as-of date, the settling horizon or the sales
 cycle, the window, the prior window, the recent-change pair, the year-ago pair,
 the six calendar months) and, last, the window line
-(`window: <start> to <end>, python3 (as of <date>, horizon <n> days)`; B2B
+(`window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)`; B2B
 "sales cycle <n> days"). The brain runs it once at the start of the session's
-first analysis (`../../basis-selection.md`, Computed, not reasoned). **Nothing else before the yes:** no draft files, no scratch
-folders, no helper scripts, in the customer's folder or anywhere else (no
-/tmp, no temp directories). The renderer runs only by its command, never
-imported from another script, and the brain never deletes a file itself:
-finalize and discard do. Before the write gate, no file exists but the
-preview file and the page the renderer draws beside it.
+first analysis (`../../basis-selection.md`, Computed, not reasoned).
 
-**In Claude chat (no preview beat).** The skill's folder,
-`render.py` included, is copied into the code sandbox, where python3 is the
-documented runtime, so the page needs nothing installed. Chat has no folder
-to write into, so the yes gate has nothing to guard: the page is built and delivered on the request, in the same turn, with no
-preview and no "say yes". The data file is written to
-`exports/.preview/<page>.json` in the sandbox's working folder (sandbox
-scratch), `--check` tests it, and the finalize names the sandbox's output
-folder at once:
-`python3 ../dashboard/scripts/render.py exports/.preview/<page>.json --finalize <name> --outdir <output folder>`,
-so the customer gets the page as files from the chat (and as an artifact
-where the surface offers one). Run it at its composed absolute path. The data
-file and `exports/` resolve from the session's working folder, and `--outdir`
-names the folder you will hand the files from. Never change directory to run
-it. **The name** follows `../../state.md`, File names, the page's kind
-dashboard, board or trend (`acme-dashboard-2026-10-08a`); with
-`--outdir` the renderer refuses any other name and refuses a name already in the
-output folder, naming the next letter, unless `--replace` says the file there
-is a draft this reply corrects, never one a reply has named. **Only the page and
-its markdown twin go to the output folder:** the data file is
-working scratch and is never handed over (a folder's finalize still keeps it
-beside the page, to redraw it). **A PDF:** add `--pdf` and the
-renderer also prints `<name>.pdf` from the page through its print stylesheet,
-with the first PDF tool the machine already has (a headless Chromium or
-Chrome on the PATH, then the WeasyPrint library; never wkhtmltopdf,
-whose output is not acceptable for this page); with none it says "pdf: print from the browser (no fit tool in this session)"
-with the browser line ("To save a PDF, open the page in your browser, print it, and choose Save as PDF (Letter, background graphics on).") and the page is still written. Nothing is
-installed and nothing is fetched. `python3 ../dashboard/scripts/render.py --pdf-probe` names the
-tool, or none, and writes nothing (orientation's probe, A3b). The renderer never
-writes outside `exports/` or the folder `--outdir` names. The output folder is
-the one the surface hands the sandbox; never search for one (the filesystem-scope rule in `../../always-on.md`). On every surface the command reads
-`python3 ../dashboard/scripts/render.py`, the renderer
-sitting in the dashboard skill's `scripts/` folder.
+**The name** follows `../../state.md`, File names, the page's kind
+dashboard, board or trend (`acme-dashboard-2026-10-08a`); the renderer refuses
+any other name. It is the call's `name`. A page drawn again in the session
+takes the next letter.
 
-**A stale preview.** At session start, when `exports/.preview/` holds a file
-(a session that ended before a yes or a no), say so in one line and offer to
-discard it ("There's an unfinished page preview from an earlier session in
-exports/.preview; want me to discard it?"); on a yes, the discard mode removes
-it.
+**A page is read on screen.** The app shows it in the conversation, and the
+customer reads it there. When the customer asks to download
+the page, to print it or for a PDF ("a dashboard I can print", "send me the
+file", "as a PDF"), draw the page as always and add one line: "The page is for reading on screen: it is shown here in the conversation." Never make
+a file in the renderer's place: no page written out by hand, no screenshot, no
+PDF tool, and the twin is never handed over as the page.
 
-**Redrawing** an approved page from its saved data file:
-`python3 ../dashboard/scripts/render.py exports/<folder>/<name>.json --out exports/<folder>/<name>`.
+**When a tool is missing or does not answer:** never stand in for the
+renderer, and never fail silently.
+- *The connection does not offer it* (it is not in the session's tool list):
+  for a page, say in one plain line: "This connection to Attribution does not
+  have the page tools; your Attribution admin can widen its access, then ask
+  me to make the page again."
+- *The call fails for a reason that is not the data* (the renderer is busy or
+  did not answer): call it once more. If it fails again, for a page say in one
+  plain line: "Attribution's page renderer did not answer just now; ask me for
+  the page again in a few minutes."
+- For the window and the status words, see `../../basis-selection.md`
+  (Computed, not reasoned) and `../briefing/SKILL.md`.
 
-**When python3 is missing** (step 0's command is not found, or the Mac asks to
-install developer tools): write no preview file, and offer the recap's text
-version through its normal gate (exactly as shown in chat; nothing is written
-until the customer says yes), saying in one plain line: "The visual
-page needs a one-time install: on a Mac, open Terminal, type
-`xcode-select --install` and follow the prompts (elsewhere, install Python 3
-from python.org); then ask me to make the page again." Never fail silently.
-
-**When the renderer refuses** it lists what is wrong and writes nothing. Fix
-the data (most often a figure without a source, or a number typed into text),
-show the corrected preview, and ask again.
+**When the renderer refuses** it lists what is wrong and draws nothing. Fix
+the data (most often a figure without a source, or a number typed into text)
+and call it again; the list is never shown as the page.
 
 ## The data file
 
@@ -184,7 +177,7 @@ figure, and nothing on it is typed by the model.
   "schema": 2,
   "kind": "dashboard",
   "meta": {"account": {"name": "Acme", "id": "1234"}, "brain": "dtc-ecommerce | b2b-enterprise-slg", "as_of": "2026-10-08",
-           "window_line": "window: 2026-09-02 to 2026-10-01, python3 (as of 2026-10-08, horizon 7 days)"},
+           "window_line": "window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days)"},
   "settings": {"source": "from this Project | from the attached file | from the task prompt | said in this chat | generic (none saved)",
                "values": {"paid_return_target": {"value": 3, "yours": true}, "primary_goal": {"value": "growth", "yours": true}},
                "line_targets": [{"channel": "Search", "line": "Search - Brand", "value": 4, "high": 6}],

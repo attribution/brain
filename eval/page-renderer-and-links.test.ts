@@ -60,13 +60,17 @@ describe("The browser is the renderer", () => {
     expect(readdirSync(path.join(work, "out")).sort()).toEqual(["acme-dashboard-2026-10-08a.html", "acme-dashboard-2026-10-08a.md"]);
     expect(r.stdout.includes(`no PDF made (${NONE}). ${LINE}`)).toBe(true);
   });
-  test("golden and the skills: the line, the audit words, the container's tool", () => {
+  test("golden and the skills: no file of a page is handed over, so the renderer's browser line is never given; one on-screen line, and no PDF tool is named", () => {
+    const ON_SCREEN = "The page is for reading on screen: it is shown here in the conversation.";
     const g = read(golden("dashboard", "dashboard.dtc.md"));
-    const noTool = g.slice(g.indexOf("## In Claude chat, as a PDF (no PDF tool in the session)"), g.indexOf("## In Claude chat, rebuilt the same day"));
-    expect(noTool.includes(LINE) && noTool.includes(NONE)).toBe(true);
-    expect(/The browser is the renderer\. The probe looks for a headless Chromium or Chrome, then WeasyPrint/.test(flat(read(skillPath("dashboard"))))).toBe(true);
-    expect(/then the WeasyPrint library; never wkhtmltopdf\) or pdf: print from the browser/.test(flat(read(skillPath("orientation"))))).toBe(true);
-    expect(/wkhtmltopdf's output is never acceptable for this page, and the Claude chat container carries it alone\./.test(flat(read(skillPath("dashboard"))))).toBe(true);
+    const asPdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));
+    expect(asPdf.includes(ON_SCREEN) && !asPdf.includes(LINE)).toBe(true);
+    expect(g.includes("pdf:")).toBe(false);
+    const D = flat(read(skillPath("dashboard")));
+    expect(/One line says so\./.test(D) && D.includes(ON_SCREEN) && !D.includes(LINE)).toBe(true);
+    const V = flat(read(docPath("visual-exports")));
+    expect(V.includes(ON_SCREEN) && !V.includes(LINE)).toBe(true);
+    expect(/Never make a file in the renderer's place: no page written out by hand, no screenshot, no PDF tool, and the twin is never handed over as the page\./.test(V)).toBe(true);
   });
 });
 

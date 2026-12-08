@@ -33,6 +33,7 @@ plugin/attribution-brain/            the plugin: the only copy of every skill an
   <name>.md                          the shared documents, at the root
   brains/<brain>/                    each brain's config template and decision framework
 .claude-plugin/marketplace.json      this repository's marketplace, one entry: the plugin folder
+renderer/render.py                   the page renderer: Attribution's MCP server runs it; the plugin does not ship it
 plugin/evals/                        the plugin eval cases (npm run plugin-evals)
 eval/                                the Vitest suite, its helpers, fixtures and page snapshots
 scripts/                             the tooling: the skill lint, the name check, the release gate, the builders
@@ -75,7 +76,7 @@ For Claude chat, `npm run plugin-zip` archives the committed plugin folder at HE
 uncommitted changes, so the zip is always a commit you can name. Upload it as below.
 
 A headless Code session in this repository is a local surface: the brain calls no interpreter there and builds no
-page. The maintainer marker, a gitignored `maintainer.local.md` at the root, tells the brain a first message that does
+file (a page is drawn by the renderer's tool, there as everywhere). The maintainer marker, a gitignored `maintainer.local.md` at the root, tells the brain a first message that does
 not name it is maintainer work.
 
 ## Before you push
@@ -168,7 +169,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own page renderer and calculations run
+code without asking" means the brain's own calculations run
 in Claude's workspace, never on your computer.
 
 **Paste the rules yourself** when you load the skills some other way (a

@@ -78,10 +78,10 @@ different project than the confirmed one is not used.
 ## Protocol
 
 **On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file, because it runs no script there (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written.
+customer's computer or Cowork with a connected folder, the brain builds no
+file (orientation, Cloud or local). A file
+request gets one line, "Files are built in Claude chat; ask there and
+I will build it from the same reads.", and nothing is written. The board page is no file: it is drawn there as everywhere.
 
 1. **Gather, don't pull.** Collect every figure, link, and report call from
    this session's analysis outputs and the ledger's entries. For each figure
@@ -111,15 +111,15 @@ I will build it from the same reads.", and nothing is written.
 4b. Read `../recap/references/contradiction-sweep.md` (4b. The contradiction sweep) when the draft claims a saved test, change or watch, or carries a share of spend (chat, Cowork, a folder or Code).
 5. **Assemble** in the shape under Output format.
 6. **Offer the file.** **In Claude chat:** there is no folder to write into, so there is no gate and no
-   preview beat: on the request, the recap file (and a board page, through
-   the renderer's `--outdir`) is produced in the sandbox's output folder and
-   handed over in the same turn; the plan comes from the state interface or an
+   preview beat: on the request, the recap file is produced in the sandbox's output folder and
+   handed over in the same turn (a board page is the renderer's, shown in the
+   conversation: `../recap/references/board-page.md`); the plan comes from the state interface or an
    attached plan file (`../../state.md`). Since the request is for the recap,
    the recap file is made with it; a board page is made when asked for. Each
    file is named by its file name only, never with a folder path,
    and by the file-name rule (`../../state.md`, File names):
-   `acme-recap-2026-10-08a.md`, a board page `acme-board-2026-10-08a.html`
-   and `.md`, the trend pack `acme-trend-2026-10-08a`. **The same with the Projects tool:** a
+   `acme-recap-2026-10-08a.md` (a board page or trend pack is shown in the
+   conversation: `../recap/references/board-page.md`). **The same with the Projects tool:** a
    recap is a hand-over, not state, so it is never saved to the Project and
    never offered as "Saved to this Project as acme/recap-<date>.md"; it is
    handed over as a file as above, and the chat-only line names the file and
@@ -271,15 +271,15 @@ On request ("make it a board page", "a one-pager for the board", "with
 charts"), or offered in one line among the chat-only lines after the recap
 ("I can also make this a one-page board summary with charts, or a five-line
 version for an executive."), the recap
-becomes a printable page drawn by the renderer. Read
-`../../visual-exports.md` first: it holds the data contract and the
-write steps. The page restates; it never adds an analysis. **It uses this
+becomes a page drawn by the renderer. Read
+`../../visual-exports.md` first: it holds the data contract and how the
+page is drawn. The page restates; it never adds an analysis. **It uses this
 session's reads only.** The one way a new read happens is the trend pack
 (its order, `../recap/references/board-page.md`); when the session lacks the read a tile needs, the tile is left out
 and Still unknown says why ("Spend against last quarter isn't on this page:
 this session didn't read it.").
 
-Read `../recap/references/board-page.md` (The board page) when you build or describe the board page or trend pack (chat, Cowork, a folder or a scheduled run's prompt; a local surface builds none).
+Read `../recap/references/board-page.md` (The board page) when you build or describe the board page or trend pack (on every surface, a scheduled run's prompt included).
 
 ## Closing
 
