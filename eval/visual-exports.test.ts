@@ -313,14 +313,18 @@ describe("The recap's board page and the trend pack", () => {
       expect(raw.includes(row), row).toBe(true);
     expect(/The page\. Call renderbrainpage with the data and the page's name/.test(README) && /It checks the data first and refuses what breaks a rule \(When the renderer refuses, below\), so no check call comes before it/.test(README)).toBe(true);
     expect(/checkbrainpage runs the same checks and draws nothing: call it only when the twin's text is wanted and no page is to be shown/.test(README)).toBe(true);
-    expect(/buttons to download the page and its markdown twin and to show the page full screen/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
+    expect(/Where the app has that view, the page carries a button to show it full screen/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
+    // No file of a page reaches the customer for now: no download, no print, no PDF.
+    expect(/the customer gets no file of it, so it cannot be downloaded, printed or saved as a PDF/.test(README)).toBe(true);
+    expect(/download buttons|buttons to download/.test(README)).toBe(false);
     expect(README.includes(NO_TOOLS_LINE)).toBe(true);
     // No install step survives: nothing runs on the customer's side.
     expect(/xcode-select|install Python|python3/.test(README)).toBe(false);
   });
 
-  test("golden: the trend pack asked once, the page shown and its two files named, no preview and no gate line, then the no-tools ending", () => {
-    expect(G.includes("acme-board-2026-10-08a.html (the page), with the same content in acme-board-2026-10-08a.md")).toBe(true);
+  test("golden: the trend pack asked once, the page shown and no file of it named, no preview and no gate line, then the no-tools ending", () => {
+    expect(G.includes("Here's the board page.\n")).toBe(true);
+    expect(/acme-board-2026-10-08[a-z]\.(?:html|md|pdf)/.test(G), "a page is shown, never handed over").toBe(false);
     expect(G.includes("## At a glance")).toBe(false); // the page is shown, never retold in chat
     expect((G.match(/It takes six more reads\. Want it\?/g) ?? []).length).toBe(1);
     // The brain writes no file for the page: no preview, no working copy, no yes.
@@ -350,9 +354,10 @@ describe("The dashboard skill", () => {
     expect(/Tracking health|Dated items/.test(snap)).toBe(false);
   });
 
-  test("golden: the page is the renderer's drawing, shown and never retold; its two files named by name alone; no path, no gate line", () => {
+  test("golden: the page is the renderer's drawing, shown and never retold; no file of it is named; no path, no gate line", () => {
     expect(/verbatim, never retyped, never a text description of it/.test(D)).toBe(true);
-    expect(G.includes("acme-dashboard-2026-10-08a.html (the page), with the same content in acme-dashboard-2026-10-08a.md")).toBe(true);
+    expect(G.includes("Here's your dashboard for Sep 2 to Oct 1, 2026. It shows the account against")).toBe(true);
+    expect(/acme-dashboard-2026-10-08[a-z]\.(?:html|md|pdf)/.test(G), "a page is shown, never handed over").toBe(false);
     expect(G.includes("## At a glance")).toBe(false); // no markdown retelling of the page in chat
     expect(/exports\/|working copy|Nothing is written until you say yes|If you say yes/.test(G)).toBe(false);
     // Where the app shows no inline page: the one line and nothing else.
@@ -510,7 +515,7 @@ describe("The board page", () => {
   test("the recap: the session's reads only, a missing tile named, the trend offer after the page in chat and before building in a folder", () => {
     const R = flat(withTopics(readFileSync(path.join(REPO_ROOT, skillPath("recap")), "utf8"), skillPath("recap")));
     expect(/It uses this session's reads only\. The one way a new read happens is the trend pack/.test(R)).toBe(true);
-    expect(/handed over in the reply that asks for it, and the offer follows it, once/.test(R)).toBe(true);
+    expect(/shown in the reply that asks for it, and the offer follows it, once/.test(R)).toBe(true);
     expect(/the tile is left out and Still unknown says why/.test(R)).toBe(true);
     expect(/asked once before building \(never after the page\)/.test(R)).toBe(true);
     expect(/Never for the board page/.test(R)).toBe(true);

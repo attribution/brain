@@ -51,4 +51,4 @@ Next: on Nov 2, ask me to re-read the Display - Prospecting pause test.
 
 **Brain:**
 
-Here's your board page: acme-board-2026-10-08a.html, with the same content in acme-board-2026-10-08a.md. It prints as the summary page, then "Six-month revenue trend", then "Appendix: where every figure comes from", which lists every figure in full with its report links, both links where a read served two.
+Here's your board page. It has the summary page, then "Six-month revenue trend", then "Appendix: where every figure comes from", which lists every figure in full with its report links, both links where a read served two.

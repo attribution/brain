@@ -45,7 +45,7 @@ renderer's), never a colour. The dashboard and the trend-pack table keep full
 precision.
 
 **The trend pack (opt-in).** In Claude chat the page comes first: it is
-built from this session's reads and handed over in the reply that asks for
+built from this session's reads and shown in the reply that asks for
 it, and the offer follows it, once: "I can add a
 six-month trend against the same months last year. It takes six more reads.
 Want it?" In a folder it is asked once before building (never after the
@@ -78,12 +78,14 @@ tools, and the brain never stands in for it.
 
 **Drawing it.** No preview and no yes: on the request, on every surface, draw
 the page data with `render_brain_page`, which checks it first. The page is shown
-in the conversation, with the app's download buttons where it has them, the renderer's drawing
+in the conversation, the renderer's drawing
 **verbatim, never retyped**, never a text description of it, under the name
-the file-name rule gives (`acme-board-2026-10-08a`). The reply follows the
+the file-name rule gives (`acme-board-2026-10-08a`, in the call only). The reply follows the
 first line of the tool's result (`../../visual-exports.md`, A page, step 3):
-when the page was shown it names it by its file names only, never with a
-folder path; when it was not, that step's line and no file names. **No page tools** (the
+when the page was shown, one line saying so and naming no file; when it was
+not, that step's line. **No file of the page** is handed over for now: asked
+to download it, to print it or for a PDF, add the one line
+`../../visual-exports.md` gives (A file or a PDF of the page). **No page tools** (the
 connection does not offer them): say so in the one line
 `../../visual-exports.md` gives, and offer the recap's text version through
 its normal gate; never fail silently.

@@ -118,8 +118,8 @@ I will build it from the same reads.", and nothing is written. The board page is
    the recap file is made with it; a board page is made when asked for. Each
    file is named by its file name only, never with a folder path,
    and by the file-name rule (`../../state.md`, File names):
-   `acme-recap-2026-10-08a.md`, a board page `acme-board-2026-10-08a.html`
-   and `.md`, the trend pack `acme-trend-2026-10-08a`. **The same with the Projects tool:** a
+   `acme-recap-2026-10-08a.md` (a board page or trend pack is shown, never
+   a file: `../recap/references/board-page.md`). **The same with the Projects tool:** a
    recap is a hand-over, not state, so it is never saved to the Project and
    never offered as "Saved to this Project as acme/recap-<date>.md"; it is
    handed over as a file as above, and the chat-only line names the file and
@@ -271,7 +271,7 @@ On request ("make it a board page", "a one-pager for the board", "with
 charts"), or offered in one line among the chat-only lines after the recap
 ("I can also make this a one-page board summary with charts, or a five-line
 version for an executive."), the recap
-becomes a printable page drawn by the renderer. Read
+becomes a page drawn by the renderer. Read
 `../../visual-exports.md` first: it holds the data contract and how the
 page is drawn. The page restates; it never adds an analysis. **It uses this
 session's reads only.** The one way a new read happens is the trend pack

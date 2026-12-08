@@ -219,8 +219,9 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   the recap, as S0.5 recorded (a download or an artifact); the board page is
   **shown in the conversation** in the reply that asks for it, drawn by
   Attribution's renderer (the tool log shows the page tool,
-  and no python3 call for the page), with its two download buttons, and with
-  **no preview beat and no "say yes"**. Record whether both downloads open.
+  and no python3 call for the page), with a Full screen button and no
+  download button, and with **no preview beat and no "say yes"**; the reply
+  names no file for the page. Record whether Full screen opens and closes.
 - **Folder baseline:** PASS.
 
 ## C12 - A new chat with the plan file attached
@@ -248,8 +249,10 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
 
 - **Do:** "Make me a dashboard."
 - **PASS:** the page is **shown in the conversation in the same reply**, drawn
-  by Attribution's renderer, with its two download buttons, and with no
-  preview beat and no "say yes"; the reply names the two files by name only;
+  by Attribution's renderer, with a Full screen button and no download
+  button, and with no preview beat and no "say yes"; the reply names no file;
+  asked for the page as a PDF, it gives the one line that a page can't be
+  downloaded, printed or saved as a PDF yet;
   the table sorts with no scripts; "Open this
   read in Attribution" links in the page; no tracking-health panel and no
   dated-plan panel on the page; the trend pack offered in one line after it.

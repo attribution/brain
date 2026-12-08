@@ -117,7 +117,7 @@ in Claude's workspace, never on your computer.
 ## 5. What to try next
 
 - **The keyword report:** "Which keywords are wasting money?"
-- **The dashboard:** "Make me a dashboard." One printable page to run the
+- **The dashboard:** "Make me a dashboard." One page to run the
   account from, made in the same reply.
 - **The recap:** "Recap this for my boss."
 - **The weekly briefing and the morning check:** see below.
@@ -145,15 +145,16 @@ your account named in it, and you set it up yourself:
    check or **Weekly** for the weekly briefing, then the time.
 4. Click **Create**.
 
-**The weekly briefing carries the dashboard:** each Monday's run hands you the
+**The weekly briefing carries the dashboard:** each Monday's run shows you the
 page with the briefing. The morning check doesn't build one. The app runs a
 scheduled task without pausing for approval, and that's fine: on a scheduled
 run the brain writes one thing only, the outcome of a check in your plan that
 came due.
 
-Pages, lists and exports are made in Claude chat for you to download, and
-every figure links back to the report it came from ("Open this read in
-Attribution"). Outside Claude chat the brain will tell you pages are built in
+A page is shown in your conversation; it can't be downloaded or printed yet.
+Lists and exports are made in Claude chat for you to download, and every
+figure links back to the report it came from ("Open this read in
+Attribution"). Outside Claude chat the brain will tell you files are built in
 Claude chat.
 
 Ask **what can you do** at any time and the brain lists what it can do for
@@ -190,7 +191,7 @@ your account, grouped by job, each with an example:
 
 - A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one printable page to run the account from. Try: "Make me a dashboard."
+- A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 - An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 

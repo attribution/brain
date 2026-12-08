@@ -60,14 +60,17 @@ describe("The browser is the renderer", () => {
     expect(readdirSync(path.join(work, "out")).sort()).toEqual(["acme-dashboard-2026-10-08a.html", "acme-dashboard-2026-10-08a.md"]);
     expect(r.stdout.includes(`no PDF made (${NONE}). ${LINE}`)).toBe(true);
   });
-  test("golden and the skills: the browser line, word for word as the renderer's own; no PDF tool is named", () => {
+  test("golden and the skills: no file of a page is handed over, so the renderer's browser line is never given; one no-file line, and no PDF tool is named", () => {
+    const NO_FILE = "The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet.";
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const asPdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));
-    expect(asPdf.includes(LINE)).toBe(true);
+    expect(asPdf.includes(NO_FILE) && !asPdf.includes(LINE)).toBe(true);
     expect(g.includes("pdf:")).toBe(false);
     const D = flat(read(skillPath("dashboard")));
-    expect(/The browser makes the PDF\. The page prints through its own print stylesheet/.test(D) && D.includes(LINE)).toBe(true);
-    expect(read(docPath("visual-exports")).includes(LINE)).toBe(true);
+    expect(/One line says so\./.test(D) && D.includes(NO_FILE) && !D.includes(LINE)).toBe(true);
+    const V = flat(read(docPath("visual-exports")));
+    expect(V.includes(NO_FILE) && !V.includes(LINE)).toBe(true);
+    expect(/Never make a file in the renderer's place: no page written out by hand, no screenshot, no PDF tool, and the twin is never handed over as the page\./.test(V)).toBe(true);
   });
 });
 

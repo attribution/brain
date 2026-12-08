@@ -1,6 +1,6 @@
 ---
 name: dashboard
-description: One printable page to run the account from - headline boxes with six-month charts, a box per paid channel with each campaign's status, unpaid sources and what stands out, every figure sourced. Use it for "make me a dashboard," "give me an operator view," "one page with my channels," "a board I can print." Built in Claude chat. Do not use for a write-up to send upward, which the recap writes.
+description: One page to run the account from - headline boxes with six-month charts, a box per paid channel with each campaign's status, unpaid sources and what stands out, every figure sourced. Use it for "make me a dashboard," "give me an operator view," "one page with my channels," "a board I can print." Do not use for a write-up to send upward, which the recap writes.
 metadata:
   brain: "shared"
   version: "2.0.0"
@@ -271,19 +271,19 @@ scope and re-run, six wasted reads a session).
    page data and draw it with
    `render_brain_page`, which checks it first (`../../visual-exports.md`, A page), so the page
    is shown in the conversation. The reply follows the first line of the
-   tool's result (step 3 there): when the page was shown, one line naming its two files by their file
-   names only, no folder path (name the files and stop); when it was not, that step's line and no file names. **Two files:** the page (`.html`) and its markdown twin (`.md`). The page
+   tool's result (step 3 there): when the page was shown, one line saying what it is and its period,
+   naming no file; when it was not, that step's line. **No file:** the page is shown in the conversation and is not handed over, and neither is its markdown twin (`../../visual-exports.md`, A file or a PDF of the page). The page
    data is working material: it is never handed over,
    and the reply never names it. Nothing else, nowhere: no draft files, no
    scratch folders, no helper scripts, in the customer's folder or anywhere
    else (no /tmp, no temp directories); the renderer is reached only through
    its tools, its drawing shown **verbatim, never retyped**, never a text
    description of it.
-   **The file names (`../../state.md`, File names).** The page's
-   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`). The
-   renderer refuses any other name; a page rebuilt after the reply named one
+   **The page's name (`../../state.md`, File names).** The page's
+   name is the rule's, kind `dashboard` (`acme-dashboard-2026-10-08a`), and it goes in the call only. The
+   renderer refuses any other name; a page drawn again in the session
    takes the next letter.
-   Read `../dashboard/references/pdf.md` (As a PDF) when the customer or a scheduled run's prompt asks for the page as a PDF.
+   Read `../dashboard/references/pdf.md` (As a file or a PDF) when the customer or a scheduled run's prompt asks for the page as a file, to print or as a PDF.
 6. Read `../dashboard/references/plan-mention.md` (6. The plan is not on this page) when the reply with the page mentions the plan.
 
 ## Status words and What stands out (17.5)

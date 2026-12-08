@@ -121,7 +121,7 @@ describe("No folder setup on the customer surface; the dev harness; the close-ou
   test("the plugin Quickstart has no folder section; the tour reads only the plugin edition", () => {
     const q = read("docs/quickstart/plugin.md");
     expect(/Claude Code|Cowork/.test(q)).toBe(false); // no other surface; the local-surface line stays
-    expect(flat(q).includes("Outside Claude chat the brain will tell you pages are built in Claude chat.")).toBe(true);
+    expect(flat(q).includes("Outside Claude chat the brain will tell you files are built in Claude chat.")).toBe(true);
     const o = flat(read(ORIENTATION));
     expect(/\.\.\/\.\.\/QUICKSTART\.md at the plugin's root \(the "Add the plugin" edition, which carries the chat tour\)/.test(o)).toBe(true);
     expect(/at the folder root in the folder setup/.test(o)).toBe(false);

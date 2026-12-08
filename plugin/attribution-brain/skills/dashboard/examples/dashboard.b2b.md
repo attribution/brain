@@ -13,7 +13,7 @@
 
 This needs a few more reads: the six calendar months and the prior quarter's total. The rest are the briefing's, on the same window. Running them now.
 
-Here's your dashboard for Jul 1 to Sep 30, 2026, the last full quarter: northwind-dashboard-2026-10-22a.html (the page), with the same content in northwind-dashboard-2026-10-22a.md. The quarter ends inside your 90-day sales cycle, so its figures are marked still maturing: deals from it are still closing. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
+Here's your dashboard for Jul 1 to Sep 30, 2026, the last full quarter. The quarter ends inside your 90-day sales cycle, so its figures are marked still maturing: deals from it are still closing. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
 
 `Audit: marketing dashboard · as of 2026-10-22 (this session's date) · window: 2026-07-01 to 2026-09-30, calculated by Attribution (as of 2026-10-22, sales cycle 90 days), the briefing's · reused from the briefing: R1, R2, R4 (the main read, the comparison, the recent-change read) · new reads: R3, R5 to R10 · reads issued together: 7 (R3, R5 to R10) · calculations: python3 · settings: generic (none saved)`
 

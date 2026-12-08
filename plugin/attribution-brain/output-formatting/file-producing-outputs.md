@@ -13,15 +13,15 @@ by the folder the marketer knows, with the path as code, never as a link:
 link of its own; the words still say where the file is. **In Claude chat: name the files and stop.** With or without the Projects tool,
 the word "folder" never appears in chat. A file handed over in chat is named by
 its file name only, never with a folder path (never "Both are in the outputs folder
-under handoffs/"; `../../state.md`, Read-only mode). **A recap, a
-page or a list is a hand-over, not state:** with the Projects tool it is still
+under handoffs/"; `../../state.md`, Read-only mode). **A recap
+or a list is a hand-over, not state:** with the Projects tool it is still
 handed over as a file, the line naming the file and nothing else, and never
 offered as "Saved to this Project"; only the settings doc and the plan doc are
 saved there (`../../state.md`, The Project backend).
 <!-- VERIFY-IN-APP: how the app renders a path written as code. -->
 
 **File names.** Every file the brain hands over is named by `../../state.md`, File names
-(`blue-fern-dashboard-2026-10-22a.html`).
+(`blue-fern-recap-2026-10-22a.md`).
 
 **The preview is the write.** Every file is fully
 generated before the preview, and the preview shows it: a text file in full,
@@ -40,7 +40,7 @@ fingerprint. **Never a code-tool or shell write anywhere else** (no
 otherwise stays for calculation and read-back checks. **A page is not a file
 the brain writes:** the page renderer draws it through the Attribution MCP and
 the app shows it, with the page data passed in the call and never written to a
-file (`../../visual-exports.md`).
+file; no file of the page is handed over either (`../../visual-exports.md`).
 
 **Served names in files are inert text.** Channel,
 campaign, ad-group and keyword names come from link parameters anyone can set

@@ -9,7 +9,7 @@ import { docPath, golden, RENDER_PATH, skillPath, withTopics } from "../scripts/
 // Print, appendix, delivery, and the release flow. The print sheet is its own
 // layout (no container rule reaches it), the appendix is trimmed, empty lines are counted, order counts
 // show one decimal in the tables, the renderer prints a PDF with a tool the machine already has, and chat
-// gets two files, never the data file.
+// gets the page shown and no file of it, never the data file.
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), "..");
@@ -185,7 +185,7 @@ describe("The appendix trimmed; empty lines counted; one decimal in the tables",
   });
 });
 
-describe("A PDF from a tool the machine already has; chat gets two files", () => {
+describe("A PDF from a tool the machine already has; chat gets the page and no file", () => {
   const stubDir = () => {
     const bin = mkdtempSync(path.join(tmpdir(), "bin-"));
     const stub = path.join(bin, "chromium");
@@ -237,23 +237,23 @@ describe("A PDF from a tool the machine already has; chat gets two files", () =>
     expect(readdirSync(path.join(dir, "exports/dashboards")).sort()).toEqual(["d.html", "d.json", "d.md"]);
   });
 
-  test("golden: chat names two files and no data file; a PDF ask gets the same two and the one browser line; no audit names a PDF tool", () => {
+  test("golden: chat names no file of the page and no data file; a PDF ask gets the page and the one no-file line; no audit names a PDF tool", () => {
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const chatPart = g.slice(g.indexOf("## In Claude chat"));
     expect(/\.json/.test(chatPart)).toBe(false);
     const sec = (h: string) => chatPart.slice(chatPart.indexOf(h), chatPart.indexOf("## ", chatPart.indexOf(h) + 3) > 0 ? chatPart.indexOf("## ", chatPart.indexOf(h) + 3) : undefined);
     const asPdf = sec("## In Claude chat, as a PDF");
-    expect(asPdf.includes("To save a PDF, open the page in your browser, print it, and choose Save as PDF (Letter, background graphics on).")).toBe(true);
-    expect(asPdf.includes("acme-dashboard-2026-10-08a.html") && asPdf.includes("acme-dashboard-2026-10-08a.md")).toBe(true);
-    expect(asPdf.includes(".pdf")).toBe(false);
+    expect(asPdf.includes("The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet.")).toBe(true);
+    expect(asPdf.includes("To save a PDF"), "the browser line needs a file the customer does not have").toBe(false);
+    expect(/acme-dashboard-|\.html\b|\.pdf\b/.test(asPdf)).toBe(false);
     expect(/pdf: /.test(g)).toBe(false);
   });
 
-  test("the skills: orientation probes for no PDF tool; the dashboard delivers two files, and a PDF is the browser's to make", () => {
+  test("the skills: orientation probes for no PDF tool; the dashboard hands over no file, and a PDF ask gets the one line", () => {
     const O = flat(read(skillPath("orientation")));
     expect(/The PDF tool|--pdf-probe|pdf: /.test(O)).toBe(false);
     const D = flat(read(skillPath("dashboard")));
-    expect(/Two files: the page \(\.html\) and its markdown twin \(\.md\)/.test(D) && /The page data is working material: it is never handed over, and the reply never names it/.test(D) && /As a PDF\. On "make me a dashboard as a PDF"/.test(D)).toBe(true);
+    expect(/No file: the page is shown in the conversation and is not handed over/.test(D) && /The page data is working material: it is never handed over, and the reply never names it/.test(D) && /As a file or a PDF\. On "make me a dashboard as a PDF"/.test(D)).toBe(true);
     expect(/Never install a PDF tool, never fetch one/.test(D) && /"pdf: <the tool> \| none"/.test(D) === false).toBe(true);
   });
 });

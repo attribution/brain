@@ -132,7 +132,8 @@ describe("Pages and lists in chat: no preview beat; the folder's preview is the 
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const chat = g.slice(g.indexOf("## In Claude chat"), g.indexOf("## In Claude chat, as a PDF")); // the PDF asks follow
     expect((chat.match(/\*\*Brain:\*\*/g) ?? []).length).toBe(1);
-    expect(/Here's your dashboard for Sep 2 to Oct 1, 2026: acme-dashboard-2026-10-08a\.html/.test(chat)).toBe(true);
+    expect(/Here's your dashboard for Sep 2 to Oct 1, 2026\. It shows the account/.test(chat)).toBe(true);
+    expect(/acme-dashboard-|\.html\b/.test(chat), "a page is shown, never handed over: no file is named").toBe(false);
     expect(/preview|say yes|Want it\?/i.test(chat)).toBe(false);
   });
 });

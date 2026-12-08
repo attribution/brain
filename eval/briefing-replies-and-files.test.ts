@@ -317,7 +317,9 @@ describe("File names: <account-slug>-<kind>-<as-of date><letter>", () => {
     const S = flat(read(docPath("state")));
     expect(/File names\. Every file the brain hands over, in chat or into a folder, is named <account-slug>-<kind>-<as-of date><letter>\.<ext>/.test(S)).toBe(true);
     for (const k of ["dashboard", "board", "trend", "handoff-<team>", "recap", "settings", "plan"]) expect(S.includes(`${k}`), k).toBe(true);
-    expect(/blue-fern-dashboard-2026-10-22a\.html and \.\.\.22a\.md; a rebuild the same day is \.\.\.22b/.test(S)).toBe(true);
+    expect(/blue-fern-handoff-search-team-2026-10-22a\.md and \.\.\.22a\.csv; a rebuild the same day is \.\.\.22b/.test(S)).toBe(true);
+    // A page is shown, never handed over: it has a name for the renderer's call and no file.
+    expect(/A page has a name and no file: its name goes in the renderer's call, and no reply shows it\./.test(S)).toBe(true);
     expect(/\.pdf/.test(S), "no PDF file is named: the renderer makes none").toBe(false);
     expect(/acme-handoff-search-team-2026-10-08a\.md/.test(flat(read(skillPath("handoff-list"))))).toBe(true);
     expect(/acme-recap-2026-10-08a\.md/.test(flat(read(skillPath("recap"))))).toBe(true);
@@ -327,32 +329,35 @@ describe("File names: <account-slug>-<kind>-<as-of date><letter>", () => {
   });
   test("goldens: every file handed over follows the rule; a same-day rebuild takes the next letter", () => {
     const NAME = /\b[a-z0-9]+(?:-[a-z0-9]+)*-(?:dashboard|board|trend|handoff-[a-z0-9-]+|recap|settings|plan)-\d{4}-\d{2}-\d{2}[a-z]\.(?:html|md|pdf|json|csv)\b/;
-    for (const f of ["dashboard.dtc.md", "recap.board-page.md", "handoff-list.chat.md", "handoff-list.search-team.md"]) {
+    for (const f of ["recap.board-page.md", "handoff-list.chat.md", "handoff-list.search-team.md"]) {
       const g = noComments(read(goldenPath(f))).replace(/exports\/\.preview\/[\w.-]+/g, ""); // the preview is not a file handed over
       const files = [...g.matchAll(/\b[\w.-]+\.(?:html|pdf|csv|json)\b|\b[\w-]+-\d{4}-\d{2}-\d{2}[a-z]?\.md\b/g)].map((m) => m[0]);
       expect(files.length, f).toBeGreaterThan(0);
       for (const x of files) expect(NAME.test(x), `${f}: ${x}`).toBe(true);
     }
-    const g = read(golden("dashboard", "dashboard.dtc.md"));
-    expect(g.includes("acme-dashboard-2026-10-08b.html (the page)") && g.includes("The earlier files, acme-dashboard-2026-10-08a, are unchanged.")).toBe(true);
+    // A page is shown, never handed over: the dashboard's replies name no file, and a rebuild points at the page above.
+    const g = noComments(read(golden("dashboard", "dashboard.dtc.md")));
+    expect(/acme-dashboard-|\.html\b|\.pdf\b/.test(g), "no page file is named").toBe(false);
+    expect(g.includes("rebuilt on the same reads' dates. The earlier page, above in this conversation, is unchanged.")).toBe(true);
   });
 });
 
-describe("The page's files: both named; a PDF is the browser's to make", () => {
-  test("the dashboard reply names the page's two files by their names; asked for a PDF, it names the same two and gives the browser line", () => {
+describe("A page is shown, never handed over: no file named, no PDF", () => {
+  test("the dashboard reply names no file; asked for a PDF, it draws the page and gives the one no-file line", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/The reply follows the first line of the tool's result \(step 3 there\): when the page was shown, one line naming its two files by their file names only, no folder path \(name the files and stop\); when it was not, that step's line and no file names/.test(D)).toBe(true);
-    expect(/Two files: the page \(\.html\) and its markdown twin \(\.md\)/.test(D)).toBe(true);
+    expect(/The reply follows the first line of the tool's result \(step 3 there\): when the page was shown, one line saying what it is and its period, naming no file; when it was not, that step's line/.test(D)).toBe(true);
+    expect(/No file: the page is shown in the conversation and is not handed over, and neither is its markdown twin/.test(D)).toBe(true);
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const pdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));
-    for (const ext of ["html", "md"]) expect(pdf.includes(`acme-dashboard-2026-10-08a.${ext}`), ext).toBe(true);
-    expect(pdf.includes("acme-dashboard-2026-10-08a.pdf"), "no PDF file is claimed").toBe(false);
-    expect(pdf.includes("To save a PDF, open the page in your browser, print it, and choose Save as PDF (Letter, background graphics on).")).toBe(true);
+    expect(/acme-dashboard-|\.html\b|\.pdf\b/.test(pdf), "no file is claimed").toBe(false);
+    expect(pdf.includes("Here's your dashboard for Sep 2 to Oct 1, 2026. The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet.")).toBe(true);
+    expect(pdf.includes("To save a PDF"), "the browser line needs a file the customer does not have").toBe(false);
   });
-  test("the dashboard skill: the renderer makes no PDF, and the brain never makes one in its place", () => {
+  test("the dashboard skill: no file of a page is handed over, and the brain never makes one in the renderer's place", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/the renderer makes no PDF, and the brain never makes one in its place\./.test(D)).toBe(true);
-    expect(/Never install a PDF tool, never fetch one\./.test(D)).toBe(true);
+    expect(/no file of a page is handed over for now, and the brain never makes one in the renderer's place\./.test(D)).toBe(true);
+    expect(D.includes("The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet.")).toBe(true);
+    expect(/Never install a PDF tool, never fetch one, never write the page out by hand\./.test(D)).toBe(true);
     expect(/wkhtmltopdf|WeasyPrint|Chromium/.test(D)).toBe(false);
   });
 });

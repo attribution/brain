@@ -1,11 +1,11 @@
-<!-- Pinned reference (the ask-then-write rule, a scheduled run; weekly-pacing-review, The weekly briefing carries the page): on the SYNTHETIC store Acme (project 1234). Part 1: the weekly briefing task's prompt ends "and build the dashboard"; the run builds the page on the settled 30 days from its own reads, its page data passed to the renderer's tools, writes nothing to the customer's folder or the brain's state, hands the page over inside its own session, and its last line (the push) names the page in the same sentence as its one figure. Part 2: a session that shows no inline page: one line, never a silent drop and never a description in place of the page. Part 3: an existing weekly task made before the weekly briefing carried the page is offered the change in one line, the prompt updated on a yes, nothing else touched. -->
-## Part 1 - the weekly run hands the page over
+<!-- Pinned reference (the ask-then-write rule, a scheduled run; weekly-pacing-review, The weekly briefing carries the page): on the SYNTHETIC store Acme (project 1234). Part 1: the weekly briefing task's prompt ends "and build the dashboard"; the run builds the page on the settled 30 days from its own reads, its page data passed to the renderer's tools, writes nothing to the customer's folder or the brain's state, shows the page inside its own session, and its last line (the push) names the page in the same sentence as its one figure. Part 2: a session that shows no inline page: one line, never a silent drop and never a description in place of the page. Part 3: an existing weekly task made before the weekly briefing carried the page is offered the change in one line, the prompt updated on a yes, nothing else touched. -->
+## Part 1 - the weekly run shows the page
 
 **First message (the scheduled task's prompt):** For Acme (project 1234): weekly briefing: what changed, what is due, and what to do next, and build the dashboard.
 
 **The run (its last lines; the one-beat update briefing and the dashboard's reads above them):**
 
-Here's your dashboard for Sep 2 to Oct 1, 2026: acme-dashboard-2026-10-08a.html (the page), with the same content in acme-dashboard-2026-10-08a.md.
+Here's your dashboard for Sep 2 to Oct 1, 2026.
 
 `Audit: marketing dashboard · as of 2026-10-08 (this run's date) · reads R1 to R13, each in the page's appendix · calculations: python3 · settings: from the task prompt · scheduled run: nothing written or saved`
 

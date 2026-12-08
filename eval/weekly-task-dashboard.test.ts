@@ -55,7 +55,8 @@ describe("The dashboard on the weekly task", () => {
     const last = p1.trimEnd().split("\n").pop()!;
     expect(last).toBe("Acme weekly briefing: revenue $77,556.25 in the settled 30 days, up 33.0% on the 30 before; the dashboard is in this run.");
     expect(last.length).toBeLessThan(200);
-    expect(p1.includes("acme-dashboard-2026-10-08a.html (the page)") && p1.includes("scheduled run: nothing written or saved")).toBe(true);
+    expect(p1.includes("Here's your dashboard for Sep 2 to Oct 1, 2026.\n") && p1.includes("scheduled run: nothing written or saved")).toBe(true);
+    expect(/acme-dashboard-|\.html\b/.test(p1), "a page is shown, never handed over: no file is named").toBe(false);
     const p2 = G.slice(G.indexOf("## Part 2"), G.indexOf("## Part 3")).trimEnd().split("\n").pop()!;
     expect(p2).toBe("Acme weekly briefing: the dashboard was built but could not be delivered here; ask for it in a chat and I'll build it from the same reads.");
     const p3 = G.slice(G.indexOf("## Part 3"));

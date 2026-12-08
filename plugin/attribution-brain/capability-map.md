@@ -55,7 +55,7 @@ Here's what I can do with your Attribution data:
 
 - A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one printable page to run the account from. Try: "Make me a dashboard."
+- A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 - An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
@@ -97,7 +97,7 @@ Here's what I can do with your Attribution data:
 
 - A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one printable page to run the account from. Try: "Make me a dashboard."
+- A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 - An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
@@ -145,7 +145,7 @@ Here's what I can do with your Attribution data:
 
 - A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one printable page to run the account from. Try: "Make me a dashboard."
+- A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 - An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
@@ -209,7 +209,7 @@ table: its one pointer is its keyword leak offer.
 | model-compare | Deciding | both | pick-attribution-model | Any read again with the credit shared another way, to see whether the answer holds | "What would this look like under first-touch?" |
 | recap | Reports for others | both | recap | A recap for your boss: what you learned, what's running, and what's next | "Recap this for my boss." |
 | board-page | Reports for others | both | recap | A one-page board page with charts | "Make it a one-pager for the board." |
-| dashboard | Reports for others | both | dashboard | A dashboard: one printable page to run the account from | "Make me a dashboard." |
+| dashboard | Reports for others | both | dashboard | A dashboard: one page to run the account from | "Make me a dashboard." |
 | hand-off-list | Reports for others | both | handoff-list | A hand-off list for one team, as a list and a spreadsheet file | "Make a list of 10 keywords for the search team." |
 | mmm-export | Reports for others | both | mmm-export | An export for a media-mix model: weekly spend, revenue and conversions by channel | "Export weekly spend and revenue by channel for our modelers." |
 | settings | Setup | both | orientation | Your settings and your objective, said in plain words: what to grow, by when, at what return, and the lines to leave alone | "Our objective: grow revenue this quarter, at 3x or better." |

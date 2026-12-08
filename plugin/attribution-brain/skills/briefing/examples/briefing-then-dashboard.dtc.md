@@ -13,6 +13,6 @@
 
 This needs a few more reads: the six calendar months, the prior window's total and the first-time read. The rest are the briefing's, on the same window. Running them now.
 
-Here's your dashboard for Sep 2 to Oct 1, 2026: acme-dashboard-2026-10-08a.html (the page), with the same content in acme-dashboard-2026-10-08a.md. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
+Here's your dashboard for Sep 2 to Oct 1, 2026. Every figure is sourced in the page's appendix, with a link to its report. The plan lives in the briefing and the recap, not on this page.
 
 `Audit: marketing dashboard · as of 2026-10-08 (this session's date) · window: 2026-09-02 to 2026-10-01, calculated by Attribution (as of 2026-10-08, horizon 7 days), the briefing's · reused from the briefing: R1, R2, R5, R13 (the main read, the comparison, the recent-change read, the presence check) · new reads: R3, R4, R6 to R12 · reads issued together: 9 (R3, R4, R6 to R12) · calculations: python3 · settings: generic (none saved)`

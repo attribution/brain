@@ -221,7 +221,7 @@ describe("The customer docs: seven sections in order, nothing else first, no fol
       expect(/\bzip\b/i.test(t), `${f}: zip`).toBe(false);
       expect(/\.md file to add|file to add/i.test(t), `${f}: a file to add`).toBe(false);
       expect(/Claude Code|Cowork|\bTerminal\b|\/plugin |claude plugin /.test(t), `${f}: another surface`).toBe(false);
-      expect(flat(t).includes("Outside Claude chat the brain will tell you pages are built in Claude chat."), `${f}: the local-surface line`).toBe(true);
+      expect(flat(t).includes("Outside Claude chat the brain will tell you files are built in Claude chat."), `${f}: the local-surface line`).toBe(true);
     }
   });
   test("what each section must say", () => {

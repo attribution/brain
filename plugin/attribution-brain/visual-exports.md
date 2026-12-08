@@ -12,17 +12,19 @@ shape: it is passed in a call and never written to a file.)
 
 ## What it makes
 
-From one page data object, two files with the same content:
+From one page data object, the same content twice:
 
-- `<name>.html`: one self-contained page. Inline styles and inline SVG
-  charts, no scripts, no external fonts, stylesheets or images; it opens
-  offline and prints cleanly (a board summary fits one Letter or A4 page; the
+- the page: one self-contained HTML page. Inline styles and inline SVG
+  charts, no scripts, no external fonts, stylesheets or images; it is laid
+  out for print too (a board summary fits one Letter or A4 page; the
   appendix starts on a new page). The dashboard is its own design,
   with its own data file: see The dashboard's data file, below.
-- `<name>.md`: the markdown twin, for email or a document.
+- the markdown twin: the page's content as text. It is the tool's answer to
+  the brain, so the brain knows what the page says.
 
-The page is shown in the conversation, and the customer downloads both files
-from it. The brain writes neither.
+The page is shown in the conversation and nowhere else for now: the customer
+gets no file of it, so it cannot be downloaded, printed or saved as a PDF (A
+file or a PDF of the page, below). The brain writes no file for it either.
 
 ## How the brain runs it
 
@@ -62,25 +64,25 @@ built and shown on the request, in the same turn, with no preview and no
    below), so no check call comes before it. The
    renderer draws the page and the app shows it in the conversation: the renderer's own
    drawing, **verbatim, never retyped** and never a text description of it.
-   Where the app offers them, the page carries buttons to download the page
-   and its markdown twin and to show the page full screen (a dashboard is
-   tall, and full screen gives it the room).
+   Where the app has that view, the page carries a button to show it full
+   screen (a dashboard is tall, and full screen gives it the room).
    The tool's text is the twin, so you know what the page says; it is never
    pasted as the page.
    `check_brain_page` runs the same checks and draws nothing: call it only
    when the twin's text is wanted and no page is to be shown.
 3. **The reply** follows the first line of the tool's result:
-   - *shown inline:* one line naming the page's two files by their file names
-     only (the download buttons give them where the app has them), and the PDF line when asked (A
-     PDF, below);
+   - *shown inline:* one line saying what the page is and its period
+     ("Here's your dashboard for Sep 2 to Oct 1, 2026."), naming no file, and
+     the no-file line when a file, a print or a PDF was asked for (A file or a
+     PDF of the page, below);
    - *a client that draws inline pages shows it* (the tool cannot tell which
      app this is): the same line, then "If you don't see the page here, open
      this conversation in Claude on the web or in the desktop app.";
    - *this client does not draw inline pages:* one line, "This app does not
      show pages; ask in Claude on the web or in the desktop app and I will
      build it from the same reads." (a scheduled run: its own line, the
-     ask-then-write rule in `../../always-on.md`), and nothing else: no file
-     names, and the twin never stands in for the page.
+     ask-then-write rule in `../../always-on.md`), and nothing else: the twin
+     never stands in for the page.
 
 **The window mode** reads no page data: `get_brain_windows` with `as_of`,
 `brain` and `horizon_days`
@@ -93,11 +95,16 @@ first analysis (`../../basis-selection.md`, Computed, not reasoned).
 
 **The name** follows `../../state.md`, File names, the page's kind
 dashboard, board or trend (`acme-dashboard-2026-10-08a`); the renderer refuses
-any other name. The download buttons, where the app has them, give the files that name. A page rebuilt
-after the reply named one takes the next letter.
+any other name. The name goes in the call only: no file of the page is handed
+over, so no reply shows it. A page drawn again in the session takes the next
+letter.
 
-**A PDF.** The renderer makes none. When the customer asks for one, give the
-browser line with the page: "To save a PDF, open the page in your browser, print it, and choose Save as PDF (Letter, background graphics on)."
+**A file or a PDF of the page.** There is none for now: the page is shown in
+the conversation and is not handed over. When the customer asks to download
+the page, to print it or for a PDF ("a dashboard I can print", "send me the
+file", "as a PDF"), draw the page as always and add one line: "The page is shown here in the conversation only; it can't be downloaded, printed or saved as a PDF yet." Never make
+a file in the renderer's place: no page written out by hand, no screenshot, no
+PDF tool, and the twin is never handed over as the page.
 
 **When a tool is missing or does not answer:** never stand in for the
 renderer, and never fail silently.
