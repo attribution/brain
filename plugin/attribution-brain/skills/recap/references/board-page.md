@@ -76,12 +76,12 @@ scratch folders, no helper scripts, in the customer's folder or anywhere else
 (no /tmp, no temp directories). The renderer is reached only through its
 tools, and the brain never stands in for it.
 
-**Drawing it.** No preview and no yes: on the request, test the page data
-with the check mode and draw it with `render_brain_page`. The page is shown
-in the conversation with its download buttons, the renderer's drawing
+**Drawing it.** No preview and no yes: on the request, on every surface, draw
+the page data with `render_brain_page`, which checks it first. The page is shown
+in the conversation, with the app's download buttons where it has them, the renderer's drawing
 **verbatim, never retyped**, never a text description of it, under the name
 the file-name rule gives (`acme-board-2026-10-08a`). The reply follows the
-first line of the tool's result (`../../visual-exports.md`, A page, step 4):
+first line of the tool's result (`../../visual-exports.md`, A page, step 3):
 when the page was shown it names it by its file names only, never with a
 folder path; when it was not, that step's line and no file names. **No page tools** (the
 connection does not offer them): say so in the one line

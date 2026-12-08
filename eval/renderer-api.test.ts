@@ -206,3 +206,28 @@ describe("The api mode's plumbing", () => {
     expect(cli(["--help"]).stdout).toMatch(/render\.py --api\s+\(for a server holding the data in memory/);
   });
 });
+
+// The plugin eval suite answers the renderer's tools from mocks (plugin/evals/_mocks/attribution/). Each mock is the
+// renderer's own output, so a case reads the wording a customer's session reads; a change to that wording fails here
+// until the mock is remade.
+describe("The plugin-eval mocks of the renderer's tools are the renderer's own output", () => {
+  const MOCKS = path.join(REPO_ROOT, "plugin", "evals", "_mocks", "attribution");
+  const mock = (tool: string) => readFileSync(path.join(MOCKS, `${tool}.md`), "utf8");
+  test("the window, for the dates the report mocks carry", () => {
+    expect(mock("get_brain_windows")).toBe(cli(["--window", "2026-10-18", "--brain", "dtc-ecommerce", "--horizon", "7"]).stdout);
+    expect(mock("get_brain_windows")).toContain("- window: 2026-09-12 to 2026-10-11");
+    expect(mock("get_dashboard_report")).toContain("## Report: 2026-09-12 to 2026-10-11");
+  });
+  test("the status words, for the dashboard mock's campaigns", () => {
+    const rows = raw("eval-mocks/status-rows.json");
+    expect(mock("get_brain_status_words")).toBe(cli(["-", "--status"], rows).stdout);
+    for (const c of (JSON.parse(rows) as Data).channels.flatMap((ch: Data) => ch.campaigns)) expect(mock("get_dashboard_report")).toContain(`| · ${c.name} |`);
+  });
+  test("the page tools: the check's answer, and the twin under the line a connection that does not say gets", () => {
+    const checked = cli([path.join(FX, "visual", "trend.dtc.json"), "--check"]).stdout;
+    expect(mock("check_brain_page")).toBe(checked);
+    const twin = checked.slice(checked.indexOf("\n\n") + 2);
+    expect(twin.startsWith("# ")).toBe(true);
+    expect(mock("render_brain_page")).toBe(`Page drawn. A client that draws inline pages shows it to the user with this result; the text below is its markdown twin, and the page itself is not in this result.\n\n${twin}`);
+  });
+});

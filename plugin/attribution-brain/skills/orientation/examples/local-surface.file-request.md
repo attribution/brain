@@ -1,4 +1,4 @@
-<!-- Pinned reference (the surface rule, in the no-math rule and the ask-then-write rule): on the SYNTHETIC store Acme (project 1234), the plugin in Claude Code on the customer's own computer (a local surface), the account confirmed earlier in the session. Part 1: a question is answered from a served read; the brain calls no interpreter and runs no script, so the one derived figure (a share) reads "not calculated", and the audit line carries "calculator: none (local surface)". Part 2: a page request gets exactly the one line; nothing is built or written. -->
+<!-- Pinned reference (the surface rule, in the no-math rule and the ask-then-write rule): on the SYNTHETIC store Acme (project 1234), the plugin in Claude Code on the customer's own computer (a local surface), the account confirmed earlier in the session. Part 1: a question is answered from a served read; the brain calls no interpreter and runs no script, so the one derived figure (a share) reads "not calculated", and the audit line carries "calculator: none (local surface)". Part 2: a file request gets exactly the one line; nothing is built or written. A page request is not shown here: a page is no file, the renderer's tool draws it on a local surface as everywhere (the dashboard's and the board page's own references). -->
 ## Part 1 - a question on a local surface
 
 **Customer:** How did Meta do last week?
@@ -19,10 +19,10 @@ Meta, Oct 12 to 18, against the week before (a direct read of your dashboard, no
 
 Next step: to see Meta's share of your spend, ask the same question in Claude chat.
 
-## Part 2 - a page request on a local surface
+## Part 2 - a file request on a local surface
 
-**Customer:** Make me a dashboard of this.
+**Customer:** Send me a recap of this as a file.
 
 **Brain:**
 
-Pages and files are built in Claude chat; ask there and I will build it from the same reads.
+Files are built in Claude chat; ask there and I will build it from the same reads.

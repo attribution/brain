@@ -153,7 +153,7 @@ describe("Rule 11's chat clause: the file offer is made on the ask, with no prev
   test("weekly pacing: the local surface's line on a computer, the chat wording in chat", () => {
     const w = flat(read(WPR));
     // No file is built on a local surface; the folder's preview offer is gone.
-    expect(/On a local surface \(Claude Code on the customer's computer, Cowork with a connected folder\): "Pages and files are built in Claude chat; ask there and I will build it from the same reads\."/.test(w)).toBe(true);
+    expect(/On a local surface \(Claude Code on the customer's computer, Cowork with a connected folder\): "Files are built in Claude chat; ask there and I will build it from the same reads\."/.test(w)).toBe(true);
     expect(/show you exactly what I'd write/.test(w)).toBe(false);
     expect(/In Claude chat: "If you want this as a file, ask me and I'll make the file\." On the ask, the file is made and handed over in the same turn, with no preview and no yes/.test(w)).toBe(true);
     expect(/A file offer in chat is made on the ask\. Where a skill offers its output as a file/.test(flat(read(docPath("state"))))).toBe(true);

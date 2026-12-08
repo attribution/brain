@@ -76,7 +76,7 @@ For Claude chat, `npm run plugin-zip` archives the committed plugin folder at HE
 uncommitted changes, so the zip is always a commit you can name. Upload it as below.
 
 A headless Code session in this repository is a local surface: the brain calls no interpreter there and builds no
-page. The maintainer marker, a gitignored `maintainer.local.md` at the root, tells the brain a first message that does
+file (a page is drawn by the renderer's tool, there as everywhere). The maintainer marker, a gitignored `maintainer.local.md` at the root, tells the brain a first message that does
 not name it is maintainer work.
 
 ## Before you push

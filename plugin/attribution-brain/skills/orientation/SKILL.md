@@ -217,10 +217,12 @@ modes among them (they are calls to the Attribution MCP); every other derived
 figure (a share, a sum, a date, a change, an against-target result) is
 written "not calculated", never done in your head; and the audit line carries
 "calculator: none (local surface)" ("surface: Claude Code (local); calculator:
-none (local surface)"). A page or file request (a dashboard, a board page, a
-recap or report file, a hand-off list, the export) gets one line: "Pages and
-files are built in Claude chat; ask there and I will build it from the same
-reads." What the brain does write into a local folder (the plan or the
+none (local surface)"). A file request (a
+recap or report file, a hand-off list, the export) gets one line: "Files
+are built in Claude chat; ask there and I will build it from the same
+reads." A page (a dashboard, a board page, a trend pack) is no file: the
+renderer's tool draws it and the app shows it, on a local surface as
+everywhere (`../../visual-exports.md`, A page). What the brain does write into a local folder (the plan or the
 settings block, as text) takes the gate, as every write does
 (`../../settings.md`).
 

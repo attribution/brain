@@ -307,12 +307,13 @@ describe("The recap's board page and the trend pack", () => {
     expect(/The trend pack \(opt-in\)\. In Claude chat the page comes first/.test(R) && /In a folder it is asked once before building/.test(R) && /no new data pulled beyond a six-month trend, six reads run on request/.test(R)).toBe(true);
   });
 
-  test("the README: the four tools, the check then the page, and the line when a tool is missing", () => {
+  test("the README: the four tools, the page with no check call before it, and the line when a tool is missing", () => {
     const raw = readFileSync(path.join(REPO_ROOT, docPath("visual-exports")), "utf8");
     for (const row of ["| the window mode | `get_brain_windows` |", "| the status mode | `get_brain_status_words` |", "| the check mode | `check_brain_page` |", "| the page | `render_brain_page` |"])
       expect(raw.includes(row), row).toBe(true);
-    expect(/The check\. Call checkbrainpage with the data and the page's name/.test(README) && /It draws nothing and returns the page's markdown twin, or the numbered list of what is wrong/.test(README)).toBe(true);
-    expect(/The page\. Call renderbrainpage with the same data and name/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
+    expect(/The page\. Call renderbrainpage with the data and the page's name/.test(README) && /It checks the data first and refuses what breaks a rule \(When the renderer refuses, below\), so no check call comes before it/.test(README)).toBe(true);
+    expect(/checkbrainpage runs the same checks and draws nothing: call it only when the twin's text is wanted and no page is to be shown/.test(README)).toBe(true);
+    expect(/buttons to download the page and its markdown twin and to show the page full screen/.test(README) && /never stand in for the renderer, and never fail silently/.test(README)).toBe(true);
     expect(README.includes(NO_TOOLS_LINE)).toBe(true);
     // No install step survives: nothing runs on the customer's side.
     expect(/xcode-select|install Python|python3/.test(README)).toBe(false);

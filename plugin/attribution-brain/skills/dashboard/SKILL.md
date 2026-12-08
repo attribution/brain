@@ -53,7 +53,7 @@ Do NOT trigger:
 - `get_first_time_purchasers_report` - the cost to win a new customer,
   ecommerce only, on the session's view (forward or backward), by
   `new-vs-returning-split`'s rules.
-- The renderer's page tools, `check_brain_page` and `render_brain_page`
+- The renderer's page tool, `render_brain_page`
   (`../../visual-exports.md`, How the brain runs it): the page data goes in
   the call and no file is written. The renderer does the page's calculations
   and lists each in the appendix. **Before the page's reads, look at the
@@ -73,11 +73,11 @@ summary channels and, ecommerce only, the goal and the ramp band.
 
 ## Protocol
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written.
+**On every surface.** The page is a call to the renderer's tool: no script
+the brain runs and no file it writes. So it is built on a local surface
+(Claude Code on the customer's computer, Cowork with a connected folder) as
+everywhere, and whether it is shown follows the first line of the tool's
+result (`../../visual-exports.md`, A page).
 
 **Scoped reads.** A channel or campaign row is a
 filter group (`filter_group_ids`); a keyword or ad-group row is a filter
@@ -266,12 +266,12 @@ scope and re-run, six wasted reads a session).
      words come from this session's latest reads. When a read this session
      contradicts something said earlier, that correction is said in chat
      with the page, never on it.
-5. **Built and shown on the request (in Claude chat, Cowork in the cloud, a Claude Code web session, and for a scheduled run's prompt; a local surface builds none).** The brain writes
+5. **Built and shown on the request, on every surface.** The brain writes
    no file, so the yes gate has nothing to guard: no preview, no "say yes". In the same turn, build the
-   page data, test it with the check mode (`check_brain_page`) and draw it with
-   `render_brain_page` (`../../visual-exports.md`, A page), so the page
+   page data and draw it with
+   `render_brain_page`, which checks it first (`../../visual-exports.md`, A page), so the page
    is shown in the conversation. The reply follows the first line of the
-   tool's result (step 4 there): when the page was shown, one line naming its two files by their file
+   tool's result (step 3 there): when the page was shown, one line naming its two files by their file
    names only, no folder path (name the files and stop); when it was not, that step's line and no file names. **Two files:** the page (`.html`) and its markdown twin (`.md`). The page
    data is working material: it is never handed over,
    and the reply never names it. Nothing else, nowhere: no draft files, no

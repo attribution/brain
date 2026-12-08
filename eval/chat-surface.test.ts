@@ -88,7 +88,7 @@ describe("App steps first, everywhere", () => {
 describe("Pages and lists in chat: no preview beat; the folder's preview is the rendered page", () => {
   test("the skills: a page is built and shown on the request, with no file of the brain's; lists keep their own routes", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/Built and shown on the request \(in Claude chat, Cowork in the cloud, a Claude Code web session, and for a scheduled run's prompt; a local surface builds none\)/.test(D) && /no preview, no "say yes"/.test(D)).toBe(true);
+    expect(/Built and shown on the request, on every surface\./.test(D) && /no preview, no "say yes"/.test(D)).toBe(true);
     // The folder route went with the preview file: the page is no longer a file the brain writes.
     expect(/In a folder: the rendered preview/.test(D)).toBe(false);
     expect(existsSync(path.join(REPO_ROOT, "plugin/attribution-brain/skills/dashboard/references/folder-route.md"))).toBe(false);

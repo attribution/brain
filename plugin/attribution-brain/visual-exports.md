@@ -37,15 +37,16 @@ one call.
 | the check mode | `check_brain_page` | `page`, `name` | the markdown twin, or what is wrong; it draws nothing |
 | the page | `render_brain_page` | `page`, `name` | the page, shown in the conversation; its text is the twin |
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written. The window mode
-and the status mode are reads, so they run there as everywhere.
+**On every surface.** The renderer's tools are calls to the Attribution MCP:
+no script the brain runs and no file it writes. So the window mode, the status
+mode and the page run on a local surface (Claude Code on the customer's
+computer, Cowork with a connected folder) as everywhere. Whether a page is
+shown depends on the app, never on the surface: the first line of the tool's
+result says it, and the reply follows that line (step 3 below). A file is a
+different thing: on a local surface a file request still gets the one line the
+ask-then-write rule gives (`../../always-on.md`).
 
-**A page** (in Claude chat, Cowork in the cloud, a Claude Code web session, and
-for a scheduled run's prompt). The brain writes no file for a page, so the
+**A page.** The brain writes no file for a page, so the
 ask-then-write rule has nothing to guard: the page is
 built and shown on the request, in the same turn, with no preview and no
 "say yes".
@@ -55,19 +56,22 @@ built and shown on the request, in the same turn, with no preview and no
    scratch folders, no helper scripts, in the customer's folder or anywhere
    else (no /tmp, no temp directories). The renderer is reached only through
    its tools, and the brain never stands in for it.
-2. **The check.** Call `check_brain_page` with the data and the page's `name`
-   (`../../state.md`, File names: `acme-dashboard-2026-10-08a`). It draws
-   nothing and returns the page's markdown twin, or the numbered list of what
-   is wrong.
-3. **The page.** Call `render_brain_page` with the same data and name. The
-   renderer draws the page and the app shows it in the conversation, with
-   buttons to download the page and its markdown twin: the renderer's own
+2. **The page.** Call `render_brain_page` with the data and the page's `name`
+   (`../../state.md`, File names: `acme-dashboard-2026-10-08a`). It checks the
+   data first and refuses what breaks a rule (When the renderer refuses,
+   below), so no check call comes before it. The
+   renderer draws the page and the app shows it in the conversation: the renderer's own
    drawing, **verbatim, never retyped** and never a text description of it.
+   Where the app offers them, the page carries buttons to download the page
+   and its markdown twin and to show the page full screen (a dashboard is
+   tall, and full screen gives it the room).
    The tool's text is the twin, so you know what the page says; it is never
    pasted as the page.
-4. **The reply** follows the first line of the tool's result:
+   `check_brain_page` runs the same checks and draws nothing: call it only
+   when the twin's text is wanted and no page is to be shown.
+3. **The reply** follows the first line of the tool's result:
    - *shown inline:* one line naming the page's two files by their file names
-     only (the download buttons give them), and the PDF line when asked (A
+     only (the download buttons give them where the app has them), and the PDF line when asked (A
      PDF, below);
    - *a client that draws inline pages shows it* (the tool cannot tell which
      app this is): the same line, then "If you don't see the page here, open
@@ -89,7 +93,7 @@ first analysis (`../../basis-selection.md`, Computed, not reasoned).
 
 **The name** follows `../../state.md`, File names, the page's kind
 dashboard, board or trend (`acme-dashboard-2026-10-08a`); the renderer refuses
-any other name. The download buttons give the files that name. A page rebuilt
+any other name. The download buttons, where the app has them, give the files that name. A page rebuilt
 after the reply named one takes the next letter.
 
 **A PDF.** The renderer makes none. When the customer asks for one, give the

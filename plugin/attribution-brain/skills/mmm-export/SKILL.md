@@ -131,9 +131,9 @@ brain's config is bound:
 ## Protocol
 
 **On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
+customer's computer or Cowork with a connected folder, the brain builds no
 file, because it runs no script there (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
+request gets one line, "Files are built in Claude chat; ask there and
 I will build it from the same reads.", and nothing is written.
 
 1. **Establish project context.** Consult `../orientation/SKILL.md`'s protocol:

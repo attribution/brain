@@ -7,8 +7,13 @@
   Attribution MCP. The figures it is given are not stored.
 - **Your study dates and status words are calculated on every surface,** in Claude Code on your computer and in
   Cowork with a connected folder too. The dates line in a briefing now reads "calculated by Attribution".
-- **A page is shown in the conversation as soon as you ask,** with buttons to download it and its text version.
-  There is no preview and no "say yes" for a page any more, and nothing is written to your folder for it.
+- **A page is shown in the conversation as soon as you ask,** with buttons to download it and its text version
+  and, where your app has one, a button to show it full screen. There is no preview and no "say yes" for a page
+  any more, and nothing is written to your folder for it.
+- **Pages are no longer limited to Claude chat.** Asked for a dashboard or a board page in Claude Code on your
+  computer or in Cowork with a connected folder, the brain now builds it there, and it is shown wherever your app
+  shows pages. Files (a recap file, a hand-off list, the export) are still built in Claude chat.
+- **A page arrives sooner.** Its data is sent to the renderer once, not twice.
 - **A PDF is yours to print.** The brain no longer makes PDF files; asked for one, it gives the page and one line on
   saving it as a PDF from your browser.
 - **If your Attribution connection does not have the page tools,** the brain says so in one line and says who can

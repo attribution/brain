@@ -121,7 +121,7 @@ describe("The study window is computed, not reasoned", () => {
   test("the window mode is one of the renderer's tools in the plugin, on a local surface too", () => {
     const V = read(docPath("visual-exports"));
     expect(V.includes("| the window mode | `get_brain_windows` | `as_of`, `brain`, `horizon_days` |")).toBe(true);
-    expect(/The window mode and the status mode are reads, so they run there as everywhere/.test(flat(V))).toBe(true);
+    expect(/So the window mode, the status mode and the page run on a local surface \(Claude Code on the customer's computer, Cowork with a connected folder\) as everywhere/.test(flat(V))).toBe(true);
   });
 });
 

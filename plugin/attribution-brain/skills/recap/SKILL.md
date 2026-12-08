@@ -78,10 +78,10 @@ different project than the confirmed one is not used.
 ## Protocol
 
 **On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no page or
-file (orientation, Cloud or local). The
-request gets one line, "Pages and files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written.
+customer's computer or Cowork with a connected folder, the brain builds no
+file (orientation, Cloud or local). A file
+request gets one line, "Files are built in Claude chat; ask there and
+I will build it from the same reads.", and nothing is written. The board page is no file: it is drawn there as everywhere.
 
 1. **Gather, don't pull.** Collect every figure, link, and report call from
    this session's analysis outputs and the ledger's entries. For each figure
@@ -279,7 +279,7 @@ session's reads only.** The one way a new read happens is the trend pack
 and Still unknown says why ("Spend against last quarter isn't on this page:
 this session didn't read it.").
 
-Read `../recap/references/board-page.md` (The board page) when you build or describe the board page or trend pack (chat, Cowork, a folder or a scheduled run's prompt; a local surface builds none).
+Read `../recap/references/board-page.md` (The board page) when you build or describe the board page or trend pack (on every surface, a scheduled run's prompt included).
 
 ## Closing
 

@@ -341,7 +341,7 @@ describe("File names: <account-slug>-<kind>-<as-of date><letter>", () => {
 describe("The page's files: both named; a PDF is the browser's to make", () => {
   test("the dashboard reply names the page's two files by their names; asked for a PDF, it names the same two and gives the browser line", () => {
     const D = flat(read(skillPath("dashboard")));
-    expect(/The reply follows the first line of the tool's result \(step 4 there\): when the page was shown, one line naming its two files by their file names only, no folder path \(name the files and stop\); when it was not, that step's line and no file names/.test(D)).toBe(true);
+    expect(/The reply follows the first line of the tool's result \(step 3 there\): when the page was shown, one line naming its two files by their file names only, no folder path \(name the files and stop\); when it was not, that step's line and no file names/.test(D)).toBe(true);
     expect(/Two files: the page \(\.html\) and its markdown twin \(\.md\)/.test(D)).toBe(true);
     const g = read(golden("dashboard", "dashboard.dtc.md"));
     const pdf = g.slice(g.indexOf("## In Claude chat, as a PDF"), g.indexOf("## Where the app shows no inline page"));

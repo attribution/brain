@@ -20,7 +20,7 @@ const FULL_CARRIERS = ["plugin/attribution-brain/always-on.md"]; // 5(a): the ru
 const ORIENTATION = skillPath("orientation");
 const SETTINGS = docPath("settings");
 const WPR = skillPath("weekly-pacing-review");
-const LOCAL_LINE = "Pages and files are built in Claude chat; ask there and I will build it from the same reads.";
+const LOCAL_LINE = "Files are built in Claude chat; ask there and I will build it from the same reads.";
 const NOT_YET = "Keeping your setup and plan between chats is not available yet.";
 
 function walk(dir: string, rel = ""): string[] {
@@ -155,15 +155,22 @@ describe("No on-device language: the surface rule", () => {
     expect(/perl -e 'print "perl\\n"' 2>\/dev\/null \|\| python3/.test(read(ORIENTATION)), "the perl-first probe is gone").toBe(false);
     expect(/install Python|python\.org/i.test(o), "no install step").toBe(false);
   });
-  test("the page and file skills carry the one line; no-math names the audit wording", () => {
-    for (const f of [skillPath("dashboard"), skillPath("recap"), skillPath("handoff-list"), skillPath("mmm-export"), docPath("visual-exports"), WPR]) {
+  test("the file skills carry the one line, a page is built on every surface; no-math names the audit wording", () => {
+    for (const f of [skillPath("recap"), skillPath("handoff-list"), skillPath("mmm-export"), WPR]) {
       expect(flat(read(f)).includes(LOCAL_LINE), f).toBe(true);
     }
+    // A page is no file: the renderer's tool draws it and the app shows it, so no surface refuses one.
+    for (const f of [skillPath("dashboard"), docPath("visual-exports")]) {
+      expect(flat(read(f)).includes(LOCAL_LINE), f).toBe(false);
+      expect(/On every surface\./.test(flat(read(f))), f).toBe(true);
+    }
+    expect(/Whether a page is shown depends on the app, never on the surface: the first line of the tool's result says it/.test(flat(read(docPath("visual-exports"))))).toBe(true);
+    expect(/a page is no file \(the renderer's tool draws it and the app shows it, on any surface\)/.test(flat(read(docPath("always-on"))))).toBe(true);
     expect(flat(read(docPath("no-math-discipline"))).includes('"calculator: none (local surface)"')).toBe(true);
     expect(read(skillPath("briefing")).includes("Calculations: <runtime from the probe | calculator: none (local surface)>")).toBe(true);
   });
-  test("golden, the local page request: served figures, the share not calculated, no interpreter, the one line", () => {
-    const g = read(golden("orientation", "local-surface.page-request.md"));
+  test("golden, the local file request: served figures, the share not calculated, no interpreter, the one line", () => {
+    const g = read(golden("orientation", "local-surface.file-request.md"));
     expect(/calculator: none \(local surface\)/.test(g) && /surface: Claude Code \(local\)/.test(g)).toBe(true);
     expect(/share of your total spend:\*\* not calculated/.test(g)).toBe(true);
     expect(/calculations: (python3|perl|node)/.test(g)).toBe(false);

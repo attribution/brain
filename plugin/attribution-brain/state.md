@@ -36,7 +36,7 @@ settings doc (below), and the customer adds nothing by hand.
    audit line says "state: from this Project".
 2. **Folder** - when the session has file tools on a working folder (Claude
    Code, Cowork with a connected folder; a local surface, where the brain runs no script and builds no
-   page, but may write these text files through the gate; and the dev harness). The files are `brains/<brain>/brain-config.local.md`,
+   file of its own, but may write these text files through the gate; and the dev harness). The files are `brains/<brain>/brain-config.local.md`,
    `brains/<brain>/plan.local.md` and `brains/<brain>/plan-archive.local.md`,
    read with the Read tool at those exact paths and written with the Write tool
    (the first-contact gate and the filesystem-scope rule in `../../always-on.md`).

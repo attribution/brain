@@ -218,7 +218,7 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   with its link or labeled the brain's calculation; the recap file arrives with
   the recap, as S0.5 recorded (a download or an artifact); the board page is
   **shown in the conversation** in the reply that asks for it, drawn by
-  Attribution's renderer (the tool log shows the check, then the page tool,
+  Attribution's renderer (the tool log shows the page tool,
   and no python3 call for the page), with its two download buttons, and with
   **no preview beat and no "say yes"**. Record whether both downloads open.
 - **Folder baseline:** PASS.
