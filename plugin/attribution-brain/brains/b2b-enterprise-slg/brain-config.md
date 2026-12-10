@@ -93,7 +93,7 @@
 
   > NOTE — Generic B2B SLG default, NOT derived from your business. When the **Unknown-Source** row's share of revenue
   > / opportunities exceeds this, the skill forces a **prominent disclosure**. A **disclosure trigger, NEVER a
-  > verdict** (the Unknown-Source disclosure rule in `../../always-on.md`). Read by all three skills.
+  > verdict**: disclosed, never redistributed, never ranked as a channel win (the Unknown-Source disclosure rule in `../../always-on.md`). Read by all three skills.
 
 - reporting_cadence:          `quarterly`
 
