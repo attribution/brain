@@ -20,43 +20,31 @@ metadata:
 ## What this skill does
 
 Answers "**what does it cost each channel to generate a sales opportunity, and
-how is that trending?**" It runs `get_dashboard_report` keyed to the
-**opportunity-created event** and reads the server's **Cost Per Conversion** — a
-server-computed ratio that, with the opportunity event, **is** cost-per-opportunity
-(the server has already divided spend by opportunity Conversions). It is a
-**reference pattern**, not an invocable function.
-
-It applies the B2B substrate disciplines by reference —
-`../../small-n-verdict-suppression.md` (single-digit counts, one opportunity moves
-every ratio), `../../no-math-discipline.md`, `../../config-resolution.md`,
-`../../zero-result-protocol.md` — plus the months-scale maturity, window-is-semantics,
-and Unknown-Source honesty gates.
+how is that trending?**" by reading the served **Cost Per Conversion** of a
+`get_dashboard_report` keyed to the **opportunity-created event**: that ratio
+**is** cost-per-opportunity (CPO).
 
 ## When to trigger
 
-- The user asks what an opportunity costs by channel, which channels generate the
-  cheapest opportunities, or how cost-per-opportunity is trending.
+- What an opportunity costs by channel, the cheapest channels, or the CPO trend.
 
 Do NOT trigger:
 
 - For deal payback / break-even by channel — that's `break-even-payback-by-channel`.
 - For "where did closed-won revenue come from" — that's `closed-won-revenue-attribution`.
 - For an **opportunity-to-won conversion rate** or any MQL/SQL/opportunity
-  **stage-conversion** analysis — that spans two stage events and is the deferred
-  **stage-level** half. This skill produces **no** stage rate.
+  **stage-conversion** analysis (the deferred **stage-level** half). This
+  skill produces **no** stage rate.
 - For new-vs-returning / first-time customer questions — not answerable in this brain version: no B2B skill performs the split.
 
 ## Required tools
 
 - `get_dashboard_report` — keyed to the `opportunity_event` via
-  `conversion_event_name`. The server serves **Cost Per Conversion** (= CPO),
-  **Conversions** (opportunity count), **Spend**, and the rest. Async: surface
-  its `started report polling` URL **verbatim**.
+  `conversion_event_name`; serves **Cost Per Conversion** (= CPO),
+  **Conversions** (opportunities) and **Spend**. Async: surface its
+  `started report polling` URL **verbatim**.
 - `list_project_views` / `get_project_context` — orientation and the resolved
   view's settings (`../orientation/SKILL.md`).
-- No look-forward precondition binds this skill: `get_dashboard_report` has no
-  look-forward requirement, so the look-forward rule for cohorts does **not** apply here (only the
-  cohort centerpiece binds it).
 
 ## Required configuration
 
@@ -66,22 +54,18 @@ placeholder means the brain is unbound — the skill stops rather than pass a
 placeholder to the MCP. Reads:
 
 - `default_view_id` — **binding field**: the view to run on.
-- `opportunity_event` — **binding field**: the opportunity-created event, passed
-  as `conversion_event_name`. If it is the template placeholder, the skill stops
-  (unbound).
+- `opportunity_event` — **binding field**: passed as `conversion_event_name`.
 - `primary_attribution_model` — passed as `attribution_model`.
-- `sales_cycle_days` — the settling horizon in months (opportunities settle over
-  part of the cycle → recent periods provisional).
-- `deal_count_materiality_floor` — below it a per-channel CPO verdict degrades to
-  an observation (`../../small-n-verdict-suppression.md`).
-- `cpo_target` — the optional served-CPO-vs-target comparison; ships **unset** in
-  the template, so the skill discloses when no target is set.
+- `sales_cycle_days` — the settling horizon (recent periods provisional).
+- `deal_count_materiality_floor` — below it a channel's CPO is an observation
+  (`../../small-n-verdict-suppression.md`).
+- `cpo_target` — optional; ships **unset**, and the skill says when none is set.
 - `unknown_source_alert_share` — above it, force the Unknown-Source disclosure.
 
 ## Protocol
 
-1. **Establish project context.** Consult `../orientation/SKILL.md`'s protocol —
-   reuse `get_project_context` if visible, else call it.
+1. **Establish project context.** Reuse `get_project_context` if visible, else
+   call it (`../orientation/SKILL.md`).
 
 2. **Resolve binding and event.** Resolve `default_view_id` and
    `opportunity_event` per `../../config-resolution.md`; stop on a placeholder. Resolve the model (`../pick-attribution-model/SKILL.md`).
@@ -90,54 +74,36 @@ placeholder to the MCP. Reads:
    `opportunity_event`, `attribution_model`, and the date range. Surface the
    `started report polling` URL **verbatim**.
 
-4. **Read CPO verbatim**. The per-channel **Cost Per
-   Conversion** IS cost-per-opportunity — read it as returned. **Never recompute**
-   it by dividing Spend by Conversions, and never "check" it against your own
-   division: the server already divided, so the "spans two events" concern is
-   resolved server-side. Lead with the server `## Summary`.
+4. **Read CPO verbatim**. Per channel, Cost Per Conversion as returned;
+   **never recompute** or "check" it from Spend and Conversions. Lead with the
+   server `## Summary`.
 
-5. **Scope guard — no opportunity→won rate.** Do **NOT** compute an
-   opportunity-to-won conversion rate (or any stage-to-stage rate); that spans two
-   stage events and is the deferred stage-level half. This skill
-   reports cost-per-opportunity only.
+5. **Scope guard — no opportunity→won rate.** No stage-to-stage rate of any kind.
 
 6. **Apply the B2B gates:**
-   - **Small-N** (`deal_count_materiality_floor`,
-     `../../small-n-verdict-suppression.md`): read the channel's opportunity count
-     (Conversions); below the floor the CPO is an **observation, not a verdict** —
-     one opportunity moves every ratio.
-   - **Maturity in months** (`sales_cycle_days`): flag recent-period CPO
-     provisional — opportunities are still landing.
-   - **Unknown-Source** (`unknown_source_alert_share`): read the Unknown Source
-     row's share of opportunities; above the threshold, disclose it — **never
-     redistribute it, never read it as a channel verdict** (the Unknown-Source disclosure rule in `../../always-on.md`).
-   - **Served-CPO-vs-target** (`cpo_target`): if a target is set, compare the
-     served Cost Per Conversion against it **qualitatively** (above / at / below —
-     two known values, no-math-safe; never recomputed). If `cpo_target` is unset,
-     say so and skip the comparison (default-reliance disclosure).
+   - **Small-N** (`deal_count_materiality_floor`): below the floor, the CPO is
+     an **observation, not a verdict**.
+   - **Maturity in months** (`sales_cycle_days`): recent-period CPO is
+     provisional.
+   - **Unknown-Source** (`unknown_source_alert_share`): above it, disclose the
+     share of opportunities — **never redistribute it, never read it as a channel verdict** (the Unknown-Source disclosure rule in `../../always-on.md`).
+   - **Served-CPO-vs-target** (`cpo_target`): if set, above / at / below,
+     never recomputed; if unset, say so and skip.
 
-7. **Optional cross-period trend.** If the user asks how CPO is trending, a
-   week/quarter-over-quarter delta is **code-computed via the code-execution
-   tool, inputs shown, labeled "calculated by code"** (source 2) — the
-   model never does the arithmetic. Same-basis (two dashboard reads keyed to the
-   same event), and a still-settling recent period is flagged provisional.
+7. **Optional cross-period trend.** If asked, the delta is **code-computed via
+   the code-execution tool, inputs shown, labeled "calculated by code"**, on
+   two reads of the same event; a settling period is flagged provisional.
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the
+code tool in the same turn, before it appears; with no code tool it never
+appears ("not calculated"). Never print a figure and then retract it.
 
-Per `../../no-math-discipline.md`: the served **Cost Per Conversion** (= CPO) is
-Attribution-warranted and **read verbatim, never recomputed** —
-a re-derived ratio is a model-invented number wearing a served label. The
-served-CPO-vs-`cpo_target` check is a comparison of two known values (no-math-safe).
-Any cross-period trend is **code-computed (calculated by code)**, never model mental
-arithmetic. Small-N suppression **withholds a verdict, it never invents a
-number**. **No opportunity→won rate is produced** (scope guard, step 5). An
-all-zero report is a **data question** (`../../zero-result-protocol.md`) — diagnose the read (event, window, view) before concluding.
+Per `../../no-math-discipline.md`: served CPO is **read verbatim, never
+recomputed**; trends are **calculated by code**; small-N **withholds a
+verdict, it never invents a number**. An all-zero report is a **data question**
+(`../../zero-result-protocol.md`): diagnose event, window and view first.
 
 ## Output format
 
@@ -146,13 +112,8 @@ the label (and the warranty, the canonical boundary, once per session in its
 fixed position, `../../output-formatting/warranty-boundary.md`, Warranty boundary; there is no
 adapted form), then the reads with their links and audit lines, then the
 headline and the data, then what it means, then **what to do: the action
-box**, then the standing lines, then "Next:". The box comes after the data it
-rests on, never above it. The box is 3–5 imperative bullets: each headline a pure imperative with
-**no numbers**, an italic justification below it (evidence with **at most one
-number**, a **confidence grade** where the call isn't certain, and the
-**trigger** that would change it), tracking first whenever the untraced share
-is above the alert line (the register rule in `../../always-on.md`). Sub-floor observations stay
-**out** of the box — fenced after it as watching-not-acting.
+box** (built as that section says, after the data it rests on, never above
+it), then the standing lines, then "Next:".
 
 In any multi-report read, apply `../../output-formatting/cross-report-verification.md`'s cross-report figure-verification rule — re-verify each served figure against its named source report before writing it.
 
@@ -191,23 +152,10 @@ Next: <one specific next step>.
 
 ## Closing
 
-End with one specific next step. Examples:
-
-- *Next: tell me your target cost per opportunity so CPO can be read against
-  it, not just in absolute terms (saved only through the gate).*
-- *Next: pull the prior quarter and code-compute the CPO trend to see whether
-  opportunity cost is rising.*
-- *Next: investigate Channel Gamma's opportunity volume before trusting its CPO —
-  it is below the materiality floor.*
-
-Never close with filler.
+One specific next step (e.g. set a target CPO, saved only through the gate);
+never filler.
 
 ## Example trigger phrases
 
 - "What's my cost per opportunity by channel?"
-- "Which channels generate the cheapest opportunities?"
 - "How is cost per opp trending this quarter?"
-- "What does it cost to create a pipeline opportunity?"
-- "Show me CPO by channel."
-
-<!-- TODO: once the stage events (MQL, SQL, opportunity, won) are verified to fire completely and without duplicates on a live account, design the stage-to-stage rates this skill declines today. -->
