@@ -13,13 +13,13 @@ faithful, the labeling rule in `../../always-on.md`). Then:
    link through verbatim. Never swap the basis to get a different answer
    (`../../decision-framework.md`, What adjudication never does).
 3. **Label maturity** (`../../decision-framework.md`, DF-MATURITY): a window
-   whose most recent days are still settling is said to be "not final yet",
-   with its settled date by the code tool.
+   whose most recent days are still settling is "not final yet", with its
+   settled date by the code tool.
 4. **Check the item's own rule**: its reversal condition or decision rule,
-   against its recorded baseline and threshold, and say plainly whether it
-   fired, did not fire, or cannot be judged yet.
-5. **Before the item's re-check date**: run it, label
-   it, and say it is early in one line: "This is <N> days (calculated by code) before
+   against its recorded baseline and threshold; say plainly whether it fired,
+   did not fire, or cannot be judged yet.
+5. **Before the item's re-check date**: run it, label it, and say it is early
+   in one line: "This is <N> days (calculated by code) before
    the dated re-read on <date>; the dated re-read still
    stands, and nothing is decided today." No status change is proposed.
 6. **On or after the date**: state the result in the rule's own terms and

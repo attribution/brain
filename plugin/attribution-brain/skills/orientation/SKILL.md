@@ -19,20 +19,11 @@ metadata:
 
 ## What this skill does
 
-Bootstraps a session by calling the Attribution MCP for project context:
-project ID and name, available views and the default view, tracked events,
-attribution models, and the top of the filter tree. Once called, the result
-is in conversation context for any downstream skill that consults this
-protocol.
-
-**All vocabulary it reports — view, event, channel, and source names —
-comes from the live MCP context, never from a literal baked into skill prose
-or a prior project's value.** And it reads the **default
-view's** settings (event, model, lookback, revenue group) from
-`list_project_views` (authoritative), **not** from `get_project_context`'s
-"Default View Settings" summary, which can echo the *first* view's config
-instead of the default's. So orientation never narrates a
-view/event name the live context didn't return for THIS project.
+Bootstraps a session from the Attribution MCP: project ID and name, views and
+the default view, tracked events, attribution models, and the top of the
+filter tree. The result stays in conversation context for any downstream skill
+that consults this protocol. Every name it reports comes from the live context
+for THIS project (Protocol step 3).
 
 ## When to trigger
 
@@ -42,10 +33,9 @@ view/event name the live context didn't return for THIS project.
   else can I ask," "what do you do" and their variants - A8.
 - The user asks about the project landscape — "what project am I on,"
   "what's connected," "show me the views / events / models."
-- A DTC skill is consulting this protocol while running, to establish
-  project context before calling `get_dashboard_report`. (This is a
-  *reference* — Claude Code does not invoke one skill from another; the
-  consuming skill includes this logic in its own protocol.)
+- A DTC skill consults this protocol to establish project context before
+  calling `get_dashboard_report` (a *reference*: the consuming skill includes
+  this logic in its own protocol).
 
 Do NOT trigger:
 
@@ -57,46 +47,37 @@ Do NOT trigger:
 - `get_project_context` — project, the Views list (with the default
   identified), tracked events, models, and the filter tree.
 - `list_project_views` — the **authoritative** per-view config (event, model,
-  lookback, revenue group, date range). Required because
-  `get_project_context`'s **"Default View Settings" summary is UNRELIABLE** —
-  it can echo the *first* view's config, not the default's.
-  Bind the default view's event/model/revenue-group from here, never from the
-  summary.
-  TODO: once a Default View Settings summary that reports the default view is available in the Attribution MCP, drop this workaround.
-- `whoami` — the **first-run arc entitlement statement (A3)**. Read the
-  `mcp_tools` claim and the exposed tool list to state which analyses this
-  connection can run. Used only in the arc, not in the plain bootstrap.
-- `get_dashboard_report` — the **first-run arc data-health probe (A4)**: a
-  single health read keyed to the primary conversion event on the default view,
-  to source the per-source Conversions the Unknown-Source share is computed
-  from; and the **standing-plan beat's (A5b)** execution checks - one read of
-  the latest complete week per active spend-visible test in the plan ledger,
-  plus the adjudication re-runs the buyer says yes to. Neither is an analytical
-  binding call.
+  lookback, revenue group, date range). `get_project_context`'s **"Default
+  View Settings" summary is UNRELIABLE** (it can echo the *first* view's
+  config): bind the default view's event/model/revenue-group from here, never
+  from the summary.
+- `whoami` — the **first-run arc entitlement statement (A3)**: its `mcp_tools`
+  claim and the exposed tool list. Used only in the arc.
+- `get_dashboard_report` — the **first-run arc data-health probe (A4)**: one
+  health read keyed to the primary conversion event on the default view, for
+  the per-source Conversions behind the Unknown-Source share; and the
+  **standing-plan beat's (A5b)** checks: one read of the latest complete week
+  per active spend-visible test in the plan ledger, plus the adjudication
+  re-runs the buyer says yes to. Neither is an analytical binding call.
 
 Deliberately avoided: `list_event_names` — `get_project_context` already
-returns what the arc needs (it reads its event list for near-duplicate flags
-rather than calling `list_event_names`), and it carries the attribution models
-itself.
+returns the event list (read for near-duplicate flags) and the models.
 
 ## Required configuration
 
 Fields resolve per `../../config-resolution.md`:
 `brain-config.local.md` overrides `brain-config.md`. Reads:
 
-- `project_id` — used to confirm the connected project matches what the brain
-  expects. A mismatch is surfaced, not silently overridden.
+- `project_id` — to confirm the connected project matches. A mismatch is
+  surfaced, not silently overridden.
 
-Orientation is the project-context bootstrap (the detection front door), so it
-is the one place a placeholder binding is the *expected* unbound state rather
-than a hard stop: if `project_id` is still the template placeholder or missing,
-orientation reports the brain is not yet bound and reads the connected project
-from `get_project_context`, noting the fallback. Its report reads are the
-first-run arc's A4 data-health probe (a health check on the connected default
-view, not an analytical binding) and A5b's plan-ledger checks (which run only
-on a ledger's recorded basis, so they exist only for a bound, confirmed
-project); it otherwise makes no `get_dashboard_report` call, so no placeholder
-is ever passed to a report.
+Here a placeholder binding is the *expected* unbound state, not a hard stop:
+if `project_id` is still the template placeholder or missing, report that the
+brain is not yet bound and read the connected project from
+`get_project_context`, noting the fallback. The only report reads are A4's
+data-health probe and A5b's plan-ledger checks (which run only on a ledger's
+recorded basis, so only for a bound, confirmed project); no placeholder is
+ever passed to a report.
 
 ## Protocol
 
@@ -106,41 +87,36 @@ never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
 only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
 Scoped reads).
 
-1. Decide whether to re-call. If `get_project_context` was already run
-   earlier in this conversation and its result is still visible in context,
-   you may reuse it. If you are not certain — including after context
-   compaction, summary, or a long gap — call it again. Redundant calls are
-   cheap; proceeding on stale or absent context is harmful.
-2. With the result in hand, compare the project ID to
-   `brain-config.md::project_id`. If they differ, surface a one-line
-   warning and continue with the connected project.
-3. **Bind vocabulary from live context only (— no bleed).** Extract
-   project name, the saved views (the default identified from
-   `get_project_context`'s Views list), tracked events, available models, and
-   top-level channels — all from the **live** response, never from a literal
-   or a prior project's value. For the **default view's** conversion event,
-   model, lookback, and revenue group, read **`list_project_views`**
-   (authoritative); do **NOT** narrate `get_project_context`'s "Default View
-   Settings" summary (it can echo the first view's config). Name only what the live
-   context returns for THIS project.
+1. Decide whether to re-call. Reuse an earlier `get_project_context` result
+   only if it is still visible in context; if not certain (after compaction,
+   a summary or a long gap), call it again.
+2. Compare the project ID to `brain-config.md::project_id`. If they differ,
+   surface a one-line warning and continue with the connected project.
+3. **Bind vocabulary from live context only (— no bleed).** Project name,
+   saved views (the default identified from `get_project_context`'s Views
+   list), tracked events, models, and top-level channels all come from the
+   **live** response, never from a literal or a prior project's value. The
+   **default view's** conversion event, model, lookback, and revenue group
+   come from **`list_project_views`**; do **NOT** narrate
+   `get_project_context`'s "Default View Settings" summary. Name only what the
+   live context returns for THIS project.
 4. **Flag suspected summary channels: one fixed test, two parts, always run
    (FLAG, never auto-exclude).** A summary channel re-counts others
    (a manual rollup), so an undeclared one double-counts in every leaf-walking
-   skill. From the filter tree, `Type: manual` marks a candidate only (it
+   skill. In the filter tree, `Type: manual` marks a candidate only (it
    includes benign \$0-spend organic and referral buckets). Where a dashboard
    report is visible, run both parts on its **top-level rows**, every time,
    in this order; the briefing, the weekly pacing review and every scheduled
-   run use this same test, so they agree on the same data:
+   run use this same test:
    - **(a) Spend equality, a match of served figures.** Only rows with spend
      above \$0.00 take part (two \$0.00 rows are never a match: Direct Traffic
      and Unknown Source both at \$0.00 are not flagged). A row is flagged when
      its served spend equals another such row's served spend, or equals the
      served Total's spend **only when another top-level row also has spend
-     above \$0.00** (then the top-level spends add up to more than the Total;
-     with one paid channel, its spend equals the Total and is not a summary).
-     Two rows that match each other are a pair: the one the filter tree
-     marks `Type: manual` is the suspect; with neither or both marked, both
-     are named as a pair ("one of these may re-count the other"). No
+     above \$0.00** (with one paid channel, its spend equals the Total and is
+     not a summary). Of two rows that match each other, the one the filter
+     tree marks `Type: manual` is the suspect; with neither or both marked,
+     both are named as a pair ("one of these may re-count the other"). No
      calculation: it runs on every surface.
    - **(b) The revenue gap, by the code tool, in whole cents.** The top-level
      rows' served revenues summed against the served Total's revenue. Not
@@ -154,16 +130,16 @@ Scoped reads).
      and one line says so: "The revenue check for summary channels needs a
      calculation, so it was not run here."
    Every flagged row is listed as a **suspected summary channel** with its
-   test named ("its spend matches Google Ads exactly"; "its revenue is the
+   test named ("its spend matches <channel> exactly"; "its revenue is the
    amount the channels exceed the total by"), left out of every sum and
    verdict, and its declaration offered through the settings (summary
    channels; the setup's `manual_rollup_channels`) (a declared
    one is the customer's, listed as theirs, not suspected). The assumption
    line counts them ("1 line looks like a summary channel that re-counts
-   others: Paid Traffic"), and the audit line shows each test: (a) the served figures it
-   matched, (b) its arithmetic, labeled "calculated by code". The MCP exposes no
-   definitive rollup flag, so this is a **suggestion for declaration, not a
-   verdict**; never "rollup" on the surface.
+   others: <channel>"), and the audit line shows each test: (a) the served figures it
+   matched, (b) its arithmetic, labeled "calculated by code". It is a
+   **suggestion for declaration, not a verdict** (the MCP has no rollup
+   flag); never "rollup" on the surface.
 
 4b. **Load the customer's own rules.** When the local setup file has
    a **Your business** section, read its standing instructions, judging rules
@@ -173,10 +149,8 @@ Scoped reads).
    plan shape the briefing's framing; dated changes from the plan ledger feed
    the recent-change check.
 
-5. Return a short summary suitable for downstream skills to consume — no
-   recommendations, no analysis (the rollup flag in step 4 is a declaration
-   prompt, not analysis). The result is now in conversation context for any
-   downstream skill that consults this protocol.
+5. Return a short summary for downstream skills: no recommendations, no
+   analysis (step 4's flag is a declaration prompt, not analysis).
 
 ## First-run arc (first contact)
 
@@ -193,28 +167,27 @@ probe order (A3b) and where files land. Name it in the first read's audit
 line, word for word as this line gives it: "surface: chat".
 
 **Cloud or local (the no-math rule and the ask-then-write rule in `../../always-on.md`; no
-on-device language).** Decided in the same way, from what the session already
-shows (its environment, its working folder, its tools), never by running a
-command. **The cloud container:** Claude chat, Cowork in the cloud, a
-scheduled run, a Claude Code web session (a Linux container the session's
-environment names, such as a home folder under `/home/`, with no folder of
-the customer's own computer). **A local surface:** Claude Code on the
-customer's computer and Cowork with a connected folder (a working folder on a
-Mac or Windows path). When unsure, it is local. Off the cloud container the
-brain calls no interpreter and runs no script, ever: no probe (A3b), no
-calculation. Reads and prose work as normal, the renderer's window and status
-modes among them (they are calls to the Attribution MCP); every other derived
-figure (a share, a sum, a date, a change, an against-target result) is
-written "not calculated", never done in your head; and the audit line carries
-"calculator: none (local surface)" ("surface: Claude Code (local); calculator:
-none (local surface)"). A file request (a
+on-device language).** Decided from what the session already shows (its
+environment, working folder, tools), never by running a command. **The cloud
+container:** Claude chat, Cowork in the cloud, a scheduled run, a Claude Code
+web session (a Linux container the session's environment names, such as a
+home folder under `/home/`, with no folder of the customer's own computer).
+**A local surface:** Claude Code on the customer's computer and Cowork with a
+connected folder (a working folder on a Mac or Windows path). When unsure, it
+is local. Off the cloud container the brain calls no interpreter and runs no
+script, ever: no probe (A3b), no calculation. Reads and prose work as normal,
+the renderer's window and status modes among them (they are Attribution MCP
+calls); every other derived figure (a share, a sum, a date, a change, an
+against-target result) is written "not calculated", never done in your head;
+and the audit line carries "calculator: none (local surface)" ("surface:
+Claude Code (local); calculator: none (local surface)"). A file request (a
 recap or report file, a hand-off list, the export) gets one line: "Files
 are built in Claude chat; ask there and I will build it from the same
 reads." A page (a dashboard, a board page, a trend pack) is no file: the
 renderer's tool draws it and the app shows it, on a local surface as
-everywhere (`../../visual-exports.md`, A page). What the brain does write into a local folder (the plan or the
-settings block, as text) takes the gate, as every write does
-(`../../settings.md`).
+everywhere (`../../visual-exports.md`, A page). What the brain writes into a
+local folder (the plan or the settings block, as text) takes the gate, as
+every write does (`../../settings.md`).
 
 **Where the gate applies (the first-contact gate in `../../always-on.md`).** In Claude Code and
 Cowork, on **any first message** in a **brain folder**: a folder holding brain
@@ -224,38 +197,34 @@ Claude chat, and in a Code or Cowork folder that is not a brain folder, when
 the message is about marketing or Attribution data, or names the brain.
 Otherwise stay silent: answer as you would without the brain.
 
-**Any first message fires the gate** where it applies: "hi", a
-question, "go", "Attribution brain, get started", a command. The customer never needs a magic phrase. Call
-`get_project_context`; with no connection, go to A1 (which also offers the
-Quickstart tour). The reply before the yes is, in order: A2's
-connection line, A3's access line, the settings line, the New-here line when
-it applies, the help line ("Need
+**Any first message fires the gate** where it applies: "hi", a question,
+"go", "Attribution brain, get started", a command; no magic phrase is needed.
+Call `get_project_context`; with no connection, go to A1 (which also offers
+the Quickstart tour). The reply before the yes is, in order: A2's connection
+line, A3's access line, the settings line, the New-here line when it applies,
+the help line ("Need
 help? Ask me 'what can you do'."), and, last, A2's identity question
 with the briefing statement folded into it (answering their question inside
 the briefing, when they asked one; when they asked what the brain can do,
 that the list follows, A8); it names no view, method, plan, or
-report, and no analysis skill is read before the yes (a question-matching
-skill read first steers the method and spends the call
-budget). A first message clearly unrelated to marketing gets the same reply
+report, and no analysis skill is read before the yes (one read first steers
+the method and spends the call budget). A first message clearly unrelated to
+marketing gets the same reply
 plus one line: "If you meant something else, say so and I'll help with that
 instead, with no briefing." If they do, help and skip the briefing; their
-first marketing question later in the session gets it. This is the Layer-2
-content the gate guarantees is *attempted*; the four verbs (identity →
-entitlement → data-health → vertical) and the pre-yes reply are named in the
-gate itself, so the floor survives even when this skill is not selected.
+first marketing question later in the session gets it.
 
 **The opening phrase.** The guides give one phrase for a customer
 with nothing specific to ask: **"Attribution brain, get started"**. It names
 the brain, so another plugin's "get started" never claims it, and in Claude
-chat it fires the gate (a message that names the brain). Its natural
-variants count the same: "start the Attribution brain", "open my Attribution
-brain". A plain "hi" or "go" still starts the arc wherever the gate applies;
-the phrase is a convenience, never a requirement.
+chat it fires the gate. Its variants count the same: "start the Attribution
+brain", "open my Attribution brain". A plain "hi" or "go" still starts the arc
+wherever the gate applies.
 
-**One confirmation, then the briefing.** The arc asks the person exactly
-one thing, the identity confirm. Everything else the brain decides and states: access in one line, the vertical inferred, the health check run as
-the first read of the briefing's study. No menus, no business-type question,
-no basis questions.
+**One confirmation, then the briefing.** The arc asks exactly one thing, the
+identity confirm. Everything else the brain decides and states: access in one
+line, the vertical inferred, the health check run as the first read of the
+briefing's study. No menus, no business-type question, no basis questions.
 
 Run the beats **in order**, and **do not read any report before A2 is
 confirmed**: A2 identity confirm (wait for the answer) → A3 entitlement
@@ -263,10 +232,8 @@ confirmed**: A2 identity confirm (wait for the answer) → A3 entitlement
 yes) → A5 vertical → A5b standing plan (only when a plan ledger exists) →
 engage the question: **read and run `../briefing/SKILL.md`** (a specific first
 question is answered inside it; a later session gets its delta briefing). A4's
-`get_dashboard_report` probe is a data read and must not fire on an
-unconfirmed account — reading data from the wrong project is the failure this
-arc exists to prevent; the same holds for A5b's ledger read and its spend
-checks.
+probe, A5b's ledger read and its spend checks never fire on an unconfirmed
+account: reading the wrong project's data is what this arc prevents.
 
 Read `../orientation/references/empty-state.md` (A1. Empty state (no connection)) when Attribution's tools are not connected in this session.
 
@@ -281,8 +248,6 @@ Read `../orientation/references/connection-lost.md` (A1b. A connection lost mid-
 > ...
 >
 > "Is **[project name] (project [id])** the account you want to analyze? Say yes and I'll study your marketing and give you one briefing; say no and I'll show you how to switch."
-
-What follows here adds only what the first-contact gate (`../../always-on.md`) does not say.
 
 **Your settings at session start** (`../../settings.md`, sections 4 and 5; `../../state.md`, The Project backend)
 are the first-contact gate's (`../../always-on.md`, State from the Project and A settings block): the settings
@@ -328,14 +293,13 @@ Read `../orientation/references/recovery.md` (Recovery is re-authentication only
 so in one line with the brain version, in the first-contact gate's words (`../../always-on.md`, The reply before the yes) and move on: no capability
 list. Only a restricted connection gets the detail below.
 
-Call `whoami` and state which of the brain's analyses this connection can run,
-by aggregating the `required_tools` frontmatter across the installed skills
-against the connection's callable tool list (whoami's `mcp_tools` claim plus the
-exposed list — the exposed list is authoritative). State the result in **plain
-language** customer-facing — "this connection's access level," never a preset
-name, `mcp_tools`, or `dashboard_only`; those field names stay in your
-reasoning, not the reply (the register rule in `../../always-on.md`). The claim resolves to one of
-four modes:
+Call `whoami` and state which analyses this connection can run, by matching
+the `required_tools` frontmatter across the installed skills against the
+callable tool list (whoami's `mcp_tools` claim plus the exposed list; the
+exposed list is authoritative). Say it in **plain language** ("this
+connection's access level"), never a preset name, `mcp_tools`, or
+`dashboard_only` (the register rule in `../../always-on.md`). The claim
+resolves to one of four modes:
 
 - **wildcard** (`["all"]`) — every analysis is runnable.
 - **whitelist with presets** — enumerate runnable vs unavailable analyses by
@@ -346,10 +310,10 @@ four modes:
   message; never print an empty or confusing enumeration.
 
 **Name the brain version** in the same statement: read the `VERSION` file at
-the folder root (the release package writes it: version, commit, build time in UTC), or
-in the plugin, `VERSION` in this skill's folder, and
-say "brain version <version> (<commit>)"; with no `VERSION` file, say this is a
-development copy of the brain. A session can then always say which brain it is.
+the folder root (version, commit, build time in UTC), or in the plugin,
+`VERSION` in this skill's folder, and say "brain version <version>
+(<commit>)"; with no `VERSION` file, say this is a development copy of the
+brain.
 
 For any analysis whose required tool is missing, name it unavailable and give
 the escalation **before** the marketer invests in binding — e.g. "your
@@ -366,20 +330,18 @@ Read `../orientation/references/calculation-probe.md` (A3b. Calculation runtime 
 as-of date: today's date from `get_project_context`, in the project's
 timezone, never the system clock. Every later read, window, page, file name
 and task prompt in the session uses that date, and a page says "as of
-<date>" from that record. A chat that runs past midnight keeps its date (otherwise a
-briefing and a dashboard a day apart in the same chat read windows a day apart
-and disagree on a channel's revenue). A new session gets a new date.
-When the customer asks for fresher figures later in the same chat, say in one
-line that this session reads as of its date, and offer a new chat for today's.
-The audit line of each read carries its dates as always; the record itself is
-never narrated.
+<date>" from that record. A chat that runs past midnight keeps its date; a
+new session gets a new date. When the customer asks for fresher figures later
+in the same chat, say in one line that this session reads as of its date, and
+offer a new chat for today's. Each read's audit line carries its dates as
+always; the record itself is never narrated.
 
 ### A4. Data-health check
 
 **Only after A2's identity confirmation (never before)**, and before the first
-analysis, measure and disclose tracking health, in marketer language.
-This is the first read of the briefing's study (`../briefing/SKILL.md`), not a turn
-of its own; its findings land in the briefing's data and meaning sections, and
+analysis, measure and disclose tracking health, in marketer language. This is
+the first read of the briefing's study (`../briefing/SKILL.md`), not a turn of
+its own; its findings land in the briefing's data and meaning sections, and
 fixing tracking leads its action box whenever the share is above the line:
 
 - **Unknown-Source share of the primary conversion event.** Read per-source
@@ -409,9 +371,9 @@ fixing tracking leads its action box whenever the share is above the line:
   near-duplicate conversion events (a base event vs an ARR-variant twin, say) so
   the wrong one is not bound silently (this feeds the A6 ask-then-write binding).
 
-Keep the internal labeling ("brain-derived, not server-provided," the raw
-division string) in logs and your maintainer notes, outside the shipped folder,
-never in customer-facing output.
+Internal labels ("brain-derived, not server-provided," the raw division
+string) stay in logs and maintainer notes outside the shipped folder, never in
+customer-facing output.
 
 ### A5. Vertical confirm (inferred, stated, correctable)
 
@@ -453,9 +415,8 @@ nothing else in the reply (on a saved account, after the lines the first-contact
   Project", numbered like every item, each confirmable.
 - **Skipped, too, when a plan is on file** (saved, or a plan file the
   customer attached) whose setup names the customer's goal or return target:
-  that session is a check-in, not a first session. After the yes, the
-  standing-plan check (A5b) and the one-beat update follow (a returning
-  customer, `../briefing/SKILL.md`); the objective question is not asked.
+  that session is a check-in. After the yes, the standing-plan check (A5b) and
+  the one-beat update follow (a returning customer, `../briefing/SKILL.md`).
 - **Never asked** by a scheduled run, the Monday summary, or after a "what can
   you do" first message (the capability list stands in place of the briefing,
   A8; the question comes when they then ask for the briefing).
@@ -491,12 +452,10 @@ and then retract it: a retraction line is not a fix, the number must not
 appear.
 
 Per `../../no-math-discipline.md`, the bootstrap reports only what
-`get_project_context` returns — it does not compute counts, totals, or shares
-across views or events by hand. The one derived figure in this skill is the
-first-run arc's A4 **Unknown-Source share**, and it is **computed by the
-code-execution tool** (permitted source 2) with the inputs and method shown —
-never by mental arithmetic — and presented in the customer-facing provenance
-form (A4), labeled "calculated by code". No other number is ever hand-computed.
+`get_project_context` returns and computes nothing by hand. The one derived
+figure in this skill is A4's **Unknown-Source share**, **computed by the
+code-execution tool** (permitted source 2) with inputs and method shown, in
+the customer-facing provenance form (A4), labeled "calculated by code".
 
 ## Output format
 
@@ -518,5 +477,3 @@ customer's own "what can you do" (A8), answered from the capability map.
 - "Walk me through what's connected."
 - "What attribution models are available?"
 - "What can you do?"
-
-<!-- TODO: once Claude keeps a connector's sign-in after a reconnect inside the same chat, drop the line that tells the customer to start a new chat when continue fails. -->

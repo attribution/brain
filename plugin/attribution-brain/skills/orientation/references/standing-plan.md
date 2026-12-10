@@ -1,22 +1,22 @@
 ### A5b. Standing plan (session-open reconciliation, only when a ledger exists)
 
-The vertical picks the brain, and the brain owns the plan ledger
-(`brains/<brain>/plan.local.md`; contract in `../../config-resolution/plan-ledger.md`, Plan
-and test ledger). So this beat runs **after A5** and **before the question is
-engaged**, once per session, and never before A2's confirmation. No ledger: skip
-the beat silently. A ledger whose recorded project does not match the confirmed
-project is not reported: say a saved plan exists for a different account, and
-go on to the question.
+The brain owns the plan ledger (`brains/<brain>/plan.local.md`; contract in
+`../../config-resolution/plan-ledger.md`, Plan and test ledger), and the
+vertical picks the brain, so this beat runs **after A5** and **before the
+question is engaged**, once per session, never before A2's confirmation. No
+ledger: skip the beat silently. A ledger whose recorded project does not match
+the confirmed project is not reported: say a saved plan exists for a different
+account, and go on to the question.
 
 **Where the plan comes from.** Through the state interface
 (`../../state.md`): the Project's `<account-slug>/plan.md` when the session has
-the Projects tool (read at session start, A2), the folder's ledger, or the
-vendor backend when it is on. In Claude chat with no state backend, the one
-other source is a **plan file the customer attached** in the brain's own format (its `# Plan` header and
+the Projects tool (read at session start, A2), or the folder's ledger. In
+Claude chat with no state backend, the one other source is a **plan file the
+customer attached** in the brain's own format (its `# Plan` header and
 `format_version` line): read it, run this beat and carry any open correction
 from it (the open-corrections rule in `../../always-on.md`), read-only, and offer the updated plan as a file to
-keep through the gate ("Your plan file is updated; here it is to keep."). A file
-in any other format is not imported: say so in one line. Nothing else is
+keep through the gate ("Your plan file is updated; here it is to keep."). A
+file in any other format is not imported: say so in one line. Nothing else is
 imported. With no attached file, skip the beat silently.
 
 1. **Load the ledger** and take today's date from `get_project_context`
@@ -25,8 +25,7 @@ imported. With no attached file, skip the beat silently.
    spend-visible** test only, run **one** `get_dashboard_report` over the **most
    recent complete week** (Monday start, project timezone), scoped to the test's
    unit, on the entry's recorded view, model, and event, and read the unit's own
-   row. Platform sync lag is about a day, so the latest complete week is
-   trustworthy; say the read is weekly. **Cost guard:** active spend-visible
+   row; say the read is weekly. **Cost guard:** active spend-visible
    tests only, the latest complete week only - never a full series re-pull
    outside adjudication. Pass each polling link through verbatim beneath the
    report, under the read's own audit line in the form of `../../output-formatting.md`, Audit line.
@@ -66,9 +65,9 @@ imported. With no attached file, skip the beat silently.
    test's re-check (kind: test), a scheduled re-read (kind: re-read), or a dated
    watch, including one recorded with a buyer's own call (kind: watch). Name the
    kind on the same line, and add "; then" with the next dated item when one
-   exists. The limit stays three lines: never split plan items and watch items
-   onto lines of their own. A re-read or watch that has come due takes the due
-   line the same way a test does, offering the re-read instead of a verdict.
+   exists. Never split plan items and watch items onto lines of their own. A
+   re-read or watch that has come due takes the due line as a test does,
+   offering the re-read instead of a verdict.
 
    Line 3 is chosen by priority. **The due line wins when something is due:**
    "**Due now:** <test> - want me to check it before we start anything new?"
@@ -92,7 +91,7 @@ imported. With no attached file, skip the beat silently.
    (the open-corrections rule in `../../always-on.md`) still unresolved in this session adds "**Open
    correction:** <entry, by name>: the reason it was set no longer holds;
    correction pending your yes." A setup file that does not hold the account
-   while a save of it is open adds the offer, once, as an offer: "I can also
+   while a save of it is open adds the offer, once: "I can also
    save this account and your main measurement setting, so the next session
    starts without asking. Nothing is saved until you say yes." Never report the
    absence ("your setup file doesn't hold the account") instead of the offer

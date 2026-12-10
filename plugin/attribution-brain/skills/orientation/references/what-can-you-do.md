@@ -13,8 +13,8 @@ the analyses stay menu-free, and an analysis close carries at most one
 capability pointer (`../../output-formatting.md`, The capability pointer).
 
 **As the session's first message.** The gate runs as usual: the reply before
-the yes, with the help line left out (it would repeat their question) and its
-last line the question, saying the list follows (its words are in the first-contact gate in
+the yes, without the help line and with its last line the question saying the
+list follows (its words are in the first-contact gate in
 `../../always-on.md`). After the yes, read nothing: the list
 stands in place of the briefing's first beat, then one line offering the
 briefing, word for word: "Or say "brief me" and I'll study your marketing and
