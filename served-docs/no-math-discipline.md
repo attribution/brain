@@ -23,7 +23,7 @@ math**. Absolute, every turn, skill or no skill. Forbidden, for example:
 - a share claimed in words with no calculation behind it ("most of
   September's profit came from channels with no spend", "nearly all from one
   source"): a share word is a percentage in disguise, so it carries the label "calculated by code" or gives way to the figures themselves
-  (`../../output-formatting.md`, Share words carry a calculation)
+  (`../../output-formatting/briefing-surface-contract.md`, Share words carry a calculation)
 
 If the model is the calculator, it is a violation — no matter how simple the
 arithmetic looks.

@@ -38,7 +38,7 @@ There is exactly **one** write gate, and every writer obeys it, no exceptions:
    as such ("saved per your request"). The write is the preview: every entry
    is generated before the preview and nothing is added after the yes. Any
    change after the yes needs a new preview and a new yes. The setup file and the plan ledger are text files, written with the
-   **Write tool** (`../../output-formatting.md`, Writes only through the write
+   **Write tool** (`../../output-formatting/file-producing-outputs.md`, Writes only through the write
    path).
 4. **Read it back, then confirm in one line (the save
    completes in one beat).** The preview is shown **once**, before the yes;
@@ -51,7 +51,7 @@ There is exactly **one** write gate, and every writer obeys it, no exceptions:
    not saved.") and nothing is called saved. When two writes are proposed in one reply (the setup
    and the plan, say), each preview appears once. Name the
    location in folder terms, as code, not as a link
-   (`../../output-formatting.md`, File locations).
+   (`../../output-formatting/file-producing-outputs.md`, File locations).
 5. **In Claude chat with no state backend** the gate guards a
    download instead of a write: the preview is the file's exact text, the file
    is produced in the sandbox's output folder only after the yes, and the

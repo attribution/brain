@@ -113,9 +113,9 @@ has no verdict thresholds of its own. It reads the framework-selection field
 
 ## Protocol
 
-**Scoped reads.** A channel or campaign row is a
-filter group (`filter_group_ids`); a keyword or ad-group row is a filter
-(`filter_ids`). A retry after a refused scope goes in the read's audit line
+**Scoped reads.** Scope by the row's kind in this session's filter tree,
+never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
+(a campaign can be either). A retry after a refused scope goes in the read's audit line
 only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
 Scoped reads).
 

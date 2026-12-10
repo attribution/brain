@@ -9,10 +9,9 @@ backward view the stored value is simply not applicable (section 1). **Lifetime 
 reports and features**, the Cohort report and the traffic options included (vendor-confirmed).
 
 **Read the scope from the view record, never from a header.** Skills read `look_forward_scope` from
-`list_project_views` for the view they bind, and only when that view's type is forward. A report
-header with no scope line is consistent with Date range (the API default; a forward Date range
-dashboard header prints model, conversion event and type only) but is
-corroboration, not the source.
+`list_project_views` for the view they bind, and only when that view's type is forward. A forward
+report's header names the scope it ran with ("Look-forward Scope: Date range"; Date range is the API
+default), which corroborates the view record but is never the source.
 
 ### Date range scope (default)
 

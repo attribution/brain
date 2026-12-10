@@ -4,7 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { LIST_CARRIERS, LIST_END, LIST_START, answerFor, capabilityMap, readCapabilities, readmeList } from "../scripts/build-capability-map.js";
 import { PLUGIN_COPY, pluginQuickstart } from "../scripts/build-quickstart.js";
-import { REAL_TREES, SERVED_REFS, rawHeadings, renderRefs, servedRefs } from "../scripts/build-served-refs.js";
+import { REAL_TREES, SERVED_REFS, namedRefs, namesPart, partNames, rawHeadings, renderRefs, servedRefs } from "../scripts/build-served-refs.js";
 import { BRAIN_TOOLS, brainTools, renderTools } from "../scripts/build-brain-tools.js";
 import { refArg } from "../scripts/served-manifest.js";
 import { REPO_ROOT, brainAbs, docPath, pluginSkills, rootDocs, withTopics } from "../scripts/plugin-paths.js";
@@ -132,6 +132,26 @@ describe("The cross-repository check files: served-refs.json and brain-tools.jso
       const file = r.expect === "QUICKSTART.md" ? REAL_TREES.quickstart : path.join(inTree(r.expect) === "plugin" ? REAL_TREES.plugin : REAL_TREES.served, r.expect);
       expect(rawHeadings(readFileSync(file, "utf8")), `${r.from}: ${r.path}, section ${r.section}`).toContain(r.section);
     }
+  });
+  test("named pointers: every (`<path>`, <Name>) names a heading or a bold run-in of that document", () => {
+    const named = namedRefs();
+    expect(named.length).toBeGreaterThan(100);
+    const broken = named.filter((r) => {
+      const where = inTree(r.expect);
+      if (where === null) return true;
+      const file = r.expect === "QUICKSTART.md" ? REAL_TREES.quickstart : path.join(where === "plugin" ? REAL_TREES.plugin : REAL_TREES.served, r.expect);
+      return !namesPart(r.name, partNames(readFileSync(file, "utf8")));
+    }).map((r) => `${r.from}: (${r.path}, ${r.name})`);
+    expect(broken).toEqual([]);
+  });
+  test("named pointers: a moved part fails, a qualifier after the name passes", () => {
+    const parts = partNames("# Doc\n\n## The study window\n\n**Writes only through the write path.** Files are\n\n10b. **The Monday form.**\n");
+    expect(namesPart("The study window: computed, not reasoned", parts)).toBe(true);
+    expect(namesPart("Writes only through the write path", parts)).toBe(true);
+    expect(namesPart("Protocol step 10b", parts)).toBe(true);
+    expect(namesPart("File locations", parts)).toBe(false);
+    expect(namesPart("Remembering is writing", parts)).toBe(false);
+    expect(namesPart("The study windows", parts)).toBe(false);
   });
   test("the committed brain-tools.json is what the builder writes from the brain's text (drift)", () => {
     expect(readFileSync(path.join(REPO_ROOT, BRAIN_TOOLS), "utf8")).toBe(renderTools(tools));

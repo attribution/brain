@@ -146,8 +146,8 @@ the skill. Reads:
    `start` / `end`; it has no paid-only option. For a question about paid
    channels, read it unscoped and answer from the channel rows whose served
    Spend is above zero (declared summary channels left out); for channels the
-   customer named, scope with their `filter_group_ids` from this session's
-   filter tree (`../../output-formatting/corrections.md`, Scoped reads). Pass each polling link through as an "Open this read in
+   customer named, scope each by the parameter its kind in this session's
+   filter tree names (`filter_group_ids` for a group, `filter_ids` for a filter) (`../../output-formatting/corrections.md`, Scoped reads). Pass each polling link through as an "Open this read in
    Attribution" link.
 5. **Read the attribution type it ran with** (the "Attribution Type" line;
    the views list when it is absent, said in the audit line) and state the

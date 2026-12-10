@@ -29,12 +29,13 @@
     actually ran with. Quote that line as the ran-with record, verbatim, and never narrate or
     scope a result by a field in it that does not apply to the report (a cohort header can echo a
     conversion event the cohort report ignores). The comparison prints period A's echo only.
-  - A forward Date range dashboard header prints exactly
-    `Attribution Model: Linear | Conversion Event: <event> | Attribution Type: Forward`: no scope
-    line and no lookback line. A forward Date range **cohort** header prints
-    exactly `Cohort period: Month | Attribution Model: Linear | Conversion Event: <event> |
-    Attribution Type: Forward`: period first, no lookback and no scope line, and it echoes a
-    conversion event the cohort report does not use. A Lifetime header has not been observed.
+  - A forward dashboard header prints
+    `Attribution Model: Linear | Conversion Event: <event> | Attribution Type: Forward |
+    Look-forward Scope: Date range` (or `Lifetime`): the scope the report ran with, and no lookback
+    line. A forward **cohort** header prints `Cohort period: Month | Attribution Model: Linear |
+    Conversion Event: <event> | Attribution Type: Forward | Look-forward Scope: Date range`: period
+    first, no lookback line, and it echoes a conversion event the cohort report does not use. A
+    header whose echo carries no scope prints no scope part.
   - **Not printed** by any header, though they change the numbers: traffic option, revenue group,
     cutoff event, timezone, exclusions, ignore-unsegmented-parameters, event property filter,
     company-based attribution, position-based ratios. Read these from `list_project_views` and

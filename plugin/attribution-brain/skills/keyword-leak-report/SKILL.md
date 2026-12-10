@@ -71,9 +71,9 @@ A still-default value is disclosed once, in plain words.
 
 ## Protocol
 
-**Scoped reads.** A channel or campaign row is a
-filter group (`filter_group_ids`); a keyword or ad-group row is a filter
-(`filter_ids`). A retry after a refused scope goes in the read's audit line
+**Scoped reads.** Scope by the row's kind in this session's filter tree,
+never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
+(a campaign can be either). A retry after a refused scope goes in the read's audit line
 only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
 Scoped reads).
 
@@ -89,8 +89,8 @@ Scoped reads).
 3. **Dates.** The window is the last `keyword_leak_window_days` complete days
    (code tool); its two halves for step 6.
 4. **The long-window read.** `get_dashboard_report` on the money event over
-   the window, `filter_group_ids` scoped to the search channels (a channel or
-   campaign row is a filter group; a keyword or ad-group row is a filter:
+   the window, scoped to the search channels, each by the parameter its kind in the filter
+   tree names (`filter_group_ids` for a group, `filter_ids` for a filter:
    `../../output-formatting/corrections.md`, Scoped reads; a retry stays in the audit line). For each
    judging rule that names another measure, the same read on that rule's
    stored setup.

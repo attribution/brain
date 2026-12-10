@@ -104,6 +104,56 @@ export function servedRefs(t: Trees = REAL_TREES): ServedRefs {
   return { version, refs };
 }
 
+/**
+ * A named pointer: (`<path>`, <Name>), the brain's usual way to point at one part of a document. The name is a heading
+ * or a bold run-in of that document (a bold run-in cannot be fetched by `section`, so these are not in served-refs.json);
+ * a "; ..." or ": ..." after the name qualifies it. Checked by the generated-files test, so a part that moves to another
+ * document fails here instead of sending the brain to a document that no longer holds it.
+ */
+export type NamedRef = { from: string; path: string; expect: string; name: string };
+const NAMED_REF = /\(`((?:\.\.\/)*[\w.\/-]+\.md)`,\s+([A-Z][^()`]{2,120}?)\)/g;
+
+export function namedRefs(t: Trees = REAL_TREES): NamedRef[] {
+  const out: NamedRef[] = [];
+  for (const f of brainFiles(t)) {
+    for (const m of joined(f.text).matchAll(NAMED_REF)) {
+      const expect = convert(m[1]);
+      if (expect === null || /^Section\b/.test(m[2])) continue;
+      out.push({ from: f.rel, path: m[1], expect, name: m[2].trim().replace(/\.$/, "") });
+    }
+  }
+  return out;
+}
+
+/**
+ * The names a named pointer may use for a document: its headings, its bold run-ins and its rule codes (`DF-STEP`), as
+ * plain text, and "step <n>" for each numbered item (a step of a protocol kept in its own document).
+ */
+export function partNames(text: string): string[] {
+  const body = joined(text.replace(/^```[\s\S]*?^```/gm, ""));
+  const bold = [...body.matchAll(/\*\*([^*]+?)\*\*/g)].map((m) => m[1]);
+  const codes = [...text.matchAll(/`([A-Z]{2,}(?:-[A-Z]+)+)`/g)].map((m) => m[1]);
+  const steps = [...text.matchAll(/^\s*(\d+[a-z]?)\.\s/gm)].map((m) => `step ${m[1]}`);
+  return [...rawHeadings(text), ...bold, ...codes, ...steps].map((n) => plain(n).replace(/[.:]$/, "").trim()).filter((n) => n.length > 2);
+}
+
+/**
+ * Whether a pointer's name names a part. The name's qualifier (from its first ";" or ": ") is dropped; then the name
+ * and a part match when one is the other or starts the other at a word boundary ("File locations" names "File
+ * locations in folder terms, on a local surface only"; "Protocol" names "Protocol step 2"). A name ending "step <n>"
+ * matches a numbered item; "<A> and <B>" matches when both do.
+ */
+export function namesPart(name: string, parts: string[]): boolean {
+  const n = name.split(/;|: /)[0].trim().toLowerCase();
+  const lower = parts.map((p) => p.toLowerCase());
+  const starts = (long: string, short: string) => long.startsWith(short) && /^(?:$|[\s.,;:—(-])/.test(long.slice(short.length));
+  if (lower.some((q) => starts(n, q) || starts(q, n))) return true;
+  const step = /\bstep (\d+[a-z]?)$/.exec(n);
+  if (step && lower.includes(`step ${step[1]}`)) return true;
+  const both = n.split(" and ");
+  return both.length === 2 && both.every((b) => b.length > 2 && namesPart(b, parts));
+}
+
 /** One reference per line, so a diff of the committed file reads line by line. */
 export function renderRefs(r: ServedRefs): string {
   return `{ "version": ${JSON.stringify(r.version)},\n  "refs": [\n${r.refs.map((x) => `    ${JSON.stringify(x)}`).join(",\n")}\n  ] }\n`;

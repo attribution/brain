@@ -79,9 +79,9 @@ the brain runs and no file it writes. So it is built on a local surface
 everywhere, and whether it is shown follows the first line of the tool's
 result (`../../visual-exports.md`, A page).
 
-**Scoped reads.** A channel or campaign row is a
-filter group (`filter_group_ids`); a keyword or ad-group row is a filter
-(`filter_ids`). A retry after a refused scope goes in the read's audit line
+**Scoped reads.** Scope by the row's kind in this session's filter tree,
+never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
+(a campaign can be either). A retry after a refused scope goes in the read's audit line
 only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
 Scoped reads).
 **Scope ids are mechanical (`../../output-formatting.md`).** A

@@ -25,6 +25,6 @@
 
 Not vendor-confirmed: what the reports print, which any read shows.
 
-- Forward Date range dashboard header prints model, event, type; no scope or lookback line.
-- Forward Date range cohort header prints period, model, event, type; no scope or lookback line.
+- Forward dashboard header prints model, event, type and look-forward scope; no lookback line.
+- Forward cohort header prints period, model, event, type and look-forward scope; no lookback line.
 - The served dashboard report has no Raw Traffic row.

@@ -31,9 +31,11 @@ check the claim against it. A claim the latest read contradicts is replaced by
 the open-correction line above; a claim no read this session touches is stated
 as of the date the plan file gives it ("as of <date>"), never as current.
 
-**Scoped reads.** A channel or a campaign row is a
-**filter group**; a keyword or an ad-group row is a **filter**. Scope a read by
-the matching parameter (the channel list marks which is which). Never send an
+**Scoped reads.** Scope a read by the row's kind in this session's filter
+tree, never by what the row is called: a node of `get_filter_tree` whose `t` is
+`g` (or, with no `t`, one that has children) is a **filter group** and takes
+`filter_group_ids`; any other node is a **filter** and takes `filter_ids`. A
+channel is usually a group, but a campaign can be either. Never send an
 empty filter group (the server refuses one). Scoped reads use the
 dashboard, comparison and cohort reports only: the Preview timeframe and
 channel performance reports scope neither their Summary nor their Total, so

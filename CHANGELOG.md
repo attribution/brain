@@ -25,6 +25,10 @@
   has one. There is no preview and no "say yes" for a page any more, and nothing is written to your folder for it.
 - **A page is read on screen.** A dashboard or a board page is shown in the conversation. The two page files and the
   PDF are gone: asked for either, the brain shows the page and says it is for reading on screen.
+- **A read scoped to a channel or a campaign uses the kind Attribution's filter tree gives it,** not what the row is
+  called, so a campaign that is a single filter is no longer refused and retried.
+- **A forward report's header now names its look-forward scope,** and the brain reads it as a check on the view's
+  setting, never in place of it.
 - **Pages are no longer limited to Claude chat.** Asked for a dashboard or a board page in Claude Code on your
   computer or in Cowork with a connected folder, the brain now builds it there, and it is shown wherever your app
   shows pages. Files (a recap file, a hand-off list, the export) are still built in Claude chat.

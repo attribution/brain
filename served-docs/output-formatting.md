@@ -49,7 +49,7 @@ surface uses the plain-language equivalent:
 | a framework code: DF-LADDER, DF-TEST, DF-STEP, DF-REVERSE, DF-GRAMMAR, DF-FLOOR, DF-MATURITY | The rule in plain words, "(our rule: a test settles an unclear result)", from the plain-words column of `../../decision-framework.md`'s section table; the code goes in the audit line |
 | brain-derived, code tool | "calculated by code" as the label; "calculated" as the verb |
 | Adjudicated, adjudication | "decided", "the result" ("Decided: none yet") |
-| a plan-file status key: BUYER-ATTESTED, DATA-VERIFIED, UNVERIFIED, DISCREPANCY, BROKEN, adjudicated-kept | The plain label (`../../config-resolution.md`, Plain-word statuses): "in your words", "confirmed in the data", "not done yet", "you said it was done, but spend continues", "spend came back mid-test", "decided: kept" |
+| a plan-file status key: BUYER-ATTESTED, DATA-VERIFIED, UNVERIFIED, DISCREPANCY, BROKEN, adjudicated-kept | The plain label (`../../config-resolution/plan-ledger.md`, Execution field renderings): "in your words", "confirmed in the data", "not done yet", "you said it was done, but spend continues", "spend came back mid-test", "decided: kept" |
 | N orders' worth / deals' worth of credit | "about N orders" ("about 38 orders"), with the fractional-credit explainer once per session in chat; the exact figure in appendices and plan files. It holds everywhere outside the explainer: a share's inputs read "24.333 of 511 orders", and a Plan line's baseline reads "a baseline of about 607 orders" |
 
 **Marketer words kept, explained once.** "Holdout" and
@@ -222,8 +222,8 @@ field in it that the report does not use (the parameter-pool rule, the no-semant
 ignores. **Traffic option, revenue group, cutoff event, and the event property
 filter are never in any header**; a skill that relies on one reads it from
 `list_project_views` and states it in the audit line. The look-forward scope is
-read from `list_project_views` too; a header with no scope line corroborates
-Date range but is never the source. The paths header prints what was sent,
+read from `list_project_views` too; a forward header's "Look-forward Scope"
+corroborates it but is never the source. The paths header prints what was sent,
 including a model the paths report ignores; an audit line marks it "(sent, not
 used by paths)".
 ## Customer vocabulary
@@ -319,7 +319,7 @@ shown then. Never re-ask an offer the customer declined.
 **Saved means written (the ask-then-write rule in `../../always-on.md`).** "Saved", "remembered",
 "noted for next time" and "for later sessions" appear only after an approved
 write landed in the setup file or the plan ledger
-(`../../config-resolution.md`, Remembering is writing). Before that, the words
+(`../../config-resolution/remembering-is-writing.md`, Remembering is writing). Before that, the words
 are "I can save", "nothing is saved until you say yes".
 
 Read `../../output-formatting/warranty-boundary.md` (Warranty boundary) when you write the session's first skill-labeled analysis output or the briefing's head.

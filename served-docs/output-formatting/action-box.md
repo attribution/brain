@@ -82,7 +82,7 @@ bullet follows the decision-rule grammar (`../../decision-framework.md`,
   plain-text line directly under the legend (never a numbered item): "Want me
   to save this as your plan and track the tests? I'll show you exactly what I'd
   record first.
-  If you want it narrower or staged, say so - this plan is a proposal." A gated write (`../../config-resolution.md`, Plan and test
+  If you want it narrower or staged, say so - this plan is a proposal." A gated write (`../../config-resolution/plan-ledger.md`, Plan and test
   ledger), never automatic; it never displaces the tracking-first next step.
   **That line is the folder's.** In Claude chat with no state
   backend nothing is tracked between chats, so the box ends with the plan-file
