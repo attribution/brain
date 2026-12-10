@@ -462,8 +462,28 @@ sandbox check (S0 and the owner's parallel check) · verdict (GO / NO-GO).
 ## After the run
 
 1. Write the scorecard and the verdict.
-2. Clear each VERIFY-IN-APP flag the run confirmed, in orientation and
-   `docs/quickstart/plugin.md`; correct the wording where it was wrong; rebuild.
+2. Check each open in-app item below against what the run saw; correct the
+   plugin wording where it was wrong, and clear the item here. Clear each
+   VERIFY-IN-APP flag the run confirmed in `docs/quickstart/plugin.md`; rebuild.
+
+### Open in-app items (orientation)
+
+The plugin carries no VERIFY-IN-APP comments (they cost bytes on every read),
+so the open orientation items are kept here. Each names the reference file
+whose wording depends on it, under `plugin/attribution-brain/skills/orientation/references/`.
+
+- `empty-state.md`: the plugin install path, + > Plugins > Add or manage
+  plugins, then search (confirmed on the web app; still to confirm in the app).
+- `empty-state.md`: the Owner path label.
+- `empty-state.md`: Connectors lists the claude.ai-level "claude.ai Attribution
+  MCP", not the folder's own server.
+- `empty-state.md`: the sign-in button label (or Settings, then Connectors); if
+  the folder's own server cannot be signed in from the app, use the claude.ai
+  custom-connector flow.
+- `empty-state.md`: whether the tool approval prompt appears in the app, and its
+  wording.
+- `project-switch.md`: the Customize, Connectors, Disconnect path and labels.
+- `sign-out.md`: the /mcp sign-out label (Clear authentication or similar).
 3. Log findings after #165, redacted.
 4. If S0 contradicted the design basis, record it in SPEC §27 and adjust before
    any re-run.
