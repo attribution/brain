@@ -4,7 +4,7 @@ At `brains/<brain>/plan.local.md`, gitignored. **Changed only through the write 
 status, date or note).
 
 **Where it lives, in plain words.** "in your brain folder on this computer, separate from the brain's own files."
-Never call it private.
+Never call it private, unshared or not uploaded.
 
 ### Header
 

@@ -80,5 +80,5 @@ offer the report/computation that would produce it.
 
 ## Citing figures
 
-> $1,240 revenue (`get_dashboard_report`, last 7d, last_touch) — Attribution-warranted.
-> −$310 week over week (1,240 − 1,550 from the two reads above; calculated by code) — validate.
+> <revenue> revenue (`get_dashboard_report`, last 7d, last_touch) — Attribution-warranted.
+> <change> week over week (<this week> − <last week> from the two reads above; calculated by code) — validate.
