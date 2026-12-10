@@ -24,96 +24,44 @@ metadata:
 
 ## What this skill does
 
-The highest-stakes DTC skill. The user asks a budget-shift question. The
-skill **inherits profit-leak-finder's Stage 1 rank-based candidate
-surfacing** — it walks terminal leaves and ranks **every**
-negative-`Profit (loss)` leaf most-negative first, with **no dollar gate**.
-The three scenarios — Aggressive, Moderate, Hold — are **cut depths** into
-that ranked list:
-
-- **Aggressive** — cut the full ranked candidate list.
-- **Moderate** — cut the worst few (a deliberately conservative subset).
-- **Hold** — cut nothing; flag the list and observe one more period.
-
-Because the candidates are rank-based, **a mis-scaled threshold can never
-empty a scenario**.
-
-For each leaf the skill names Spend, Revenue, and Profit (loss) **verbatim**
-(Attribution-warranted). **Per scenario** (Aggressive and Moderate — Hold
-cuts nothing) it then **code-computes two same-basis sums** via the
-code-execution tool, inputs and operation shown, labeled **"calculated by code"**:
-
-- **spend-freed** — the sum of the scenario's leaves' Spend.
-- **revenue-at-risk** — the sum of the scenario's leaves' attributed Revenue.
-
-**revenue-at-risk is a CEILING, not a forecast** (the most you could lose;
-true incremental loss is lower — see Framing). The two sums are kept
-**separate**: there is no single net-benefit number, because the gap between
-them is exactly where incrementality uncertainty lives.
-
-The skill is **source-side only**: it quantifies what cutting these leaves
-frees and risks (backward-looking). It does **not** forecast what moving the
-freed budget to another channel would PRODUCE — that is a forward
-projection requiring a model the brain does not have. The skill **refuses**
-to recommend on platform-CPL logic alone, and surfaces the warranty
-boundary **before** any scenario.
+Answers a budget-shift question from **profit-leak-finder's Stage 1 rank-based candidate surfacing** (every
+negative-`Profit (loss)` leaf, worst first, **no dollar gate**), cut at three depths — **Aggressive** (the full
+list), **Moderate** (the worst few), **Hold** (cut nothing; observe one more period) — each with two code-computed
+sums, **spend-freed** and **revenue-at-risk**, kept **separate**. **Source-side only:** never what freed budget would
+PRODUCE elsewhere. It **refuses** to recommend on platform-CPL logic alone, and surfaces the warranty boundary
+**before** any scenario.
 
 ## When to trigger
 
-- The user asks should-I-cut / should-I-shift / where-should-I-move
-  questions about budget.
-- A weekly review (run by `weekly-pacing-review`) suggests reallocation
-  and the user wants concrete scenarios.
+- Should-I-cut / should-I-shift / where-should-I-move budget questions, or a reallocation a `weekly-pacing-review`
+  suggested.
 
 Do NOT trigger:
 
-- For "where are my leaks" — that's `profit-leak-finder`, whose Stage 1
-  surfacing this skill mirrors. (profit-leak ranks; it does not sum.)
-- For "what's working" — that's `winning-creative-amplifier`.
-- For a platform-reconciliation question — that's
-  `platform-vs-attributed-credit-check`.
+- For "where are my leaks" (`profit-leak-finder`), "what's working" (`winning-creative-amplifier`) or platform
+  reconciliation (`platform-vs-attributed-credit-check`).
 
 ## Required tools
 
-- `list_project_views` - to read the bound view's attribution type and, on a
-  forward view, its `look_forward_scope` (scope reading, above).
+- `list_project_views` - the bound view's attribution type and, on a forward view, its `look_forward_scope`.
 - `get_dashboard_report` (one call) — Attribution's view of the window.
-- The **code-execution tool** — computes the per-scenario `spend-freed` and
-  `revenue-at-risk` sums over the leaves' MCP-read values. The model never
-  does the arithmetic; the tool does, inputs shown. Follow the
-  code-boundary convention in `../../output-formatting.md`.
-- May consult `get_project_context` if not visible in this conversation.
+- The **code-execution tool** — the per-scenario sums (step 8). The model does no arithmetic.
+- `get_project_context` if not visible.
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`:
-`brain-config.local.md` overrides `brain-config.md`, and a binding field
-(`default_view_id`, `primary_attribution_model`, `primary_conversion_event`)
-still on its template placeholder means the brain is unbound — the skill stops
-and says so rather than passing a placeholder to `get_dashboard_report`. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
+(`default_view_id`, `primary_attribution_model`, `primary_conversion_event`) still on its template placeholder means
+the brain is unbound — stop and say so, never pass a placeholder to `get_dashboard_report`. Reads:
 
-- `default_view_id`, `primary_attribution_model`,
-  `primary_conversion_event` — standard tool params.
-- `kill_loss_threshold` — an **action label** only: a cut leaf at or below
-  this Profit (loss) is annotated **recommend-cut**. It does **NOT** gate
-  candidacy (rank-based) and does **NOT** define scenario membership (depth).
-- `fix_loss_threshold` — the action-label boundary: a cut leaf between this
-  and `kill_loss_threshold` is annotated **review**. A label only; never
-  gates. Must be less negative than `kill_loss_threshold`.
-- `conversion_settling_days` — the forward conversion-settling assumption
-  (reused from `weekly-pacing-review` / `profit-leak-finder`): if a scenario
-  includes leaves in a still-settling window, its sums are provisional.
-- `max_spend_shift_per_period` — named as the upper bound on how much spend
-  should move across periods, regardless of scenario.
-- `manual_rollup_channels` — declared spend-re-slicing aggregation channels. Leaves under these are **excluded** from the candidate list,
-  the scenarios, AND the per-scenario sums (`../../no-math-discipline.md`) —
-  otherwise a rollup re-slices spend already counted under a real channel and
-  the sums double-count. If empty, the skill notes no rollup is excluded.
+- `default_view_id`, `primary_attribution_model`, `primary_conversion_event` — standard tool params.
+- `kill_loss_threshold` / `fix_loss_threshold` — action labels only (step 7), never candidacy or membership;
+  `fix_loss_threshold` must be less negative.
+- `conversion_settling_days` — step 9. `max_spend_shift_per_period` — the per-period ceiling, named regardless of
+  scenario.
+- `manual_rollup_channels` — **excluded** from the candidates, the scenarios, AND the sums (step 5).
 
-This skill does **NOT** read `materiality_floor` (rank-based; no spend gate).
-
-Per the loud-defaults rule, any defaulted threshold is disclosed. Per the warranty, the warranty boundary is surfaced before any recommend-cut. The
-default-reliance rule is canonical in `../../output-formatting.md`.
+Not `materiality_floor`. Any defaulted field is disclosed (`../../output-formatting.md`).
 
 ## Protocol
 
@@ -121,186 +69,81 @@ default-reliance rule is canonical in `../../output-formatting.md`.
 
 2. Read `../budget-reallocation-grounded/references/platform-refusal.md` (2. Refusal check (platform-CPL)) when the question cites platform metrics without Attribution data, in Claude chat, Cowork or a Code session.
 
-3. **Resolve event, model, window.** Consult `../pick-conversion-event/SKILL.md`
-   and `../pick-attribution-model/SKILL.md`. Default window: `last 30 days`. Use
-   explicit `start`/`end`. Record `window_end` and the as-of date for the
-   maturity check (step 9). One report, one model, one window, one revenue
-   group — so the sums in step 8 are **same-basis**.
+3. **Resolve event, model, window.** Per `../pick-conversion-event/SKILL.md` and `../pick-attribution-model/SKILL.md`.
+   Default `last 30 days`, explicit `start`/`end`. Record `window_end` and the as-of date (step 9). One report, one
+   model, one window, one revenue group, so step 8's sums are **same-basis**.
 
 4. **Call `get_dashboard_report`** with resolved params.
 
-5. **Surface the rank-based candidate list (inherit profit-leak Stage 1).**
-   Walk terminal leaves (`└─` depth detection; **never double-count a
-   parent with its children**). Keep every negative-`Profit (loss)` leaf,
-   read verbatim, and **rank most-negative first** (sorting returned values
-   is no-math-safe). **No dollar gate** decides candidacy. **Exclude every
-   leaf under a channel in `manual_rollup_channels`** (config): a rollup
-   re-slices spend already counted under a real channel, so including it in
-   the candidate list, the scenarios, or the step-8 sums would **double-count**
-   — and the no-parent-double-count check does NOT catch this cross-channel
-   overlap (`../../no-math-discipline.md`). If `manual_rollup_channels` is empty,
-   note that no rollup is excluded.
+5. **Surface the rank-based candidate list (inherit profit-leak Stage 1).** Terminal leaves only (`└─` depth;
+   **never double-count a parent with its children**); every negative-`Profit (loss)` leaf, verbatim, worst first.
+   **No dollar gate.** **Exclude every leaf under a channel in `manual_rollup_channels`** (it would double-count; the
+   parent check does NOT catch it). If the list is empty, note no rollup is excluded.
 
 6. **Cut depths → scenarios.** None is empty when negatives exist:
    - **Aggressive** — the **full** ranked candidate list.
-   - **Moderate** — the **worst few** (top-3 most-negative; if fewer than 3
-     candidates, Moderate equals the candidate list).
+   - **Moderate** — the **worst few** (top-3 most-negative; with fewer than 3 candidates, the whole list).
    - **Hold** — **no** leaves; flag the list to observe one more period.
 
-7. **Annotate each cut leaf** with an action label (label, never a gate):
-   **recommend-cut** if `Profit (loss) ≤ kill_loss_threshold`, else
-   **review**. Disclose reliance on still-default thresholds.
+7. **Annotate each cut leaf**: **recommend-cut** if `Profit (loss) ≤ kill_loss_threshold`, else **review**. Disclose
+   still-default thresholds.
 
-8. **Code-compute the two per-scenario sums** (Aggressive and Moderate;
-   Hold cuts nothing → no sums). Via the **code-execution tool**, following
-   the code-boundary convention (`../../output-formatting.md`: quoted
-   here-doc, **bare numeric literals** into the code, attach the `$` only in
-   the model-authored output):
+8. **Code-compute the two per-scenario sums** (Aggressive and Moderate; Hold has none). Via the **code-execution
+   tool**, per the code-boundary convention (`../../output-formatting.md`: quoted here-doc, **bare numeric literals**
+   into the code, the `$` attached only in the model-authored output):
    - **spend-freed** = Σ of the scenario leaves' Spend.
    - **revenue-at-risk** = Σ of the scenario leaves' attributed Revenue.
-   **Show the per-leaf input values that feed each sum and the operation.**
-   Label both **calculated by code (the buyer validates)**, distinct from the
-   warranted per-leaf reads. The model performs no arithmetic itself.
+   **Show the per-leaf input values that feed each sum and the operation.** Label both **calculated by code (the
+   buyer validates)**, distinct from the warranted reads.
 
-9. **Maturity / basis-soundness.** Let `age = as_of − window_end`. If the
-   scenario includes leaves in a still-settling window
-   (`age < conversion_settling_days`), both sums are **not final yet** — say
-   so and that they firm up over roughly the settling horizon (disclose the
-   default settling reliance). Confirm the summed values are **same-basis**
-   (step 3) so the sum is meaningful; name the model and window with the
-   figures.
+9. **Maturity / basis-soundness.** If `as_of − window_end < conversion_settling_days`, both sums are **not final
+   yet** (disclose default reliance). Name the model and window with the figures.
 
-10. **Framing (the crux) — state with the sums:**
-    - **revenue-at-risk is bidirectional, not an unconditional ceiling**
-      (`../../no-math-discipline/attributed-credit-not-incrementality.md`, "attributed credit is not causal
-      incrementality"). For **over-attributed direct-response** leaves it is
-      a **CEILING** — the most you could lose; the true loss is **lower**
-      because some of those customers would convert through other touches
-      even without this spend. But for **upper-funnel / assist** cut leaves
-      the attributed sum can **UNDERstate** the loss — a **floor**, not a
-      ceiling — because their conversions are **credited elsewhere**. For any
-      cut leaf you suspect is upper-funnel, treat revenue-at-risk as
-      **uncertain in both directions** and **validate with a holdout test
-      before acting**. Measuring the real figure needs a holdout or
-      media-mix model **the brain does not run**. Never a point forecast
-      ("you'll lose $X"). Surface this **once per scenario set**, not per leaf.
-    - **spend-freed** is **freed**, not **saved**: reallocated budget is
-      redeployed, not saved.
-    - **No single net-benefit number** — keep spend-freed and
-      revenue-at-risk separate.
+10. **Framing (the crux) — state with the sums**, once per scenario set, in the template's words:
+    **revenue-at-risk is bidirectional, not an unconditional ceiling**
+    (`../../no-math-discipline/attributed-credit-not-incrementality.md`, "attributed credit is not causal
+    incrementality") — a ceiling for direct-response leaves, possibly a floor for upper-funnel / assist ones (validate
+    those with a holdout before acting); never a point forecast ("you'll lose $X"). **spend-freed** is freed, not
+    saved. **No single net-benefit number.**
 
 11. Read `../budget-reallocation-grounded/references/destination-refusal.md` (11. Source-side only) when the customer asks what moving the freed budget would gain, in Claude chat, Cowork or a Code session, here or after the briefing's study runs these scenarios.
 
-12. **Model + re-run; warranty; hand off.** Name the model
-    and offer the alternate. Surface the warranty boundary (once per session) before any
-    recommend-cut. End with the user's next-step choice, not the skill's.
+12. **Model + re-run; warranty; hand off.** Name the model and offer the alternate. Surface the warranty boundary
+    (once per session) before any recommend-cut. End with the user's next-step choice, not the skill's.
 
 ### Against the objective (`../../settings.md`, section 1b)
 
 - **Fences first.** A never-touch line is never a candidate: it is named once
   as fenced ("left out: <line>, a line you said never to touch"), and the
   scenarios are built from the rest.
-- **The cap and the ceiling in force.** Each scenario's spend-freed share is
-  checked against the period in force's step cap (else the all-year step
-  cap), named with whose it is.
+- **The cap and the ceiling in force.** Each scenario's spend-freed share is checked against the period in force's
+  step cap (else the all-year step cap), named with whose it is.
 - Read `../budget-reallocation-grounded/references/growth-destination.md` (Where freed spend could go (growth)) when the goal in force is growth, asked in Claude chat, Cowork or a Code session, or in the briefing's study (a scheduled run's prompt too).
-- **An invitation to judge a line** ("budget allocation is a fair question")
-  runs these scenarios for that line, never a hold.
+- **An invitation to judge a line** ("budget allocation is a fair question") runs these scenarios for that line,
+  never a hold.
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the code tool in the same turn, before it
+appears, with its inputs shown and labeled "calculated by code"; with no code tool it never appears ("not
+calculated"). Never print a figure and then retract it.
 
-Per `../../no-math-discipline.md` (recalibrated — code-computed sums with
-inputs shown are a permitted source, the model's own arithmetic is not):
+Per `../../no-math-discipline.md`:
 
-- **Per-leaf reads are verbatim** (Attribution-warranted); the model never
-  adjusts them.
-- **The two per-scenario sums are computed by the code-execution tool, not
-  the model** — per-leaf inputs and the Σ operation shown, labeled
-  "calculated by code". Follow the code-boundary convention
-  (`../../output-formatting.md`): quoted here-doc, bare numeric literals into
-  the code, the `$` attached only in the model-authored output.
-- **revenue-at-risk is a ceiling, never a forecast** — no "you'll lose $X."
-- **No single net-benefit number** — spend-freed and revenue-at-risk stay
-  separate; their gap is the incrementality uncertainty.
-- **Never project / never assume reinvestment efficiency** — the skill does
-  not forecast what moved budget would produce (source-side only).
-- **Never double-count a parent with its children.**
-- **An all-zero / empty candidate list is a data question**
-  (`../../zero-result-protocol.md`): diagnose the read (event,
-  window, view) before concluding; "no negative leaves to cut" can be genuine,
-  but never narrate it as a clean finding without flagging it could be a data /
-  scope artifact.
+- **Per-leaf reads are verbatim.** **The two per-scenario sums are computed by the code-execution tool, not the
+  model**, inputs and Σ shown. No forecast, no net-benefit number, no reinvestment efficiency, no parent
+  double-count.
+- **An all-zero / empty candidate list is a data question** (`../../zero-result-protocol.md`): diagnose event, window
+  and view first; never narrate "no negative leaves to cut" as clean without flagging a possible data / scope
+  artifact.
 
 ## Output format
 
-**The briefing's order (`../../output-formatting/action-box.md`, Action box):**
-the label (and the warranty, the canonical boundary, once per session in its
-fixed position, `../../output-formatting/warranty-boundary.md`, Warranty boundary; there is no
-adapted form), then the reads with their links and audit lines, then the
-headline and the data, then what it means, then **what to do: the action
-box**, then the standing lines, then "Next:". The box comes after the data it
-rests on, never above it. The box is 3–5 imperative bullets: each headline a pure imperative with
-**no numbers**, an italic justification below it (evidence with **at most one
-number**, a **confidence grade** where the call isn't certain, and the
-**trigger** that would change it), tracking first whenever the untraced share
-is above the alert line (the register rule in `../../always-on.md`). Sub-floor observations stay
-**out** of the box — fenced after it as watching-not-acting.
+Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when you write this skill's output, its action box included.
 
-**The box is a plan, not a posture** (`../../decision-framework.md`; the
-plan-bearing action boxes in `../../output-formatting.md`). Every justification
-cites its framework rule in plain words ("our rule: a test settles an unclear result"), the code in the box's audit line; a call not derivable
-from a cited rule is labeled "(judgment)". Every non-certain bullet carries a
-**Plan** line: the adjudicating metric with the report to re-run, the re-check
-date (computed by the code-execution tool from a date already in the output
-plus the configured duration, labeled "calculated by code", never mental math), and
-the reversal condition. One legend line under the box says whether the
-decision framework is still the generic default: read the framework-selection
-field in the brain's config and disclose reliance while it carries its loud
-marker.
-
-**Tight constraints, restated here because live output drifts from them:**
-
-- **Every bullet cites a framework section or is labeled "(judgment)" - the
-  tracking bullet included.** "Fix tracking first" cites `DF-LADDER` (a
-  tracking gap caps the ladder); it is not exempt because it looks obvious.
-- **One number per justification.** Any further figure stays in the data
-  above the box, where it keeps its report link.
-- **Regular dashes only** (" - "), never an em-dash or en-dash: in the
-  headlines, the justifications, the Plan lines, **and the legend line**
-  ("Our rules: your decision framework - the generic default, which you
-  haven't customized.").
-
-**Offer to record the plan (the plan ledger).** The box ends, directly under
-the legend line, with one plain-text offer - not a numbered item: "Want me to
-save this as your plan and track the tests? I'll show you exactly what I'd
-record first.
-If you want it narrower or staged, say so - this plan is a proposal." In Claude chat with no state backend, the plan-file line replaces it (`../../output-formatting.md`): no chat line says "track the tests". It is a write-gate offer (`../../config-resolution/plan-ledger.md`, Plan and
-test ledger): nothing is written until the buyer sees the exact entries and
-says yes. Each test entry carries its baseline (figure, link, window, basis)
-and its threshold (the brain's moved-threshold default unless overridden, and
-disclosed) - a test without both is not adjudicable and is not offered for the
-ledger. The offer never displaces the next step: when an Unknown-Source
-disclosure above the alert share appears, the next-step section still begins
-with fixing tracking.
-
-**When the buyer pushes back on scope, re-prescribe within the framework**
-(`../../decision-framework.md`, `DF-GRAMMAR`, Buyer-revised scope). Narrower,
-staged, or a holdout instead of a pause-and-watch: revise and re-prescribe
-through the same grammar and the same write gate. Looser than the evidence
-supports: say it is outside the framework and record it only as the buyer's
-own call, never prescribe it.
-
-**The ladder bounds the verb** (`DF-LADDER`). The scenarios are cut **depths**,
-not verdicts: the action box prescribes a chosen scenario as a **pause-test
-set** (`DF-TEST`) until a test judges it. The step-size cap stays a
-**disclosed constraint** (`DF-STEP`), never a computed one; the scenarios are
-unchanged by it.
+**The ladder bounds the verb** (`DF-LADDER`). The scenarios are cut **depths**, not verdicts: the action box
+prescribes a chosen scenario as a **pause-test set** (`DF-TEST`) until a test judges it. The step-size cap stays a
+**disclosed constraint** (`DF-STEP`), never a computed one; the scenarios are unchanged by it.
 
 Read `../budget-reallocation-grounded/references/handoff-in.md` (Handoff in from profit-leak-finder) when profit-leak-finder handed over cut candidates, in Claude chat, Cowork or a Code session.
 
@@ -356,21 +199,12 @@ Even under Aggressive, no single shift should exceed
 <max_spend_shift_per_period> (the buyer's risk ceiling; disclose if default).
 ```
 
-Labels, sums, and the settling caveat carry the default-reliance disclosure
-per `../../output-formatting.md` while the governing field is still default.
-
 ## Closing
 
-End with the user's choice surfaced, not a skill recommendation. Examples:
-
-- *Pick a scenario or ask me to re-run it sharing credit another way. To
-  reconcile against a platform's view first, paste the platform numbers and
-  I'll hand off to `platform-vs-attributed-credit-check`.*
-- *Next: run `winning-creative-amplifier` to find where the reallocated
-  spend could land — its current performance, not a forecast.*
-
-Never close with filler. Never close with the skill's own recommendation —
-the skill lists trade-offs; the buyer chooses.
+End with the user's choice surfaced, e.g. *Pick a scenario or ask me to re-run it sharing credit another way. To
+reconcile against a platform's view first, paste the platform numbers and I'll hand off to
+`platform-vs-attributed-credit-check`.* Never close with filler or with the skill's own recommendation — the skill
+lists trade-offs; the buyer chooses.
 
 **The capability pointer.** After the next step, at most one
 more line: this skill's rows in the capability map's pointer table
@@ -384,6 +218,4 @@ offer above, when this close makes it, is its one pointer.
 
 - "Should I cut Meta?"
 - "Where should I reallocate spend?"
-- "What's the budget shift recommendation?"
 - "Can I move money from Google to Meta?"
-- "Show me the scenarios for cutting underperformers."
