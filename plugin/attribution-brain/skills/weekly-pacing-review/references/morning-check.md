@@ -14,8 +14,8 @@ comparison read's audit line ends "settings: from the task prompt" (or
   are left out, and said so in the briefing's words**: declared ones and
   those found by orientation step 4's fixed test (spend equality over the
   top-level rows with spend above $0.00, and the revenue gap in whole cents
-  by the code tool). One line names them: '"Paid Traffic", "All Google" and "Sales
-  Rollup" look like summary channels that re-count others, so I have not
+  by the code tool). One line names them, each name the account's own
+  channel as served: '"<channel>", "<channel>" and "<channel>" look like summary channels that re-count others, so I have not
   counted them as running.' Never "rollup" on the surface.
 - **What is due:** the plan's items dated today or earlier and not yet
   decided (`../orientation/references/standing-plan.md`, A5b), or "nothing

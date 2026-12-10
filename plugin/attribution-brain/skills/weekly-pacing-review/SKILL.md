@@ -147,7 +147,8 @@ to <current_end>** against **<prior_start> to <prior_end>**, as-of
 
     - **Incomplete** — not fully closed (`window_end` on/after today). →
       **Withhold every delta**; show both raw values and the Summary totals,
-      the recent one marked **incomplete**, and offer to re-run once closed.
+      the recent one marked **incomplete**, say the period has not closed yet,
+      and offer to re-run once closed.
     - **Provisional (complete but still settling)** — closed but
       `age < conversion_settling_days`. → **Show the deltas**, **labeled
       provisional**: still settling, firming up over roughly the next
