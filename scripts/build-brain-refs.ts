@@ -8,8 +8,8 @@
  *   from      the file that makes the reference, by its path from the plugin root
  *   path      the path exactly as the brain writes it (`../../settings.md`, `../briefing/references/dating.md`,
  *             `skills/orientation/VERSION`)
- *   expect    the document it names, by its path from the plugin root (always-on's conversion: drop a leading
- *             `../../`; `../<skill>/<rest>` is `skills/<skill>/<rest>`)
+ *   expect    the document it names, by its path from the plugin root (resolved from a skill's folder, as always-on's
+ *             Paths paragraph says: drop a leading `../../`; `../<skill>/<rest>` is `skills/<skill>/<rest>`)
  *   section   the heading exactly as written in that document, when the reference names a section (by its heading or
  *             by its number), else null
  *

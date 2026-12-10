@@ -1,6 +1,6 @@
 // Nothing points nowhere. Every document of the brain is a file in the plugin folder (plugin/attribution-brain/), named
-// by its path from the plugin root. always-on.md teaches the one conversion from the forms a skill writes to that path: drop a leading `../../`;
-// `../<skill>/<rest>` is `skills/<skill>/<rest>`. Every check here is a function of the roots it reads, so the "can it
+// by its path from the plugin root. A path a skill writes resolves from its skill folder (always-on.md, Paths), which
+// comes to the same conversion: drop a leading `../../`; `../<skill>/<rest>` is `skills/<skill>/<rest>`. Every check here is a function of the roots it reads, so the "can it
 // fail" tests at the bottom run the same functions on a temporary copy of the real files with one real thing broken.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
