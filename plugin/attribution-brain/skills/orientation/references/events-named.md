@@ -1,11 +1,9 @@
 ### A6b. Events the customer names
 
-When the customer names an event or an order type for a read ("draft
-orders", "created orders", "demo requests"), match it against the project's
-event list from `get_project_context` (or `list_event_names`) **before any
-read**. An exact match (case and spacing aside) is used and named in the
-audit line. With no exact match, the next output is **one line asking which
-event they mean**, listing the closest names from the list with numbers
-("I don't see an event called draft orders. Did you mean 1 Draft Order
-Created or 2 Draft Order Completed?"); no read runs on a guessed name. An
-answer by number or name is used as given.
+An event or order type the customer names for a read ("draft orders") is
+matched against `get_project_context`'s event list (or `list_event_names`)
+**before any read**. An exact match (case and spacing aside) is used and named
+in the audit line. Otherwise the next output is **one line asking which**,
+numbered closest names ("I don't see an event called draft orders. Did you
+mean 1 Draft Order Created or 2 Draft Order Completed?"); never a read on a
+guessed name.
