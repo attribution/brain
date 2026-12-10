@@ -1,0 +1,47 @@
+{
+  "name": "atb-attribution-brains",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Attribution Reference Brain Library — Markdown skills for Claude Code plus a TypeScript linter and Vitest checks of the plugin's real files.",
+  "license": "MIT",
+  "author": "Attribution, Inc. <support@attributionapp.com> (https://www.attributionapp.com)",
+  "homepage": "https://github.com/attribution/brain#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/attribution/brain"
+  },
+  "bugs": {
+    "url": "https://github.com/attribution/brain/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "tsx scripts/lint-skills.ts",
+    "test": "vitest run",
+    "validate-framework": "tsx scripts/validate-framework.ts",
+    "capability-map": "tsx scripts/build-capability-map.ts",
+    "quickstart": "tsx scripts/build-quickstart.ts",
+    "plugin-zip": "tsx scripts/zip-plugin.ts",
+    "served-manifest": "tsx scripts/served-manifest.ts",
+    "served-refs": "tsx scripts/build-served-refs.ts",
+    "brain-tools": "tsx scripts/build-brain-tools.ts",
+    "name-check": "tsx scripts/name-check.ts",
+    "typecheck": "tsc --noEmit",
+    "validate-plugin": "tsx scripts/validate-plugin.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run name-check",
+    "public-gate": "tsx scripts/public-gate.ts",
+    "prepare": "node -e \"require('fs').existsSync('.git') && require('child_process').execFileSync('git', ['config', 'core.hooksPath', '.githooks'])\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "entities": "^4.5.0",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^14.1.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "4.1.12"
+  }
+}

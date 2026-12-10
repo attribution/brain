@@ -1,0 +1,30 @@
+name: Feedback on the brain
+description: Something the brain got wrong, didn't do, or made hard.
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the Attribution brain. Paste the chat: every figure links to its report, so we can check it.
+        Before you paste, remove anything you don't want public; this issue is public.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong?
+      description: Paste the chat, or the figure with its "Open this read in Attribution" link.
+    validations:
+      required: true
+  - type: textarea
+    id: act
+    attributes:
+      label: Would you act on it? If not, what would it take?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect it to do that it didn't?
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing or slow?

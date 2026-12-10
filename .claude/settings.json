@@ -1,0 +1,18 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "allow": [
+      "mcp__attribution__get_project_context",
+      "mcp__attribution__list_project_views",
+      "mcp__attribution__list_event_names",
+      "mcp__attribution__get_filter_tree",
+      "mcp__attribution__get_filter_tree_markdown",
+      "mcp__attribution__whoami",
+      "mcp__attribution__get_dashboard_report",
+      "mcp__attribution__get_dashboard_comparison",
+      "mcp__attribution__get_cohort_report",
+      "mcp__attribution__get_paths_report",
+      "mcp__attribution__get_first_time_purchasers_report"
+    ]
+  }
+}

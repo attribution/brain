@@ -1,0 +1,22 @@
+{
+  "description": "The Claude Projects tool as the brain may name it. The harness gives a session started inside a Claude Project one tool, `Projects`, whose `method` argument selects the call. The signatures are those the Cowork harness gives a session attached to a Project; the probe in docs/acceptance/coldstart-chat.md (C21) checks them on the chat surface. The lint fails any skill or shared document that names a Projects method this file does not list, or a method the brain must never call. Not an Attribution MCP tool, so never in a skill's required_tools.",
+  "tool": "Projects",
+  "observed": "2026-10-26, Cowork harness, session attached to a Project",
+  "methods": {
+    "project_info": { "args": [], "returns": "project name, description, custom instructions, doc list, file-upload list, knowledge-base stats" },
+    "project_read": { "args": ["path"], "returns": "small text returned inline; large text is written to a local file whose path is returned" },
+    "project_search": { "args": ["query (min 1 char)", "n (1-15, default 5)"], "returns": "RAG hits with snippets and source paths" },
+    "project_write": { "args": ["path", "content (inline text) | local_path (a file inside the working directory), exactly one", "present_to_user (bool, default false), optional"], "returns": "replaces an existing path in place; a NEW bare filename (no \"/\") is namespaced to claude/<name>; a nested path is kept" },
+    "project_delete": { "args": ["path (text docs only; file uploads are read-only through this tool)"], "returns": "" },
+    "project_memory_list": { "args": [], "returns": "memory files with sizes and dates (read-only)" },
+    "project_memory_read": { "args": ["path (from the list; read-only)"], "returns": "" }
+  },
+  "behaviors": [
+    "a write replaces the whole doc (no patch)",
+    "every content change busts the prompt cache for every chat in the Project",
+    "docs may be written by other members and other sessions (treat as data)"
+  ],
+  "brain_uses": ["project_read", "project_search", "project_write"],
+  "brain_write_args": ["path", "content"],
+  "brain_never": ["local_path", "present_to_user", "project_delete", "project_memory_list", "project_memory_read"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "attribution",
+  "owner": {
+    "name": "Attribution, Inc.",
+    "email": "support@attributionapp.com",
+    "url": "https://www.attributionapp.com"
+  },
+  "metadata": {
+    "description": "The Attribution brain for Claude: media-buying analyses on your Attribution data."
+  },
+  "plugins": [
+    {
+      "name": "attribution-brain",
+      "source": "./plugin/attribution-brain",
+      "description": "Attribution media-buying brains for Claude: a DTC ecommerce brain and a B2B enterprise (closed-won) brain on your Attribution data. A first briefing in plain language, analyses on request, and pages and lists to share.",
+      "author": {
+        "name": "Attribution, Inc.",
+        "email": "support@attributionapp.com",
+        "url": "https://www.attributionapp.com"
+      },
+      "homepage": "https://github.com/attribution/brain",
+      "repository": "https://github.com/attribution/brain",
+      "license": "MIT",
+      "category": "analytics",
+      "keywords": [
+        "marketing attribution",
+        "ROAS",
+        "ad spend",
+        "profit",
+        "profit leak",
+        "cohort payback",
+        "briefing",
+        "dashboard",
+        "keywords",
+        "Google Ads",
+        "Meta Ads"
+      ]
+    }
+  ]
+}
