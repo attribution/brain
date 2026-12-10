@@ -375,7 +375,7 @@ Beyond the rules above:
 
 - **The reply opens with the label and the warranty**, nothing above them but
   the identity statement in the first-contact gate's words when not yet said
-  (`../../always-on.md`, The saved account; A scheduled run). **The label
+  (`../../always-on.md`, First-contact gate). **The label
   carries the account too**: "Analysis: your marketing briefing for <Name>
   (project <id>)", adding ", the account saved in your setup" on a
   saved-account session.
