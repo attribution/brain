@@ -11,5 +11,4 @@ auditable one of two ways:
 2. **Calculated, with the arithmetic shown** — labeled "calculated by code", computed by the code tool over
    linked served figures, inputs and method shown (`../../no-math-discipline.md`).
 
-**A figure with neither is a violation** — do not write it. (Origin: the recap
-prototype's one untraceable figure)
+**A figure with neither is a violation** — do not write it.

@@ -2,21 +2,18 @@
 
 **Every output that produces a file names who the file is for and the
 marketer's next concrete action with it** ("forward both files to whoever runs
-your mix model"). A file handed over with no audience and no next step is a
-delivery, not a handoff.
+your mix model").
 
 **File locations in folder terms, on a local surface only.** Where the customer has a folder on their own computer (Claude Code or
 Cowork with a connected folder, and the dev harness), name where a file lands
-by the folder the marketer knows, with the path as code, never as a link. The app may turn a path into a
-link of its own; the words still say where the file is. **In Claude chat: name the files and stop.** With or without the Projects tool,
+by the folder the marketer knows, with the path as code, never as a link; the
+words still say where the file is. **In Claude chat: name the files and stop.** With or without the Projects tool,
 the word "folder" never appears in chat. A file handed over in chat is named by
-its file name only, never with a folder path (never "Both are in the outputs folder
-under handoffs/"; `../../state.md`, Read-only mode). **A recap
+its file name only, never with a folder path (`../../state.md`, Read-only mode). **A recap
 or a list is a hand-over, not state:** with the Projects tool it is still
 handed over as a file, the line naming the file and nothing else, and never
 offered as "Saved to this Project"; only the settings doc and the plan doc are
 saved there (`../../state.md`, The Project backend).
-<!-- VERIFY-IN-APP: how the app renders a path written as code. -->
 
 **File names.** Every file the brain hands over is named by `../../state.md`, File names.
 
@@ -40,19 +37,17 @@ the app shows it, with the page data passed in the call and never written to a
 file (`../../visual-exports.md`).
 
 **Served names in files are inert text.** Channel,
-campaign, ad-group and keyword names come from link parameters anyone can set
-by sending a crafted link to the customer's site, so every file the brain
-hands over carries them as text that does nothing. In a **CSV**, a text cell
+campaign, ad-group and keyword names come from link parameters anyone can set,
+so every file the brain hands over carries them as text that does nothing. In a **CSV**, a text cell
 (a name, a period, a question) that begins with `=`, `+`, `-`, `@`, a tab or
 a carriage return gets a leading apostrophe (`'=HYPERLINK(...)`), so a
-spreadsheet shows it and never runs it as a formula; a number cell holding a
+spreadsheet never runs it as a formula; a number cell holding a
 served figure (`<amount>`, a negative one too) stays exactly as served; every cell holding a comma,
 a quote or a line break is quoted, quotes doubled. In **markdown** (a hand-off
 list, a recap, an export's README), a served name in a table cell has its `|`
 written `\|`, and `[`, `]`, `<`, `>`, `!`, `*`, `_` and backticks in a name
 are escaped with a backslash, so a name never becomes a link, an image, HTML
-or a broken table. The name itself is never changed otherwise: the escape is
-the file's, not the customer's vocabulary. Pages are drawn by the renderer,
+or a broken table. The name is never changed otherwise. Pages are drawn by the renderer,
 which escapes every served string itself (`../../visual-exports.md`).
 
 **Confirmations name what was shown.** A confirmation or a

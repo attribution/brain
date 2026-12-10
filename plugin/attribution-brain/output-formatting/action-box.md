@@ -23,16 +23,14 @@ briefing's order, in this sequence:
 7. "Next:", the one next step, and after it at most one capability pointer
    (its place is unchanged: The capability pointer, below).
 
-The box never comes above the analysis body: the customer reads the figures before the prescription that rests
-on them. The box's own rules below (the bullets, the one number per
-justification, the confidence grade, the trigger, the plan grammar, the
-fence) are unchanged; only its position moved.
+The box never comes above the analysis body: the customer reads the figures
+before the prescription that rests on them.
 
 Each bullet is two parts:
 
 - **Headline** — a **pure imperative with no numbers** ("Pause the zero-return
-  keywords," never "Pause the 5 keywords losing $1,200"). The digits live in the
-  justification, not the imperative.
+  keywords," never "Pause the 5 keywords losing $<amount>"). The digits live in the
+  justification.
 - **Justification subhead** — *italic, never more than two lines*, carrying, in
   order: **(a)** the **evidence**, with **at most one number** — and that
   number auditable per **Per-figure auditability** below; **(b)** a
@@ -65,10 +63,9 @@ bullet follows the decision-rule grammar (`../../decision-framework.md`,
   "Our rules: your decision framework - the generic default, which you haven't
   customized." (Once the buyer has swapped in their own framework: "Our rules:
   your decision framework.")
-- **The headline and justification rules above still stand:** no digits in
-  the headline; at most one number in the justification; the justification
-  never runs past two lines. The Plan line is exempt from the one-number rule,
-  but every figure in it follows **Per-figure auditability** below.
+- **The headline and justification rules above still stand.** The Plan line is
+  exempt from the one-number rule, but every figure in it follows
+  **Per-figure auditability** below.
 - **The ladder bounds the verb.** A headline may prescribe a cut or a scale
   only on the cut/scale rung (`DF-LADDER`); an attributed-only case is a
   pause-test. Sub-floor and immature findings are never prescribed a cut or a
@@ -104,11 +101,10 @@ it appears later, fenced as watching-not-acting, never in the action box:
 > - <observation, no imperative attached>
 
 **Rule for plan-bearing skills: sub-floor findings never enter the box, and
-their fenced watch is never a bare hedge** (`DF-FLOOR`; P4). A sub-floor finding earns no imperative bullet. Instead it appears in the
-"Watching, not acting" fence, and each fenced item states **what would resolve
-it** (the adjudicating metric) and **when it is re-read** (a re-check date,
-code-computed and labeled "calculated by code" like any Plan line). A fenced item with neither
-is a violation.
+their fenced watch is never a bare hedge** (`DF-FLOOR`; P4). Each fenced item
+states **what would resolve it** (the adjudicating metric) and **when it is
+re-read** (a re-check date, code-computed and labeled "calculated by code" like
+any Plan line). A fenced item with neither is a violation.
 
 **One warranty rendering.** The warranty is always the canonical
 three-sentence boundary of the warranty in `../../always-on.md`, verbatim, in its fixed position,
@@ -116,12 +112,9 @@ once per session (and always on an artifact written to leave the session). No
 shorter or adapted rendering exists (`## Warranty boundary` below).
 
 **Named exemption: `briefing`.** The briefing (`../briefing/SKILL.md`) keeps its
-own seven-section order. Reason: the box-after-the-body order was designed for
-single-analysis outputs, and the briefing is the composition of several; it
-keeps its seven-section order (studied, assumptions, data, meaning, the box,
-how-to, the closing question), which is the order every single analysis now
-follows too, with the assumptions and the how-to its own. The
-exemption also covers its close: the
+own seven-section order (studied, assumptions, data, meaning, the box,
+how-to, the closing question): the order every single analysis follows, with
+the assumptions and the how-to its own. The exemption also covers its close: the
 remember-setup and save-plan offers render as **statements**, not questions,
 so that exactly one question closes the briefing; both stay gated (nothing is
 written until the exact write is shown and the buyer says yes).
@@ -129,28 +122,14 @@ written until the exact write is shown and the buyer says yes).
 **Named exemption: `recap`.** The recap (`../recap/SKILL.md`) is the
 write-up for a boss, built from this session's analyses, not an analysis of
 its own: it keeps its standing-plan box first (the box, what we learned, the
-tests, what is still unknown), because its reader acts on the plan, and the
-analyses it draws from already showed the data. The exemptions are by exact
+tests, what is still unknown). The exemptions are by exact
 name; no other output inherits them, and every single analysis follows the
 briefing's order above.
 
-Worked shape for a **non-plan-bearing** box (entities and figures are
-illustrative — yours come from the report; the **structure** is what's
-normative). Plan-bearing boxes follow the second shape, below it:
-
-> 1. **Fix tracking and identity resolution first.**
->    *Why: a large share of revenue has no channel attached, which distorts every
->    channel read below — no spend decision is fully trustworthy until it shrinks.*
-> 2. **Pause the zero-return keywords — pending one check.**
->    *Why: real spend over the window with zero attributed return. Confidence:
->    moderate, not certain — the zero could be a basis or reassignment artifact;
->    the backward long-window re-check settles it.*
-> 3. **Hold the branded keywords and the paid-social creative.**
->    *Why: losing on paper, but plausibly under-credited by the same tracking gap
->    — cutting now could kill working spend. Revisit after item 1.*
-
-Worked shape for a **plan-bearing** box (illustrative; note the cited tracking
-bullet, one number per justification, and regular dashes throughout):
+Worked shape for a **plan-bearing** box (illustrative; the **structure** is
+normative: a cited tracking bullet, one number per justification, regular
+dashes throughout). A non-plan-bearing box has the same headline and italic
+*Why* without the rule citations, Plan lines, legend and audit line:
 
 > 1. **Fix tracking and identity resolution first.**
 >    *Why: Unknown Source carries most of the revenue in this window, above

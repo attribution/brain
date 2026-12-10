@@ -10,7 +10,5 @@ testing before we cut, in your decision framework - the generic default until
 you swap it for your own; you can read it and change it."
 
 **Re-deriving the reasoning without the citation is a violation even when the
-reasoning is correct.** The citation is what lets the buyer check the call
-against a rule they can read and replace; a correct but uncited explanation
-turns their rulebook back into the brain's opinion. If no framework section
-governs the call, say it was judgment.
+reasoning is correct.** If no framework section governs the call, say it was
+judgment.

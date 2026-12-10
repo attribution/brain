@@ -38,24 +38,21 @@ tree, never by what the row is called: a node of `get_filter_tree` whose `t` is
 channel is usually a group, but a campaign can be either. Never send an
 empty filter group (the server refuses one). Scoped reads use the
 dashboard, comparison and cohort reports only: the Preview timeframe and
-channel performance reports scope neither their Summary nor their Total, so
-the brain does not use them for a scoped read. A retry after a
-refused scope goes in the read's audit line ("retried with the channel's group
-id"); the surface never says "my first attempt failed".
+channel performance reports scope neither their Summary nor their Total. A
+retry after a refused scope goes in the read's audit line ("retried with the
+channel's group id"); the surface never says "my first attempt failed".
 **Scope ids come from this session's filter tree.** Every
-`filter_ids` or `filter_group_ids` value a read passes is taken from
-`get_filter_tree` (or the views list) read **this session**, never from an
-example or an earlier session. A refused read's audit line names
+`filter_ids` or `filter_group_ids` value a read passes must have appeared in a
+`get_filter_tree`, views-list or report result earlier in **this session**,
+never an example or an earlier session; no id is carried over, remembered or
+assumed to be the same on every project. A refused read's audit line names
 the id it tried ("scope refused: filter_group_ids <filter id>").
-**Scope ids are mechanical.** A read's filter_ids and
-filter_group_ids must each have appeared in a get_filter_tree, views-list or
-report result earlier in this session. No id is carried over, remembered or
-assumed to be the same on every project. The audit line
+**Scope ids are mechanical.** The audit line
 of any scoped read names the result the id came from ("scope: <filter name> <filter id>, from the filter tree"; "from the views list"; "from [R2]").
 **Never scope to a virtual group; the tree marks them** (get_filter_tree's
 special-role field reads "virtual"). Unknown Source is one: the reporting
-tool refuses an id that is "unknown, wrong kind, or virtual", so a read
-scoped to Unknown Source is refused and re-run, a wasted read. A read that needs only
+tool refuses an id that is "unknown, wrong kind, or virtual", so such a read
+is refused and re-run, a wasted read. A read that needs only
 the Total row (the page's month reads, the prior window's Total) needs no
 scope that returns rows; when a scope keeps it short, take the narrowest
 non-virtual scope the tree offers for this project, chosen from the tree.
