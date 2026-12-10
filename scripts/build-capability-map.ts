@@ -6,7 +6,7 @@
  * brain field), so a line belongs to one brain only when its skill does. This script reads the two tables, checks
  * them, and rewrites what is drawn from them:
  *
- *   served-docs/capability-map.md   section 1, the answer to "what can you do" per brain
+ *   plugin/attribution-brain/capability-map.md   section 1, the answer to "what can you do" per brain
  *   docs/quickstart/plugin.md                    the "What you can ask" list between the capability-map markers
  *                                                (npm run quickstart then writes it into the plugin's QUICKSTART.md)
  *
@@ -23,7 +23,7 @@ export { REPO_ROOT };
 export const MAP_FILE = path.join(REPO_ROOT, docPath("capability-map"));
 /** The file that carries the "What you can ask" list between the markers: the Quickstart's source. */
 export const LIST_CARRIERS = ["docs/quickstart/plugin.md"];
-export const LIST_START = "<!-- capability-map:start (drawn from served-docs/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->";
+export const LIST_START = "<!-- capability-map:start (drawn from plugin/attribution-brain/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->";
 export const LIST_END = "<!-- capability-map:end -->";
 export const CLOSING_LINE = "Ask for any of these in your own words.";
 export const ANSWER_OPENING = "Here's what I can do with your Attribution data:";
@@ -140,7 +140,7 @@ export function capabilityMap(): string {
   const lineRows = lines.map((c) => `| ${c.id} | ${GROUPS.find((g) => g.key === c.group)!.title} | ${c.scope === "both" ? "both" : c.scope} | ${c.skill} | ${cell(c.ability)} | "${cell(c.example)}" |`);
   return `# The capability map
 
-<!-- Sections 2 and 3 hold every line and pointer; npm run capability-map (source repository only) draws section 1 and the README lists from them - edit the tables in served-docs/capability-map.md, not section 1 -->
+<!-- Sections 2 and 3 hold every line and pointer; npm run capability-map (source repository only) draws section 1 and the README lists from them - edit the tables in plugin/attribution-brain/capability-map.md, not section 1 -->
 
 What the brain can do, one line per ability, grouped by job. It has two uses:
 section 1 is the answer to "what can you do", said for the brain in use; section

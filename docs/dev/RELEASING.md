@@ -23,19 +23,6 @@ The plugin reaches the page renderer through four tools of the Attribution MCP: 
 - **The renderer lives with Attribution's MCP server,** which runs it under its own tests; a renderer change is
   released there.
 
-## The served documents go live before the version
-
-The brain's served documents (`served-docs/`) reach a session through the Attribution MCP's `get_brain_doc`, pinned to
-the plugin's version. So plugin version N is published only after:
-
-1. the Attribution MCP serves the served documents of version N in production;
-2. the MCP's reference test passed on that copy;
-3. the follow-up MCP pull request with the two cross-repository checks is merged; and
-4. every Attribution tool the brain uses, `get_brain_doc` included, is Stable in production.
-
-Published earlier, every document fetch is refused on the version, and a broken reference is caught only at the next
-re-sync.
-
 ## The CHANGELOG is written as the work lands
 
 `CHANGELOG.md` opens with an `## Unreleased` section. A pull request that changes what a customer sees adds its line

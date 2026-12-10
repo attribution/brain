@@ -1,8 +1,9 @@
 /**
  * Build the plugin Quickstart's renderings from its source:
  *
- *   docs/quickstart/plugin.md  ->  QUICKSTART.md at the repository root    (the clean text; the tour links to it and, once
- *                                                                            Attribution is connected, reads it through get_brain_doc)
+ *   docs/quickstart/plugin.md  ->  QUICKSTART.md at the repository root    (the clean text; the tour links to it)
+ *                              ->  plugin/attribution-brain/QUICKSTART.md (the same text: once Attribution is connected,
+ *                                                                            the tour reads it in the plugin)
  *                              ->  dist/quickstart-plugin-pdf.html         (the PDF half, screenshot slots kept)
  *
  * Maintainer comments (HTML comments, VERIFY flags) are stripped; screenshot slots are dropped from the plugin copy and
@@ -18,9 +19,9 @@ import { REPO_ROOT } from "./plugin-paths.js";
 
 export { REPO_ROOT };
 export const PLUGIN_SOURCE = path.join(REPO_ROOT, "docs", "quickstart", "plugin.md");
-/** The Quickstart sits at the repository root, out of the plugin: the plugin directory's text limit counts every file a
- * plugin ships. The Attribution MCP serves it with the brain's other documents. */
+/** The Quickstart at the repository root (the tour's link), and the same text in the plugin, which the tour reads. */
 export const PLUGIN_COPY = path.join(REPO_ROOT, "QUICKSTART.md");
+export const IN_PLUGIN_COPY = path.join(REPO_ROOT, "plugin", "attribution-brain", "QUICKSTART.md");
 const DIST = path.join(REPO_ROOT, "dist");
 
 /** Strip maintainer comments and tidy whitespace; keeps markdown otherwise intact. */
@@ -57,9 +58,10 @@ ${body}</body></html>
 
 function main() {
   writeFileSync(PLUGIN_COPY, pluginQuickstart());
+  writeFileSync(IN_PLUGIN_COPY, pluginQuickstart());
   mkdirSync(DIST, { recursive: true });
   writeFileSync(path.join(DIST, "quickstart-plugin-pdf.html"), pdfHtml(pluginQuickstart(true)));
-  console.log("wrote QUICKSTART.md and dist/quickstart-plugin-pdf.html");
+  console.log("wrote QUICKSTART.md, plugin/attribution-brain/QUICKSTART.md and dist/quickstart-plugin-pdf.html");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

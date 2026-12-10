@@ -95,10 +95,9 @@ describe("The plugin folder: layout and manifest", () => {
   test("the standard layout, with nothing from the maintainer side", () => {
     const files = walk(PLUGIN_DIR);
     expect(files.includes(".claude-plugin/marketplace.json")).toBe(false);
-    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE"]) {
+    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE", "QUICKSTART.md"]) {
       expect(files.includes(f), f).toBe(true);
     }
-    expect(files.includes("QUICKSTART.md")).toBe(false);
     expect(files.includes("always-on.compact.md")).toBe(false);
     expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(21);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {

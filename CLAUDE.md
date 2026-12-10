@@ -7,10 +7,8 @@ ecommerce, and B2B Enterprise SLG's closed-won half). What it never changes is s
 
 ## What this repository is
 
-- **`plugin/attribution-brain/` and `served-docs/` are the source** and the only copy of every skill, root document
-  and brain config. The plugin keeps `always-on.md`, every `SKILL.md`, orientation's `VERSION` and `references/`;
-  every other document sits in `served-docs/` at the path the plugin root names it, and the Attribution MCP serves it
-  (`get_brain_doc`, pinned to the plugin's version), so the plugin stays under the directory's 512,000-byte text limit. Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
+- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document and brain config:
+  every document of the brain is a file in the plugin, at the path the plugin root names it. Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
   with `claude --plugin-dir plugin/attribution-brain`.
 - **Beside it:** the tests (`eval/`: checks of the real files only, no made-up account data), the tooling
   (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The page renderer runs on Attribution's side. The operator harness lives in the private repository
@@ -58,9 +56,9 @@ as public.
 6. An edit to the capability map's tables: `npm run capability-map` (it draws the list into
    `docs/quickstart/plugin.md`), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md`); commit what they
    write.
-7. A change to brain text that names a document, a section or a tool: `npm run served-refs` and `npm run brain-tools`
-   (they write `served-refs.json` and `brain-tools.json`, which the Attribution MCP's cross-repository tests read);
-   commit what they write.
+7. A change to brain text that names a document, a section or a tool: `npm run brain-refs` (it checks every path and
+   section resolves in the plugin) and `npm run brain-tools` (it writes `brain-tools.json`, which the Attribution MCP's
+   cross-repository tests read); commit what it writes.
 
 ## The rules a change keeps
 

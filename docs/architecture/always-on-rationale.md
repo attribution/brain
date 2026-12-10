@@ -54,7 +54,7 @@ without an experiment, which is why they get a bounded answer rather than a fore
 because the casual, no-skill turn is exactly where narrated arithmetic happens. Its cost lands on surfaces where
 the brain runs no interpreter: there answers carry served figures only, a trade chosen over depending on whatever
 language the customer's computer happens to have. Home: `plugin/attribution-brain/always-on.md`, with the
-per-skill adoption ledger in `served-docs/no-math-discipline.md`.
+per-skill adoption ledger in `plugin/attribution-brain/no-math-discipline.md`.
 
 ### Customer-segment gate
 
@@ -76,7 +76,7 @@ receives a forwarded file never saw the chat that said it. The placement is a tr
 fatigue: a boundary repeated on every answer becomes boilerplate nobody reads, while one in a fixed, predictable
 place, and on everything that leaves the session, stays read. A labeled analysis that silently drops it is wrong in
 a way no skill can catch, so it is always-on. Home: `plugin/attribution-brain/always-on.md`, with placement in
-`served-docs/output-formatting.md`.
+`plugin/attribution-brain/output-formatting.md`.
 
 ### Paths never mix with the dashboard
 
@@ -93,7 +93,7 @@ A ratio the model divides out itself is model arithmetic wearing a warranted lab
 server's for legitimate reasons the model cannot see, such as fractional credit or the view's revenue setting, so
 "checking" the server invites the model to overrule correct data with its own. This is the no-math rule at the tool
 boundary, stated separately because the temptation is constant and the result is a plausible wrong number. Home:
-`plugin/attribution-brain/always-on.md` and `served-docs/no-math-discipline.md`.
+`plugin/attribution-brain/always-on.md` and `plugin/attribution-brain/no-math-discipline.md`.
 
 ### Report links
 
@@ -101,14 +101,14 @@ The warranty puts validation on the buyer, and the report links are how they val
 read behind a figure in Attribution. A dropped link leaves no trace that the means of checking is gone, which is
 why this cannot be left to a skill. The link form, rather than the connection's raw text, exists because marketers
 read the raw lines as machinery. Home: `plugin/attribution-brain/always-on.md`, with the wording in
-`served-docs/output-formatting.md`.
+`plugin/attribution-brain/output-formatting.md`.
 
 ### Lead with the server's summary
 
 A headline built by reordering a report's rows or adding them up again is the no-math failure by another route, and it reads
 exactly like a served headline. The server's summary is computed over the whole report, including when the rows are
 scoped to a few channels, so a headline added up from the rows can be wrong as well as unwarranted. Home:
-`plugin/attribution-brain/always-on.md`, with the read order in `served-docs/output-formatting.md`.
+`plugin/attribution-brain/always-on.md`, with the read order in `plugin/attribution-brain/output-formatting.md`.
 
 ### Cohorts need a look-forward view
 
@@ -116,7 +116,7 @@ The cohort report is a look-forward instrument. On a backward-looking view it co
 an incorrect way, and no caveat repairs that, so the check is a precondition rather than a disclosure. A cohort read
 called with no skill selected would otherwise produce a confident, wrong payback. The cost is a refusal on accounts
 with no look-forward view; the pages and the briefing say what is missing instead of filling the gap. Home:
-`plugin/attribution-brain/always-on.md` and `served-docs/cohort-payback-discipline.md`, applied in
+`plugin/attribution-brain/always-on.md` and `plugin/attribution-brain/cohort-payback-discipline.md`, applied in
 `plugin/attribution-brain/skills/cohort-payback-review/SKILL.md` and
 `plugin/attribution-brain/skills/break-even-payback-by-channel/SKILL.md`.
 
@@ -126,7 +126,7 @@ A true zero and a mis-scoped read look identical in the output. Two failures fol
 same: narrating a false all-clear ("no leaks, you're clean"), and blaming the tool and filing an issue when the
 mistake was in the read. Most empty reports come from the read, so the rule puts diagnosis first and still leaves
 room for a zero to be real. Home: `plugin/attribution-brain/always-on.md`, with the protocol in
-`served-docs/zero-result-protocol.md`.
+`plugin/attribution-brain/zero-result-protocol.md`.
 
 ### First-contact gate
 
@@ -143,7 +143,7 @@ before the first answer. In a Code or Cowork folder a saved setup removes it for
 saved id was itself written only on the customer's yes; in chat, inside a Project or not, the question is always
 asked, since nothing there can stand in for the yes. Home: `plugin/attribution-brain/always-on.md`, run by
 `plugin/attribution-brain/skills/orientation/SKILL.md` and `plugin/attribution-brain/skills/briefing/SKILL.md`,
-with the saved-state interface in `served-docs/state.md`. Everything the reply before the yes needs
+with the saved-state interface in `plugin/attribution-brain/state.md`. Everything the reply before the yes needs
 stays in the rules file: before the yes no analysis runs and no report tool is called, and orientation may be loaded
 but nothing in it changes that reply (6(b)); the objective question, asked after it, is orientation's (A5d). The
 saved-account and scheduled-run exceptions sit inside the gate span with the stop they modify, so they are read
@@ -164,10 +164,10 @@ persistent writes on the customer's account and must never be driven by anything
 single preview file exists so the preview is the exact thing that will be written rather than the model retyping
 it, and the rule spells out per surface what "saved" can honestly mean, because the surfaces differ in what they can
 store. The cost is more confirmation turns; the alternative is a brain that changes its own basis. Home:
-`plugin/attribution-brain/always-on.md`, with the write gate in `served-docs/config-resolution.md`,
-storage per surface in `served-docs/state.md` (saving to a Project, and the plan file in chat) and
-settings in `served-docs/settings.md` with orientation's A7. The parts a skill acts on live where it
-acts: how a page is drawn (no file of the brain's) in `served-docs/visual-exports.md`, a page or list in chat in each output
+`plugin/attribution-brain/always-on.md`, with the write gate in `plugin/attribution-brain/config-resolution.md`,
+storage per surface in `plugin/attribution-brain/state.md` (saving to a Project, and the plan file in chat) and
+settings in `plugin/attribution-brain/settings.md` with orientation's A7. The parts a skill acts on live where it
+acts: how a page is drawn (no file of the brain's) in `plugin/attribution-brain/visual-exports.md`, a page or list in chat in each output
 skill's chat step, and the existing tasks first and which Project a task reads in the set-up steps of
 `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`.
 
@@ -177,7 +177,7 @@ The dangerous labeling failure is not a missing label but an invented one: outpu
 while none of that skill's guardrails ran. Tying the label to whether the skill's file is actually opened in the
 current session makes it checkable against the transcript. The direct-read label is kept to one clause so honesty about
 the method does not turn into an upsell on every lookup. Home: `plugin/attribution-brain/always-on.md`, with where the
-label sits in an output in `served-docs/output-formatting.md`.
+label sits in an output in `plugin/attribution-brain/output-formatting.md`.
 
 ### Register and the next step
 
@@ -189,7 +189,7 @@ the tracking fix is placed by position rather than judgment, because a judgment 
 position fires every time. Served names are treated as data because channel and campaign names come from link
 parameters anyone can set; a name that reads like an instruction is an injection path into the brain's writes.
 Home: `plugin/attribution-brain/always-on.md`, with output conventions in
-`served-docs/output-formatting.md` and the framework in `served-docs/decision-framework.md`.
+`plugin/attribution-brain/output-formatting.md` and the framework in `plugin/attribution-brain/decision-framework.md`.
 
 ### No semantics from names
 
@@ -199,7 +199,7 @@ lost revenue. A saved view stores a pool of settings, and which ones apply depen
 report, so the presence of a field says nothing about its relevance. The few forward-view facts Attribution has confirmed
 sit in the floor itself because ordinary questions on forward views are answered with no skill selected. Home:
 `plugin/attribution-brain/always-on.md`, with the mechanism, relevance table and worked examples in
-`served-docs/look-forward-attribution.md`.
+`plugin/attribution-brain/look-forward-attribution.md`.
 
 ### Filesystem scope
 
@@ -208,7 +208,7 @@ sandbox it shares with the plugin. When a path a tool reported fails to resolve,
 which on a computer sweeps the customer's personal folders for no gain; an error message's path is not a permission
 to look elsewhere. It is always-on because the detour happens mid-turn with no skill selected, and it binds on every
 surface: it is the rule about where the brain may act, beside the rules about how it reads data. Home: `plugin/attribution-brain/always-on.md`, with the per-surface storage roots in
-`served-docs/state.md`.
+`plugin/attribution-brain/state.md`.
 
 ### Open corrections
 
@@ -217,8 +217,8 @@ undercut it, and every page later built from the plan (a recap, a board page, a 
 reason unless something forces a sweep against the latest read. The correction stays visibly pending until the
 customer answers because the plan is theirs and only the write gate changes it. Proposing a merge for tests that
 share a baseline keeps the plan from carrying two entries that can drift apart. Home:
-`plugin/attribution-brain/always-on.md`, with display in `served-docs/output-formatting.md`, the plan
-write in `served-docs/config-resolution.md` and the standing-plan check in orientation's A5b
+`plugin/attribution-brain/always-on.md`, with display in `plugin/attribution-brain/output-formatting.md`, the plan
+write in `plugin/attribution-brain/config-resolution.md` and the standing-plan check in orientation's A5b
 (`plugin/attribution-brain/skills/orientation/references/standing-plan.md`).
 
 ### Fixed lines

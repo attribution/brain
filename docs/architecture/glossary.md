@@ -7,7 +7,7 @@ from the repository root; "the plugin" is `plugin/attribution-brain/`.
 **Action box.** The three to five imperative bullets of a skill-labeled analysis that say what to do: after the
 analysis body, before the standing lines and the closing "Next:"; direct reads carry none. In the verdict-bearing
 skills each bullet follows the decision-rule grammar and, unless it is certain, carries a Plan line.
-`served-docs/output-formatting.md` (Action box).
+`plugin/attribution-brain/output-formatting.md` (Action box).
 
 **Always-on rules.** The rules that bind the model on every turn, whether or not a skill runs: the cases where a
 skipped discipline gives a wrong or unsafe answer. They ship in `plugin/attribution-brain/always-on.md`, their one home; this
@@ -16,10 +16,10 @@ repository's `CLAUDE.md` points at it. Why each exists is in
 
 **Attribution type.** Which end of the journey a view's date range anchors on: Lookback Window (backward: conversions
 in the range, looking back for the visits that earned them) or Marketer Spend View (look-forward: visits in the range,
-looking forward to what they produced). A report runs with its view's type. `served-docs/look-forward-attribution.md`.
+looking forward to what they produced). A report runs with its view's type. `plugin/attribution-brain/look-forward-attribution.md`.
 
 **Audit line.** The line under each read that names its basis exactly (view, event, model, window, scope, rule
-codes), so the buyer can check it; the surface above it stays in plain words. `served-docs/output-formatting.md` (Audit line).
+codes), so the buyer can check it; the surface above it stays in plain words. `plugin/attribution-brain/output-formatting.md` (Audit line).
 
 **Backward view.** See Look-forward and backward views.
 
@@ -28,7 +28,7 @@ the data says, then a pause for corrections) and beat 2 after any reply (what it
 question). Later briefings are one beat. `plugin/attribution-brain/skills/briefing/SKILL.md`.
 
 **Brain.** One vertical's judgment on top of the Attribution MCP: its skills (`metadata.brain`), its config template
-and its decision-framework overrides under `served-docs/brains/<brain>/`. Two ship: dtc-ecommerce (the
+and its decision-framework overrides under `plugin/attribution-brain/brains/<brain>/`. Two ship: dtc-ecommerce (the
 ecommerce brain) and b2b-enterprise-slg (the B2B brain, closed-won).
 
 **Brain folder.** A customer working folder holding brain state (a saved setup or plan file under `brains/<brain>/`)
@@ -41,11 +41,11 @@ delivered in beats, in plain marketer language. `plugin/attribution-brain/skills
 **Calculated by code.** The label on a figure the code-execution tool computed, with its inputs and method
 shown; the buyer validates it. The model never does the arithmetic itself. Only produced in the cloud container. A
 figure Attribution's renderer or status tool computes reads "calculated by Attribution". The no-math rule in
-`plugin/attribution-brain/always-on.md`; `served-docs/no-math-discipline.md`.
+`plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/no-math-discipline.md`.
 
 **Capability map.** The one list of what the brain can do. Section 3 lists every line with its skill; section 1, the
 "what can you do" answer per brain, and the README lists are drawn from it by `npm run capability-map`. Section 2 is
-the table an analysis close reads for its one capability pointer. `served-docs/capability-map.md`.
+the table an analysis close reads for its one capability pointer. `plugin/attribution-brain/capability-map.md`.
 
 **Classifier.** A script that proves every change a wide rewrite made to the plugin folder is one of a listed set of
 edits, by diffing old against new and failing on anything else as UNCLASSIFIED (`scripts/guards/clause-diff.ts`, by
@@ -53,7 +53,7 @@ clause). See [testing](testing.md#diff-classifiers).
 
 **Claude Project.** The Claude workspace a customer makes for one Attribution account. With the Projects tool the
 brain keeps that account's settings doc and plan doc there, and every chat in it starts from them.
-`served-docs/state.md` (The Project backend).
+`plugin/attribution-brain/state.md` (The Project backend).
 
 **Cloud container.** Where a session can run code: Claude chat, Cowork in the cloud, a scheduled run, a Claude Code web
 session. The code-execution tool runs only here; the page renderer runs on Attribution's side, reached through the
@@ -66,7 +66,7 @@ the model with the rest of the file, at each skill's step 0.
 
 **Config-write gate.** Nothing is written to the setup file, the plan or a Project doc until the exact write is shown
 and the customer says yes. "Through the gate" means through it. The ask-then-write rule in `plugin/attribution-brain/always-on.md`;
-`served-docs/config-resolution.md` (The config-write gate).
+`plugin/attribution-brain/config-resolution.md` (The config-write gate).
 
 **Customer-segment gate.** New-versus-returning questions have one route, the ecommerce brain's new-vs-returning-split
 skill on the first-time purchasers report. The always-on rule in `plugin/attribution-brain/always-on.md`; run by
@@ -74,14 +74,14 @@ skill on the first-time purchasers report. The always-on rule in `plugin/attribu
 
 **Decision framework.** The buyer's readable, replaceable rules for what the brain may prescribe and on what evidence,
 in sections with stable IDs (DF-TEST, DF-FLOOR and the rest). On the surface it is cited as the rule in plain words;
-its codes appear in the audit line only. Generic default `served-docs/decision-framework.md`, per-brain
+its codes appear in the audit line only. Generic default `plugin/attribution-brain/decision-framework.md`, per-brain
 overrides beside each config template, checked by `npm run validate-framework`.
 
 **Decision rule.** A prescription in the framework's five-field grammar: action, trigger, duration, the metric that
-judges it, and the reversal condition. Missing a field, it is posture, not a plan. `served-docs/decision-framework.md` (DF-GRAMMAR).
+judges it, and the reversal condition. Missing a field, it is posture, not a plan. `plugin/attribution-brain/decision-framework.md` (DF-GRAMMAR).
 
 **Default-reliance disclosure.** The once-per-session note, at first use, that a figure or verdict rests on a config
-value still at its generic default (one carrying the loud marker). `served-docs/output-formatting.md`
+value still at its generic default (one carrying the loud marker). `plugin/attribution-brain/output-formatting.md`
 (Default-reliance disclosure).
 
 **Dev harness.** This repository used as a session folder: the plugin loaded with
@@ -93,7 +93,7 @@ labeling rule in `plugin/attribution-brain/always-on.md`.
 
 **Filter tree, filter group, filter.** The project's channel list, from `get_filter_tree`. A channel or campaign row
 is a filter group, a keyword or ad-group row a filter. Scope ids, and which groups cannot be scoped, are set in
-`served-docs/output-formatting.md` (Scoped reads).
+`plugin/attribution-brain/output-formatting.md` (Scoped reads).
 
 **First-contact gate.** The always-on rule that confirms which account is connected, by name and id, before any data
 is read. `plugin/attribution-brain/always-on.md`; run by orientation.
@@ -108,7 +108,7 @@ document that acts on a rule is its fuller handler. `plugin/attribution-brain/al
 **Fractional credit.** The dashboard's multi-touch credit: each conversion is shared across the touches that led to
 it, so counts can be fractional. How a fractional count is said, and why it never mixes with the paths report's
 whole-journey counts, are the register rule and the paths rule in `plugin/attribution-brain/always-on.md`; the
-surface wording is in `served-docs/output-formatting.md`.
+surface wording is in `plugin/attribution-brain/output-formatting.md`.
 
 **Gate.** Read from context. "Through the gate" means the config-write gate; "fires the gate" and "where the gate
 applies" mean the first-contact gate; the customer-segment gate is always named in full.
@@ -119,14 +119,14 @@ rule in `plugin/attribution-brain/always-on.md`.
 
 **Look-forward and backward views.** A view's attribution type. A backward (Lookback Window) view credits conversions
 in the range over a lookback window; a look-forward (Marketer Spend) view credits what the range's visits went on to
-earn, with no time cap. The cohort report needs a look-forward view. `served-docs/look-forward-attribution.md`.
+earn, with no time cap. The cohort report needs a look-forward view. `plugin/attribution-brain/look-forward-attribution.md`.
 
 **Look-forward scope.** A look-forward view's Date range or Lifetime setting, read as `look_forward_scope` from
 `list_project_views`. How far forward each scope reaches is the no-semantics rule in
-`plugin/attribution-brain/always-on.md`, with the mechanism in `served-docs/look-forward-attribution.md`.
+`plugin/attribution-brain/always-on.md`, with the mechanism in `plugin/attribution-brain/look-forward-attribution.md`.
 
 **Loud marker.** The "Generic ... default" note on a config template field that shapes a recommendation, verdict or
-reading of money; a skill that uses a marked value says so. `served-docs/brains/dtc-ecommerce/brain-config.md`
+reading of money; a skill that uses a marked value says so. `plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md`
 (How the loud marker works).
 
 **Maintainer marker.** `maintainer.local.md` at this repository's root, gitignored. With it present, a first message
@@ -134,8 +134,8 @@ that does not name the brain is maintainer work. The first-contact gate in
 `plugin/attribution-brain/always-on.md`.
 
 **Materiality floor.** The minimum (a spend floor, or a deal-count floor) below which a finding gets a watch or a test,
-never a verdict. Said "the minimum" on the surface. `served-docs/decision-framework.md` (DF-FLOOR);
-`served-docs/small-n-verdict-suppression.md`.
+never a verdict. Said "the minimum" on the surface. `plugin/attribution-brain/decision-framework.md` (DF-FLOOR);
+`plugin/attribution-brain/small-n-verdict-suppression.md`.
 
 **Monday summary.** The ecommerce brain's short weekly read: the last 7 complete days against the 7 before and the
 same week last year. `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md` (The Monday summary); how a
@@ -158,7 +158,7 @@ and Monday handling, the plan check-in and the "what can you do" answer; the con
 
 **Plan ledger, plan doc.** The plan: the tests, changes and watches the customer approved, with their dates and
 outcomes. In a folder it is `brains/<brain>/plan.local.md` with its archive; in a Claude Project, the plan doc
-`<account-slug>/plan.md`. Interface `served-docs/state.md`; format `served-docs/config-resolution.md`
+`<account-slug>/plan.md`. Interface `plugin/attribution-brain/state.md`; format `plugin/attribution-brain/config-resolution.md`
 (Plan and test ledger).
 
 **Polling link.** The URL an async report returns while it runs: the buyer's way to open the exact read behind a
@@ -169,11 +169,11 @@ CI runs it on every pull request, blocking. `docs/dev/RELEASING.md`;
 [testing](testing.md#the-release-gate).
 
 **Revenue setting.** The view's revenue group: which revenue counts. It is set in Attribution, not in the brain's
-settings (`served-docs/settings.md`); reading another view's revenue setting is a basis change, under the
+settings (`plugin/attribution-brain/settings.md`); reading another view's revenue setting is a basis change, under the
 ask-then-write rule in `plugin/attribution-brain/always-on.md`.
 
-**Root document.** A shared Markdown file at the plugin root (`served-docs/output-formatting.md`,
-`served-docs/state.md` and the rest), read with the file tool at the step that names it. Its paths are
+**Root document.** A shared Markdown file at the plugin root (`plugin/attribution-brain/output-formatting.md`,
+`plugin/attribution-brain/state.md` and the rest), read with the file tool at the step that names it. Its paths are
 written from a skill's folder (the Paths paragraph in `plugin/attribution-brain/always-on.md`). See
 [plugin structure](plugin-structure.md#the-plugin-folder).
 
@@ -183,7 +183,7 @@ setup holds the live project's id. Its wording and when it applies are the first
 
 **Scheduled run.** A session started by one of the brain's scheduled-task prompts ("For <account> (project <id>): morning
 check: ..."). What it takes from its prompt and what it may write are the first-contact and ask-then-write rules in
-`plugin/attribution-brain/always-on.md`; `served-docs/settings.md` (Settings in the scheduled-task
+`plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/settings.md` (Settings in the scheduled-task
 prompts).
 
 **Served figure.** A number read as returned from an Attribution MCP response, server-computed ratios included:
@@ -191,10 +191,10 @@ Attribution-warranted, never recomputed. Contrast calculated by code. The no-mat
 
 **Settings block, settings doc.** The settings block is the one format for an account's settings: "Your settings for
 <account> (project <id>):", one line per item, keyed by project id. The settings doc, `<account-slug>/settings.md` in the
-Claude Project, holds it with the objective. `served-docs/settings.md`; `served-docs/state.md`.
+Claude Project, holds it with the objective. `plugin/attribution-brain/settings.md`; `plugin/attribution-brain/state.md`.
 
 **Setup file.** `brains/<brain>/brain-config.local.md` in a customer's working folder: the account binding and tuned
-values, resolved over the plugin's config template. `served-docs/config-resolution.md` (The two files).
+values, resolved over the plugin's config template. `plugin/attribution-brain/config-resolution.md` (The two files).
 
 **Shared skill.** A skill with `metadata.brain` set to shared: it runs in both brains, on request (briefing,
 dashboard, recap and the rest). pick-conversion-event and pick-attribution-model also run on request, and the DTC
@@ -208,12 +208,12 @@ come from: the Summary rule in `plugin/attribution-brain/always-on.md`.
 
 **Unknown Source.** The virtual group that holds revenue with no channel attached. How its share is disclosed and
 what the next step does above the alert share are the register rule in `plugin/attribution-brain/always-on.md` and
-`served-docs/output-formatting.md`.
+`plugin/attribution-brain/output-formatting.md`.
 
 **View.** A saved set of report settings in Attribution, listed by `list_project_views`. A parameter pool, not a
 report definition: which of its settings apply depends on the attribution type and the report. Its exact name goes
-in the audit line; the surface describes it in plain words (`served-docs/output-formatting.md`, the
-translation layer). The no-semantics rule in `plugin/attribution-brain/always-on.md`; `served-docs/look-forward-attribution.md`
+in the audit line; the surface describes it in plain words (`plugin/attribution-brain/output-formatting.md`, the
+translation layer). The no-semantics rule in `plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/look-forward-attribution.md`
 (section 1).
 
 **Warranty boundary.** The fixed statement that Attribution is not responsible for the brain's AI recommendations,

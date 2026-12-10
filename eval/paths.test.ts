@@ -1,6 +1,5 @@
-// Nothing points nowhere. The brain is two trees read as one: the plugin folder (plugin/attribution-brain/) and the
-// served documents (served-docs/, plus QUICKSTART.md at the repository root), each named by its path from the plugin
-// root. always-on.md teaches the one conversion from the forms a skill writes to that path: drop a leading `../../`;
+// Nothing points nowhere. Every document of the brain is a file in the plugin folder (plugin/attribution-brain/), named
+// by its path from the plugin root. always-on.md teaches the one conversion from the forms a skill writes to that path: drop a leading `../../`;
 // `../<skill>/<rest>` is `skills/<skill>/<rest>`. Every check here is a function of the roots it reads, so the "can it
 // fail" tests at the bottom run the same functions on a temporary copy of the real files with one real thing broken.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -10,33 +9,29 @@ import { decodeHTML } from "entities";
 import GithubSlugger from "github-slugger";
 import { marked, type Token, type Tokens } from "marked";
 import { afterAll, describe, expect, test } from "vitest";
-import { BRAINS, PLUGIN_DIR, REPO_ROOT, SERVED_DIR, referenceFiles } from "../scripts/plugin-paths.js";
+import { BRAINS, PLUGIN_DIR, REPO_ROOT, referenceFiles } from "../scripts/plugin-paths.js";
 
-// ------------------------------------------------------------------ the two trees
-type Roots = { plugin: string; served: string; quickstart: string };
-type BrainFile = { rel: string; tree: "plugin" | "served"; text: string };
-const REAL: Roots = { plugin: PLUGIN_DIR, served: SERVED_DIR, quickstart: path.join(REPO_ROOT, "QUICKSTART.md") };
+// ------------------------------------------------------------------ the plugin tree
+type Roots = { plugin: string };
+type BrainFile = { rel: string; text: string };
+const REAL: Roots = { plugin: PLUGIN_DIR };
 
 const walk = (d: string, base = d): string[] => existsSync(d)
   ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base)
     : [path.relative(base, path.join(d, e.name)).split(path.sep).join("/")])).sort()
   : [];
-/** Every file rel of both trees, QUICKSTART.md (served from the repository root) included. */
+/** Every file rel of the plugin. */
 function haveSet(r: Roots): Set<string> {
-  return new Set([...walk(r.plugin), ...walk(r.served), ...(existsSync(r.quickstart) ? ["QUICKSTART.md"] : [])]);
+  return new Set(walk(r.plugin));
 }
 /** Every Markdown file of the brain, by its path from the plugin root. */
 function brainMd(r: Roots): BrainFile[] {
-  const of = (root: string, tree: BrainFile["tree"]) => walk(root).filter((f) => f.endsWith(".md"))
-    .map((rel) => ({ rel, tree, text: readFileSync(path.join(root, rel), "utf8") }));
-  const qs: BrainFile[] = existsSync(r.quickstart) ? [{ rel: "QUICKSTART.md", tree: "served", text: readFileSync(r.quickstart, "utf8") }] : [];
-  return [...of(r.plugin, "plugin"), ...of(r.served, "served"), ...qs];
+  return walk(r.plugin).filter((f) => f.endsWith(".md")).map((rel) => ({ rel, text: readFileSync(path.join(r.plugin, rel), "utf8") }));
 }
-/** A file's text by its path from the plugin root, from whichever tree holds it. */
+/** A file's text by its path from the plugin root. */
 function readRel(r: Roots, rel: string): string | undefined {
-  if (rel === "QUICKSTART.md") return existsSync(r.quickstart) ? readFileSync(r.quickstart, "utf8") : undefined;
-  for (const root of [r.plugin, r.served]) if (existsSync(path.join(root, rel)) && statSync(path.join(root, rel)).isFile()) return readFileSync(path.join(root, rel), "utf8");
-  return undefined;
+  const p = path.join(r.plugin, rel);
+  return existsSync(p) && statSync(p).isFile() ? readFileSync(p, "utf8") : undefined;
 }
 /** The conversion always-on teaches: `../../<x>` is `<x>`; `../<skill>/<rest>` is `skills/<skill>/<rest>`; a path
  * written from the plugin root stays. Any other `../` form is not converted (null). */
@@ -46,9 +41,6 @@ function convert(tok: string): string | null {
   return tok;
 }
 const frontmatter = (rel: string, text: string) => (rel.endsWith("SKILL.md") && text.startsWith("---\n") ? text.slice(0, text.indexOf("\n---\n", 4) + 5) : "");
-/** always-on.md's "Served documents" paragraph names documents by the path get_brain_doc takes, a tool argument. */
-const SERVED_PARAGRAPH = /^\*\*Served documents\.\*\*[\s\S]*?\n\n/m;
-const withoutServedParagraph = (rel: string, text: string) => (rel === "always-on.md" ? text.replace(SERVED_PARAGRAPH, "\n") : text);
 /** Hard-wrapped and blockquoted lines joined, so a reference split across lines still matches. */
 const joined = (t: string) => t.replace(/\n[ \t]*(?:>[ \t]*)*/g, " ");
 
@@ -75,7 +67,7 @@ function pathTokens(r: Roots): { rel: string; tok: string; cls: string }[] {
   const out: { rel: string; tok: string; cls: string }[] = [];
   for (const f of brainMd(r).filter((x) => !x.rel.startsWith("hooks/"))) {
     const fm = frontmatter(f.rel, f.text);
-    const body = withoutServedParagraph(f.rel, f.text.slice(fm.length));
+    const body = f.text.slice(fm.length);
     for (const [part, front] of [[fm, true], [body, false]] as const)
       for (const tok of part.match(PATH_TOKEN) ?? []) out.push({ rel: f.rel, tok, cls: pathClass(tok.replace(/[.*]+$/, ""), front) });
   }
@@ -89,7 +81,7 @@ function unresolvedStepSixPaths(r: Roots): string[] {
   const out: string[] = [];
   for (const f of brainMd(r)) {
     const skill = /^skills\/([a-z0-9-]+)\//.exec(f.rel)?.[1];
-    for (const raw of withoutServedParagraph(f.rel, f.text).match(PATH_TOKEN) ?? []) {
+    for (const raw of f.text.match(PATH_TOKEN) ?? []) {
       const tok = raw.replace(/[.*,;:)]+$/, "");
       if (/[<>*]/.test(tok)) continue;
       const k = pathClass(tok, false);
@@ -110,7 +102,7 @@ function referenceFormErrors(r: Roots): string[] {
   const hint = (file: string) => { const o = owners(file); return o.length === 1 ? ` (name it ../${o[0]}/references/${file})` : ""; };
   const out: string[] = [];
   for (const f0 of files.filter((x) => !x.rel.startsWith("hooks/"))) {
-    const f = { ...f0, text: withoutServedParagraph(f0.rel, f0.text) };
+    const f = f0;
     const spans = [...f.text.matchAll(/`([^`\n]*)`/g)].map((s) => ({ at: s.index!, end: s.index! + s[0].length, body: s[1] }));
     for (const s of spans) {
       const ref = /references\/([a-z0-9-]+\.md)/.exec(s.body);
@@ -152,8 +144,8 @@ function unresolvedBareNames(r: Roots): string[] {
   return [...new Set(out)];
 }
 
-/** Every relative reference resolves, read from the file's skill folder (a root or served document is read from a skill
- * too, so from any skill's folder): path.normalize of the join, looked up in either tree. */
+/** Every relative reference resolves, read from the file's skill folder (a root document is read from a skill too, so
+ * from any skill's folder): path.normalize of the join, looked up in the plugin. */
 function unresolvedRelative(r: Roots): { n: number; bad: string[] } {
   const have = haveSet(r);
   let n = 0;
@@ -172,7 +164,7 @@ function unresolvedRelative(r: Roots): { n: number; bad: string[] } {
 
 // ------------------------------------------------------------------ new checks (f) to (i)
 /** (f) Every path a brain file names, in the `../../<doc>.md` form, the `../<skill>/...` form or from the plugin root
- * (`skills/...`, `brains/...`), resolves after the conversion to a file in one of the two trees. Placeholders
+ * (`skills/...`, `brains/...`), resolves after the conversion to a file in the plugin. Placeholders
  * (`<brain>`, `*`), folders (a trailing `/`) and the customer's `*.local.md` files are not files of the brain. */
 function unresolvedBrainPaths(r: Roots): string[] {
   const have = haveSet(r);
@@ -212,7 +204,7 @@ function unmatchedSections(r: Roots): string[] {
   return [...new Set(out)];
 }
 
-/** (h) No brain file names a golden: goldens are test files, in neither tree, so the brain cannot read one. */
+/** (h) No brain file names a golden: goldens are test files, not in the plugin, so the brain cannot read one. */
 function goldenPointers(r: Roots): string[] {
   return brainMd(r).flatMap((f) => f.text.split("\n").flatMap((l, i) => (/\bGolden:|\bgolden `[^`]+\.md`/.test(l) ? [`${f.rel}:${i + 1}`] : [])));
 }
@@ -230,11 +222,11 @@ function namedRels(r: Roots, exceptRel: string): Set<string> {
   }
   return out;
 }
-/** (i) Every served document is named by at least one other brain file: by its path, or, for a brain's
+/** (i) Every document of the brain is named by at least one other brain file: by its path, or, for a brain's
  * `brain-config.md` and `decision-framework.md` only, by its bare file name (the skills name them so, for whichever
- * brain is in use). */
+ * brain is in use). The rules file, the README and each SKILL.md are loaded by Claude Code, not named. */
 function orphans(r: Roots): string[] {
-  const served = [...walk(r.served), ...(existsSync(r.quickstart) ? ["QUICKSTART.md"] : [])].filter((f) => f.endsWith(".md"));
+  const served = walk(r.plugin).filter((f) => f.endsWith(".md") && !["always-on.md", "README.md"].includes(f) && !/^skills\/[^/]+\/SKILL\.md$/.test(f));
   const brainDoc = (rel: string) => /^brains\/[^/]+\/(brain-config|decision-framework)\.md$/.test(rel);
   return served.filter((rel) => { const named = namedRels(r, rel); return !named.has(rel) && !(brainDoc(rel) && named.has(path.posix.basename(rel))); });
 }
@@ -249,11 +241,11 @@ function pathsIn(t: string): string[] {
     .filter((p) => !/[<>*{}$]|^~|^exports\/|^runs\/|\.local\.(md|txt)$|^dist\//.test(p))
     .filter((p) => !/^(mcp__|plugin:)/.test(p));
 }
-/** A doc's path resolves from the repository root, the plugin root or the served root, or, written from a skill's
- * folder, from some skill's folder in either tree. */
+/** A doc's path resolves from the repository root or the plugin root, or, written from a skill's folder, from some
+ * skill's folder. */
 function docPathsMissing(file: string, repo = REPO_ROOT, r: Roots = REAL): string[] {
-  const skillDirs = [r.plugin, r.served].flatMap((root) => readdirSync(path.join(r.plugin, "skills")).map((s) => path.join(root, "skills", s)));
-  const resolves = (p: string) => [repo, r.plugin, r.served].some((root) => existsSync(path.join(root, p.replace(/^\.?\//, ""))))
+  const skillDirs = readdirSync(path.join(r.plugin, "skills")).map((s) => path.join(r.plugin, "skills", s));
+  const resolves = (p: string) => [repo, r.plugin].some((root) => existsSync(path.join(root, p.replace(/^\.?\//, ""))))
     || (/^(\.\.\/|references\/)/.test(p) && skillDirs.some((d) => existsSync(path.join(d, p))));
   return pathsIn(unfenced(readFileSync(file, "utf8"))).filter((p) => !resolves(p)).map((p) => `${path.basename(file)}: ${p}`);
 }
@@ -315,16 +307,16 @@ describe("Path forms in the brain (moved from part-c.test.ts)", () => {
 });
 
 describe("The reference form (moved from references.test.ts)", () => {
-  test("referenceFiles lists every skill's references/ file, in both trees", () => {
-    const want = [REAL.plugin, REAL.served].flatMap((root) => walk(root).filter((f) => /^skills\/[^/]+\/references\/[^/]+\.md$/.test(f))
-      .map((f) => path.relative(REPO_ROOT, path.join(root, f)).split(path.sep).join("/"))).sort();
+  test("referenceFiles lists every skill's references/ file", () => {
+    const want = walk(REAL.plugin).filter((f) => /^skills\/[^/]+\/references\/[^/]+\.md$/.test(f))
+      .map((f) => path.relative(REPO_ROOT, path.join(REAL.plugin, f)).split(path.sep).join("/")).sort();
     expect(want.length).toBeGreaterThan(0);
     expect(referenceFiles()).toEqual(want);
   });
   test("the plugin: no reference in any other form", () => {
     expect(referenceFormErrors(REAL)).toEqual([]);
   });
-  test("the hook is exempt, as from the path rule; and no hooks/ ships in either tree, so the exemption hides nothing", () => {
+  test("the hook is exempt, as from the path rule; and no hooks/ ships, so the exemption hides nothing", () => {
     expect([...haveSet(REAL)].filter((f) => f === "hooks" || f.startsWith("hooks/"))).toEqual([]);
   });
 });
@@ -339,10 +331,8 @@ describe("References inside the package (moved from one-copy-per-document, plugi
   test("every document a skill names is at the plugin root or in the composed skill's folder", () => {
     const have = haveSet(REAL);
     for (const s of readdirSync(path.join(REAL.plugin, "skills"))) {
-      const allowed = ["SKILL.md", ...(s === "orientation" ? ["VERSION", "references"] : [])];
+      const allowed = ["SKILL.md", "references", ...(s === "orientation" ? ["VERSION"] : [])];
       expect(readdirSync(path.join(REAL.plugin, "skills", s)).filter((e) => !allowed.includes(e)), `plugin ${s}`).toEqual([]);
-      const servedDir = path.join(REAL.served, "skills", s);
-      if (existsSync(servedDir)) expect(readdirSync(servedDir).filter((e) => e !== "references"), `served ${s}`).toEqual([]);
       const body = readFileSync(path.join(REAL.plugin, "skills", s, "SKILL.md"), "utf8");
       for (const m of body.matchAll(/`\.\.\/\.\.\/([\w./-]+\.(?:md|py))`/g)) expect(have.has(m[1]), `${s} names ../../${m[1]}`).toBe(true);
       for (const m of body.matchAll(/`\.\.\/([\w-]+)\/SKILL\.md`/g)) expect(have.has(`skills/${m[1]}/SKILL.md`), `${s} names ../${m[1]}/SKILL.md`).toBe(true);
@@ -394,7 +384,7 @@ describe("The architecture docs (moved from architecture-docs.test.ts)", () => {
   }
 });
 
-describe("Every path the brain names is a file in one of the two trees", () => {
+describe("Every path the brain names is a file in the plugin", () => {
   const f = unresolvedBrainPaths(REAL);
   test("(f) every ../../<doc>.md, ../<skill>/... and plugin-root path resolves after always-on's conversion", () => expect(f, f.join("\n")).toEqual([]));
   const g = unmatchedSections(REAL);
@@ -402,7 +392,7 @@ describe("Every path the brain names is a file in one of the two trees", () => {
   const h = goldenPointers(REAL);
   test("(h) no brain file names a golden", () => expect(h, h.join("\n")).toEqual([]));
   const i = orphans(REAL);
-  test("(i) every served document is named by at least one brain file", () => expect(i, i.join("\n")).toEqual([]));
+  test("(i) every document of the brain is named by at least one other brain file", () => expect(i, i.join("\n")).toEqual([]));
   test("(g) reads real section references", () => {
     // (g) reads real references: at least the always-on example and the settings sections.
     expect(brainMd(REAL).some((x) => /`\.\.\/\.\.\/settings\.md`,? section \d/.test(joined(x.text)))).toBe(true);
@@ -414,10 +404,8 @@ describe("F5: each checker names the file and the broken item, on a temporary co
   const TMP = mkdtempSync(path.join(tmpdir(), "brain-paths-"));
   afterAll(() => rmSync(TMP, { recursive: true, force: true }));
   const copyTrees = (name: string): Roots => {
-    const r = { plugin: path.join(TMP, name, "plugin"), served: path.join(TMP, name, "served"), quickstart: path.join(TMP, name, "QUICKSTART.md") };
+    const r = { plugin: path.join(TMP, name, "plugin") };
     cpSync(REAL.plugin, r.plugin, { recursive: true });
-    cpSync(REAL.served, r.served, { recursive: true });
-    cpSync(REAL.quickstart, r.quickstart);
     return r;
   };
   const diff = (after: string[], before: string[]) => after.filter((x) => !before.includes(x));
@@ -452,10 +440,10 @@ describe("F5: each checker names the file and the broken item, on a temporary co
     const r = copyTrees("section");
     const doc = "settings.md";
     const before = unmatchedSections(r);
-    const text = readFileSync(path.join(r.served, doc), "utf8");
+    const text = readFileSync(path.join(r.plugin, doc), "utf8");
     const heading = /^## (1b)\. .*$/m.exec(text)!;
     expect(heading, "settings.md has its section 1b heading").not.toBeNull();
-    writeFileSync(path.join(r.served, doc), text.replace(heading[0], heading[0].replace("## 1b.", "## 1c.")));
+    writeFileSync(path.join(r.plugin, doc), text.replace(heading[0], heading[0].replace("## 1b.", "## 1c.")));
     const after = diff(unmatchedSections(r), before);
     expect(after.length).toBeGreaterThan(0);
     for (const x of after) expect(x).toMatch(/^[\w./-]+\.md: \.\.\/\.\.\/settings\.md, section 1b$/);

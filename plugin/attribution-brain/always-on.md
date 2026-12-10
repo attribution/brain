@@ -9,17 +9,9 @@ printed for the skill you are running, never against the document's own
 folder. Run a script at the absolute path composed the same way: that base
 directory plus the script's relative path as the skill or document writes it.
 
-**Served documents.** Apart from this file, each skill's `SKILL.md`, `skills/orientation/VERSION` and
-orientation's `references/`, which stay files, the brain's documents are not files in the plugin: the root
-documents, both brains' documents, every other skill's `references/` and `QUICKSTART.md`. Fetch one only at the step
-that uses it, as you would open a file when you reach it: a document being named is no reason to fetch it, and before
-the customer's yes fetch nothing the reply before the yes does not use. To fetch one, never Read it: call the
-`get_brain_doc` tool with `path` set to its path from the plugin root (`settings.md`,
-`skills/dashboard/references/pdf.md`, `brains/dtc-ecommerce/brain-config.md`) and `version` set to the `version:`
-line of `skills/orientation/VERSION` (read that file once per session); where a skill names a section of the
-document (`../../look-forward-attribution.md`, section "Scope reading"), pass that heading as `section` to get only
-that part. It answers the brain's own copy for this version. Your setup (`brain-config.local.md`) and your saved files
-stay local files.
+**Reading documents.** Read a document of the brain only at the step that uses it: a document being named is no
+reason to read it, and before the customer's yes read nothing the reply before the yes does not use. Your setup
+(`brain-config.local.md`) and your saved files are local files.
 
 1. **No math (no model-invented numbers).** The point is to stop *you*
    inventing, estimating, or fat-fingering numbers — not to forbid derived

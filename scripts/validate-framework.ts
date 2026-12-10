@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
  * Validate a decision framework against the replacement contract in
- * served-docs/decision-framework.md ("Replacing this framework").
+ * plugin/attribution-brain/decision-framework.md ("Replacing this framework").
  *
  * Structure, not wisdom: it checks that every section ID skills cite is
  * present as a heading, that DF-GRAMMAR names the five grammar fields, and
@@ -10,7 +10,7 @@
  *
  * Usage:
  *   npm run validate-framework -- path/to/framework.md
- *   npm run validate-framework -- --overrides served-docs/brains/<brain>/decision-framework.md
+ *   npm run validate-framework -- --overrides plugin/attribution-brain/brains/<brain>/decision-framework.md
  *
  * --overrides validates a per-brain override file: every `## DF-...` heading
  * must name a known section ID (overrides may cover any subset).

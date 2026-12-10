@@ -218,14 +218,14 @@ describe("The public gate", () => {
   test("every tracked file ships but local notes, field notes, live output, a design folder and images", async () => {
     const { forbidden } = await import("../scripts/public-gate.js");
     for (const p of ["plugin/attribution-brain/README.md", ".claude-plugin/marketplace.json", "plugin/attribution-brain/skills/briefing/SKILL.md",
-      "served-docs/brains/dtc-ecommerce/brain-config.md", "scripts/public-gate.ts", "eval/no-account-data.test.ts", "eval/helpers/skill-parser.ts",
+      "plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md", "scripts/public-gate.ts", "eval/no-account-data.test.ts", "eval/helpers/skill-parser.ts",
       "docs/quickstart/plugin.md", "docs/dev/DEVELOPING.md", "docs/architecture/testing.md",
       "docs/acceptance/stranger-install-test.md", ".claude/settings.json", ".github/workflows/ci.yml", "README.md", "CHANGELOG.md",
       "LICENSE", "SECURITY.md", "CLAUDE.md", ".github/ISSUE_TEMPLATE/feedback.yml"]) expect(forbidden(p), p).toBe(false);
     for (const p of ["SPEC.md", "codex/AGENTS.md", "notes.local.md", "eval/notes.local.md", "name-check.local.txt", "docs/design/page.md",
       "runs/session.md", "exports/deny-test-token-1.csv", "docs/dev/screenshots/deny-test-token-1.png", "brains/dtc-ecommerce/REAL-RUN-NOTES.md",
       "ops/notes.md", "ops/OPERATOR.md", "ops/runbooks/dtc-smoke.md", "scripts/operator-drive.ts", "dist/plugin.zip", "ops/runbooks/notes.local.txt", "ops/runbooks/REAL-RUN-NOTES.md", "ops/runbooks/x.png",
-      "served-docs/notes.local.md", "node_modules/notes.local.md"]) expect(forbidden(p), p).toBe(true);
+      "plugin/attribution-brain/notes.local.md", "node_modules/notes.local.md"]) expect(forbidden(p), p).toBe(true);
   });
   test("the gate reads every tracked blob as committed: export-ignore hides nothing, node_modules is read", async () => {
     const { trackedTree, walk } = await import("../scripts/public-gate.js");
@@ -286,13 +286,13 @@ describe("The public gate", () => {
 
 describe("The real documents carry no account data", () => {
   test("config template binding fields are placeholders, not real values", () => {
-    const config = read("served-docs/brains/b2b-enterprise-slg/brain-config.md");
+    const config = read("plugin/attribution-brain/brains/b2b-enterprise-slg/brain-config.md");
     for (const field of ["project_id", "default_view_id", "look_forward_view_id", "primary_conversion_event", "opportunity_event", "primary_attribution_model"])
       expect(new RegExp(`${field}:\\s*\`<[^\`]+>\``).test(config), `${field} must ship as an angle-bracket placeholder in the template`).toBe(true);
   });
   test("no account names, view ids or customer figures in a real doc (look-forward attribution and its topics)", () => {
-    const dir = "served-docs/look-forward-attribution";
-    const files = ["served-docs/look-forward-attribution.md", ...readdirSync(path.join(REPO_ROOT, dir)).filter((f) => f.endsWith(".md")).map((f) => `${dir}/${f}`)];
+    const dir = "plugin/attribution-brain/look-forward-attribution";
+    const files = ["plugin/attribution-brain/look-forward-attribution.md", ...readdirSync(path.join(REPO_ROOT, dir)).filter((f) => f.endsWith(".md")).map((f) => `${dir}/${f}`)];
     for (const f of files) expect(/view[_ ]id[:= ]+\d|\b\d{5,}\b/i.test(read(f)), `${f}: no view ids / long numeric ids`).toBe(false);
   });
 });

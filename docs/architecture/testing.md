@@ -25,8 +25,7 @@ read-only, by the owner (the procedure lives in the private repository attributi
 | `npm run validate-plugin` | `claude plugin validate --strict` on the repository (the marketplace) and on `plugin/attribution-brain`. |
 | `npm run public-gate` | The release gate, `scripts/public-gate.ts`. |
 | `npm run validate-framework` | Checks a decision framework's structure (its section ids and named fields), `scripts/validate-framework.ts`. |
-| `npm run served-manifest` | Prints, from a commit (HEAD, or `--ref <commit>`; a `--ref` with no commit is refused), the plugin version and the sha256 of every served document, `QUICKSTART.md`, `served-refs.json` and `brain-tools.json`: what the Attribution MCP's re-sync is checked against, `scripts/served-manifest.ts`. A listed file the commit lacks prints as "absent" and the run exits 2. |
-| `npm run served-refs` | Writes `served-refs.json` from the brain's text: every path it names for a document, with the document it means and any section as its heading is written (`scripts/build-served-refs.ts`). |
+| `npm run brain-refs` | Lists every path the brain's text names for a document, with the document it means and any section as its heading is written, and exits 1 on any that does not resolve in the plugin (`scripts/build-brain-refs.ts`). |
 | `npm run brain-tools` | Writes `brain-tools.json` from the brain's text: every Attribution tool and Projects method it uses, with the parameters it names and whether it is used only when the connection offers it (`optional`) (`scripts/build-brain-tools.ts`). |
 | `npm run capability-map` | Redraws the capability map's answer section, and the "What you can ask" list in `docs/quickstart/plugin.md`, from the map's tables. |
 | `npm run quickstart` | Writes the plugin's `QUICKSTART.md` (and a printable HTML page under `dist/`) from `docs/quickstart/plugin.md`. |
@@ -41,9 +40,9 @@ Seven files, each about one part of the system:
 | File | What it checks |
 | --- | --- |
 | `eval/plugin-loads.test.ts` | The plugin and the marketplace load: the manifests, the skills and their frontmatter, the skill counts per brain, `.mcp.json`, one version in every place it is written, and `claude plugin validate --strict` (skipped without the `claude` CLI). |
-| `eval/directory-rules.test.ts` | The plugin folder meets the directory's rules: under 512,000 bytes of text, only the files `always-on.md` says stay in the plugin, no file in both the plugin and `served-docs/`, no code in either, lines under 2,000 characters, a dollar amount escaped in a skill's main file; and in the brain's code, no search outside the working folder (rule 15) and no here-doc with a quoted-key dict or set. |
-| `eval/paths.test.ts` | Every path, reference and section the brain names exists, in the form the plugin's path rules allow; every served document is named by a brain file; every path and link in these architecture docs resolves. |
-| `eval/generated-files.test.ts` | The capability map's drawn sections, `QUICKSTART.md`, `served-refs.json` and `brain-tools.json` equal what their builders write from their sources; every reference in `served-refs.json` names a file of one tree and a heading as written, and `brain-tools.json` carries every skill's required tools. |
+| `eval/directory-rules.test.ts` | The plugin folder meets the directory's rules: under 512,000 bytes of text, only the files `always-on.md` says stay in the plugin, no file in both the plugin and `plugin/attribution-brain/`, no code in either, lines under 2,000 characters, a dollar amount escaped in a skill's main file; and in the brain's code, no search outside the working folder (rule 15) and no here-doc with a quoted-key dict or set. |
+| `eval/paths.test.ts` | Every path, reference and section the brain names exists, in the form the plugin's path rules allow; every document of the brain is named by another brain file; every path and link in these architecture docs resolves. |
+| `eval/generated-files.test.ts` | The capability map's drawn sections, `QUICKSTART.md` (and the plugin's copy) and `brain-tools.json` equal what their builders write from their sources; every reference the brain makes names a file in the plugin and a heading as written, and `brain-tools.json` carries every skill's required tools. |
 | `eval/contract.test.ts` | The contracts with the tools: every `required_tools` entry is a stable Attribution MCP tool, the Projects methods named are listed ones, the decision frameworks have their section ids and fields, and every settings row names a field its brain's template has. |
 | `eval/no-account-data.test.ts` | The safety checks: the name check, the release gate and the pre-commit hook refuse an account's data. |
 | `eval/hygiene.test.ts` | Repository rules: what is gitignored, what the scripts may write, the `check` wiring, `CODEOWNERS`, `AGENTS.md` equal to `CLAUDE.md`. |
@@ -135,7 +134,7 @@ and fails on anything UNCLASSIFIED, blank lines alone included.
 ```
 
 Each clause's `file` is named from the repository root, in one of the brain's three homes: `plugin/attribution-brain/`,
-`served-docs/` or the Quickstart's source in `docs/quickstart/` (run `npm run quickstart` after; the suite checks
+`plugin/attribution-brain/` or the Quickstart's source in `docs/quickstart/` (run `npm run quickstart` after; the suite checks
 `QUICKSTART.md`).
 Against that base, each listed file's change must be its listed clauses, in order, each old text found exactly once; no
 SKILL.md's frontmatter may change (a description change is measured by the listing check instead); any unlisted

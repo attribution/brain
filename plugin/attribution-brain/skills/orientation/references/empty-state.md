@@ -46,7 +46,7 @@ in plain language, never as an error:
   tour of how this works? I can walk you through the Quickstart in short
   steps." On a yes, give its link first, [Read the Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md),
   since nothing more can be read before Attribution is connected; once it is, read the Quickstart aloud in stages,
-  one section at a time, asking before each next section: `QUICKSTART.md`, a served document (the "Add the plugin"
+  one section at a time, asking before each next section: `../../QUICKSTART.md`, the plugin's copy (the "Add the plugin"
   edition, which carries the chat tour). A connected first contact does not
   offer it: the briefing's single closing question is the only question there.
   **A live tally in the tour:** when a section is read in a

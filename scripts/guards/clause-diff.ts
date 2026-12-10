@@ -1,8 +1,8 @@
 /**
  * The clause classifier, for a change that rewrites the brain's text across many files (docs/architecture/testing.md,
  * "Diff classifiers"). A JSON list names the base commit and, per file, each clause: an old text and the new text that
- * replaces it, with why. A file is named from the repository root; the classifier reads the brain's three homes: the
- * plugin folder, the served documents and the Quickstart's source (QUICKSTART.md is written from it and checked by the
+ * replaces it, with why. A file is named from the repository root; the classifier reads the brain's two homes: the
+ * plugin folder and the Quickstart's source (QUICKSTART.md is written from it and checked by the
  * suite). Against that base:
  *   clause       a listed file whose only changes are its listed clauses, in order: each clause's old text found exactly
  *                once in the base, replaced by its new text
@@ -16,7 +16,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { PLUGIN_REL, REPO_ROOT, SERVED_REL } from "../plugin-paths.js";
+import { PLUGIN_REL, REPO_ROOT } from "../plugin-paths.js";
 
 /** A Markdown table; numbers print with thousands separators (a bare six-digit count looks like a real id to the name check). */
 function mdTable(head: string[], rows: (string | number)[][]): string {
@@ -30,7 +30,7 @@ export type Clause = { id: string; file: string; old: string; new: string; why: 
 export type ClauseList = { description?: string; base: string; clauses: Clause[] };
 export type Row = { file: string; cls: "clause" | "UNCLASSIFIED"; note: string };
 /** The folders the classifier reads, from the repository root. */
-export const ROOTS = [PLUGIN_REL, SERVED_REL, "docs/quickstart"];
+export const ROOTS = [PLUGIN_REL, "docs/quickstart"];
 /** Where the brain's files come from: the tree and the base, as path lists and as each file's text (null: absent). */
 export type Sources = { tree: () => string[]; base: () => string[]; now: (rel: string) => string | null; was: (rel: string) => string | null };
 

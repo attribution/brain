@@ -1,7 +1,6 @@
 { "version": "1.5.0",
   "tools": [
     {"name":"check_brain_page","server":"attribution","params":[],"catalog":"unlisted","optional":false},
-    {"name":"get_brain_doc","server":"attribution","params":["path","section","version"],"catalog":"unlisted","optional":false},
     {"name":"get_brain_status_words","server":"attribution","params":["rows"],"catalog":"unlisted","optional":false},
     {"name":"get_brain_windows","server":"attribution","params":["as_of","brain","horizon_days"],"catalog":"unlisted","optional":false},
     {"name":"get_channel_performance_report","server":"attribution","params":[],"catalog":"optional","optional":true},

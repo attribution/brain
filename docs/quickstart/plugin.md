@@ -160,7 +160,7 @@ Claude chat.
 Ask **what can you do** at any time and the brain lists what it can do for
 your account, grouped by job, each with an example:
 
-<!-- capability-map:start (drawn from served-docs/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->
+<!-- capability-map:start (drawn from plugin/attribution-brain/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->
 **Running the account**
 
 - The morning check: what's running, what's due, and anything that needs you today. Try: "Give me my morning check." (ecommerce brain)

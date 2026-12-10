@@ -84,7 +84,7 @@ function writeTargets(src: string): string[] {
 /** Every write target each script may name; the definitions that pin those names to their roots are checked below. */
 const ALLOWED_WRITES: Record<string, string[]> = {
   "build-capability-map": ["MAP_FILE", "p"],
-  "build-quickstart": ["PLUGIN_COPY", "DIST", 'path.join(DIST, "quickstart-plugin-pdf.html")'],
+  "build-quickstart": ["PLUGIN_COPY", "IN_PLUGIN_COPY", "DIST", 'path.join(DIST, "quickstart-plugin-pdf.html")'],
   "public-gate": ['path.join(os.tmpdir(), "public-gate-")', "path.dirname(abs)", "abs", "dir"],
   "zip-plugin": ["ZIP_DIR", "zip", "`${zip}.sha256`"],
   "guards/clause-diff": ["path.join(REPO_ROOT, file)"],
@@ -111,6 +111,7 @@ describe("Scripts stay inside the repository", () => {
     expect(cm.includes("const p = path.join(REPO_ROOT, rel);")).toBe(true);
     const bq = read("scripts/build-quickstart.ts");
     expect(bq.includes('export const PLUGIN_COPY = path.join(REPO_ROOT, "QUICKSTART.md");')).toBe(true);
+    expect(bq.includes('export const IN_PLUGIN_COPY = path.join(REPO_ROOT, "plugin", "attribution-brain", "QUICKSTART.md");')).toBe(true);
     expect(bq.includes('const DIST = path.join(REPO_ROOT, "dist");')).toBe(true);
     const zp = read("scripts/zip-plugin.ts");
     expect(zp.includes('export const ZIP_DIR = path.join(REPO_ROOT, "dist", "plugin")')).toBe(true);

@@ -3,10 +3,9 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { LIST_CARRIERS, LIST_END, LIST_START, answerFor, capabilityMap, readCapabilities, readmeList } from "../scripts/build-capability-map.js";
-import { PLUGIN_COPY, pluginQuickstart } from "../scripts/build-quickstart.js";
-import { REAL_TREES, SERVED_REFS, namedRefs, namesPart, partNames, rawHeadings, renderRefs, servedRefs } from "../scripts/build-served-refs.js";
+import { IN_PLUGIN_COPY, PLUGIN_COPY, pluginQuickstart } from "../scripts/build-quickstart.js";
+import { REAL_TREES, brainRefs, inPlugin, namedRefs, namesPart, partNames, rawHeadings } from "../scripts/build-brain-refs.js";
 import { BRAIN_TOOLS, brainTools, renderTools } from "../scripts/build-brain-tools.js";
-import { refArg } from "../scripts/served-manifest.js";
 import { REPO_ROOT, brainAbs, docPath, pluginSkills, rootDocs, withTopics } from "../scripts/plugin-paths.js";
 
 // Generated files equal what their builders write: the capability map and the list drawn from it, and QUICKSTART.md.
@@ -99,39 +98,31 @@ describe("The capability map: a line's brain is its skill's brain field", () => 
 });
 
 describe("The Quickstart", () => {
-  test("QUICKSTART.md is its source's clean text (run npm run quickstart)", () => {
+  test("QUICKSTART.md and the plugin's copy are its source's clean text (run npm run quickstart)", () => {
     expect(readFileSync(PLUGIN_COPY, "utf8")).toBe(pluginQuickstart());
+    expect(readFileSync(IN_PLUGIN_COPY, "utf8")).toBe(pluginQuickstart());
   });
   test("no maintainer or VERIFY flag, comment or screenshot slot reaches QUICKSTART.md", () => {
     expect(/VERIFY|<!--|\[\[SCREENSHOT/.test(readFileSync(PLUGIN_COPY, "utf8"))).toBe(false);
   });
 });
 
-describe("The cross-repository check files: served-refs.json and brain-tools.json (run npm run served-refs, npm run brain-tools)", () => {
+describe("The brain's references resolve in the plugin, and brain-tools.json (run npm run brain-refs, npm run brain-tools)", () => {
   const version = (JSON.parse(readFileSync(path.join(REPO_ROOT, "plugin/attribution-brain/.claude-plugin/plugin.json"), "utf8")) as { version: string }).version;
-  const refs = servedRefs();
+  const refs = brainRefs();
   const tools = brainTools();
-  const inTree = (rel: string) => rel === "QUICKSTART.md" ? "served"
-    : existsSync(path.join(REAL_TREES.plugin, rel)) ? "plugin" : existsSync(path.join(REAL_TREES.served, rel)) ? "served" : null;
-  test("the committed served-refs.json is what the builder writes from the brain's text (drift)", () => {
-    expect(readFileSync(path.join(REPO_ROOT, SERVED_REFS), "utf8")).toBe(renderRefs(refs));
-  });
-  test("served-refs: the plugin's version; every expect is a file of one tree, resident exactly when it is in the plugin", () => {
+  const inTree = (rel: string) => (inPlugin(REAL_TREES, rel) ? "plugin" : null);
+  test("brain refs: the plugin's version; every path the brain writes to one of its documents is a file in the plugin", () => {
     expect(refs.version).toBe(version);
     expect(refs.refs.length).toBeGreaterThan(100);
-    for (const r of refs.refs) {
-      const where = inTree(r.expect);
-      expect(where, `${r.from}: ${r.path}`).not.toBeNull();
-      expect(r.resident, `${r.from}: ${r.path}`).toBe(where === "plugin");
-    }
+    expect(refs.refs.filter((r) => inTree(r.expect) === null).map((r) => `${r.from}: ${r.path}`)).toEqual([]);
   });
-  test("served-refs: every section is a heading of its document, exactly as written there", () => {
+  test("brain refs: every section is a heading of its document, exactly as written there", () => {
     const withSection = refs.refs.filter((r) => r.section !== null);
     expect(withSection.length).toBeGreaterThan(0);
-    for (const r of withSection) {
-      const file = r.expect === "QUICKSTART.md" ? REAL_TREES.quickstart : path.join(inTree(r.expect) === "plugin" ? REAL_TREES.plugin : REAL_TREES.served, r.expect);
-      expect(rawHeadings(readFileSync(file, "utf8")), `${r.from}: ${r.path}, section ${r.section}`).toContain(r.section);
-    }
+    const broken = withSection.filter((r) => inTree(r.expect) === null
+      || !rawHeadings(readFileSync(path.join(REAL_TREES.plugin, r.expect), "utf8")).includes(r.section!)).map((r) => `${r.from}: ${r.path}, section ${r.section}`);
+    expect(broken).toEqual([]);
   });
   test("named pointers: every (`<path>`, <Name>) names a heading or a bold run-in of that document", () => {
     const named = namedRefs();
@@ -139,7 +130,7 @@ describe("The cross-repository check files: served-refs.json and brain-tools.jso
     const broken = named.filter((r) => {
       const where = inTree(r.expect);
       if (where === null) return true;
-      const file = r.expect === "QUICKSTART.md" ? REAL_TREES.quickstart : path.join(where === "plugin" ? REAL_TREES.plugin : REAL_TREES.served, r.expect);
+      const file = path.join(REAL_TREES.plugin, r.expect);
       return !namesPart(r.name, partNames(readFileSync(file, "utf8")));
     }).map((r) => `${r.from}: (${r.path}, ${r.name})`);
     expect(broken).toEqual([]);
@@ -156,14 +147,14 @@ describe("The cross-repository check files: served-refs.json and brain-tools.jso
   test("the committed brain-tools.json is what the builder writes from the brain's text (drift)", () => {
     expect(readFileSync(path.join(REPO_ROOT, BRAIN_TOOLS), "utf8")).toBe(renderTools(tools));
   });
-  test("brain-tools: the plugin's version; every skill's required tools; get_brain_doc with path, version and section", () => {
+  test("brain-tools: the plugin's version; every skill's required tools; no document-serving tool", () => {
     expect(tools.version).toBe(version);
     const attribution = new Set(tools.tools.filter((t) => t.server === "attribution").map((t) => t.name));
     for (const s of pluginSkills()) {
       const req = (matter.read(s.file).data as { metadata?: { required_tools?: string } }).metadata?.required_tools ?? "";
       for (const t of req.split(",").map((x) => x.trim()).filter(Boolean)) expect(attribution.has(t), `${s.name}: ${t}`).toBe(true);
     }
-    expect(tools.tools.find((t) => t.name === "get_brain_doc")?.params).toEqual(["path", "section", "version"]);
+    expect(tools.tools.find((t) => t.name === "get_brain_doc")).toBeUndefined();
   });
   test("brain-tools: a tool is optional only when the text uses it when the connection offers it, and never one a skill requires", () => {
     const optional = tools.tools.filter((t) => t.optional).map((t) => t.name);
@@ -172,12 +163,6 @@ describe("The cross-repository check files: served-refs.json and brain-tools.jso
     for (const n of optional) expect(required.has(n), n).toBe(false);
     for (const n of ["render_brain_page", "get_cohort_report", "get_first_time_purchasers_report"]) expect(tools.tools.find((t) => t.name === n)?.optional, n).toBe(false);
     expect(tools.tools.filter((t) => t.server === "projects").every((t) => !t.optional)).toBe(true);
-  });
-  test("served-manifest: --ref with no commit is refused, not read as HEAD", () => {
-    expect(refArg([])).toBe("HEAD");
-    expect(refArg(["--ref", "HEAD~1"])).toBe("HEAD~1");
-    expect(() => refArg(["--ref"])).toThrow(/--ref needs a commit/);
-    expect(() => refArg(["--ref", "--other"])).toThrow(/--ref needs a commit/);
   });
   test("brain-tools: every Projects method is one the Projects surface lists and the brain may call", () => {
     const S = JSON.parse(readFileSync(path.join(REPO_ROOT, "scripts/project-tool-surface.json"), "utf8")) as { methods: Record<string, unknown>; brain_never: string[] };

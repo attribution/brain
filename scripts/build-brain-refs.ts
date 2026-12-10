@@ -1,8 +1,8 @@
 /**
- * served-refs.json: every reference the brain's text makes to a document of the brain, for the Attribution MCP's
- * cross-repository test (it calls get_brain_doc with each `path` and `section` and expects the text of `expect`).
- * Written from the real brain text, never by hand: `npm run served-refs` writes it, and the generated-files test fails
- * when the committed file differs from what this builder writes.
+ * The brain's references to its own documents, read from the real brain text: every path a file of the plugin writes to
+ * another document of the plugin, and every section it names. The generated-files test checks each one resolves to a file
+ * in the plugin folder and each section to a heading of that file, so a pointer that no longer resolves fails the suite.
+ * Nothing is written: `npm run brain-refs` prints the counts.
  *
  * One entry per (file, path as written, section):
  *   from      the file that makes the reference, by its path from the plugin root
@@ -12,34 +12,28 @@
  *             `../../`; `../<skill>/<rest>` is `skills/<skill>/<rest>`)
  *   section   the heading exactly as written in that document, when the reference names a section (by its heading or
  *             by its number), else null
- *   resident  true when `expect` stays a file in the plugin (the MCP refuses it with "a file in the plugin itself")
  *
  * A path with a placeholder (`<brain>`), a folder, a customer's `*.local.md` file and a path with no extension are not
- * documents of the brain and are left out. Sorted by `from`, then `path`, then `section`, so a diff is readable.
+ * documents of the brain and are left out. Sorted by `from`, then `path`, then `section`.
  */
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { PLUGIN_DIR, PLUGIN_REL, REPO_ROOT, SERVED_DIR } from "./plugin-paths.js";
+import { PLUGIN_DIR, PLUGIN_REL } from "./plugin-paths.js";
 
-export const SERVED_REFS = "served-refs.json";
-
-export type ServedRef = { from: string; path: string; expect: string; section: string | null; resident: boolean };
-export type ServedRefs = { version: string; refs: ServedRef[] };
-export type Trees = { plugin: string; served: string; quickstart: string };
-export const REAL_TREES: Trees = { plugin: PLUGIN_DIR, served: SERVED_DIR, quickstart: path.join(REPO_ROOT, "QUICKSTART.md") };
+export type BrainRef = { from: string; path: string; expect: string; section: string | null };
+export type BrainRefs = { version: string; refs: BrainRef[] };
+export type Trees = { plugin: string };
+export const REAL_TREES: Trees = { plugin: PLUGIN_DIR };
 
 const walk = (d: string, base = d): string[] => existsSync(d)
   ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base)
     : [path.relative(base, path.join(d, e.name)).split(path.sep).join("/")])).sort()
   : [];
 
-/** Every Markdown file of the brain, by its path from the plugin root, with the tree that holds it. */
-export function brainFiles(t: Trees = REAL_TREES): { rel: string; resident: boolean; text: string }[] {
-  const of = (root: string, resident: boolean) => walk(root).filter((f) => f.endsWith(".md"))
-    .map((rel) => ({ rel, resident, text: readFileSync(path.join(root, rel), "utf8") }));
-  const qs = existsSync(t.quickstart) ? [{ rel: "QUICKSTART.md", resident: false, text: readFileSync(t.quickstart, "utf8") }] : [];
-  return [...of(t.plugin, true), ...of(t.served, false), ...qs];
+/** Every Markdown file of the brain, by its path from the plugin root. */
+export function brainFiles(t: Trees = REAL_TREES): { rel: string; text: string }[] {
+  return walk(t.plugin).filter((f) => f.endsWith(".md")).map((rel) => ({ rel, text: readFileSync(path.join(t.plugin, rel), "utf8") }));
 }
 
 /** always-on's conversion from the form a skill writes to the path from the plugin root; null for any other `../` form. */
@@ -56,18 +50,13 @@ export function rawHeadings(text: string): string[] {
 }
 const plain = (h: string) => h.replace(/[*`]/g, "").trim();
 
-/** Where a file of the brain is: in the plugin (resident), served, or nowhere. */
-function locate(t: Trees, rel: string): "plugin" | "served" | null {
-  if (rel === "QUICKSTART.md") return existsSync(t.quickstart) ? "served" : null;
-  const isFile = (p: string) => existsSync(p) && statSync(p).isFile();
-  if (isFile(path.join(t.plugin, rel))) return "plugin";
-  if (isFile(path.join(t.served, rel))) return "served";
-  return null;
+/** Whether a document of the brain is a file in the plugin. */
+export function inPlugin(t: Trees, rel: string): boolean {
+  const p = path.join(t.plugin, rel);
+  return existsSync(p) && statSync(p).isFile();
 }
 function readDoc(t: Trees, rel: string): string | undefined {
-  const where = locate(t, rel);
-  if (where === null) return undefined;
-  return readFileSync(rel === "QUICKSTART.md" ? t.quickstart : path.join(where === "plugin" ? t.plugin : t.served, rel), "utf8");
+  return inPlugin(t, rel) ? readFileSync(path.join(t.plugin, rel), "utf8") : undefined;
 }
 
 const PATH_REF = /(?<![\w.\/$}-])((?:\.\.\/)+[\w.\/<>*-]+|(?:skills|brains)\/[\w.\/<>*-]+)/g;
@@ -75,17 +64,17 @@ const SECTION_REF = /`((?:\.\.\/)*[\w.\/-]+\.md)`\)?,?\s+[Ss]ection\s+(?:"([^"]+
 /** Hard-wrapped and blockquoted lines joined, so a reference split across lines still matches. */
 const joined = (s: string) => s.replace(/\n[ \t]*(?:>[ \t]*)*/g, " ");
 
-export function servedRefs(t: Trees = REAL_TREES): ServedRefs {
+export function brainRefs(t: Trees = REAL_TREES): BrainRefs {
   const version = (JSON.parse(readFileSync(path.join(t.plugin, ".claude-plugin", "plugin.json"), "utf8")) as { version: string }).version;
-  const seen = new Map<string, ServedRef>();
-  const add = (r: ServedRef) => seen.set(JSON.stringify([r.from, r.path, r.section]), r);
+  const seen = new Map<string, BrainRef>();
+  const add = (r: BrainRef) => seen.set(JSON.stringify([r.from, r.path, r.section]), r);
   for (const f of brainFiles(t)) {
     for (const m of f.text.matchAll(PATH_REF)) {
       const tok = m[1].replace(/[.,;:)*]+$/, "");
       if (/[<>*]/.test(tok) || tok.endsWith("/") || tok.endsWith(".local.md") || !/(\.\w+|\/VERSION|\/LICENSE)$/.test(tok)) continue;
       const expect = convert(tok);
       if (expect === null) continue;
-      add({ from: f.rel, path: tok, expect, section: null, resident: locate(t, expect) === "plugin" });
+      add({ from: f.rel, path: tok, expect, section: null });
     }
     for (const m of joined(f.text).matchAll(SECTION_REF)) {
       const expect = convert(m[1]);
@@ -96,7 +85,7 @@ export function servedRefs(t: Trees = REAL_TREES): ServedRefs {
         ? hs.find((h) => plain(h) === m[2])
         : hs.find((h) => plain(h).startsWith(`${m[3]}.`) || plain(h).startsWith(`${m[3]} `));
       // A section that matches no heading is recorded as written, so the test names it instead of dropping it.
-      add({ from: f.rel, path: m[1], expect, section: heading ?? (m[2] ?? m[3]), resident: locate(t, expect) === "plugin" });
+      add({ from: f.rel, path: m[1], expect, section: heading ?? (m[2] ?? m[3]) });
     }
   }
   const refs = [...seen.values()].sort((a, b) =>
@@ -106,7 +95,7 @@ export function servedRefs(t: Trees = REAL_TREES): ServedRefs {
 
 /**
  * A named pointer: (`<path>`, <Name>), the brain's usual way to point at one part of a document. The name is a heading
- * or a bold run-in of that document (a bold run-in cannot be fetched by `section`, so these are not in served-refs.json);
+ * or a bold run-in of that document;
  * a "; ..." or ": ..." after the name qualifies it. Checked by the generated-files test, so a part that moves to another
  * document fails here instead of sending the brain to a document that no longer holds it.
  */
@@ -154,13 +143,10 @@ export function namesPart(name: string, parts: string[]): boolean {
   return both.length === 2 && both.every((b) => b.length > 2 && namesPart(b, parts));
 }
 
-/** One reference per line, so a diff of the committed file reads line by line. */
-export function renderRefs(r: ServedRefs): string {
-  return `{ "version": ${JSON.stringify(r.version)},\n  "refs": [\n${r.refs.map((x) => `    ${JSON.stringify(x)}`).join(",\n")}\n  ] }\n`;
-}
-
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const r = servedRefs();
-  writeFileSync(path.join(REPO_ROOT, SERVED_REFS), renderRefs(r));
-  console.log(`served refs: ${r.refs.length} references from ${new Set(r.refs.map((x) => x.from)).size} files, version ${r.version}, plugin ${PLUGIN_REL}`);
+  const r = brainRefs();
+  const broken = r.refs.filter((x) => !inPlugin(REAL_TREES, x.expect));
+  console.log(`brain refs: ${r.refs.length} references from ${new Set(r.refs.map((x) => x.from)).size} files, version ${r.version}, plugin ${PLUGIN_REL}; ${broken.length} unresolved`);
+  for (const b of broken) console.log(`  unresolved: ${b.from}: ${b.path}`);
+  if (broken.length) process.exitCode = 1;
 }

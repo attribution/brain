@@ -72,8 +72,7 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   so either answer is fine; it confirms the probe order).
 - **S0.3 the skill folder:** `pwd` and the listing show the skill's own folder
   with `SKILL.md`, `VERSION` and `references/` only, and `ls ../..` shows the plugin
-  root with `always-on.md` and `skills/` (the shared documents and `brains/` are served by Attribution through
-  `get_brain_doc`, not files in the plugin).
+  root with `always-on.md`, the shared documents, `brains/` and `skills/`.
   Record the path. Record whether `${CLAUDE_SKILL_DIR}` expands (the build
   assumes it may not in chat; the skills say "this skill's folder" in words).
 - **S0.4 no network:** the `urlopen` line fails. Record the error.

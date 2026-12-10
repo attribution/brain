@@ -16,11 +16,11 @@ Every verdict, threshold and prescription a brain makes is yours to tune, test a
 
 | File | What it holds |
 | --- | --- |
-| `served-docs/brains/dtc-ecommerce/brain-config.md` | the DTC config template: binding placeholders and loud-marked defaults |
-| `served-docs/brains/b2b-enterprise-slg/brain-config.md` | the B2B config template |
-| `served-docs/decision-framework.md` | the generic decision framework: the rules every prescription cites |
-| `served-docs/brains/dtc-ecommerce/decision-framework.md` | the DTC brain's overrides of the generic framework |
-| `served-docs/brains/b2b-enterprise-slg/decision-framework.md` | the B2B brain's overrides |
+| `plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md` | the DTC config template: binding placeholders and loud-marked defaults |
+| `plugin/attribution-brain/brains/b2b-enterprise-slg/brain-config.md` | the B2B config template |
+| `plugin/attribution-brain/decision-framework.md` | the generic decision framework: the rules every prescription cites |
+| `plugin/attribution-brain/brains/dtc-ecommerce/decision-framework.md` | the DTC brain's overrides of the generic framework |
+| `plugin/attribution-brain/brains/b2b-enterprise-slg/decision-framework.md` | the B2B brain's overrides |
 
 Rules live in the frameworks; the numbers they use live in the templates. Each brain's framework file maps every
 section to the template field that supplies its number, so changing a number never means editing a rule. Paths
@@ -33,7 +33,7 @@ item, validated, read back in a fixed block and used for the rest of the session
 in a Claude Project, to the account's settings doc (`<account-slug>/settings.md` in the Project); in a working
 folder, to `brains/<brain>/brain-config.local.md`; outside both, it is handed over as a file to keep. The items a
 customer can set, their labels, validation and the template field each maps to are the settings list in
-`served-docs/settings.md`. Where they are kept is `served-docs/state.md`.
+`plugin/attribution-brain/settings.md`. Where they are kept is `plugin/attribution-brain/state.md`.
 
 **A forker changes the defaults themselves,** in the templates and framework files, and ships their own plugin. A
 template field with no item in the settings list has no chat setting: your default is what every customer of your
@@ -45,7 +45,7 @@ account, on the customer's yes. Never commit a real account's ids or names.
 
 ## How a config value is resolved
 
-There is one rule, the same for every field and every skill (`served-docs/config-resolution.md`): the
+There is one rule, the same for every field and every skill (`plugin/attribution-brain/config-resolution.md`): the
 customer's value first, the brain's template default otherwise. The customer's value is one they said in this chat,
 one carried in a scheduled task's prompt, or one saved in the Project's settings doc, an attached settings file or
 a folder setup file. A scheduled run takes its prompt's settings first and the Project's block for anything the
@@ -75,7 +75,7 @@ Two classes of field fall back differently:
 3. **A shared skill is one file that runs as whichever brain is in use.** Where its B2B behaviour differs, it says so
    in place: `ai-referral-tracker`, `journey-patterns` and `platform-vs-attributed-credit-check` each carry a
    `## The B2B reading` section; the briefing reads its `b2b-` reference files (window, status words, goal, under
-   `served-docs/skills/briefing/references/`) when the brain is B2B; the other shared skills branch
+   `plugin/attribution-brain/skills/briefing/references/`) when the brain is B2B; the other shared skills branch
    inline.
 4. **Every config field resolves the same way,** whichever brain: the customer's value first, the template default
    of the brain in use otherwise (above).
@@ -86,7 +86,7 @@ Two classes of field fall back differently:
    cycle).
 
 To move a skill between brains or add one, set its `metadata.brain`, add its rows to the tables in
-`served-docs/capability-map.md`, then run `npm run capability-map` and `npm run quickstart`. The lint
+`plugin/attribution-brain/capability-map.md`, then run `npm run capability-map` and `npm run quickstart`. The lint
 is the contract for a skill's shape ("How a skill is built" in `docs/architecture/plugin-structure.md`).
 
 ## Changing a default
@@ -94,7 +94,7 @@ is the contract for a skill's shape ("How a skill is built" in `docs/architectur
 1. **Edit the value in the template.** Update any NOTE text under the field that names the old value. Keep the loud
    marker on a default you ship to many accounts: the value is still not the customer's own, and the read-back
    still calls it "(generic)".
-2. **Change the other places the same figure is stated.** The settings list in `served-docs/settings.md`
+2. **Change the other places the same figure is stated.** The settings list in `plugin/attribution-brain/settings.md`
    states each item's generic value. The page renderer, on Attribution's side,
    keeps its own generic values for the settings a page reads (`DASH_SETTINGS`: paid return target, review line,
    verdict minimum spend, settling horizon, sales cycle, spend-change flag line, tracking alert line, ramp band).
@@ -141,7 +141,7 @@ the customer when patterns match no channel or several; `search_channel_patterns
 briefing's keyword offer; `keyword_leak_window_days` (`90`),
 `keyword_leak_offer_spend_share` (`10%`) and `handoff_offer_min_items` (`8`).
 
-**Framework overrides** (`served-docs/brains/dtc-ecommerce/decision-framework.md`): a test runs as long
+**Framework overrides** (`plugin/attribution-brain/brains/dtc-ecommerce/decision-framework.md`): a test runs as long
 as the read that fired it plus the settling horizon, and a long read's test runs `long_read_test_window_days` plus
 the settling horizon; a zero-return leaf above the floor is a pause test, never a cut, until adjudicated;
 reallocation scenarios are sized, not verdicts.
@@ -177,7 +177,7 @@ What else differs from the DTC brain:
   target; "propose one" gets the generic values, with no proposal from data.
 - **No stage-level analysis.** `cost-per-opportunity` produces no opportunity-to-won or stage-to-stage rate, and
   there is no B2B reallocation skill: a payback loser gets a test.
-- **Framework overrides** (`served-docs/brains/b2b-enterprise-slg/decision-framework.md`): `DF-FLOOR`
+- **Framework overrides** (`plugin/attribution-brain/brains/b2b-enterprise-slg/decision-framework.md`): `DF-FLOOR`
   makes a zero-on-every-measure group test-eligible and limits a first test to those groups; `DF-STEP` stages that
   test first; `DF-MATURITY` reads in months against the sales cycle; `DF-TEST` runs one sales cycle, judged on deal
   creation; `DF-LADDER` hands a payback loser to an experiment.
@@ -191,11 +191,11 @@ Every prescription cites a framework section by ID (`DF-LADDER`, `DF-TEST`, `DF-
 `## <ID> - <title>` heading. Check it with:
 
 ```bash
-npm run validate-framework -- --overrides served-docs/brains/<brain>/decision-framework.md
+npm run validate-framework -- --overrides plugin/attribution-brain/brains/<brain>/decision-framework.md
 ```
 
 **Replace the generic framework.** A replacement must meet the contract in "Replacing this framework" in
-`served-docs/decision-framework.md`:
+`plugin/attribution-brain/decision-framework.md`:
 
 1. every section ID is present as a `## <ID> - <title>` heading;
 2. `DF-GRAMMAR` names the five grammar fields: action, trigger, duration, adjudicating metric, reversal condition;
@@ -226,7 +226,7 @@ exists (`docs/architecture/always-on-rationale.md`).
 
 1. After changing a template: `npm run check` and `npm run validate-plugin`.
 2. After changing a framework: `npm run validate-framework -- path/to/your-framework.md` for a replacement, or
-   `npm run validate-framework -- --overrides served-docs/brains/<brain>/decision-framework.md` for a
+   `npm run validate-framework -- --overrides plugin/attribution-brain/brains/<brain>/decision-framework.md` for a
    brain's overrides.
 3. `npm run plugin-zip` builds the plugin zip from the committed plugin folder at HEAD, so commit first.
 4. Publishing under your own name means editing the manifests (`plugin/attribution-brain/.claude-plugin/plugin.json`

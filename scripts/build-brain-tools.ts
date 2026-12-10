@@ -23,7 +23,7 @@
  *
  * `catalog` says where the tool stands in the brain's own copy of the MCP catalog: "stable", "optional", or
  * "unlisted" (not in scripts/mcp-tool-surface.json). Projects methods have no catalog. The brain's own tools
- * (get_brain_doc, the page and status tools) read "unlisted" until the catalog copy is regenerated from the MCP's
+ * (the page and status tools) read "unlisted" until the catalog copy is regenerated from the MCP's
  * tool declarations with a Brain group (plan 11d); that is the copy's gap, not the tool's.
  *
  * `optional` is true for an Attribution tool the brain uses only when the connection offers it: at least one sentence
@@ -36,7 +36,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import matter from "gray-matter";
 import { REPO_ROOT } from "./plugin-paths.js";
-import { REAL_TREES, brainFiles, type Trees } from "./build-served-refs.js";
+import { REAL_TREES, brainFiles, type Trees } from "./build-brain-refs.js";
 
 export const BRAIN_TOOLS = "brain-tools.json";
 

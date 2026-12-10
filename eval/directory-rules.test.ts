@@ -1,19 +1,17 @@
-// The Claude directory's submission checks, over the plugin folder only (plugin/attribution-brain/, the folder
-// submitted): the served documents (served-docs/) are not submitted, so they are checked here only where the two trees
-// meet (no file in both, no code served). The portal's Validate is the authority; a passing suite here is a floor.
+// The Claude directory's submission checks, over the plugin folder (plugin/attribution-brain/, the folder submitted),
+// which holds every document of the brain. The portal's Validate is the authority; a passing suite here is a floor.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import matter from "gray-matter";
 import { describe, expect, test } from "vitest";
-import { PLUGIN_DIR, REPO_ROOT, SERVED_DIR, pluginSkills, rootDocs } from "../scripts/plugin-paths.js";
+import { PLUGIN_DIR, REPO_ROOT, pluginSkills, rootDocs } from "../scripts/plugin-paths.js";
 
 const walk = (d: string, base = d): string[] =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base)
     : [path.relative(base, path.join(d, e.name)).split(path.sep).join("/")])).sort();
 const FILES = walk(PLUGIN_DIR);
-const SERVED = walk(SERVED_DIR);
 const abs = (rel: string) => path.join(PLUGIN_DIR, rel);
 const bytes = (rel: string) => readFileSync(abs(rel));
 const IMAGE = /\.(png|jpe?g|gif|webp|ico)$/i;
@@ -108,28 +106,25 @@ describe("The Claude directory's submission checks on the plugin folder", () => 
   });
 });
 
-describe("Every shared document ships once, served, and the plugin ships no code (from one-copy-per-document)", () => {
+describe("Every shared document ships once, in the plugin, and the plugin ships no code (from one-copy-per-document)", () => {
   const GUARD = 300;
   const LIMIT = 512;
-  test("each shared document and the brain templates are served at the root, once; the plugin ships no code", () => {
+  test("each shared document and the brain templates are at the plugin root, once; the plugin ships no code", () => {
     const docs = rootDocs();
     expect(docs.length).toBe(13);
     // decision-framework.md is also each brain's own template (brains/<brain>/), a different document.
-    for (const d of docs) {
-      expect(FILES.filter((f) => path.basename(f) === `${d}.md`), `${d} in the plugin`).toEqual([]);
-      expect(SERVED.filter((f) => path.basename(f) === `${d}.md` && !f.startsWith("brains/")), d).toEqual([`${d}.md`]);
-    }
-    expect(FILES.filter((f) => CODE.test(f) || f.includes("/scripts/"))).toEqual([]);
+    for (const d of docs) expect(FILES.filter((f) => path.basename(f) === `${d}.md` && !f.startsWith("brains/")), d).toEqual([`${d}.md`]);
+    expect(FILES.filter((f) => CODE.test(f) || f.includes("/scripts/") || bytes(f).subarray(0, 2).toString("latin1") === "#!")).toEqual([]);
     for (const b of ["dtc-ecommerce", "b2b-enterprise-slg"]) for (const n of ["brain-config.md", "decision-framework.md"]) {
-      expect(FILES.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n} in the plugin`).toEqual([]);
-      expect(SERVED.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n}`).toEqual([`brains/${b}/${n}`]);
+      expect(FILES.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n}`).toEqual([`brains/${b}/${n}`]);
     }
-    // The Quickstart is at the repository root, out of the plugin.
-    expect(FILES.filter((f) => path.basename(f) === "QUICKSTART.md")).toEqual([]);
+    // The Quickstart: one copy in the plugin, at its root (the tour reads it), the same text as the repository's.
+    expect(FILES.filter((f) => path.basename(f) === "QUICKSTART.md")).toEqual(["QUICKSTART.md"]);
+    expect(bytes("QUICKSTART.md").toString("utf8")).toBe(readFileSync(path.join(REPO_ROOT, "QUICKSTART.md"), "utf8"));
   });
 
   test("no skill folder in the plugin holds a copy of a shared document: SKILL.md, orientation's VERSION and references", () => {
-    const copies = new Set(rootDocs().map((d) => readFileSync(path.join(SERVED_DIR, `${d}.md`), "utf8")));
+    const copies = new Set(rootDocs().map((d) => readFileSync(path.join(PLUGIN_DIR, `${d}.md`), "utf8")));
     for (const s of pluginSkills()) {
       const own = walk(s.dir);
       expect(own.filter((f) => f !== "SKILL.md" && !f.startsWith("examples/") && !f.startsWith("references/") && !(s.name === "orientation" && f === "VERSION")), s.name).toEqual([]);
@@ -159,10 +154,9 @@ describe("The always-on rules: one file (from plugin-and-state L192)", () => {
 
 describe("Shipped text Claude Code reads as written", () => {
   // From line-length.test.ts. Claude Code's Read tool cuts a line at 2,000 characters, so text past the cut never
-  // reaches the model. Checked over every Markdown file the brain reads: the plugin's, the served documents and the
-  // Quickstart (the old check covered both trees; the served copies are read whole too).
+  // reaches the model. Checked over every Markdown file the brain reads, all in the plugin.
   test("every line of every shipped .md file is at most 2,000 characters", () => {
-    const files = [...FILES.map(abs), ...SERVED.map((f) => path.join(SERVED_DIR, f)), path.join(REPO_ROOT, "QUICKSTART.md")].filter((f) => f.endsWith(".md"));
+    const files = FILES.map(abs).filter((f) => f.endsWith(".md"));
     const over = files.flatMap((f) => readFileSync(f, "utf8").split("\n").map((l, i) => ({ at: `${path.relative(REPO_ROOT, f)}:${i + 1}`, len: l.length })))
       .filter((x) => x.len > 2000);
     expect(over).toEqual([]);
@@ -179,33 +173,27 @@ describe("Shipped text Claude Code reads as written", () => {
   });
 });
 
-describe("The plugin holds exactly what always-on says stays, and the two trees do not overlap", () => {
+describe("The plugin holds the whole brain and nothing else", () => {
   // (a) The directory's text limit for a non-Verified org, measured as ~/brain-ab-runs/measure-plugin.sh measures it.
+  // Red while the self-contained brain is over the limit: the cut stage turns it green.
   const NOT_TEXT = /\.(png|jpe?g|gif|webp|svg|ico)$/i;
   const textBytes = FILES.filter((f) => !NOT_TEXT.test(f) && path.basename(f) !== ".DS_Store").reduce((a, f) => a + statSync(abs(f)).size, 0);
   test(`(a) plugin text under 512,000 bytes (today ${textBytes.toLocaleString("en-US")})`, () => {
     expect(textBytes).toBeLessThan(512_000);
   });
 
-  test("(b) the plugin holds always-on.md, every SKILL.md, orientation's VERSION and references, README, LICENSE, the manifests and the icon; nothing else", () => {
-    // always-on.md's "Served documents" paragraph is the list: confirm it still names what stays.
-    const para = /^\*\*Served documents\.\*\*[\s\S]*?\n\n/m.exec(bytes("always-on.md").toString("utf8"))?.[0] ?? "";
-    for (const named of ["`SKILL.md`", "`skills/orientation/VERSION`", "orientation's `references/`"]) expect(para.includes(named), named).toBe(true);
+  test("(b) the plugin holds the manifests, the icon, LICENSE, orientation's VERSION and Markdown documents; nothing else", () => {
     const icon = MANIFEST.icon === undefined ? [] : [String(MANIFEST.icon)];
-    const fixed = ["always-on.md", "README.md", "LICENSE", ".claude-plugin/plugin.json", ".mcp.json", "skills/orientation/VERSION", ...icon];
+    const fixed = ["always-on.md", "README.md", "QUICKSTART.md", "LICENSE", ".claude-plugin/plugin.json", ".mcp.json", "skills/orientation/VERSION", ...icon];
     for (const f of fixed) expect(FILES.includes(f), `${f} ships`).toBe(true);
     for (const s of readdirSync(path.join(PLUGIN_DIR, "skills"))) expect(FILES.includes(`skills/${s}/SKILL.md`), `${s} has its SKILL.md`).toBe(true);
-    const stays = (f: string) => fixed.includes(f) || /^skills\/[^/]+\/SKILL\.md$/.test(f) || /^skills\/orientation\/references\/[^/]+\.md$/.test(f);
-    expect(FILES.filter((f) => !stays(f))).toEqual([]);
+    expect(FILES.filter((f) => !fixed.includes(f) && !f.endsWith(".md"))).toEqual([]);
   });
 
-  test("(c) no file is in both plugin/attribution-brain/ and served-docs/ at the same path", () => {
-    const plugin = new Set(FILES);
-    expect(SERVED.filter((f) => plugin.has(f))).toEqual([]);
-  });
-
-  test("(d) no code file in served-docs/", () => {
-    expect(SERVED.filter((f) => CODE.test(f) || f.includes("/scripts/") || readFileSync(path.join(SERVED_DIR, f)).subarray(0, 2).toString("latin1") === "#!")).toEqual([]);
+  test("(c) always-on names no document-serving tool: every document is a file in the plugin", () => {
+    const text = bytes("always-on.md").toString("utf8");
+    expect(text.includes("get_brain_doc")).toBe(false);
+    expect(/^\*\*Served documents\.\*\*/m.test(text)).toBe(false);
   });
 });
 
@@ -213,7 +201,7 @@ describe("The plugin holds exactly what always-on says stays, and the two trees 
 // run neither searches outside the working folder nor trips Claude Code's own Bash safety check. Real files only.
 const mdUnder = (rel: string): string[] => existsSync(path.join(REPO_ROOT, rel))
   ? walk(path.join(REPO_ROOT, rel)).filter((f) => f.endsWith(".md")).map((f) => `${rel}/${f}`) : [];
-const BRAIN_MD = [...mdUnder("plugin/attribution-brain"), ...mdUnder("served-docs")];
+const BRAIN_MD = mdUnder("plugin/attribution-brain");
 
 /** The code in a Markdown file: each line of a fenced block, and each inline code span. */
 function codeSegments(md: string): string[] {

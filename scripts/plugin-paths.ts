@@ -15,20 +15,9 @@ export const PLUGIN_NAME = "attribution-brain";
 export const PLUGIN_REL = `plugin/${PLUGIN_NAME}`;
 export const PLUGIN_DIR = path.join(REPO_ROOT, PLUGIN_REL);
 export const BRAINS = ["dtc-ecommerce", "b2b-enterprise-slg"] as const;
-/** The served documents: every brain document that is not a file in the plugin (the root documents, both brains'
- * documents, every skill's references but orientation's), at the path the plugin root names it. The plugin directory's
- * text limit keeps them out of the plugin; the Attribution MCP serves them, pinned to the plugin's version, through
- * `get_brain_doc`. Relative to the repository root, and absolute. */
-export const SERVED_REL = "served-docs";
-export const SERVED_DIR = path.join(REPO_ROOT, SERVED_REL);
-/** The files that stay in the plugin at its root: the rules file and the plugin's own README. */
-const PLUGIN_ROOT_FILES = new Set(["always-on", "README"]);
-/** A brain document by its path from the plugin root, repository-relative: the plugin's file when it ships there,
- * else the served copy. */
+/** A brain document by its path from the plugin root, repository-relative. Every document is a file in the plugin. */
 export function brainPath(rel: string): string {
-  const inPlugin = existsSync(path.join(PLUGIN_DIR, rel));
-  if (inPlugin && existsSync(path.join(SERVED_DIR, rel))) throw new Error(`${rel} is in both the plugin and served-docs: one copy only`);
-  return inPlugin ? `${PLUGIN_REL}/${rel}` : `${SERVED_REL}/${rel}`;
+  return `${PLUGIN_REL}/${rel}`;
 }
 /** The same, absolute; the parts are joined first, as path.join would. */
 export const brainAbs = (...parts: string[]) => path.join(REPO_ROOT, brainPath(path.join(...parts).split(path.sep).join("/")));
@@ -36,10 +25,10 @@ export const brainAbs = (...parts: string[]) => path.join(REPO_ROOT, brainPath(p
 export const skillDir = (name: string) => `${PLUGIN_REL}/skills/${name}`;
 /** A skill's SKILL.md. */
 export const skillPath = (name: string) => `${PLUGIN_REL}/skills/${name}/SKILL.md`;
-/** A shared document at the plugin root (served, except the rules file and the README), or one of its topic files. */
-export const docPath = (name: string) => PLUGIN_ROOT_FILES.has(name) ? `${PLUGIN_REL}/${name}.md` : `${SERVED_REL}/${name}.md`;
-/** A brain's config template or decision framework (served). */
-export const brainDocPath = (brain: string, name: string) => `${SERVED_REL}/brains/${brain}/${name}`;
+/** A shared document at the plugin root, or one of its topic files. */
+export const docPath = (name: string) => `${PLUGIN_REL}/${name}.md`;
+/** A brain's config template or decision framework. */
+export const brainDocPath = (brain: string, name: string) => `${PLUGIN_REL}/brains/${brain}/${name}`;
 export type PluginSkill = { name: string; brain: string; dir: string; file: string };
 
 /** A skill's brain, from its metadata (the plugin form), falling back to a top-level key. */
@@ -63,7 +52,7 @@ export function pluginSkills(): PluginSkill[] {
 /** The shared documents at the plugin root (every root .md except the rules files and the package documents). */
 export function rootDocs(): string[] {
   const notDocs = new Set(["always-on", "README", "QUICKSTART"]);
-  return readdirSync(SERVED_DIR)
+  return readdirSync(PLUGIN_DIR)
     .filter((f) => f.endsWith(".md"))
     .map((f) => f.slice(0, -3))
     .filter((n) => !notDocs.has(n))
@@ -82,8 +71,7 @@ export function withTopics(text: string, file?: string, root = PLUGIN_DIR): stri
   const skillDir = /\/skills\/[^/]+\/SKILL\.md$/.test(abs.split(path.sep).join("/")) ? path.join(root, "skills", path.basename(path.dirname(abs))) : null;
   return text.replace(/^(?: {0,4}- | {1,4}|\d+[a-z]?\. )?Read `(?:\.\.\/\.\.\/([a-z0-9-]+)\/([a-z0-9-]+)|references\/([a-z0-9-]+)|\.\.\/([a-z0-9-]+)\/references\/([a-z0-9-]+))\.md` \(.*\) when .*\.$/gm,
     (line, doc?: string, topic?: string, ref?: string, sib?: string, sibRef?: string) => {
-      // In the plugin folder itself, a reference or topic file may be served rather than shipped: read it either way.
-      const at = (rel: string) => (root === PLUGIN_DIR ? brainAbs(rel) : path.join(root, rel));
+      const at = (rel: string) => path.join(root, rel);
       const f = sib !== undefined ? at(`skills/${sib}/references/${sibRef}.md`)
         : ref !== undefined ? (skillDir ? at(`skills/${path.basename(skillDir)}/references/${ref}.md`) : null) : at(`${doc!}/${topic}.md`);
       return f !== null && existsSync(f) ? readFileSync(f, "utf8").replace(/\n$/, "") : line;
@@ -92,8 +80,7 @@ export function withTopics(text: string, file?: string, root = PLUGIN_DIR): stri
 
 /** Every skill's references/ file, repository-relative (step 6): a check that lists files by name reads these too. */
 export function referenceFiles(root = PLUGIN_DIR): string[] {
-  // The plugin's own references (orientation's) and the served ones: one list, as the brain reads them.
-  return root === PLUGIN_DIR ? [...referencesUnder(PLUGIN_DIR), ...referencesUnder(SERVED_DIR)].sort() : referencesUnder(root);
+  return referencesUnder(root);
 }
 function referencesUnder(root: string): string[] {
   const skills = path.join(root, "skills");
@@ -108,8 +95,8 @@ function referencesUnder(root: string): string[] {
  * `.md` in a folder at the plugin root that sits beside a shared document of the same name. A check that reads the
  * shared documents file by file, rather than through `withTopics()`, reads these too. */
 export function topicDocs(): string[] {
-  return rootDocs().filter((d) => existsSync(path.join(SERVED_DIR, d)))
-    .flatMap((d) => readdirSync(path.join(SERVED_DIR, d)).filter((f) => f.endsWith(".md")).sort().map((f) => `${d}/${f.slice(0, -3)}`));
+  return rootDocs().filter((d) => existsSync(path.join(PLUGIN_DIR, d)))
+    .flatMap((d) => readdirSync(path.join(PLUGIN_DIR, d)).filter((f) => f.endsWith(".md")).sort().map((f) => `${d}/${f.slice(0, -3)}`));
 }
 
 /** The Projects tool's methods are named only as scripts/project-tool-surface.json lists them: a backticked

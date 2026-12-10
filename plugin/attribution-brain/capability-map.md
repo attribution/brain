@@ -1,6 +1,6 @@
 # The capability map
 
-<!-- Sections 2 and 3 hold every line and pointer; npm run capability-map (source repository only) draws section 1 and the README lists from them - edit the tables in served-docs/capability-map.md, not section 1 -->
+<!-- Sections 2 and 3 hold every line and pointer; npm run capability-map (source repository only) draws section 1 and the README lists from them - edit the tables in plugin/attribution-brain/capability-map.md, not section 1 -->
 
 What the brain can do, one line per ability, grouped by job. It has two uses:
 section 1 is the answer to "what can you do", said for the brain in use; section
