@@ -1,7 +1,6 @@
 ## The five-line executive version
 
-Offered at the recap's gate beside the board page, and built only on request:
-five lines from the recap itself, nothing new.
+Offered beside the board page, built only on request, from the recap itself:
 
 ```
 **<the headline: the main result, once, with its period>** [n]
@@ -15,5 +14,5 @@ Prepared from Attribution data read on <date> (no new data pulled).
 <the full warranty>
 ```
 
-Plain words and the recap's footnote numbers; an open correction (the open-corrections rule in `../../always-on.md`) is the problem line when one is open. Written to `exports/recaps/`
-only through the same gate as the recap.
+An open correction (the open-corrections rule in `../../always-on.md`) is the problem line. Written to `exports/recaps/`
+only through the recap's gate.

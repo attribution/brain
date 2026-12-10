@@ -19,278 +19,176 @@ metadata:
 
 ## What this skill does
 
-Turns the session's analyses and the brain's **plan ledger** into the artifact
-a marketer forwards to their boss or CEO: what we are doing, what we learned,
-which tests are running and what decides them, what is still unknown, and when
-we look again. When the session ran a **briefing** (`../briefing/SKILL.md`), the
-recap summarizes it: its findings, its plan, and its tests. It is a **runnable shared skill**, brain-agnostic by design, like
-`orientation` and `mmm-export`: it reads whichever brain's ledger the session
-confirmed. It restates; it does not re-analyze. Every figure it shows is one
-the session or the ledger already carries, with its link.
+Turns the session's analyses (a **briefing**'s findings, plan and tests
+included, `../briefing/SKILL.md`) and the confirmed brain's **plan ledger**
+into what a marketer forwards upward: what we are doing and learned, which
+tests run and what decides them, what is unknown, when we look again. A
+**runnable shared skill**, brain-agnostic. It restates, never re-analyzes.
 
 ## When to trigger
 
 - "Recap this for my boss." / "Write this up for my CEO."
-- "Summarize what we've learned and what's running."
 - "Give me something to send leadership." / "Where do our tests stand?"
 
 Do NOT trigger:
 
-- For a new analysis ("which channels are paying back?") - that is the
-  brain's analysis skill; offer the recap after it.
+- For a new analysis (the brain's analysis skill; offer the recap after it).
 - For changing the plan or adjudicating a test - that is orientation's
   standing-plan beat and the adjudication protocol
   (`../../decision-framework.md`, Adjudicating a test).
 
 ## Required tools
 
-- `get_project_context` - confirms the project and today's date in the
-  project's timezone (days elapsed and "as of" come from it, never the system
-  clock). Usually already in context from the first-run arc; reuse it.
-- `get_dashboard_report` - **only** when the recap needs a figure neither the
-  session nor the ledger carries, and **only after saying so**: "this needs a
-  fresh read - here it is," with the polling link verbatim. A recap never
-  silently re-pulls. **Never for the board page**: it uses this session's
-  reads only (The board page, below).
-- `get_dashboard_comparison` - only for the opt-in trend pack (The board
-  page, below): six reads, each run only after the customer's yes.
+- `get_project_context` - today's date in the project's timezone (never the
+  system clock); usually already in context.
+- `get_dashboard_report` - **only** for a figure neither the session nor the
+  ledger carries, and **only after saying so**: "this needs a fresh read -
+  here it is," with the polling link verbatim. **Never for the board page.**
+- `get_dashboard_comparison` - only for the opt-in trend pack, each read
+  after the customer's yes.
 - `list_project_views` - only with such a re-pull: the bound view's attribution
   type and, on a forward view, its `look_forward_scope` (scope reading, above).
-- The code-execution tool (not MCP, so not in the frontmatter) - days elapsed
-  and any other derived figure, inputs and method shown.
+- The code-execution tool - days elapsed and any derived figure.
 
 ## Required configuration
 
-Resolved per `../../config-resolution.md`. Reads the confirmed brain's plan
-ledger (`brains/<brain>/plan.local.md`) and, from `brain-config.md` (local
-override first), the framework-selection field for the framework line and the
-alert share for the tracking disclosure. No ledger: the recap covers only this
-session's analyses and says the plan is not saved yet. A ledger for a
-different project than the confirmed one is not used.
+Per `../../config-resolution.md`: the plan ledger
+(`brains/<brain>/plan.local.md`; one for another project is not used) and,
+from `brain-config.md`, the framework-selection field and the alert share.
+No ledger: this session's analyses only.
 
 ## Protocol
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no
-file (orientation, Cloud or local). A file
-request gets one line, "Files are built in Claude chat; ask there and
-I will build it from the same reads.", and nothing is written. The board page is no file: it is drawn there as everywhere.
+**On a local surface (the ask-then-write rule in `../../always-on.md`).** On
+Claude Code or Cowork with a folder, the brain builds no file; a file request
+gets "Files are built in Claude chat; ask there and I will build it from the
+same reads." The board page is drawn there as everywhere.
 
-1. **Gather, don't pull.** Collect every figure, link, and report call from
-   this session's analysis outputs and the ledger's entries. For each figure
-   keep its source: a served figure with its link and report call, or a
-   calculated figure (calculated by code) with its inputs. A figure with neither is dropped, not
-   shown (`../../output-formatting/per-figure-auditability.md`, Per-figure auditability).
-2. **Decide on fresh data openly.** If the recap cannot be honest without a
-   figure it does not have (a test's latest week, say), say so and make the one
-   read, linked. Otherwise pull nothing.
-3. **Compute only what is arithmetic**, with the code tool: days elapsed
-   (the project's today minus the detected start), nothing else unless asked.
-   Key each calculated figure (`D1`, `D2`...) and record its inputs and
-   method in its Sources entry.
-4. **Apply the arc rule.** The default is the **final state**: if a read was
-   double-checked or a figure corrected during the session, show where it
-   landed, and record the check as a **note on that figure's entry** in
-   Sources - never a customer-facing verification note
-   (`../../output-formatting/corrections.md`, Corrections stay in the audit trail). Show a
-   revision **only when it changes what the boss should believe** (a verdict
-   flipped, a figure the plan rests on moved), and then as a finding in its own
-   right, never as a correction. **The one exception is an open correction**
-   (the open-corrections rule in `../../always-on.md`): a read that contradicted a saved entry's reason while
-   the customer has not yet said yes or no to the fix. It is shown as
-   **pending**, in Tests: "<test>: the reason this test was set no longer
-   holds; correction pending your yes." It is never resolved by the recap and
-   never left out.
+1. **Gather, don't pull.** Every figure, link and report call from this
+   session and the ledger, each served (link, report call) or calculated by
+   code (inputs); one with neither is dropped (`../../output-formatting/per-figure-auditability.md`, Per-figure auditability).
+2. **Decide on fresh data openly.** A figure the recap cannot be honest
+   without: say so, make the one read, linked. Otherwise pull nothing.
+3. **Compute only what is arithmetic**, with the code tool: days elapsed,
+   nothing else unless asked; keyed `D1`, `D2`... in Sources.
+4. **Apply the arc rule.** Show the **final state**; a check or correction is
+   a **note on that figure's entry** in Sources
+   (`../../output-formatting/corrections.md`, Corrections stay in the audit trail),
+   shown in the body only when it changes what the boss should believe, as a
+   finding. **The one exception is an open correction** (the
+   open-corrections rule in `../../always-on.md`): **pending** in Tests,
+   "<test>: the reason this test was set no longer holds; correction pending
+   your yes.", never resolved or left out.
 4b. Read `../recap/references/contradiction-sweep.md` (4b. The contradiction sweep) when the draft claims a saved test, change or watch, or carries a share of spend (chat, Cowork, a folder or Code).
 5. **Assemble** in the shape under Output format.
-6. **Offer the file.** **In Claude chat:** there is no folder to write into, so there is no gate and no
-   preview beat: on the request, the recap file is produced in the sandbox's output folder and
-   handed over in the same turn (a board page is the renderer's, shown in the
-   conversation: `../recap/references/board-page.md`); the plan comes from the state interface or an
-   attached plan file (`../../state.md`). Since the request is for the recap,
-   the recap file is made with it; a board page is made when asked for. Each
-   file is named by its file name only, never with a folder path,
-   and by the file-name rule (`../../state.md`, File names; a board page or trend pack is shown in the
-   conversation: `../recap/references/board-page.md`). **The same with the Projects tool:** a
-   recap is a hand-over, not state, so it is never saved to the Project; it is
-   handed over as a file as above, and the chat-only line names the file and
-   nothing else ("Here is the recap as a file to forward:
-   <file name>."). The word "folder" appears in this skill's
-   output only on a local surface (`../../output-formatting/file-producing-outputs.md`, File locations
-   in folder terms).
+6. **Offer the file.** **In Claude chat:** no gate, no preview: the recap
+   file is made in the sandbox's output folder and handed over in the same
+   turn, named by its file name only (`../../state.md`, File names); a board
+   page is made when asked for (`../recap/references/board-page.md`). The
+   plan comes from the state interface or an attached plan file
+   (`../../state.md`). **The same with the Projects tool:** a recap is never
+   saved to the Project; the chat line: "Here is the recap as a file to
+   forward: <file name>." "Folder" is said only on a local surface
+   (`../../output-formatting/file-producing-outputs.md`, File locations in folder terms).
    Read `../recap/references/folder-write.md` (In a folder) when the recap is written in a folder (Claude chat makes its file above; a local surface writes none).
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the
+code tool in the same turn before it appears; with no code tool, "not
+calculated". Never print a figure and retract it.
 
-Per `../../no-math-discipline.md`, the recap invents no number. Every figure is
-**served verbatim with its report link** or **calculated with the arithmetic
-shown** (calculated by code, inputs named). Never re-sum a table, never re-derive a
-server ratio, never round a figure into prose ("about a third"). Re-check dates
-come from the ledger as written, never recomputed or invented. A test's
-outcome is stated in its recorded rule's own terms, never re-argued.
+Per `../../no-math-discipline.md`: every figure **served verbatim with its
+report link** or **calculated with the arithmetic shown** (calculated by
+code). Never re-sum, re-derive a server ratio or round into prose. Re-check
+dates and test outcomes come from the ledger as written.
 
 ## Output format
 
 Read `../recap/references/figures-not-shown.md` (Figures not shown in the Attribution dashboard) when the recap carries a cohort Summary figure, a Summary driver or drain, or a figure a served note names (chat, Cowork, a folder or Code).
 
-**One rendering, in the forwarded register** (the register rule's artifact
-clause). The recap is written to leave the session, so the chat
-copy and the saved file are the same text, written for a reader who never saw
-the session: framework rules cited **in plain words, without their codes**
-("our rule: an attributed zero earns a test, not a cut"); **no DF legend line**;
-each figure carries a footnote number instead of an inline
-provenance note, with its inputs, method and "calculated by code" in the
-**Sources** list; the full warranty, always. Every surface cites rules in plain words (the register rule in `../../always-on.md`); the recap's
-difference is the footnote numbers and the Sources list. No surface word from the
-library's own vocabulary: never "Adjudicated", "brain-derived", "code tool",
-a DF code or a plan-file status key (`../../output-formatting.md`, the
-translation layer).
-
-Per `../../output-formatting.md`. In this order:
+**One rendering, in the forwarded register:** chat copy and file are the
+same text, for a reader who never saw the session: rules **in plain words,
+without their codes** ("our rule: an attributed zero earns a test, not a
+cut"); **no DF legend line**; footnote numbers, with inputs, method and
+"calculated by code" in **Sources**; the full warranty. Never
+"Adjudicated", "brain-derived", "code tool", a DF code or a plan-file status
+key (`../../output-formatting.md`, the translation layer). In this order:
 
 1. **Label, in chat only (the labeling rule in `../../always-on.md`)**: "**Analysis:
    recap for leadership** (from your saved plan and this session's reads - no
-   new data pulled)" - or name the one fresh read - said in the chat reply
-   **above** the recap, never inside its body or file: a forwarded reader
-   gets a document, not an analysis header. **Emitted once:** the
-   label is printed once, in the reply that carries the recap, after this
-   SKILL.md was read; never a label or a label-shaped working line before the
-   read, and never a second copy after it. The body opens with its title
-   ("Marketing recap for <account>, <period>") and the warranty.
-2. **Warranty, directly beneath the label** (the warranty's fixed
-   position): the full three-sentence boundary, verbatim, **always**. The recap
-   is written to leave the session, and a forwarded reader never saw the
-   session's earlier warranty, so the once-per-session allowance never applies
-   here. No adapted clause:
+   new data pulled)" - or name the one fresh read - above the recap, never
+   in it; **emitted once**. The body opens with its title ("Marketing recap
+   for <account>, <period>") and the warranty.
+2. **Warranty, directly beneath the label**: verbatim, **always**, no
+   adapted clause:
 
    > Attribution is not responsible for recommendations made by the brain with AI.
    > You can tune, test and validate the brain by saving preferences to a Claude Project
    > or forking it from the [GitHub repo](https://github.com/attribution/brain).
-3. **No audit line in the body.** The basis (view, model,
-   event, the reads' dates, the as-of date) travels in the Sources list's
-   report calls (item 10), where a reader who needs it finds it; the audit
-   line (`Audit:` view, model, event, the reads' dates with their link keys,
-   the as-of date) goes in the chat-only part below the body's separator,
-   first, never in the body or file. So the order in chat is the label, the
-   body (its title, the warranty directly beneath it, then the sections), the
-   separator, the audit line: the warranty stays beneath the label and above
-   the audit line (the warranty in `../../always-on.md`). The
-   recap speaks in the translation layer's plain words throughout. **No
-   internal state in the body:** never "no plan has been saved yet" or any
-   line about what the brain has or hasn't saved; when the plan is in the
-   Claude Project, one line under the title says so ("The plan behind this
-   recap is kept in this account's Claude Project, as <account-slug>/plan.md."); with no
-   plan, the Tests section reads "Decided: none yet" and In flight lists
-   this session's proposed tests, nothing more.
-4. **The action box** (`### Do this now`) - the **standing plan** from the
-   ledger, rendered as a plan-bearing box: every bullet cites its framework
-   rule in plain words without its code ("our rule: ...") or is labeled
-   judgment, the tracking bullet included; one number per justification; Plan
-   lines with the adjudicating metric, the ledger's re-check date with its
-   footnote number, and the reversal condition with its recorded threshold;
-   regular dashes only. In place of the legend, one plain line under the box
-   says whose rules these are ("Our rules: the generic starting set in your
-   decision framework, which you haven't customized.").
-   When an Unknown-Source share above the alert share is in play, tracking is
-   the first bullet. A watch recorded with a buyer's own call is not a
-   prescription: it stays out of the box and appears in When to re-check.
+3. **No audit line in the body**: it goes first below the separator.
+   **No internal state in the body**; when the plan is in the Claude
+   Project, one line under the title: "The plan behind this
+   recap is kept in this account's Claude Project, as <account-slug>/plan.md." With no
+   plan, Tests reads "Decided: none yet" and In flight lists this session's
+   proposed tests.
+4. **The action box** (`### Do this now`) - the ledger's **standing plan**:
+   each bullet cites its rule in plain words or is labeled judgment; one
+   number per justification; Plan lines with the adjudicating metric, the
+   re-check date (footnoted) and the reversal threshold. Under it: "Our rules: the generic starting set in your
+   decision framework, which you haven't customized." Tracking is the first
+   bullet when Unknown Source is above the alert share; a watch with a
+   buyer's own call goes to When to re-check instead.
 5. **What we learned** - three to five lines, each figure with its link key.
 6. **Tests** - in flight (name, execution state with its **verified-through
-   week** and link, days running with its footnote number, what decides it,
-   re-check), each with **why it was set, as of the latest read** (the
-   contradiction sweep), and decided (outcome in plain terms, the rule it was
-   judged by; with none, "Decided: none yet", never "Adjudicated"). An open
-   correction sits on its test's line: "the reason this test was set no longer
-   holds; correction pending your yes." A test in a mismatch shape
-   (never-executed, confirmed-but-continuing, broken mid-test) says so plainly;
-   a broken test's days are not counted. **From the plan doc:** in
-   flight is the plan's `## In flight` entries and decided is its `## Decided`
-   entries, each decided one with its outcome block in plain words (the
-   figure against the baseline, whether the reversal fired, what was done
-   next); a folded entry reads as its one line. Nothing in this section is
-   decided by the recap itself, and an entry whose outcome was proposed by a
-   scheduled run but not yet written reads "outcome proposed on <date>, not
-   yet saved".
+   week** and link, days running, what decides it, re-check, **why it was
+   set, as of the latest read**) and decided (outcome and rule, in plain
+   terms; or "Decided: none yet"). Mismatch shapes are said plainly; a broken
+   test's days are not counted. **From the plan doc:** its `## In flight` and
+   `## Decided` entries. An outcome a scheduled run proposed but not yet
+   written reads "outcome proposed on <date>, not yet saved".
 6b. Read `../recap/references/watching.md` (6b. What we are watching) when the session or the plan holds a watch, or an owner is named (chat, Cowork, a folder or Code).
-7. **Still unknown** - owns the tracking gap and the basis caveats (attributed
-   credit is not causal; a before-and-after test is the weaker design; what is
-   still maturing).
-8. **When to re-check** - the ledger's dates only, never invented: every
-   dated item in the current standing plan and the active tests, in date order,
-   each with its kind (test, re-read, or watch - a watch recorded with a buyer's
-   own call included). Never only the tests.
+7. **Still unknown** - the tracking gap and basis caveats (attribution is
+   not causal; before-and-after is the weaker design; what is maturing).
+8. **When to re-check** - the ledger's dates only: every dated item, in
+   date order, with its kind (test, re-read, or watch). Never only the tests.
 9. **Audience and next action**: who it is for and the one thing to ask of
     them.
-10. **Sources (per-figure footnotes)** - like the
-    dashboard: every figure in the body carries a footnote number in square
-    brackets, numbered in the order the body first cites it ("[2]", "[3, 4]"),
-    and one numbered **Sources** list ends the body, each entry keeping its
-    internal key: a report as "<n>. R2 · Report: <URL> - <its full report
-    call> (tool, view, model, event, window)", so a figure stays reproducible
-    if its link stops opening; a calculation as "<n>. D1 · Calculated by code: <figure> = <inputs and method>". A double-checked or
-    corrected read or figure carries its note on its entry (the arc rule).
-    **Numbers run in order with no gaps**, every listed number cited in the
-    body (a source kept only for its note sits last) and every cited number
-    listed. Renumber after drafting: a number dropped or merged while writing
-    leaves a gap a forwarded reader reads as a missing figure. The
-    raw "started report polling:" text never appears (the report-link rule in `../../always-on.md`).
+10. **Sources (per-figure footnotes)** - bracketed numbers in first-cited
+    order ("[2]", "[3, 4]"); the list ends the body: "<n>. R2 · Report: <URL> - <its full report
+    call> (tool, view, model, event, window)" or "<n>. D1 · Calculated by code: <figure> = <inputs and method>". **Numbers
+    run in order with no gaps**, every one cited; renumber after drafting.
+    Never the raw "started report polling:" text.
 
-The body ends there. It is **one rendering**, the same text in chat and in the
-file.
-
-**After the body, in chat only** - below a plain separator line (`---`):
-
-- **The audit line**, first.
-- **The file offer**, when made (the gated write in Protocol step 6).
-- **Next step** - one concrete step. When the tracking gap is above the alert
-  share, the next step begins with fixing tracking.
-
-Neither is ever written to the file.
+**After the body, in chat only** - below a plain separator line (`---`): the
+audit line (`Audit:` view, model, event, dates with link keys, as-of date),
+the file offer when made, and one next step. Never written to the file.
 
 Read `../recap/references/five-line.md` (The five-line executive version) when they ask for the five-line version (chat, Cowork, a folder or Code).
 
 ## The board page
 
-On request ("make it a board page", "a one-pager for the board", "with
-charts"), or offered in one line among the chat-only lines after the recap
-("I can also make this a one-page board summary with charts, or a five-line
-version for an executive."), the recap
-becomes a page drawn by the renderer. Read
-`../../visual-exports.md` first: it holds the data contract and how the
-page is drawn. The page restates; it never adds an analysis. **It uses this
-session's reads only.** The one way a new read happens is the trend pack
-(its order, `../recap/references/board-page.md`); when the session lacks the read a tile needs, the tile is left out
-and Still unknown says why ("Spend against last quarter isn't on this page:
+On request ("make it a board page", "a one-pager for the board"), or offered
+in one line after the recap ("I can also make this a one-page board summary with charts, or a five-line
+version for an executive."), the recap becomes a renderer page; read
+`../../visual-exports.md` first. **It uses this session's reads only**,
+the trend pack aside; a tile without its read is left out and Still unknown
+says why ("Spend against last quarter isn't on this page:
 this session didn't read it.").
 
 Read `../recap/references/board-page.md` (The board page) when you build or describe the board page or trend pack (on every surface, a scheduled run's prompt included).
 
 ## Closing
 
-End with one specific next step keyed to the plan's next date - the earliest
-dated item of any kind, the first line of When to re-check - tracking first
+One next step keyed to the first line of When to re-check, tracking first
 when the gap is open: "Next: get tracking fixed first - it caps every channel
 verdict; then on <date>, ask me to re-read <what>."
 
-**The capability pointer.** After the next step, at most one
-more line: this skill's rows in the capability map's pointer table
-(`../../capability-map.md`, section 2), the first whose condition this read
-showed and whose ability the customer has not used this session, word for
-word. Never a list, never in the next step's place
+**The capability pointer.** At most one more line, word for word, from this
+skill's rows in `../../capability-map.md` section 2 (the first whose
+condition showed and ability is unused); never a list
 (`../../output-formatting.md`, The capability pointer).
 
 ## Example trigger phrases
 
-- "Recap this for my boss."
-- "Summarize what we've learned and what tests are running."
-- "Give me something I can send to leadership."
-- "Where do our tests stand?"
-- "Make it a board page." / "A one-pager for the board, with charts."
-
-<!-- TODO: once Attribution's confirmation that report links keep opening months later is available, a Sources entry may carry the link alone, without its full report call. -->
+- "Recap this for my boss." / "Make it a board page."

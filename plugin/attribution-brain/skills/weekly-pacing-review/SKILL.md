@@ -24,127 +24,65 @@ metadata:
 
 ## What this skill does
 
-Side-by-side comparison of the last 7 days against the prior 7 days at
-the project's top-of-funnel: total spend, visits, conversions, revenue,
-and profit, plus movers by channel. Frames the readout as
-"what / so-what / now-what" per the DTC methodology.
-
-The topline is a **hybrid with per-metric provenance** (Decision ①):
-
-- **Spend, Revenue, Profit** deltas — plus the top profit gains/drops and
-  any sign-flips — are read from **`get_dashboard_comparison`'s server
-  `## Summary` block**. These are **Attribution-warranted** (
-  lead with the server Summary; do not re-rank or re-sum). The comparison
-  omits a Visits column and carries no Conversions in its Summary totals,
-  so it cannot supply those two.
-- **Visits and Conversions** deltas are computed by the **code-execution
-  tool** over the two windows' `get_dashboard_report` Total rows, and
-  labeled **"calculated by code" (the buyer validates)** — the inputs read and the
-  operation run are shown so the buyer can audit (permitted
-  source 2; `../../no-math-discipline.md`). This is the no-math staging pilot,
-  now scoped to exactly this Spend/Visits residual.
-
-The model never does the subtraction or division itself — not for the
-warranted metrics (the server did it) and not for figures calculated by code
-(the code tool does it). **Provenance is labeled per metric** so the buyer
-sees which deltas Attribution warrants and which code calculated.
-
-**Warranted ≠ basis-sound.** A server-warranted delta computed over a
-still-maturing recent window is warranted but not basis-sound. So the
-three-state maturity gate (below) governs the presentation of **every**
-delta *regardless of provenance* — a warranted Spend delta over an unsettled
-window is withheld or flagged exactly as a calculated Visits delta would
-be. Attribution warranting a number does not make the window mature.
-
-Both the comparison and the two dashboard reads are **dashboard-basis**
-(fractional multi-touch credit), so combining them is **same-basis — NOT a paths-rule hazard** (that rule bars mixing paths whole-journeys
-with dashboard credit; nothing here touches paths).
+The last 7 days against the prior 7: spend, visits, conversions, revenue,
+profit and channel movers, as what / so-what / now-what. **Per-metric
+provenance** (Decision ①): Spend, Revenue, Profit deltas, top gains/drops
+and sign-flips are **Attribution-warranted**, from the comparison's server
+`## Summary`; Visits and Conversions deltas are **"calculated by code" (the
+buyer validates)** over the two dashboard Total rows (permitted source 2,
+`../../no-math-discipline.md`). **Warranted ≠ basis-sound:** the maturity
+gate (step 11) governs every delta. All three reads are dashboard-basis,
+**same-basis — NOT a paths-rule hazard**.
 
 ## When to trigger
 
-- The user asks for a weekly pacing review, weekly check-in, week-over-
-  week comparison, or "how are we tracking this week."
-- A natural cadence prompt at the configured `weekly_review_day`
-  (default Monday).
+- A weekly pacing review, check-in or week-over-week comparison; a cadence
+  prompt on `weekly_review_day` (default Monday).
 
 Do NOT trigger:
 
-- For drill-down questions ("which campaigns lost money this week?") —
-  that's `profit-leak-finder`.
-- For period-over-period questions at other cadences (month-over-month,
-  quarter-over-quarter). This skill is wired to 7-vs-7 specifically.
-- For "what does this look like under a different attribution model"
-  questions standalone — that's `pick-attribution-model`'s territory,
-  consulted by this skill if the user names a model.
+- Drill-downs ("which campaigns lost money this week?"): `profit-leak-finder`.
+- Other cadences (month or quarter over the one before): 7-vs-7 only.
+- A standalone attribution-model question: `pick-attribution-model`.
 
 ## Required tools
 
 - `list_project_views` - to read the bound view's attribution type and, on a
   forward view, its `look_forward_scope` (scope reading, above).
-- `get_dashboard_comparison` — called **once**, with explicit A/B windows
-  (`start_a`/`end_a` = current, `start_b`/`end_b` = prior). Supplies the
-  **warranted** Spend/Revenue/Profit deltas, top gains/drops, and sign-flips
-  from its server `## Summary`. It is **async**: its `started report polling`
-  URL(s) pass through **verbatim**.
-- `get_dashboard_report` — called **twice**, once per window
-  (`current_window`, `prior_window`), on the **same explicit A/B windows**
-  passed to the comparison, so all three reads align to the same periods.
-  Supplies the two Total-row values (**Visits, Conversions**) the comparison
-  omits.
-- For the **Monday summary** only: `get_dashboard_comparison` **once more**,
-  current window against the same seven weekdays a year earlier (the Monday
-  summary, below).
-- The **code-execution tool** — computes the Visits/Conversions week-over-week
-  deltas over the two periods' MCP-read Total values. The skill never does the
-  arithmetic itself; the tool does, with inputs shown. See
-  `../../no-math-discipline.md` (permitted source 2).
-- May consult `get_project_context` if project context isn't already
-  visible in this conversation (bias toward the redundant call per
-  `../orientation/SKILL.md`). The maturity labeling (step 11) uses the
-  `conversion_settling_days` config field — a forward assumption, not a
-  tool value.
+- `get_dashboard_comparison` — **once** (step 6); for the **Monday
+  summary**, once more against the same weekdays a year earlier.
+- `get_dashboard_report` — **twice**, once per window (step 7).
+- The **code-execution tool** — the Visits/Conversions deltas (step 12).
+- `get_project_context` when project context isn't already visible.
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`:
-`brain-config.local.md` overrides `brain-config.md`, and a binding field
-(`default_view_id`, `primary_attribution_model`, `primary_conversion_event`)
-still on its template placeholder means the brain is unbound — the skill stops
-and says so rather than passing a placeholder to the MCP. Reads:
+Per `../../config-resolution.md` (`brain-config.local.md` overrides
+`brain-config.md`). A binding field still on its template placeholder means
+the brain is unbound: stop and say so, never pass a placeholder.
 
 - `default_view_id` — passed as `view_id` to all three calls.
-- `primary_attribution_model` — passed as `attribution_model` (the comparison
-  applies it to BOTH sides; the two dashboard reads use the same value).
+- `primary_attribution_model` — passed as `attribution_model` (both sides
+  and both dashboard reads).
 - `primary_conversion_event` — passed as `conversion_event_name`.
-- `conversion_settling_days` — the forward conversion-settling assumption
-  (how long after a window closes its attributed numbers keep firming up).
-  Used by the maturity labeling (step 11), distinct from the backward
-  attribution `lookback_window`. If still defaulted, the skill discloses
-  the reliance when it labels a delta provisional. Per the loud-defaults rule in `../../config-resolution.md`.
-- `alert_variance_threshold` — the percent move worth escalating. Compared
-  against a **code-computed** or **server-warranted** percent delta (never
-  against a delta the model worked out). Per the loud-defaults rule, if still
-  defaulted, the skill discloses the reliance.
-- `manual_rollup_channels` — declared spend-re-slicing aggregation channels. The **topline reads the server `## Summary`** (authoritative —
-  not double-counted), so it needs **no** exclusion; the **movers** (step 14)
-  walk the comparison's channel rows and **exclude** declared rollups
-  (`../../no-math-discipline.md`). If empty, note none is excluded.
+- `conversion_settling_days` — the forward settling assumption for the
+  maturity label (step 11), distinct from the backward `lookback_window`.
+- `alert_variance_threshold` — the percent move worth escalating, compared
+  only against a code-computed or server-warranted percent delta.
+- `manual_rollup_channels` — declared rollups, excluded from the movers
+  (step 14), not from the Summary topline; if empty, note none is excluded.
 
-Per the loud-defaults rule, any threshold still carrying its "Generic DTC
-default" loud marker is disclosed in the output. The default-reliance
-rule is canonical in `../../output-formatting.md`; this skill inherits it.
+Per the loud-defaults rule (`../../config-resolution.md`), a threshold still
+carrying its "Generic DTC default" marker is disclosed.
 
 ## Protocol
 
 **Scoped reads.** Scope by the row's kind in this session's filter tree,
-never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
-(a campaign can be either). A retry after a refused scope goes in the read's audit line
-only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
-Scoped reads).
+never its name: a filter group takes `filter_group_ids`, a filter
+`filter_ids`. A retry after a refused scope goes in the audit line only
+(`../../output-formatting/corrections.md`, Scoped reads).
 
 ### Window derivation (transparent, not hidden)
-
-The skill resolves two 7-day windows from a single **as-of date**:
 
 ```
 as_of            = <today, or user-provided YYYY-MM-DD>
@@ -152,217 +90,129 @@ current_window   = [as_of - 6 days,    as_of]            (7 days inclusive)
 prior_window     = [as_of - 13 days,   as_of - 7 days]   (the immediately preceding 7 days)
 ```
 
-This is the only date math done by hand, and it is bounded; it **must be
-made visible** in the output via the transparency check (step 9). An
-off-by-one or timezone error surfaces as a mismatch between the windows
-the skill claims to compare and the date headers the tools echoed back. The
-skill states both windows in plain English ("Comparing **<current_start>
+The only by-hand date math; made visible by the transparency check (step 9)
+and stated in plain English ("Comparing **<current_start>
 to <current_end>** against **<prior_start> to <prior_end>**, as-of
 **<as_of>**.").
 
 ### Steps
 
-1. **Establish project context.** Consult `../orientation/SKILL.md`'s
-   protocol — reuse `get_project_context`'s result if already visible in
-   this conversation, otherwise call it again (bias toward the redundant
-   call). Pull project name, default view, available channels, and the
-   attribution `lookback_window`.
-
-2. **Resolve the conversion event.** Consult `../pick-conversion-event/SKILL.md`.
-   For pacing questions this collapses to `primary_conversion_event`.
-
-3. **Resolve the model.** Consult `../pick-attribution-model/SKILL.md`. If
-   the user named a model, use it; otherwise use
-   `primary_attribution_model` from config.
-
-4. **Resolve the as-of date.** Default: today (in the project's
-   timezone, per `get_project_context`). The user can override.
-
-5. **Derive the two windows.** Per the rule above. Compute them by hand
-   (bounded date arithmetic); do not call a tool for this. Make them
-   visible (step 9).
+1. **Establish project context.** Reuse `get_project_context`'s result if
+   visible, else call it (`../orientation/SKILL.md`).
+2. **Resolve the conversion event.** `primary_conversion_event` (`../pick-conversion-event/SKILL.md`).
+3. **Resolve the model.** The user's named model, else
+   `primary_attribution_model` (`../pick-attribution-model/SKILL.md`).
+4. **Resolve the as-of date.** Today in the project's timezone, unless the
+   user names one.
+5. **Derive the two windows** by hand, per the rule above.
 
 6. **Call `get_dashboard_comparison`** with explicit
    `start_a`/`end_a` = `current_window` and `start_b`/`end_b` = `prior_window`,
    plus resolved `view_id`, `attribution_model`, `conversion_event_name`.
    Pass explicit A/B windows (never rely on B's previous-equivalent default)
    so the comparison's two periods align exactly with the two dashboard reads.
-   **Surface its `started report polling` URL(s) verbatim**
-   — never suppress or summarize them; they are the buyer's audit trail.
+   **Surface its `started report polling` URL(s) verbatim**.
 
 7. **Call `get_dashboard_report` for `current_window`** and again for
-   `prior_window` — the **same explicit `start`/`end`** used in step 6, same
-   `view_id` / `attribution_model` / `conversion_event_name`. These two reads
-   exist solely to supply **Visits** and **Conversions**, which the
-   comparison omits.
+   `prior_window` — the **same explicit `start`/`end`** as step 6, same
+   `view_id` / `attribution_model` / `conversion_event_name`.
 
    > **Parameter alignment — read before editing.** Keep ALL THREE calls on
-   > the same explicit windows derived from one as-of. Mixing a
-   > `date_preset` on one call with explicit dates on another invites the
-   > server to resolve windows against different reference points and breaks
-   > the step-9 transparency check.
+   > the same explicit windows derived from one as-of; never a `date_preset`
+   > on one call and explicit dates on another.
 
-8. **Read the warranted topline from the comparison `## Summary`**
-   (— lead with the Summary; never re-rank or re-sum its
-   rows). Extract the **Spend, Revenue, Profit** Total deltas (and the
-   Profit Δ%), plus the **top profit gains**, **top profit drops**, and any
-   **profit sign-flips**. These are **Attribution-warranted**.
+8. **Read the warranted topline from the comparison `## Summary`**: the
+   **Spend, Revenue, Profit** Total deltas (and Profit Δ%), the **top profit
+   gains**, **top profit drops** and any **profit sign-flips**; never
+   re-ranked or re-summed.
 
    > **Presentation quirk — state the direction explicitly**.
    > The Summary's arrows read **baseline → subject (B → A)**, while the table columns are ordered
-   > **A then B**. Say which is which in the output rather than assuming the
-   > reader infers it; the Δ is always **A − B** (subject minus baseline).
+   > **A then B**. Say which is which; the Δ is always **A − B**.
 
 9. **Transparency check (the off-by-one tripwire).** The comparison header
    echoes `A=<start_a>→<end_a> vs B=<start_b>→<end_b>`, and each dashboard
-   response's header echoes its range. Compare all three to the windows the
-   skill computed in step 5. If any mismatches, **stop and surface the
-   mismatch** — do not press on with potentially wrong windows. If they
-   match, quote the tools' echoed headers (not the skill's computed dates).
+   response its range. Compare all three to step 5's windows. Any mismatch:
+   **stop and surface the mismatch**. If they match, quote the tools' echoed
+   headers.
 
 10. **Read Visits and Conversions from the two Total rows (Attribution-
-    warranted).** From each `get_dashboard_report` response, extract the
-    bolded `**Total**` row's Visits and Conversions. These period values are
-    read directly from the MCP — Attribution-warranted, no computation.
+    warranted)**: the bolded `**Total**` row of each `get_dashboard_report`
+    response, read directly.
 
 11. **Basis-soundness gate — maturity LABEL (three states), BEFORE any
-    delta, warranted or calculated by code** (`../../no-math-discipline.md`, the
-    look-forward reading rules). Warranted ≠ basis-sound: the maturity gate
-    applies to **every** delta regardless of provenance. A week-over-week
-    delta pairs two windows; the recent (current) window is the binding
-    constraint, because the prior window is older and at least as settled.
-    Attribution keeps crediting conversions for a while after a period
-    closes, so a just-closed window's numbers are not yet final. Read
-    **`conversion_settling_days`** from config — the FORWARD settling
-    assumption (how long after a window closes its attributed numbers keep
-    firming up), distinct from the backward `lookback_window`. Let
-    `age = as_of − window_end` (days). Label the **current** window:
+    delta, warranted or calculated by code** (`../../no-math-discipline.md`,
+    the look-forward reading rules). The current window binds. Let
+    `age = as_of − window_end` (days), against **`conversion_settling_days`**:
 
-    - **Incomplete** — the window has not fully closed (its last day has
-      not elapsed in real time; e.g. it includes the live current day, or
-      `window_end` is on/after today). → **Withhold every delta**, warranted
-      and calculated alike. Show both raw Total values and the Summary
-      totals, mark the recent one **incomplete**, state the period has not
-      closed yet, and offer to re-run once it has. No delta, no magnitude.
-    - **Provisional (complete but still settling)** — the window has closed
-      but `age < conversion_settling_days`. → **Show the deltas**
-      (warranted from the Summary; calculated by code from step 12), and
-      **label them provisional**: state the recent window is still settling
-      and the figures will firm up over roughly the next
-      `conversion_settling_days` days. If `conversion_settling_days` still
-      carries its Generic DTC default marker, **disclose the reliance**
-      ("the default 7-day settling horizon, which you haven't customized").
-    - **Settled** — the window has closed and
-      `age ≥ conversion_settling_days`. → Show the **clean (settled)**
-      deltas, no provisional caveat.
+    - **Incomplete** — not fully closed (`window_end` on/after today). →
+      **Withhold every delta**; show both raw values and the Summary totals,
+      the recent one marked **incomplete**, and offer to re-run once closed.
+    - **Provisional (complete but still settling)** — closed but
+      `age < conversion_settling_days`. → **Show the deltas**, **labeled
+      provisional**: still settling, firming up over roughly the next
+      `conversion_settling_days` days. If that field still carries its
+      Generic DTC default marker, **disclose the reliance** ("the default
+      7-day settling horizon, which you haven't customized").
+    - **Settled** — `age ≥ conversion_settling_days`. → The **clean
+      (settled)** deltas.
 
-    The pair inherits the current window's label; it applies uniformly to
-    the warranted Spend/Revenue/Profit deltas and the calculated
-    Visits/Conversions deltas. If `conversion_settling_days` is unavailable,
-    be conservative: treat the recent window as **provisional** and say so.
+    The label applies to every delta. If `conversion_settling_days` is
+    unavailable, treat the window as **provisional** and say so.
 
 12. **Compute the Visits and Conversions deltas with the code-execution
-    tool** (for both show states — provisional or settled; skip only when the
-    current window is **incomplete**, per step 11). The model does **not**
-    subtract or take percentages in its head. Pass the two periods' MCP-read
-    Total Visits and Conversions to the code-execution tool and have it
-    compute, per metric:
+    tool** (provisional or settled; skipped when **incomplete**), per metric:
     - `absolute_delta = current − prior`
     - `percent_delta  = (current − prior) / prior × 100` — guard
       `prior == 0` → report `n/a (prior is 0)`, do not divide.
 
-    **Show the inputs read and the operation run** — echo the exact current
-    and prior values fed in and the formula, so the buyer can audit.
-    **Label these two deltas calculated by code (the buyer validates).** The
-    Spend/Revenue/Profit deltas stay **Attribution-warranted** (from the
-    Summary, step 8) — do not recompute them. Never present a delta whose
-    arithmetic the model did itself.
+    **Show the inputs read and the operation run.** **Label these two deltas
+    calculated by code (the buyer validates).** Never recompute the
+    Spend/Revenue/Profit deltas.
 
-13. **Threshold comparison.** Compare each **code-computed** or
-    **server-warranted** `percent_delta` against `alert_variance_threshold`.
-    The comparison (greater/less) is a comparison of two known numbers and
-    is allowed; the percent deltas themselves are warranted (step 8) or
-    calculated by code (step 12), never worked out in the model's head. If
-    `alert_variance_threshold` still carries its default marker, the skill
-    discloses the reliance.
+13. **Threshold comparison.** Compare each code-computed or server-warranted
+    `percent_delta` against `alert_variance_threshold` (comparing two known
+    numbers is allowed); disclose a defaulted threshold.
 
 14. **Top movers by channel (from the Summary; direction words for the
-    rest).** Lead with the comparison Summary's **top profit gains / drops /
-    sign-flips** (warranted — do not re-rank). When
-    presenting channel-level movement beyond the Summary, walk the
-    comparison's channel rows and **exclude channels declared in
-    `manual_rollup_channels`** — a rollup re-slices spend already counted
-    under a real channel and would surface as a phantom mover
-    (`../../no-math-discipline.md`); the Summary topline is server-computed and
-    needs no exclusion. If `manual_rollup_channels` is empty, note none is
-    excluded. State per-channel movement in **direction words** (the server
-    ΔProfit is warranted and may be quoted; the model states no magnitude it
-    computed itself). The Summary's top gains and drops carry the first-use
-    label "(computed by Attribution's reporting connection, not by the brain; not shown in the Attribution dashboard)" unless the report's own "Not in the Attribution
-    dashboard:" note leaves them out (`../../output-formatting.md`, Figures not shown in the Attribution dashboard). If a channel is absent from one period, surface that
-    ("not present in the prior window"), never fill with `\$0`.
+    rest).** Lead with the Summary's **top profit gains / drops /
+    sign-flips**, not re-ranked. Beyond the Summary, walk the comparison's
+    channel rows **excluding channels declared in `manual_rollup_channels`**
+    (a phantom mover otherwise; `../../no-math-discipline.md`), in
+    **direction words** (the server ΔProfit may be quoted). The Summary's top
+    gains and drops carry the first-use label "(computed by Attribution's reporting connection, not by the brain; not shown in the Attribution dashboard)" unless the report's own "Not in the Attribution
+    dashboard:" note leaves them out (`../../output-formatting.md`, Figures not shown in the Attribution dashboard). A channel absent from one period is said
+    ("not present in the prior window"), never filled with `\$0`.
 
 15. **What / so-what / now-what framing.**
-    - **What** — the side-by-side topline with per-metric provenance
-      (warranted vs calculated by code), labeled **settled** or **provisional**
-      per step 11 — or, when the current window is **incomplete**, the raw
-      side-by-side with deltas withheld.
+    - **What** — the topline with per-metric provenance, labeled **settled**
+      or **provisional** (or, **incomplete**, raw values, deltas withheld).
     - **So what** — the qualitative read.
     - **Now what** — one specific next step (NOT filler).
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the
+code tool in the same turn before it appears; with no code tool, "not
+calculated". Never print a figure and retract it.
 
-Per `../../no-math-discipline.md` (recalibrated): the ban is on
-**model-invented** numbers, not on derived metrics computed by a
-trustworthy source.
-
-- Each period's Total and channel rows, and the comparison Summary's
-  deltas, are **read verbatim** from the MCP (Attribution-warranted). The
-  model never adjusts, rounds, re-ranks, or re-sums them.
-- The Spend / Revenue / Profit deltas are **server-computed** (read from the
-  comparison Summary). The model does **not** recompute them from the two
-  dashboards — a re-derived total is a model-invented number ().
-- The Visits / Conversions week-over-week deltas (absolute and percent) are
-  **computed by the code-execution tool**, with the inputs and operation
-  shown, and labeled **"calculated by code" (the buyer validates)**. The model
-  never does the subtraction or division itself — not even "simple" ones.
-- **Basis-soundness:** no delta on a still-maturing recent period (the
-  immaturity trap), warranted or calculated — warranted ≠ basis-sound;
-  when maturity can't be assessed, be conservative and withhold. Computability
-  is not meaningfulness.
-- Comparing or sorting two read values (direction words, threshold calls) is
-  allowed; producing a magnitude by hand is not.
-- Absence is surfaced ("not present in the prior window"), never filled with
-  `\$0` or an estimate.
-- The only by-hand arithmetic is the bounded **window derivation** (step
-  5), made transparent by the step-9 tripwire and the literal quoting of
-  the tools' echoed date headers.
-- **All-zero reads are a data question** (`../../zero-result-protocol.md`): if a window comes back all-zero / all-`—`, diagnose the
-  read (event, window, view) before concluding, state a true zero is possible,
-  and never narrate zero as a clean finding.
+Per `../../no-math-discipline.md`: read values verbatim, never re-derived;
+comparing or sorting them is allowed, a magnitude by hand is not; the only
+by-hand arithmetic is the window derivation. **All-zero reads are a data
+question** (`../../zero-result-protocol.md`): diagnose the read first, say a
+true zero is possible, never narrate zero as a clean finding.
 
 ## Output format
 
 **The briefing's order (`../../output-formatting/action-box.md`, Action box):**
-the label (and the warranty, the canonical boundary, once per session in its
-fixed position, `../../output-formatting/warranty-boundary.md`, Warranty boundary; there is no
-adapted form), then the reads with their links and audit lines, then the
-headline and the data, then what it means, then **what to do: the action
-box**, then the standing lines, then "Next:". The box comes after the data it
-rests on, never above it. The box is 3–5 imperative bullets: each headline a pure imperative with
-**no numbers**, an italic justification below it (evidence with **at most one
-number**, a **confidence grade** where the call isn't certain, and the
-**trigger** that would change it), tracking first whenever the untraced share
-is above the alert line (the register rule in `../../always-on.md`). Sub-floor observations stay
-**out** of the box — fenced after it as watching-not-acting.
+label (and the warranty, once per session,
+`../../output-formatting/warranty-boundary.md`, Warranty boundary), reads with
+links and audit lines, headline and data, what it means, **the action box**
+(after its data; tracking first when the untraced share is above the alert
+line, the register rule in `../../always-on.md`; sub-floor observations fenced after it), the standing
+lines, then "Next:".
 
-Per `../../output-formatting.md`, with this structure. **Settled** path:
+Per `../../output-formatting.md`. **Settled** path:
 
 ```
 Analysis: weekly pacing review
@@ -409,17 +259,9 @@ Inputs (calculated by code): Visits <A> − <B>; Conversions <A> − <B>.
 Next: <one specific next step>.
 ```
 
-**Three label states** (per step 11, keyed on the current window, applied to
-every delta regardless of provenance):
-- **Settled** — the table above with the Δ columns shown clean.
-- **Provisional** — the **same table, Δ columns shown**, but a line states
-  the recent window is still settling and will firm up over roughly the next
-  `conversion_settling_days` days. If `conversion_settling_days` still carries
-  its default marker, disclose it ("the default 7-day settling horizon, which
-  you haven't customized").
-- **Incomplete** — **omit the Δ columns**; present both raw values (and the
-  Summary totals) with the recent one marked `(incomplete)` and a line stating
-  the period has not closed yet, so deltas are withheld until it does.
+**Three label states** (step 11): **Settled**, as above; **Provisional**, the
+same plus the still-settling line; **Incomplete**, **omit the Δ columns**,
+the recent value marked `(incomplete)`.
 
 If `alert_variance_threshold` still carries its Generic DTC default
 marker, append: *"Direction/threshold calls reflect the default 15% alert
@@ -436,13 +278,12 @@ send anything:
 > I can run a morning check for you every weekday, and a weekly briefing, on a
 > schedule in the Claude app; say the word and I will set it up.
 
-**Route-aware.** That is the line where the session has the
-Claude app's scheduling tool (a yes takes the create-on-yes path below).
-Without it, the same line ends "; ask me and I will give you the steps."
-One line either way; never only the how-to ask in a
-chat that can create the task. **Never for a task that exists:** once this session has listed the tasks (a
-set-up ask, or a setting change, `../../settings.md` section 3) and found one
-for this project, the line says what exists instead ("You already have the
+**Route-aware.** That is the line where the session has the Claude app's
+scheduling tool (a yes takes the create-on-yes path below). Without it, the
+same line ends "; ask me and I will give you the steps." **Never for a task
+that exists:** once this session has listed the tasks (a set-up ask, or a
+setting change, `../../settings.md` section 3) and found one for this
+project, the line says what exists instead ("You already have the
 morning check and the weekly briefing; they will use these settings from
 their next run.").
 
@@ -454,28 +295,17 @@ Read `../weekly-pacing-review/references/scheduled-run.md` (The week a scheduled
 
 ## Closing
 
-End with **one specific next step** in the Now-what stanza. Examples:
+End with **one specific next step** in the Now-what stanza, never filler:
 
 - *Next: run `profit-leak-finder` against the same window to identify
   which campaigns, ad sets and keywords are dragging Profit (loss) down.*
-- *Next: re-run this once the current window has settled past the
-  look-forward horizon, for a final (non-provisional) delta.*
-- *Next: confirm the spend movement against the platform UIs before
-  Wednesday's standup.*
 
-Never close with filler.
-
-**The capability pointer.** After the next step, at most one
-more line: this skill's rows in the capability map's pointer table
-(`../../capability-map.md`, section 2), the first whose condition this read
-showed and whose ability the customer has not used this session, word for
-word. Never a list, never in the next step's place
+**The capability pointer.** At most one more line, word for word, from this
+skill's rows in `../../capability-map.md` section 2 (the first whose
+condition showed and ability is unused); never a list
 (`../../output-formatting.md`, The capability pointer).
 
 ## Example trigger phrases
 
-- "How did last week go?"
-- "Weekly pacing review."
-- "Show me this week vs last week."
-- "Where are we tracking week over week?"
-- "Run the weekly check-in."
+- "How did last week go?" / "Weekly pacing review."
+- "Show me this week vs last week." / "Run the weekly check-in."

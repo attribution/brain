@@ -9,24 +9,22 @@ metadata:
 
 # Marketing Dashboard
 
+# Marketing Dashboard
+
 > **Step 0, the always-on rules.** If the `## ALWAYS-ON disciplines`
 > block is not in your context, read `../../always-on.md` now, whole, before anything else (with the Read tool where the session has one: a shell read there is cut short): the one copy at the plugin's root, two folders up from this skill's folder.
 
 ## What this skill does
 
-A runnable shared skill, brain-agnostic by design. It is the
-operator's page: where the account stands in the settled window, how the last
-six months ran, and which channels and campaigns carry it, each campaign with
-one status word. It shows figures and status words, never instructions: what
-to do belongs to the briefing. **Two panels are not on it:** tracking health stays in the briefing and orientation, and the plan's dated items stay in the check-in and the recap; the page draws neither. **The one tracking line:** when the untraced share on the window read is above the alert line, What stands out opens with it (below), the page's one sentence about what comes first. The page is drawn by the renderer
-(`../../visual-exports.md`), so no number is drawn by hand: the brain writes
-the served figures, and the renderer's calculations are listed in the
-page's appendix with their inputs.
+The operator's page: the account in the settled window, the last six months,
+and each channel and campaign with one status word. Figures and status
+words, never instructions; no tracking-health or plan panel. The renderer
+(`../../visual-exports.md`) draws it from served figures and lists its own
+calculations in the appendix.
 
 ## When to trigger
 
-- "Make me a dashboard," "an operator view," "one page with my channels."
-- "A board I can print," "show the account on one page."
+- "An operator view," "one page with my channels," "a board I can print."
 
 Do NOT trigger:
 
@@ -37,304 +35,188 @@ Do NOT trigger:
 
 ## Required tools
 
-- `get_project_context` - the confirmed account and the project's timezone;
-  the as-of date is the session's own, recorded by orientation at the
-  session's first read, never re-taken at page time.
-- `list_project_views` - the view's direction and revenue setting; a
-  look-forward view for the cohort read, the widest backward view on the
-  same revenue setting for the presence check and the first-time read.
-- `get_dashboard_report` - the window read (every channel and campaign row),
-  the prior window's Total row, one read per calendar month (Total row only)
-  and the presence check.
-- `get_dashboard_comparison` - the window against the prior window (served
-  percent changes, prior-window orders per row) and the recent-change read.
-- `get_cohort_report` - "earned back so far by spend month", on a
-  look-forward view only (the look-forward rule for cohorts in `../../always-on.md`).
-- `get_first_time_purchasers_report` - the cost to win a new customer,
-  ecommerce only, on the session's view (forward or backward), by
-  `new-vs-returning-split`'s rules.
+- `get_project_context` - the confirmed account and the project's timezone.
+- `list_project_views` - each view's direction and revenue setting.
+- `get_dashboard_report` and `get_dashboard_comparison` - the reads in step 3.
+- `get_cohort_report` - "earned back so far by spend month", look-forward
+  view only (the look-forward rule for cohorts in `../../always-on.md`).
+- `get_first_time_purchasers_report` - ecommerce only.
 - The renderer's page tool, `render_brain_page`
   (`../../visual-exports.md`, How the brain runs it): the page data goes in
-  the call and no file is written. The renderer does the page's calculations
-  and lists each in the appendix. **Before the page's reads, look at the
+  the call; no file is written. **Before the page's reads, look at the
   session's tool list:** when it does not offer `render_brain_page`, give the
   missing-tool line (`../../visual-exports.md`) and run no read.
 
 ## Required configuration
 
 Per `../../config-resolution.md` and `../../settings.md`: the session's basis
-(the view and its revenue setting) and the settings in force, with where they
-came from (the audit line's fixed field: from this Project, from the attached
-file, from the task prompt, said in this chat, or generic). The page reads
-the paid return target and any line targets, the review line, the verdict
-minimum spend, the settling horizon (B2B: your sales cycle), the
-spend-change flag line, the tracking alert line, the declared
-summary channels and, ecommerce only, the goal and the ramp band.
+and the settings in force (targets, verdict minimum, settling horizon or
+sales cycle, flag and alert lines, summary channels; ecommerce: goal, ramp
+band), each with its source in the audit line's fixed field.
 
 ## Protocol
 
-**On every surface.** The page is a call to the renderer's tool: no script
-the brain runs and no file it writes. So it is built on a local surface
-(Claude Code on the customer's computer, Cowork with a connected folder) as
-everywhere, and whether it is shown follows the first line of the tool's
-result (`../../visual-exports.md`, A page).
-
 **Scoped reads.** Scope by the row's kind in this session's filter tree,
-never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
-(a campaign can be either). A retry after a refused scope goes in the read's audit line
-only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
-Scoped reads).
-**Scope ids are mechanical (`../../output-formatting.md`).** A
-read's filter_ids and filter_group_ids must each have appeared in a
-get_filter_tree, views-list or report result earlier in this session; never
-an id from an example or an earlier session. Never scope
-to a virtual group (Unknown Source is one); the filter tree marks them. The
-audit line of a scoped read names the result the id came from ("scope:
-<filter name> <filter id>, from the filter tree" is the form; the data file's
-`scope` says "from the filter tree", "from the views list" or "from [Rn]",
-and the renderer refuses one that names no source). **The month reads and
-the prior window's Total read use the Total row only**, so they need no scope
-that returns rows; when a scope keeps such a read short, it is the narrowest
-non-virtual scope the tree offers for this project, chosen from the tree
-(a refused scope means a re-run, a wasted read for each month).
+never its name: a filter group takes `filter_group_ids`, a filter
+`filter_ids`. A retry after a refused scope goes in the audit line only
+(`../../output-formatting/corrections.md`, Scoped reads).
+**Scope ids are mechanical (`../../output-formatting.md`).** Each id must
+have appeared in a get_filter_tree, views-list or report result earlier in
+this session; never a virtual group (Unknown Source is one). The audit line
+names the source ("scope: <filter name> <filter id>, from the filter tree";
+the data file's `scope` says "from the filter tree", "from the views list"
+or "from [Rn]"). **The month reads and the prior window's Total read use the
+Total row only**; a scope that keeps one short is the narrowest non-virtual
+scope the tree offers.
 
 1. **Read the contract.** Read `../../visual-exports.md` once, its
    dashboard section above all: the data file, the windows, the status words.
-2. **The windows.** One definition for every skill
-   (`../../basis-selection.md`, The study window). From the as-of date: **one session, one as-of
-   date**, the date orientation recorded when the session's first
-   read ran (in the project's timezone), never today's date at the time the
-   page is asked for. A chat that runs past midnight keeps its date, so the
-   page and the briefing above it read the same windows (a page a day later
-   in the same chat would otherwise read windows a day apart and disagree on a
-   channel's figures). The page's "as of" is that record; a new session gets a new
-   date. **The dates are the session's window mode's (`../../basis-selection.md`, Computed, not reasoned):** after a briefing the
-   page reuses the window line it printed; with no briefing, the page runs
-   the window mode once before its first read. The data file carries that line
-   word for word (`meta.window_line`), the appendix prints it, and the renderer
-   refuses a page whose window line differs from the one its own dates give.
-   **Ecommerce:** the **settled window** is the 30 days ending the
-   settling horizon before the as-of date (7 days generic), compared against
-   the 30 days before it. **B2B:** the window is the briefing's,
-   the **last full calendar quarter**, compared against the quarter before;
-   when it ends inside your sales cycle (90 days generic) every headline
-   figure carries "still maturing" on its date line and the appendix says
-   why. B2B says "your sales cycle" wherever ecommerce says "settling
-   horizon" (never "settling horizon 90 days" on a B2B page; and a page on
-   another window than its briefing's matches none of its figures).
-   For both, the **recent-change read** is the
-   last 14 complete days against the 14 before (the briefing's read, not the
-   two halves of the settled window); the **calendar-month charts** are the
-   last six full months. The renderer checks each against the as-of date and
-   refuses a mismatch. On ecommerce the page never says the newest days are
-   still earning: the window is settled by design; on B2B the maturity label
-   is the renderer's, from the dates.
-3. **The reads: reuse, then run what is missing.** A read already in
-   the session on the same view, dates and scope is reused, never repeated.
-   **After a briefing (B2B too):** the window is the
-   same, so the main read, the comparison, the recent-change read and the
-   presence check are the briefing's, reused (`../../basis-selection.md`, The study window); the data file marks each
-   reused read (`"reused": "briefing"`), the appendix says so, and the reply's
-   audit line names them by the briefing's numbers ("reused from the briefing: R1, R2, R5, R6"); the page's own reads take
-   the numbers left free, from R1 up, so its keys run with no gaps. When they cannot fill every number up to the highest
+2. **The windows.** (`../../basis-selection.md`, The study window.) **One
+   session, one as-of date**: the one orientation recorded at the session's
+   first read, never today's date at page time. **The dates are the
+   session's window mode's (`../../basis-selection.md`, Computed, not
+   reasoned):** after a briefing, reuse its window line; else run the window
+   mode once before the first read. The data file carries the line word for
+   word (`meta.window_line`) and the appendix prints it. **Ecommerce:** the
+   **settled window**, the 30 days ending the settling horizon before the
+   as-of date (7 days generic), against the 30 days before. **B2B:** the
+   **last full calendar quarter** against the one before; when it ends
+   inside your sales cycle (90 days generic) every headline figure carries
+   "still maturing" and the appendix says why; B2B says "your sales cycle",
+   never "settling horizon". For both, the **recent-change read** is the
+   last 14 complete days against the 14 before, and the **calendar-month
+   charts** the last six full months.
+3. **The reads: reuse, then run what is missing.** A read already in the
+   session on the same view, dates and scope is reused. **After a briefing
+   (B2B too):** the main read, comparison, recent-change read and presence
+   check are the briefing's, marked `"reused": "briefing"`, and the audit
+   line names them by the briefing's numbers ("reused from the briefing: R1, R2, R5, R6"); the page's own reads take
+   the numbers left free. When they cannot fill every number up to the highest
    reused one (a page read failed or was refused), the keys run from R1 in the page's own order, and the audit line
-   names each reused read by both numbers ("R12, the briefing's R13"). The
-   page never re-runs them on other dates and never overturns a briefing's
-   verdict from a different window.
-   The dashboard may run its own reads, each named in the appendix with its
-   link, said openly in one line before they run ("this needs a few more
-   reads: the six calendar months and the recent-change read").
-   **Independent reads go out together.** The calendar-month
-   totals, the prior window's Total read and the first-time read do not
-   depend on each other (nor on the cohort read or the presence check): issue
-   them in one batch of parallel calls, never one after another, so the wait
-   is the longest single read, not the sum. The reply's audit line says
-   "reads issued together: <n>". The read budget and the one-window rule are
-   unchanged. The page's own reads:
-   - the window read (every channel and campaign row) and the comparison
-     against the prior window (its served percents; each row's prior-window
-     orders);
-   - the prior window's Total row (the old values on the change lines);
-   - one dashboard read per calendar month, Total row only; **a month read
-     scoped to keep it short** says so in plain words, "scoped
-     to one small line to keep the read short" (the Total row stays every
-     channel), and never names that line in its caption: the line has
-     nothing to do with the month's figure, and its name stays in the read's
-     audit code only;
+   names each reused read by both numbers ("R12, the briefing's R13"). Never
+   re-run them on other dates or overturn a briefing's verdict. New reads are
+   said in one line first ("this needs a few more reads: the six calendar
+   months and the recent-change read"). **Independent reads go out
+   together:** the month totals, the prior window's Total read and the
+   first-time read in one parallel batch; the audit line says "reads issued
+   together: <n>". The page's own reads:
+   - the window read (every row), its comparison, and the prior window's
+     Total row;
+   - one read per calendar month, Total row only; **a month read scoped to
+     keep it short** says "scoped to one small line to keep the read short"
+     and names that line only in its audit code;
    - the recent-change read (paid channels, spend per campaign);
-   - the cohort read for "earned back", on a look-forward view only; on a
-     backward-only account it is refused as the cohort rule says, and the
-     line is not drawn. **A filtered forward view serves it (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the cohort
-     read):** a forward view narrowed only by its event or an event property
-     filter is used, never refused for the filter, and the data file's
-     `earned_back.view` names it so the caption does, in one sentence: "From the <setup> spend-forward numbers; the cohort read uses its
-     revenue setting only."; one narrowed by its
-     revenue group is asked first and drawn only on the yes. The briefing's
-     payback read in the same session follows the same statement, so the two
-     never disagree (otherwise the briefing could read payback on a view the
-     page refuses to draw earned-back on). The chart draws the six full months only; when the
-     read's dates run into the current month, the reply says "October is N
-     days old and is counted but not compared" (`cohort-payback-review`, A
-     partial current month);
+   - the cohort read for "earned back", look-forward view only (refused on a
+     backward-only account, and the line is not drawn). **A filtered forward view serves it (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the cohort
+     read):** one narrowed only by event or event property is used, and
+     `earned_back.view` names it so the caption says: "From the <setup> spend-forward numbers; the cohort read uses its
+     revenue setting only."; one narrowed by revenue group is asked first,
+     drawn only on the yes. Six full months only; a read into the current
+     month gets "October is N days old and is counted but not compared"
+     (`cohort-payback-review`, A partial current month);
    - the **presence check** for "zero": the widest backward view on the same
-     revenue setting, the window read's dates, when the session lacks it;
-     with no backward view on that revenue setting there is none, and the
-     data says so;
+     revenue setting, the window's dates; with none, the data says so;
    - ecommerce only: the first-time purchasers read, **run by the page
-     itself when the session has none**, on the session's view; the
-     tile says "not read yet" only when that read failed or was refused, with
-     the reason in the data file's `first_time_note` (the renderer refuses a
-     page without one or the other). It runs only under
-     `new-vs-returning-split`'s rules (read its SKILL.md: the attribution
-     type it ran with, the first-time credit floor). **On the session's view,
-     forward or backward:** the report runs with the view's attribution type. The data
-     file records the type the report says it ran with (`direction`, from
-     the "Attribution Type" line under its title) and where it came from
-     (`type_source`: report, or views list when the line was absent), and a
-     forward read its last day (`end`). The appendix entry names the view and
-     the basis: backward, the lookback from the header; forward, the type,
-     never a lookback, that recent first-time purchases are undercounted so
-     the cost reads high, and the provisional mark ("not final yet, still
-     coming in", also on the tile's line) when the read ends inside the
-     settling horizon; the tile shows "not read yet" only when the read did
-     not run (or a channel fell under the credit floor). B2B pages have no
-     such tile.
-   **Each read's links are its own.** A read's `url` and `url2`
-   are the links its own call returned, in order; never a link copied from
-   another read. Two reads may still carry the same link: a scoped read
-   returns the link of the unscoped report with the same parameters (vendor-confirmed), so the window read and the comparison's A side, or a
-   scoped prior-window read and the comparison's B side, can match. The
-   appendix says so on a scoped read's link ("opens the full report; this
-   read was scoped").
-   **The lines under each paid campaign.** The tracking hold is tested on the served lines one level
-   under each paid campaign (its keywords or ad groups), so the window read
-   carries them for every paid campaign at the verdict minimum spend with
-   orders, and the data file lists them (`lines`, `[]` when the read shows
-   none); the renderer refuses a data file without them, because without
-   them the hold can't be tested and the next rule, settling, wins (a held
-   campaign then reads as "settling"). The lines feed only the hold; they are not drawn.
-4. **Build the data file (schema 2).** Every figure goes in as the served
-   number, exactly as served; nothing is worked out by hand. The channel rows
-   are the window read's top-level rows, every one (the renderer splits paid
-   from unpaid by spend, the **same channel-sum basis** as the recap's: the
-   top-level rows with spend above zero, never a row because of its name).
-   Summary channels found by orientation step 4's fixed test, or declared in
-   the settings, are listed with the test that found them and left out of
-   both groups. A percent the comparison serves goes in as served; any other
-   change is the renderer's calculation from the two Total rows.
-   - **The status words** are the renderer's, by rule (README, The status
-     words): held, tracking hold, stopped, zero, settling, losing, growing /
-     orders falling (goal growth), above target, below target, too small, the
-     first match winning, and nothing else (zero comes before settling: a spend move cannot
-     change a zero on the window, the prior window and the presence check;
-     ramping takes settling's place for a move the customer
-     claimed under the growth goal in a peak period, from the row's `ramp`,
-     `../briefing/references/growth-goal.md`, Ramping). **The tracking hold wins whenever
-     its shape exists**, a spend move or a loss included; only held comes
-     before it.
+     itself when the session has none**, on the session's view, under
+     `new-vs-returning-split`'s rules (read its SKILL.md). The tile says "not
+     read yet" only when it failed, was refused or a channel fell under the
+     credit floor, the reason in `first_time_note`. Record `direction` (the
+     report's "Attribution Type" line), `type_source` (report or views list)
+     and, forward, `end`. The appendix names view and basis (backward: the
+     lookback; forward: the type, and that recent first-time purchases are
+     undercounted so the cost reads high), with "not final yet, still coming
+     in" on a read ending inside the settling horizon. No tile on B2B.
+   **Each read's links are its own** (`url`, `url2`); a scoped read's says
+   "opens the full report; this read was scoped".
+   **The lines under each paid campaign.** The window read carries the lines
+   one level under every paid campaign at the verdict minimum with orders,
+   listed in `lines` (`[]` when none): they test the tracking hold and are
+   not drawn.
+4. **Build the data file (schema 2).** Every figure exactly as served. The
+   channel rows are the window read's top-level rows, every one (paid is
+   spend above zero, the **same channel-sum basis** as the recap's). Summary
+   channels (orientation step 4's test, or declared) are listed with their
+   test and left out of both groups. A served percent goes in as served; any
+   other change is the renderer's.
+   - **The status words** are the renderer's (README, The status words):
+     held, tracking hold, stopped, zero, settling, losing, growing / orders
+     falling (goal growth), above target, below target, too small, first
+     match winning, nothing else; ramping takes settling's place for a move
+     claimed under the growth goal in a peak period (the row's `ramp`,
+     `../briefing/references/growth-goal.md`, Ramping). **The tracking hold
+     wins whenever its shape exists**; only held comes before it.
    - **Stopped, the growth words, too small, held, and What stands out**: see Status words and What stands out, below.
-   - **Held for tracking (`../../small-n-verdict-suppression.md`).**
-     A line the reads hold for tracking, by the ladder there, is labeled
-     "tracking hold" wherever the page labels a line (its status word, its
-     item under What stands out).
-   - **The goal leads the headline boxes (ecommerce,
-     `../../settings.md`).** The goal in force (`settings.values.primary_goal`) sets
-     the boxes' order: efficiency puts ROAS first; growth puts revenue then
-     orders (the months carry each month's served orders for its chart);
-     new customers puts the cost to win a new customer then the first-time
-     share of revenue, both from the first-time read ("not read yet" without
-     it); repeat profit puts repeat revenue first, from the first-time read
-     (its served repeat revenue); blended, the generic value, keeps the default
-     order (revenue, profit, ROAS, ad spend). The rest follow in that order,
-     and what the four boxes don't take moves to the second row. The
-     renderer orders them; the brain only names the goal.
-   - **Return against target (`../../settings.md`).** The served
-     ROAS is compared with the line's own target when one is set, else the
-     paid return target; the served return is compared, never re-derived
-     (the served-ratio rule in `../../always-on.md`). **The pairing rule (`../../settings.md`,
-     section 1b):** the dashed line on the ROAS-by-month chart and the ROAS
-     box is the **blended floor** of each month's period, against
-     all-channel ROAS, and is not drawn when no blended floor is set; the paid
-     floor in force is compared with the return on paid alone in the paid
-     channels note, "(yours)" or "(generic)"; a line reads against its own
-     target, else its period's, else the paid floor. Write the objective block
-     into the data file's settings (`../../visual-exports.md`). A page
-     once drew the paid 2x floor against all-channel ROAS: never again. A generic target is never drawn as the customer's.
-   - **Tests and problems, swept (the open-corrections rule in `../../always-on.md`).** The page
-     carries no plan, so it makes no claim about a saved test; its status
-     words come from this session's latest reads. When a read this session
-     contradicts something said earlier, that correction is said in chat
-     with the page, never on it.
-5. **Built and shown on the request, on every surface.** The brain writes
-   no file, so the yes gate has nothing to guard: no preview, no "say yes". In the same turn, build the
-   page data and draw it with
-   `render_brain_page`, which checks it first (`../../visual-exports.md`, A page), so the page
-   is shown in the conversation. The reply follows the first line of the
-   tool's result (step 3 there): when the page was shown, one line saying what it is and its period;
-   when it was not, that step's line. **Read on screen:** the customer reads the page in the conversation, and its markdown twin is the brain's own reading of it (`../../visual-exports.md`, A page is read on screen). The page
-   data is working material: it is never handed over,
-   and the reply never names it. Nothing else, nowhere: no draft files, no
-   scratch folders, no helper scripts, in the customer's folder or anywhere
-   else (no /tmp, no temp directories); the renderer is reached only through
-   its tools, its drawing shown **verbatim, never retyped**, never a text
-   description of it.
-   **The page's name (`../../state.md`, File names).** The page's
-   name is the rule's, kind `dashboard`, and it is the call's `name`. The
-   renderer refuses any other name; a page drawn again in the session
-   takes the next letter.
+   - **Held for tracking (`../../small-n-verdict-suppression.md`).** A line
+     held by the ladder there is labeled "tracking hold" wherever lines are
+     labeled.
+   - **The goal leads the headline boxes (ecommerce, `../../settings.md`).**
+     Name the goal in force (`settings.values.primary_goal`); the renderer
+     orders the boxes (efficiency: ROAS first; growth: revenue then orders;
+     new customers: cost to win a new customer then first-time share;
+     repeat profit: repeat revenue; blended: revenue, profit, ROAS, ad spend).
+   - **Return against target (`../../settings.md`).** Served ROAS against the
+     line's own target, else the paid return target, never re-derived.
+     **The pairing rule (`../../settings.md`, section 1b):** the dashed line
+     on the ROAS chart and box is each month's **blended floor** against
+     all-channel ROAS (none drawn without one); the paid floor is compared
+     with paid-only return in the paid channels note, "(yours)" or
+     "(generic)". Write the objective block into the data file's settings.
+     A generic target is never drawn as the customer's.
+   - **Tests and problems, swept (the open-corrections rule in `../../always-on.md`).**
+     No plan, no claim about a saved test; status words from this session's
+     latest reads; corrections are said in chat, never on the page.
+5. **Built and shown on the request, on every surface.** A renderer call,
+   no file, so no preview and no "say yes". In the same turn, build the page data and draw
+   it with `render_brain_page` (`../../visual-exports.md`, A page). The reply
+   follows the first line of the tool's result (step 3 there): when shown,
+   one line saying what it is and its period; when not, that step's line.
+   **Read on screen** (`../../visual-exports.md`, A page is read on screen).
+   The page data is never handed over or named; no draft files, scratch
+   folders, helper scripts or temp directories anywhere; the drawing is
+   shown **verbatim, never retyped**.
+   **The page's name (`../../state.md`, File names).** Kind `dashboard`, the
+   call's `name`; a page drawn again takes the next letter.
    Read `../dashboard/references/pdf.md` (As a file or a PDF) when the customer or a scheduled run's prompt asks for the page as a file, to print or as a PDF.
 6. Read `../dashboard/references/plan-mention.md` (6. The plan is not on this page) when the reply with the page mentions the plan.
 
 ## Status words and What stands out (17.5)
 
-- **Stopped.** A paid campaign row with spend in the earlier
-  14-day period and \$0.00 in the later one reads "stopped", never
-  "settling"; What
-  stands out lists them once ("2 campaigns stopped in the last 14 days:
-  ..."), and they are not counted as settling.
+- **Stopped.** A paid campaign with spend in the earlier 14 days and \$0.00
+  in the later reads "stopped", never "settling"; What stands out lists them
+  once ("2 campaigns stopped in the last 14 days: ...").
 - Read `../dashboard/references/growth-words.md` (The goal reaches the status words) when the goal in force is growth, on a page built in Claude chat, Cowork, a folder or for a scheduled run's prompt.
-- **Too small.** A paid campaign row whose spend is under the
-  verdict minimum (the setting; \$25 generic) is "too small", never above
-  target, below target or losing, so the page never calls a line the
-  briefing in the same session called too small to call. Tracking hold
-  and zero keep their own floor at the same minimum.
+- **Too small.** A paid campaign under the verdict minimum (\$25 generic) is
+  "too small", never above target, below target or losing; tracking hold
+  and zero use the same floor.
 - Read `../dashboard/references/held.md` (Held) when the session's briefing held a line until the customer says what it is for, or the leads-or-awareness setting lists lines, on a page built in Claude chat, Cowork, a folder or for a scheduled run's prompt.
 - Read `../dashboard/references/untraced-first.md` (Untraced first) when the untraced share on the window read is above the tracking alert line, on a page built in Claude chat, Cowork, a folder or for a scheduled run's prompt.
 - Read `../dashboard/references/briefing-held.md` (Every line the briefing held) when the session's briefing held a line or a channel for tracking on the customer's word, on a page built in Claude chat, Cowork, a folder or for a scheduled run's prompt.
-- **What stands out, grouped and capped.** Tracking holds that
-  share a channel and the same no-spend sibling are one item ("Tracking
-  hold: 7 campaigns under Paid Social", the spend range, the sibling that
-  holds their orders), as the briefing groups them; at most eight items,
-  the rest one line, "N more in the channel boxes". They describe a
-  line; they never tell the customer what to do.
+- **What stands out, grouped and capped.** Tracking holds sharing a channel
+  and no-spend sibling are one item ("Tracking hold: 7 campaigns under Paid
+  Social", the spend range, the sibling); at most eight items, then "N more
+  in the channel boxes". They never tell the customer what to do.
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the
+code tool in the same turn before it appears; with no code tool, "not
+calculated". Never print a figure and retract it.
 
-Per `../../no-math-discipline.md`. Every figure on the page is served, or a
-calculation the renderer makes and lists in the appendix with its inputs and
-method, labeled "calculated by Attribution"; server ratios are read as served,
-never re-derived (the served-ratio rule in `../../always-on.md`). The rounded labels above the monthly bars
-(\$114.4k) are the page's display form, each bar's title carrying the full
-figure. Never type a number into the data file's text.
+Per `../../no-math-discipline.md`: every figure is served, or a renderer
+calculation listed in the appendix with inputs and method, labeled
+"calculated by Attribution"; server ratios are read as served (the
+served-ratio rule in `../../always-on.md`). Rounded bar labels (\$114.4k) are
+display forms. Never type a number into the data file's text.
 
 ## Output format
 
-Per `../../output-formatting.md` and `../../visual-exports.md`. The chat label is
-"Analysis: marketing dashboard", naming the reads it ran ("Analysis:
-marketing dashboard (from this session's reads and eight new reads)"). The
-page carries the full warranty in its footer (a page that leaves the session,
-the warranty in `../../always-on.md`). Plain words on the page; no source marks: the appendix,
-"Where every figure comes from", is the only place reads, calculations and
-links appear (a comparison's second report is a second "open part 2" link
-under its entry, never a raw link in the settings line). No instructions on
-the page; no guesses. The one exception, on screen only: the footer's "To
-save as PDF: open this page in a browser and print.", hidden in print.
+Per `../../output-formatting.md` and `../../visual-exports.md`. Chat label:
+"Analysis: marketing dashboard (from this session's reads and eight new
+reads)". The footer carries the full warranty (`../../always-on.md`). Plain
+words; reads, calculations and links appear only in the appendix, "Where
+every figure comes from" (a comparison's second report is an "open part 2"
+link). No instructions, no guesses. On screen only: the footer's "To save as
+PDF: open this page in a browser and print.", hidden in print.
 
 ## Closing
 
@@ -349,10 +231,4 @@ search spend, ask me for the keyword leak report."
 
 ## Example trigger phrases
 
-- "Make me a dashboard."
-- "Give me an operator view of the account."
-- "One page with my channels."
-- "A board I can print."
-
-<!-- TODO: once a Day, Week or Month aggregation on the dashboard report is available in the Attribution MCP, read the six calendar months in one read instead of six, and update the read list and the appendix to match. -->
-<!-- TODO: once a before value and a percent change for every total in the comparison Summary are available in the Attribution MCP, take the old values from it, skip the prior window's Total read, and show its new, new (-) and dash forms as served. -->
+- "Make me a dashboard." / "Give me an operator view of the account."
