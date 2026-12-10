@@ -1,20 +1,13 @@
 ## Attributed credit is not causal incrementality (the ranking's limit)
 
-Any ranking or verdict built on attributed `Profit (loss)` inherits
-**attribution's limit**: attributed credit is **not** causal incrementality.
-The direction of the error depends on the leaf's channel type:
+A ranking or verdict on attributed `Profit (loss)` is not causal incrementality:
 
-- **Direct-response / last-touch-credited** leaves — attributed revenue tends to
-  **OVERstate** causal contribution, so the attributed loss of cutting is a
-  **ceiling** (true incremental loss is lower).
-- **Upper-funnel / assist** channels — attributed revenue tends to **UNDERstate**
-  the loss, because cutting them risks **downstream conversions credited to other
-  touches**; there the attributed sum is a **floor**, not a ceiling.
+- **Direct-response / last-touch-credited** leaves: the attributed loss of
+  cutting is a **ceiling** (true loss lower).
+- **Upper-funnel / assist** channels: cutting risks **downstream conversions
+  credited to other touches**, so the attributed sum is a **floor**.
 
-Attribution alone **cannot distinguish genuine waste from an under-attributed
-upper-funnel channel** — and those are exactly the channels a `Profit (loss)`
-ranking surfaces as top "leaks." Distinguishing them needs an **incrementality
-test or a media-mix model the brain does not have**. Both rank-based skills —
-**profit-leak-finder** and **budget-reallocation-grounded** — inherit this limit
-and surface the ambiguity **once per cut-recommendation set** (not per leaf, to
-avoid drowning the output).
+Attribution **cannot distinguish genuine waste from an under-attributed
+upper-funnel channel** (that needs an incrementality test or media-mix model).
+**profit-leak-finder** and **budget-reallocation-grounded** surface this
+ambiguity **once per cut-recommendation set**, not per leaf.
