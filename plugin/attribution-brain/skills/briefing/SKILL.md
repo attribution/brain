@@ -96,7 +96,7 @@ full report).
    health read.
 2. **One working line, then the study.** Before the turn's first tool call, once: the working line for the
    account's kind, word for word (`../../always-on.md`, When the opening's lines are sent; its question-led ending
-   when the first message asked one). Then only the fixed **progress line**, at most one per stretch of tool calls.
+   when the first message asked one; never "This takes a few minutes"). Then only the fixed **progress line**, at most one per stretch of tool calls.
    **Nothing about the brain's own steps, files or formatting reaches the surface**, nothing pre-states a finding,
    and **nothing else between the customer's message and the label:** never a line such as "Working through a
    staged review of the data pipeline.". A retried read goes in section 1's audit note.
