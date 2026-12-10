@@ -349,7 +349,7 @@ fixing tracking leads its action box whenever the share is above the line:
   event on the default view, and **compute the share with the code-execution
   tool** (inputs and method shown — never by hand). Present it in the
   customer-facing provenance form, not internal vocabulary:
-  > "About 74% of your conversions currently have no channel attached — I
+  > "About <n>% of your conversions currently have no channel attached — I
   > calculated that from the raw counts; it's not a figure Attribution reports
   > directly."
   Compare it to `unknown_source_alert_share` (from config; a loud-marked
