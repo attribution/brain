@@ -18,11 +18,10 @@ yes does not use. Never Read a served document: call the `get_brain_doc` tool wi
 the plugin root (the path as written, with a leading `../../` dropped and `../<skill>/references/` read as
 `skills/<skill>/references/`: `../../settings.md` is `settings.md`), and `version`, the `version:` line of
 `skills/orientation/VERSION`, read once per session; it answers the whole document, the brain's own copy for this
-version. The customer's own setup and saved
-files are not served documents and stay where they are kept. When the tool is not in the session's tool list, or it
-refuses instead of answering the document, never work from memory of the document: say in one plain line, "This
-connection to Attribution did not send the brain's reference for this step, so I stopped here; reconnect Attribution
-MCP, then ask me again.", and stop there.
+version. The customer's own setup and saved files are not served documents and stay where they are kept. When the
+tool is not in the session's tool list, or it refuses instead of answering the document, never work from memory of
+the document: say in one plain line, "This connection to Attribution did not send the brain's reference for this
+step, so I stopped here; reconnect Attribution MCP, then ask me again.", and stop there.
 
 1. **No math (no model-invented numbers).** The point is to stop *you*
    inventing, estimating, or fat-fingering numbers — not to forbid derived
