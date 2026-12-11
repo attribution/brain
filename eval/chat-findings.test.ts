@@ -7,14 +7,14 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFil
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { docPath, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, docPath, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RENDER = path.join(REPO_ROOT, RENDER_PATH);
 const FX = path.join(REPO_ROOT, "eval", "synthetic-fixtures", "visual", "dashboard.dtc.json");
 const read = (p: string) => withTopics(readFileSync(path.join(REPO_ROOT, p), "utf8"), p);
 const flat = (s: string) => s.replace(/[*`_]/g, "").replace(/\s+/g, " ");
-const plugin = (rel: string) => `plugin/attribution-brain/${rel}`;
+const plugin = (rel: string) => brainPath(rel);
 
 describe("A draft corrected before the reply is not a version", () => {
   test("the rule of record and its pointers: the letter counts hand-overs; the first file of a kind mentions no earlier version", () => {

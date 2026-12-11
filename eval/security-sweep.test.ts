@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { golden, GOLDENS_REL, pluginSkills, RENDER_TOOLS, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, golden, GOLDENS_REL, pluginSkills, RENDER_TOOLS, SERVED_DIR, withTopics } from "../scripts/plugin-paths.js";
 import { DENY_LIST_ENV, denyListEntries, insideRepo, realNames, scanLine } from "../scripts/name-check.js";
 import { RENDER_PATH, docPath, skillPath } from "../scripts/plugin-paths.js";
 
@@ -221,13 +221,14 @@ describe("The renderer runs only in its documented forms; nothing pre-approves i
   });
   test("no document in the plugin runs the renderer as a command: it is reached through its four tools, and through nothing broader", () => {
     const docs = ["visual-exports.md", "basis-selection.md", "skills/briefing/SKILL.md", "skills/dashboard/SKILL.md", "skills/recap/SKILL.md", "skills/orientation/SKILL.md"]
-      .map((f) => read(`plugin/attribution-brain/${f}`)).join("\n");
+      .map((f) => read(brainPath(f))).join("\n");
     expect(/render\.py/.test(docs), "a renderer command").toBe(false);
     expect(/python3 \S*(?:scripts\/|\.py)/.test(docs), "a script run with python3").toBe(false);
-    // And nowhere else: every Markdown file the plugin ships, its references included, and the goldens.
+    // And nowhere else: every Markdown file the plugin ships, its references included, every served document and the
+    // goldens.
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith(".md") ? [path.join(dir, e.name)] : []);
-    const shipped = [...walk(path.join(REPO_ROOT, "plugin/attribution-brain")), ...walk(path.join(REPO_ROOT, GOLDENS_REL))];
+    const shipped = [...walk(path.join(REPO_ROOT, "plugin/attribution-brain")), ...walk(SERVED_DIR), ...walk(path.join(REPO_ROOT, GOLDENS_REL))];
     expect(shipped.length).toBeGreaterThan(200);
     for (const f of shipped) expect(/render\.py|python3 \S*scripts\//.test(readFileSync(f, "utf8")), path.relative(REPO_ROOT, f)).toBe(false);
     // Each mode is one named tool; no document names another tool as the renderer's.

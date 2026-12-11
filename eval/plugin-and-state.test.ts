@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { FolderBackend, VendorStub, chooseBackend, formatVersionOf, proposeMigration, vendorFlag } from "./helpers/state-backend.js";
-import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, RENDER_PATH, RENDER_TOOLS, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { ALLOWED_FRONTMATTER, alwaysOnBlock, brainDocPath, brainPath, delivered, docPath, packageVersion, PLUGIN_DIR, pluginSkills, RENDER_PATH, RENDER_TOOLS, skillPath, withTopics } from "../scripts/plugin-paths.js";
 import toolSurface from "../scripts/mcp-tool-surface.json" with { type: "json" };
 import { gateSpans, pointers } from "../scripts/guards/rules.js";
 
@@ -21,7 +21,9 @@ const flat = (s: string) => s.replace(/[*`_]/g, "").replace(/\s+/g, " ");
 
 let OUT = PLUGIN_DIR;
 let TMP = "";
-const P = (rel: string) => withTopics(readFileSync(path.join(OUT, rel), "utf8"), path.join(OUT, rel));
+/** A brain file by its path from the plugin root, in whichever tree holds it. */
+const at = (rel: string) => (OUT === PLUGIN_DIR ? path.join(REPO_ROOT, brainPath(rel)) : path.join(OUT, rel));
+const P = (rel: string) => withTopics(readFileSync(at(rel), "utf8"), at(rel));
 function walk(dir: string, rel = ""): string[] {
   return readdirSync(dir).flatMap((e) => {
     const r = rel ? `${rel}/${e}` : e;
@@ -42,7 +44,7 @@ describe("The plugin folder: layout, manifest, version", () => {
     const files = walk(OUT);
     // The plugin's own marketplace.json is gone; the repository's marketplace serves it.
     expect(files.includes(".claude-plugin/marketplace.json")).toBe(false);
-    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE", "QUICKSTART.md"]) {
+    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE"]) {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false); // retired in step 5(a)
@@ -77,7 +79,7 @@ describe("The plugin folder: layout, manifest, version", () => {
   });
 
   test("README: what it is and where the guide is; the guide says how to use it and what data it sends; LICENSE as the repository's", () => {
-    expect(P("README.md").includes("[QUICKSTART.md](QUICKSTART.md)")).toBe(true);
+    expect(P("README.md").includes("[QUICKSTART.md](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md)")).toBe(true);
     const q = P("QUICKSTART.md");
     for (const h of ["## 1. What you need", "## 4. Your first chat", "## 6. What it will never do"]) expect(q.includes(h), h).toBe(true);
     expect(q.includes("https://mcp.attributionapp.com/mcp")).toBe(true);
@@ -144,7 +146,7 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
       const allowed = ["SKILL.md", "references", ...(s.name === "orientation" ? ["VERSION"] : []), ...(s.name === "dashboard" ? ["scripts"] : [])];
       expect(readdirSync(path.join(OUT, "skills", s.name)).filter((e) => !allowed.includes(e)), s.name).toEqual([]);
       const body = P(`skills/${s.name}/SKILL.md`);
-      for (const m of body.matchAll(/`\.\.\/\.\.\/([\w./-]+\.(?:md|py))`/g)) expect(existsSync(path.join(OUT, m[1])), `${s.name} names ../../${m[1]}`).toBe(true);
+      for (const m of body.matchAll(/`\.\.\/\.\.\/([\w./-]+\.(?:md|py))`/g)) expect(existsSync(at(m[1])), `${s.name} names ../../${m[1]}`).toBe(true);
       for (const m of body.matchAll(/`\.\.\/([\w-]+)\/SKILL\.md`/g)) expect(existsSync(path.join(OUT, "skills", m[1], "SKILL.md")), `${s.name} names ../${m[1]}/SKILL.md`).toBe(true);
       expect(/(^|[^/\w])shared\/[a-z]/.test(body.replace(/<!-- GENERATED[^>]*-->/, "")), `${s.name}: a repository path left`).toBe(false);
       expect(/\breference\//.test(body), `${s.name}: a per-skill reference path left`).toBe(false);

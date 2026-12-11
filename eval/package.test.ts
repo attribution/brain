@@ -72,7 +72,7 @@ describe("The settings file and the version line", () => {
 // =====================================================================
 // R1. No shipped runtime file references an excluded path, unless the line
 // marks it "source repository only". Runtime surfaces: every .md and .json in
-// the plugin folder.
+// the plugin folder and every served document.
 // Exempt BY EXACT NAME (never a pattern): README.md, and always-on.md (its source-repository clause names the
 // repository's folders, which no customer folder holds).
 // =====================================================================
@@ -83,7 +83,7 @@ describe("Shipped runtime files never point at an excluded path", () => {
   const REF = /(?:^|[\s`("'[])((?:eval|ops|docs|codex)\/[\w./-]*|scripts\/[\w./-]*\.ts\b|\.claude-plugin\/[\w./-]*|package\.json|tsconfig\.json|npm run [\w-]+|npx [\w-]+|REAL-RUN-NOTES(?:\.md)?)/g;
   const walk = (d: string, rel = ""): string[] => readdirSync(d, { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), rel ? `${rel}/${e.name}` : e.name) : [rel ? `${rel}/${e.name}` : e.name]));
-  const shipped = walk(PLUGIN_DIR);
+  const shipped = [...walk(PLUGIN_DIR), ...walk(SERVED_DIR)];
   const runtime = shipped.filter((f) => /\.(md|json)$/.test(f));
 
   test("the exemption list is exactly two named files, and each ships", () => {
@@ -100,7 +100,7 @@ describe("Shipped runtime files never point at an excluded path", () => {
   for (const f of runtime.filter((x) => !EXEMPT_BY_NAME.includes(x))) {
     test(`${f}: no dangling reference to an excluded path`, () => {
       const bad: string[] = [];
-      for (const line of readFileSync(path.join(PLUGIN_DIR, f), "utf8").split("\n")) {
+      for (const line of readFileSync(path.join(REPO_ROOT, brainPath(f)), "utf8").split("\n")) {
         const noUrls = line.replace(/https?:\/\/\S+/g, " ");
         if (/source repository only/i.test(noUrls)) continue;
         for (const m of noUrls.matchAll(REF)) if (!shipped.includes(m[1])) bad.push(m[1]);
@@ -257,7 +257,7 @@ describe("The plan is a proposal: negotiation within the framework", () => {
 // =====================================================================
 
 import { PLUGIN_COPY, pluginQuickstart } from "../scripts/build-quickstart.js";
-import { docPath, golden, goldenNames, goldenPath, PLUGIN_DIR, pluginSkills, skillDir, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR, pluginSkills, SERVED_DIR, skillDir, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 describe("The plugin Quickstart", () => {
   test("the plugin's QUICKSTART.md is its source's clean text (run npm run quickstart)", () => {
@@ -311,7 +311,7 @@ describe("Any first message starts the briefing", () => {
       expect(/type "?get started"?|Type "get started"|type get started/i.test(t), `${f}: tells the customer to type get started`).toBe(false);
     }
     expect(/send any message/.test(flat(readUtf8("docs/dev/DEVELOPING.md")))).toBe(true);
-    for (const f of ["docs/dev/DEVELOPING.md", "docs/quickstart/plugin.md", "plugin/attribution-brain/QUICKSTART.md"]) {
+    for (const f of ["docs/dev/DEVELOPING.md", "docs/quickstart/plugin.md", brainPath("QUICKSTART.md")]) {
       expect(flat(readUtf8(f)).includes("Attribution brain, get started"), `${f}: the opening phrase`).toBe(true);
     }
   });

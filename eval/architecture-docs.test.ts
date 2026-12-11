@@ -6,7 +6,7 @@ import path from "node:path";
 import { decodeHTML } from "entities";
 import GithubSlugger from "github-slugger";
 import { marked, type Token, type Tokens } from "marked";
-import { PLUGIN_DIR, REPO_ROOT } from "../scripts/plugin-paths.js";
+import { brainPath, PLUGIN_DIR, REPO_ROOT, SERVED_DIR } from "../scripts/plugin-paths.js";
 
 const DIR = path.join(REPO_ROOT, "docs", "architecture");
 const DOCS = ["glossary.md", "plugin-structure.md", "logical-structure.md", "testing.md", "always-on-rationale.md"];
@@ -23,11 +23,12 @@ function pathsIn(t: string): string[] {
     .filter((p) => !/[<>*{}$]|^~|^exports\/|^runs\/|\.local\.(md|txt)$|^dist\//.test(p))
     .filter((p) => !/^(mcp__|plugin:)/.test(p));
 }
-/** A path resolves from the repository root or, for a path written from inside the plugin, from the plugin root; a path
- * written from a skill's folder (`../../<doc>/<topic>.md`, `../<skill>/references/<name>`, `references/<name>`, the
- * forms step 6 adds) resolves from some skill's folder. */
-const SKILL_DIRS = readdirSync(path.join(PLUGIN_DIR, "skills")).map((s) => path.join(PLUGIN_DIR, "skills", s));
-const resolves = (p: string) => [REPO_ROOT, PLUGIN_DIR].some((root) => existsSync(path.join(root, p.replace(/^\.?\//, ""))))
+/** A path resolves from the repository root or, for a path written from inside the plugin, from the plugin root or the
+ * served documents' (the same path from either); a path written from a skill's folder (`../../<doc>/<topic>.md`,
+ * `../<skill>/references/<name>`, `references/<name>`, the forms step 6 adds) resolves from some skill's folder in
+ * either tree. */
+const SKILL_DIRS = readdirSync(path.join(PLUGIN_DIR, "skills")).flatMap((s) => [path.join(PLUGIN_DIR, "skills", s), path.join(SERVED_DIR, "skills", s)]);
+const resolves = (p: string) => [REPO_ROOT, PLUGIN_DIR, SERVED_DIR].some((root) => existsSync(path.join(root, p.replace(/^\.?\//, ""))))
   || (/^(\.\.\/|references\/)/.test(p) && SKILL_DIRS.some((d) => existsSync(path.join(d, p))));
 
 /** A heading's plain text, from the inline tokens marked parses: code spans keep their content, links give their
@@ -87,7 +88,7 @@ describe("W1a. The architecture docs", () => {
     });
   }
   test("anchors follow GitHub's: literal underscores kept, code spans included, repeats numbered past every anchor", () => {
-    const heading = readFileSync(path.join(PLUGIN_DIR, "cohort-payback-discipline.md"), "utf8").split("\n")[27];
+    const heading = readFileSync(path.join(REPO_ROOT, brainPath("cohort-payback-discipline.md")), "utf8").split("\n")[27];
     expect(heading).toBe("## Binding precondition — the look-forward view (`look_forward_view_id`)");
     expect([...anchors(heading)]).toEqual(["binding-precondition--the-look-forward-view-look_forward_view_id"]);
     expect([...anchors("## Foo\n\n## Foo-1\n\n## Foo")]).toEqual(["foo", "foo-1", "foo-2"]);

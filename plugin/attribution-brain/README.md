@@ -5,7 +5,7 @@ media-buying plan: what is working, what isn't, what to test, and when to check
 again.
 Published by **Attribution, Inc.** ([www.attributionapp.com](https://www.attributionapp.com)).
 
-The guide is [QUICKSTART.md](QUICKSTART.md): what you need, how to add the
+The guide is [QUICKSTART.md](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md): what you need, how to add the
 plugin, your first chat, and what the brain will never do. In a chat, ask the
 brain for **"the tour"**.
 
@@ -78,7 +78,7 @@ To stop the asking, open **Plugins** in Claude's left sidebar, choose
 ## Requirements
 
 An Attribution account and a Claude plan with plugins. The
-[Quickstart](QUICKSTART.md) has the steps.
+[Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md) has the steps.
 
 ## License
 

@@ -16,12 +16,12 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { GOLDENS_DIR, PLUGIN_DIR, REPO_ROOT, mdTable, n, repoPath } from "./lib.js";
+import { GOLDENS_DIR, PLUGIN_DIR, REPO_ROOT, SERVED_DIR, isGolden, mdTable, n, repoPath } from "./lib.js";
 
 export type Clause = { id: string; file: string; old: string; new: string; why: string };
 export type ClauseList = { description?: string; base: string; clauses: Clause[] };
 export type Row = { file: string; cls: "clause" | "UNCLASSIFIED"; note: string };
-/** Where the plugin's files and the goldens come from: the tree and the base, as path lists (named as shippedFiles()
+/** Where the brain's files and the goldens come from: the tree and the base, as path lists (named as shippedFiles()
  * names them) and as each file's text (null: absent). */
 export type Sources = { tree: () => string[]; base: () => string[]; now: (rel: string) => string | null; was: (rel: string) => string | null };
 
@@ -66,9 +66,9 @@ export function classify(list: ClauseList, now: (rel: string) => string | null, 
 }
 
 const disk = (rel: string): string | null => { try { return readFileSync(path.join(REPO_ROOT, repoPath(rel)), "utf8"); } catch { return null; } };
-const atBase = (base: string, rel: string): string | null => {
+const atBase = (base: string, file: string): string | null => {
   try {
-    return execFileSync("git", ["show", `${base}:${rel}`], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
+    return execFileSync("git", ["show", `${base}:${file}`], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
   } catch {
     return null;
   }
@@ -82,11 +82,12 @@ function textFiles(dir: string): string[] {
   return walk(dir).map((p) => path.relative(dir, p).split(path.sep).join("/")).sort();
 }
 const gitSources = (list: ClauseList): Sources => ({
-  tree: () => [...textFiles(PLUGIN_DIR), ...textFiles(GOLDENS_DIR).map((f) => `eval/goldens/${f}`)],
-  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "plugin/attribution-brain/", "eval/goldens/"], { cwd: REPO_ROOT, encoding: "utf8" })
-    .split("\n").filter(Boolean).map((f) => f.replace("plugin/attribution-brain/", "")),
+  tree: () => [...textFiles(PLUGIN_DIR), ...textFiles(SERVED_DIR), ...textFiles(GOLDENS_DIR).map((f) => `eval/goldens/${f}`)],
+  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "plugin/attribution-brain/", "served-docs/", "eval/goldens/"], { cwd: REPO_ROOT, encoding: "utf8" })
+    .split("\n").filter(Boolean).map((f) => f.replace(/^(?:plugin\/attribution-brain|served-docs)\//, "")),
   now: disk,
-  was: (rel) => atBase(list.base, repoPath(rel)),
+  // A brain file at the base may sit in either tree, whichever held it then.
+  was: (rel) => (isGolden(rel) ? atBase(list.base, rel) : atBase(list.base, `plugin/attribution-brain/${rel}`) ?? atBase(list.base, `served-docs/${rel}`)),
 });
 
 export function classifyAll(list: ClauseList, src: Sources = gitSources(list)): Row[] {

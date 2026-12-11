@@ -9,6 +9,20 @@ printed for the skill you are running, never against the document's own
 folder. Run a script at the absolute path composed the same way: that base
 directory plus the script's relative path as the skill or document writes it.
 
+**Served documents.** Apart from this file, each skill's `SKILL.md`, `skills/orientation/VERSION` and
+orientation's reference files, which stay files, every document the brain's text names is served by Attribution, not
+shipped in the plugin: the root documents and their topic files, both brains' documents, every other skill's
+reference files and `QUICKSTART.md`. Fetch one only at the step that uses it, as you would open a file when you reach
+it: a document being named is no reason to fetch it, and before the customer's yes fetch nothing the reply before the
+yes does not use. Never Read a served document: call the `get_brain_doc` tool with `path`, the document's path from
+the plugin root (the path as written, with a leading `../../` dropped and `../<skill>/references/` read as
+`skills/<skill>/references/`: `../../settings.md` is `settings.md`), and `version`, the `version:` line of
+`skills/orientation/VERSION`, read once per session; it answers the whole document, the brain's own copy for this
+version. The customer's own setup and saved files are not served documents and stay where they are kept. When the
+tool is not in the session's tool list, or it refuses instead of answering the document, never work from memory of
+the document: say in one plain line, "This connection to Attribution did not send the brain's reference for this
+step, so I stopped here; reconnect Attribution MCP, then ask me again.", and stop there.
+
 1. **No math (no model-invented numbers).** The point is to stop *you*
    inventing, estimating, or fat-fingering numbers — not to forbid derived
    metrics. **Hard ban, absolute every turn:** never produce a number by your
@@ -258,7 +272,7 @@ with no block, use the generic values and say "No saved settings in this chat, s
     On a surface that has Claude Projects (Claude chat, Cowork) with no
     Projects tool, the reply before the yes adds one line after the settings
     line: "Start this chat inside a Claude Project and I can save your
-    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md)." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
+    settings and plan there.", never in a scheduled run. **New here?** while the Project holds no settings doc for this account, or outside a Project, the reply before the yes adds "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md)." after the settings line (after the Start-this-chat line where that one prints); never with a saved setup or settings block in use, and never in a scheduled run. It stops by itself once the
     account's settings doc is saved, nothing is written to remember it, and a doc carrying another account's id
     gets the mismatch line instead. **One account at a time:** a settings block or plan in context is
     keyed by its project id and never applied to another project; when the

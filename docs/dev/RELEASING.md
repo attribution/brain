@@ -25,6 +25,24 @@ The plugin reaches the page renderer through four tools of the Attribution MCP (
   here.** The server vendors the script from a named commit of this repository and runs it under its own tests, so a
   renderer change is released twice: here, then there.
 
+## Served documents ship first
+
+Every document the brain names, apart from the files that stay in the plugin, is in `served-docs/`, and the
+Attribution MCP serves it with `get_brain_doc`: one version at a time, from `served-docs/` at that version's tag, byte
+for byte (`docs/architecture/plugin-structure.md`, The served documents' contract). Three things follow.
+
+- **A version's documents are served in production, with the tool on every customer connection, before that version
+  reaches `main`.** The Claude directory and every new install take `main` as it stands, and a session on a version
+  the server does not serve stops at its first served document.
+- **An install on the previous version is refused until it updates.** The server serves one version, so from the
+  server's switch to an install's next sync, that install's sessions stop at their first served document. A release
+  merges as soon as the server serves it, to keep that window short.
+- **A checkout reads the released documents.** A session loaded from a checkout fetches the documents of the version
+  its `VERSION` names, as the server serves them, not the checkout's `served-docs/`.
+
+TODO: once the server's build of the served documents is settled, say here how a release's tag reaches the server
+before the release merges.
+
 ## The CHANGELOG is written as the work lands
 
 `CHANGELOG.md` opens with an `## Unreleased` section. A pull request that changes what a customer sees adds its line
@@ -39,7 +57,8 @@ customer words (no run codes, file names or the repository's own vocabulary). Th
 
 There is no staging marketplace: work in progress is on `main` for anyone to read, and it is tried from a checkout,
 with `claude --plugin-dir plugin/attribution-brain` in Claude Code, or with the plugin zip (`npm run plugin-zip`)
-uploaded in Claude chat. A maintainer's own install follows the marketplace and gets releases as customers do.
+uploaded in Claude chat. Either way the served documents come from the Attribution MCP, as released (Served documents
+ship first). A maintainer's own install follows the marketplace and gets releases as customers do.
 
 ## Cutting a release
 
@@ -57,7 +76,9 @@ uploaded in Claude chat. A maintainer's own install follows the marketplace and 
    - the number is bumped in `package.json`, both version fields of `package-lock.json`,
      `plugin/attribution-brain/.claude-plugin/plugin.json` and orientation's `VERSION`. The gate and the tests check
      that they agree, and no test pins the number itself; the marketplace entry carries no version, by design.
-4. **The merge is the release.** Tag the merge commit with the bare version, `<version>` (`1.3.0`). Installed plugins
+4. **The Attribution MCP serves the new version's documents in production** before the pull request merges (Served
+   documents ship first).
+5. **The merge is the release.** Tag the merge commit with the bare version, `<version>` (`1.3.0`). Installed plugins
    update on their next sync.
 
 ## Hotfix

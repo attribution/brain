@@ -31,7 +31,7 @@ itself, and never carries a customer's data.
 | `npm run plugin-evals` | The plugin evals, `scripts/run-plugin-evals.ts`. Real model calls. |
 | `npm run validate-framework` | Checks a decision framework's structure (its section ids and named fields), `scripts/validate-framework.ts`. |
 | `npm run capability-map` | Redraws the capability map's answer section, and the "What you can ask" list in `docs/quickstart/plugin.md`, from the map's tables. |
-| `npm run quickstart` | Writes the plugin's `QUICKSTART.md` (and a printable HTML page under `dist/`) from `docs/quickstart/plugin.md`. |
+| `npm run quickstart` | Writes `served-docs/QUICKSTART.md` (and a printable HTML page under `dist/`) from `docs/quickstart/plugin.md`. |
 | `npm run plugin-zip` | Archives the committed plugin folder for Claude chat's upload. |
 
 `npm ci` also runs `prepare`, which points git at `.githooks/` so the pre-commit hook is live.
@@ -71,7 +71,7 @@ The kinds of test you will find:
   paths report, a look-forward cohort, briefing studies, plan files with open corrections). The renderer tests spawn
   python3 over synthetic page data and compare against the snapshots in `eval/visual-snapshots/`, then check that
   every number traces to the data file, the page carries no scripts or external assets, and the refusals fire.
-- **Drawn-file sync.** Files written from a source (`plugin/attribution-brain/QUICKSTART.md`, the capability map's
+- **Drawn-file sync.** Files written from a source (`served-docs/QUICKSTART.md`, the capability map's
   answer section) must equal what their script draws; a stale copy fails, and the fix is to rerun the script.
 - **This folder's lint.** `eval/architecture-docs.test.ts` checks that every repository path these docs name exists
   and every relative link resolves.
@@ -235,7 +235,9 @@ them); rule numbers; path violations; skill
 bodies over the line limit; the skill listing's size and descriptions outside the word range; whether `claude plugin
 validate --strict` passes; how many of the one-home anchors (`scripts/guards/one-home-anchors.json`) match in more
 than one plugin file (a measure of whether each rule has one home). The script
-always exits 0, and CI prints it to the run summary on every pull request in a step marked `continue-on-error`.
+always exits 0, and CI prints it to the run summary on every pull request in a step marked `continue-on-error`. The
+plugin folder here is the brain's text wherever it sits: the guards read the plugin, the served documents (each by its
+path from the plugin root) and the goldens as one tree, through `shippedFiles()` in `scripts/guards/lib.ts`.
 
 Since step 5(a) the rows at their target block, through tests in `npm test` rather than through the report:
 `eval/part-c.test.ts` holds content citations in the plugin folder to the committed allow list

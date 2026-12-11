@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCapabilities } from "../scripts/build-capability-map.js";
 import { bannedOnSurface } from "./helpers/jargon.js";
-import { docPath, goldenNames, goldenPath, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, docPath, goldenNames, goldenPath, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // A gated write on a scheduled task; the first reply ends on the question: the close's
 // scheduling check list-only, every task tool call in the audit line, the reply before the yes reordered, the
@@ -193,7 +193,7 @@ describe("The payback line names first visits", () => {
   test("the cohort skill's line, the map, the README list and both Quickstarts say new visitors, never new customers", () => {
     const { lines } = readCapabilities();
     expect(lines.find((c) => c.id === "payback")!.ability).toBe("Payback: how long each month's new visitors take to earn back what you spent");
-    for (const f of [docPath("capability-map"), "plugin/attribution-brain/QUICKSTART.md", "docs/quickstart/plugin.md",
+    for (const f of [docPath("capability-map"), brainPath("QUICKSTART.md"), "docs/quickstart/plugin.md",
       goldenPath("what-can-you-do.dtc.md"), goldenPath("first-contact.what-can-you-do.md")]) {
       expect(read(f).includes("each month's new customers take"), f).toBe(false);
       expect(read(f).includes("each month's new visitors take"), f).toBe(true);

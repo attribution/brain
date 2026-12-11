@@ -7,7 +7,7 @@ Published by **Attribution, Inc.** ([www.attributionapp.com](https://www.attribu
 
 ## Use it
 
-The [Quickstart](plugin/attribution-brain/QUICKSTART.md) walks you from a
+The [Quickstart](served-docs/QUICKSTART.md) walks you from a
 Claude plan to your first briefing, and says what the brain will never do.
 Feedback goes to https://github.com/attribution/brain/issues/new/choose.
 

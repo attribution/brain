@@ -1,11 +1,12 @@
 /**
  * Build the plugin Quickstart's renderings from its source:
  *
- *   docs/quickstart/plugin.md  ->  plugin/attribution-brain/QUICKSTART.md   (the clean text the orientation tour reads)
+ *   docs/quickstart/plugin.md  ->  served-docs/QUICKSTART.md                (the clean text the orientation tour reads)
  *                              ->  dist/quickstart-plugin-pdf.html         (the PDF half, screenshot slots kept)
  *
  * Maintainer comments (HTML comments, VERIFY flags) are stripped; screenshot slots are dropped from the plugin copy and
- * drawn as boxes in the PDF page. A test fails the suite when the plugin copy no longer matches its source.
+ * drawn as boxes in the PDF page. A test fails the suite when the plugin copy no longer matches its source. The plugin
+ * copy is a served document: the plugin links to it on GitHub, and the tour reads it through the Attribution MCP.
  *
  *   npm run quickstart
  */
@@ -13,11 +14,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { marked } from "marked";
-import { PLUGIN_REL, REPO_ROOT } from "./plugin-paths.js";
+import { REPO_ROOT, SERVED_REL } from "./plugin-paths.js";
 
 export { REPO_ROOT };
 export const PLUGIN_SOURCE = path.join(REPO_ROOT, "docs", "quickstart", "plugin.md");
-export const PLUGIN_COPY = path.join(REPO_ROOT, PLUGIN_REL, "QUICKSTART.md");
+export const PLUGIN_COPY = path.join(REPO_ROOT, SERVED_REL, "QUICKSTART.md");
 const DIST = path.join(REPO_ROOT, "dist");
 
 /** Strip maintainer comments and tidy whitespace; keeps markdown otherwise intact. */
@@ -56,7 +57,7 @@ function main() {
   writeFileSync(PLUGIN_COPY, pluginQuickstart());
   mkdirSync(DIST, { recursive: true });
   writeFileSync(path.join(DIST, "quickstart-plugin-pdf.html"), pdfHtml(pluginQuickstart(true)));
-  console.log(`wrote ${PLUGIN_REL}/QUICKSTART.md and dist/quickstart-plugin-pdf.html`);
+  console.log(`wrote ${SERVED_REL}/QUICKSTART.md and dist/quickstart-plugin-pdf.html`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

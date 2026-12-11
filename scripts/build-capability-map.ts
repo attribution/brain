@@ -1,14 +1,14 @@
 /**
- * The capability map: the plugin's capability-map.md is the one copy of every line and pointer.
+ * The capability map: the brain's capability-map.md (served-docs/) is the one copy of every line and pointer.
  *
  * Section 3 ("Every line": id, group, brain, skill, ability, example) and section 2 ("The capability pointers":
  * skill, condition, target, line) are the declarations. A line's brain is its skill's brain (the skill's metadata
  * brain field), so a line belongs to one brain only when its skill does. This script reads the two tables, checks
  * them, and rewrites what is drawn from them:
  *
- *   plugin/attribution-brain/capability-map.md   section 1, the answer to "what can you do" per brain
+ *   served-docs/capability-map.md                section 1, the answer to "what can you do" per brain
  *   docs/quickstart/plugin.md                    the "What you can ask" list between the capability-map markers
- *                                                (npm run quickstart then writes it into the plugin's QUICKSTART.md)
+ *                                                (npm run quickstart then writes it into served-docs/QUICKSTART.md)
  *
  *   npm run capability-map
  *
@@ -23,7 +23,7 @@ export { REPO_ROOT };
 export const MAP_FILE = path.join(REPO_ROOT, docPath("capability-map"));
 /** The file that carries the "What you can ask" list between the markers: the Quickstart's source. */
 export const LIST_CARRIERS = ["docs/quickstart/plugin.md"];
-export const LIST_START = "<!-- capability-map:start (drawn from plugin/attribution-brain/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->";
+export const LIST_START = "<!-- capability-map:start (drawn from served-docs/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->";
 export const LIST_END = "<!-- capability-map:end -->";
 export const CLOSING_LINE = "Ask for any of these in your own words.";
 export const ANSWER_OPENING = "Here's what I can do with your Attribution data:";

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ProjectsStub, accountSlug, chooseBackend, docPath, docProjectId, foldDecided, loadSurface, readDoc, saveDoc, savePlan, scheduledRunWrite } from "./helpers/project-backend.js";
-import { alwaysOnBlock, docPath as rootDocPath, goldenNames, goldenPath, PLUGIN_DIR, pluginSkills, projectMethodErrors, RENDER_PATH, rootDocs, skillPath, topicDocs, withTopics } from "../scripts/plugin-paths.js";
+import { alwaysOnBlock, brainPath, docPath as rootDocPath, goldenNames, goldenPath, PLUGIN_DIR, pluginSkills, projectMethodErrors, RENDER_PATH, rootDocs, skillPath, topicDocs, withTopics } from "../scripts/plugin-paths.js";
 
 // Project-backed state and the objective. One block per
 // requirement: the Projects contract, R1 to R9, and the copy. Everything is synthetic (Acme, project 1234).
@@ -92,7 +92,7 @@ describe("The Projects tool contract", () => {
   test("the lint reads every shared document's topic files too: the Projects check and the surface lint", () => {
     const l = read("scripts/lint-skills.ts");
     expect(/\[\.\.\.rootDocs\(\), \.\.\.topicDocs\(\)\]/.test(l)).toBe(true);
-    const onDisk = rootDocs().flatMap((d) => existsSync(path.join(PLUGIN_DIR, d)) ? readdirSync(path.join(PLUGIN_DIR, d)).filter((f) => f.endsWith(".md")).map((f) => `${d}/${f.slice(0, -3)}`) : []);
+    const onDisk = rootDocs().flatMap((d) => existsSync(path.join(REPO_ROOT, brainPath(d))) ? readdirSync(path.join(REPO_ROOT, brainPath(d))).filter((f) => f.endsWith(".md")).map((f) => `${d}/${f.slice(0, -3)}`) : []);
     expect(onDisk.length).toBeGreaterThan(0);
     expect(topicDocs().sort()).toEqual(onDisk.sort());
     // And the surface lint reads config-resolution's plan-ledger templates in their topic file.
@@ -670,7 +670,7 @@ describe("The always-on amendments and the copy", () => {
     const rules = alwaysOnBlock().match(/^\d+\. \*\*/gm) ?? [];
     expect(rules).toHaveLength(17);
     // 5(b): how a save to the Project is done is the state reference's, The Project backend.
-    const s = flat(read("plugin/attribution-brain/state.md"));
+    const s = flat(read(brainPath("state.md")));
     for (const x of ["At most one write per doc per save, and never a write on a turn that saved nothing", "Saved to this Project as acme/plan.md; every chat here starts from it."]) expect(s.includes(x), x).toBe(true);
   });
   test("the Quickstart's first setup step is the Project; the file-adding step is gone; DEVELOPING says the brain saves to the Project and asks for the objective", () => {

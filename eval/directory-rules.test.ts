@@ -1,10 +1,10 @@
 // The Claude directory's submission checks, over the plugin folder (the folder submitted, not the repository root).
 // The portal's Validate is the authority; a passing suite here is a floor, not its verdict.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { describe, expect, test } from "vitest";
-import { PLUGIN_DIR } from "../scripts/plugin-paths.js";
+import { PLUGIN_DIR, SERVED_DIR } from "../scripts/plugin-paths.js";
 
 function walk(dir: string, rel = ""): string[] {
   return readdirSync(dir).flatMap((e) => {
@@ -19,6 +19,14 @@ const TEXT = /\.(md|txt|json|ya?ml)$/i;
 // The plugin's own files that pass by name: the licence, orientation's VERSION (plain text the access line reads) and the
 // page renderer, plain Python text that the portal's file-type check names nothing against.
 const BY_NAME = new Set(["LICENSE", "skills/orientation/VERSION"]);
+/** The directory accepts at most this much text from an organization that is not Verified: every file but the images,
+ * SVG counted. */
+const TEXT_LIMIT = 512_000;
+const textBytes = FILES.filter((f) => !IMAGE.test(f)).reduce((a, f) => a + statSync(path.join(PLUGIN_DIR, f)).size, 0);
+const SERVED = walk(SERVED_DIR);
+/** What stays a file in the plugin; every other document the brain names is served (always-on.md, Served documents). */
+const STAYS = new Set(["always-on.md", "README.md", "LICENSE", ".mcp.json", ".claude-plugin/plugin.json", ".claude-plugin/icon.png", "skills/orientation/VERSION"]);
+const stays = (f: string) => STAYS.has(f) || /^skills\/[^/]+\/SKILL\.md$/.test(f) || /^skills\/orientation\/references\/[^/]+\.md$/.test(f);
 
 describe("The Claude directory's submission checks on the plugin folder", () => {
   test("no hook of any type: no hooks folder, no hooks.json, no hooks field in the manifest", () => {
@@ -77,6 +85,37 @@ describe("The Claude directory's submission checks on the plugin folder", () => 
       expect(Object.keys(s).filter((k) => !["type", "url", "headers", "timeout", "alwaysLoad", "oauth", "name", "title", "displayName", "description"].includes(k)), name).toEqual([]);
       expect(s.command ?? s.args ?? s.headersHelper, `${name} runs no command`).toBeUndefined();
     }
+  });
+
+  test(`the plugin's text, every file but the images (SVG counted): ${textBytes.toLocaleString("en-US")} bytes, under ${TEXT_LIMIT.toLocaleString("en-US")}`, () => {
+    expect(textBytes).toBeLessThan(TEXT_LIMIT);
+  });
+
+  test("the plugin holds what stays a file and nothing else: the rules file, the README, the licence, the manifests, the icon, every SKILL.md, orientation's VERSION and references", () => {
+    expect(FILES.filter((f) => !stays(f))).toEqual([]);
+    for (const f of STAYS) expect(FILES.includes(f), f).toBe(true);
+    expect(FILES.filter((f) => /^skills\/orientation\/references\//.test(f)).length).toBeGreaterThan(0);
+  });
+
+  test("every served document is Markdown, and no file is in both the plugin and served-docs/", () => {
+    expect(SERVED.filter((f) => !f.endsWith(".md"))).toEqual([]);
+    expect(SERVED.filter((f) => FILES.includes(f))).toEqual([]);
+  });
+
+  test("every document the plugin's text names is in the plugin or in served-docs/", () => {
+    // A path is written from a skill's folder (always-on.md, Paths), so it resolves against skills/<name>/.
+    const missing: string[] = [];
+    let named = 0;
+    for (const f of FILES.filter((x) => x.endsWith(".md"))) {
+      const from = /^skills\/[^/]+/.exec(f)?.[0] ?? "skills/x";
+      for (const m of bytes(f).toString("utf8").matchAll(/(?<![\w/.$}])((?:\.\.\/)+[\w./-]+\.md)\b/g)) {
+        const rel = path.posix.normalize(path.posix.join(from, m[1]));
+        named++;
+        if (!existsSync(path.join(PLUGIN_DIR, rel)) && !existsSync(path.join(SERVED_DIR, rel))) missing.push(`${f}: ${m[1]}`);
+      }
+    }
+    expect(named).toBeGreaterThan(300);
+    expect(missing).toEqual([]);
   });
 
   test("sizes: every non-image file under 256 KiB, every file under 5 MiB, at most 512 files", () => {

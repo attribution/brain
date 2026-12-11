@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { bannedOnSurface, customerSurface } from "./helpers/jargon.js";
-import { brainDocPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, RENDER_PATH, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainDocPath, brainPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, RENDER_PATH, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Setup hygiene, goals and targets, new vs returning, the opening line, the publisher, the shared root documents,
 // the install text and the settings-change close. Synthetic names only.
@@ -214,7 +214,7 @@ describe("One shared always-on.md and settings.md at the plugin root", () => {
   test("the root copies exist; no skill folder carries either", () => {
     // The capability map joined them; every shared document is at the plugin root.
     expect(rootDocs().length).toBe(13);
-    expect(existsSync(path.join(PLUGIN_OUT, "always-on.md")) && existsSync(path.join(PLUGIN_OUT, "settings.md"))).toBe(true);
+    expect(existsSync(path.join(PLUGIN_OUT, "always-on.md")) && existsSync(path.join(REPO_ROOT, brainPath("settings.md")))).toBe(true);
     for (const s of pluginSkills()) {
       expect(existsSync(path.join(PLUGIN_OUT, "skills", s.name, "always-on.md")), s.name).toBe(false);
       expect(existsSync(path.join(PLUGIN_OUT, "skills", s.name, "reference", "settings.md")), s.name).toBe(false);
@@ -247,7 +247,7 @@ describe("The opening phrase and the install text", () => {
     expect(flat(read("docs/quickstart/plugin.md")).includes("type brief me") && flat(read("docs/quickstart/plugin.md")).includes("Attribution brain, get started")).toBe(true);
   });
   test("the marketplace route is two steps, Try in chat does not install, a chat opened before the Add doesn't see it; the zip is the fallback", () => {
-    for (const f of ["docs/quickstart/plugin.md", "plugin/attribution-brain/QUICKSTART.md"]) {
+    for (const f of ["docs/quickstart/plugin.md", brainPath("QUICKSTART.md")]) {
       const t = flat(read(f));
       expect(/Add marketplace/.test(t) && /attribution\/brain/.test(t) && /Sync automatically/.test(t), f).toBe(true);
       expect(/Discover, find Attribution brain/.test(t) && /Yours/.test(t), f).toBe(true);
