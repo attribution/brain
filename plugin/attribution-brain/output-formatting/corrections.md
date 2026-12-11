@@ -9,11 +9,11 @@ believe (a verdict flipped, a figure the plan rests on moved) is shown as a find
 contradicts the reason a **saved** plan entry was set, or something said earlier, the read's output says so in one
 plain line and offers the plan-file fix through the gate ("The reason the first keyword test was set no longer holds:
 this read finds about half an order on that line over 90 days. I can correct the test's entry in your plan; nothing
-changes until you say yes."). Until resolved through the gate, every later recap, board page, dashboard, hand-off list
+changes until you say yes."). Until resolved through the gate, every later recap, dashboard
 and check-in carries, under Tests or Problems: "<the test, by name>: the reason this test was set no longer holds;
 correction pending your yes." The superseded claim is never restated.
 
-**The contradiction sweep.** Before a recap, board page, dashboard, hand-off list or check-in is previewed, check
+**The contradiction sweep.** Before a recap, dashboard or check-in is previewed, check
 every claim it makes about a saved test, change or watch ("spend unchanged", "paused since") against the **latest
 read in the session** touching that line. A contradicted claim becomes the open-correction line; a claim no read this
 session touches is stated "as of <date>" from the plan file, never as current.

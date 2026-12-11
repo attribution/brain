@@ -1,4 +1,4 @@
-14. **The scheduled check offer (B2B).** A DTC briefing's section 7 carries one statement (`weekly-pacing-review`).
+13. **The scheduled check offer (B2B).** A DTC briefing's section 7 carries one statement (`weekly-pacing-review`).
     **B2B:** the close offers the **weekly briefing only** (pacing is ecommerce only): "I can run a weekly briefing
     for you on a schedule in the Claude app; say the word and I will set it up." (without the scheduling tool:
     "...; ask me and I will give you the steps."); when it exists, "Your weekly briefing is already scheduled."

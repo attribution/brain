@@ -1,17 +1,15 @@
 # Visual exports: the page renderer
 
-The board recap (`../recap/SKILL.md`), the dashboard (`../dashboard/SKILL.md`) and the
-trend pack draw their pages with one program, the renderer: code, never the
+The dashboard (`../dashboard/SKILL.md`) draws its page with one program, the renderer: code, never the
 model (the no-math rule in `../../always-on.md`). It runs on Attribution's side,
 behind the Attribution MCP; the brain runs no script for a page, a window or a
-status word. The brain builds the **page data** (its shape is "the data file"
+status word. The brain builds the **page data** (its shape is "the dashboard's data file"
 below, passed in a call, never written to a file); the renderer draws it.
 
 ## What it makes
 
 From one page data object: the page (one self-contained HTML page, inline
-styles and SVG, no scripts or external assets, laid out for print too; the
-dashboard has its own design and data file) and the markdown twin (the page's
+styles and SVG, no scripts or external assets, laid out for print too) and the markdown twin (the page's
 content as text, the tool's answer, so the brain knows what the page says).
 The app shows the page in the conversation; the brain writes no file for it.
 
@@ -35,7 +33,7 @@ still gets the ask-then-write rule's one line (`../../always-on.md`).
 **A page.** No file is written, so there is no preview and no "say yes": the
 page is built and shown in the same turn.
 
-1. **The page data.** One JSON object (The data file, below), passed in the
+1. **The page data.** One JSON object (The dashboard's data file, below), passed in the
    call and never written anywhere: no draft files, scratch folders, helper
    scripts or temp directories. The brain never stands in for the renderer.
 2. **The page.** Call `render_brain_page` with the data and the page's `name`
@@ -66,8 +64,7 @@ window line
 "sales cycle <n> days"). Run once at the start of the session's first analysis
 (`../../basis-selection.md`, Computed, not reasoned).
 
-**The name** follows `../../state.md`, File names, kind dashboard, board or
-trend (any other is refused); it is the call's `name`, the next letter for a
+**The name** follows `../../state.md`, File names, kind dashboard (any other is refused); it is the call's `name`, the next letter for a
 page drawn again.
 
 **A page is read on screen.** Asked to download, print or for a PDF, draw the
@@ -89,42 +86,6 @@ renderer, never fail silently.
 **When the renderer refuses** it lists what is wrong and draws nothing. Fix
 the data (most often a figure without a source, or a number typed into text)
 and call again; the list is never shown as the page.
-
-## The data file
-
-The board page and the trend pack (the dashboard's file is below):
-
-```json
-{
-  "schema": 1,
-  "kind": "board | trend",
-  "meta": {"title": "...", "eyebrow": "For the board", "account": {"name": "...", "id": "..."},
-           "brain": "...", "period": "<period>", "as_of": "<as-of date>",
-           "audience": "...", "label": "Analysis: ...", "headline": "text with {F:figure_id}"},
-  "figures": {"rev": {"label": "<label>, <period>", "display": "<as served>", "value": <number>, "unit": "USD | % | ratio | deals, orders ...", "period": "<period>", "source": "R1"}},
-  "reads":    [{"key": "R1", "what": "plain words", "call": "tool · view (id) · direction · window · model · event · dates", "scope": "rows scoped to <channel> (id), totals all channels - only when the read used a channel scope", "url": "polling link"}],
-  "calcs":    [{"key": "D1", "what": "plain words", "inputs": "the figures used", "method": "the arithmetic"}],
-  "settings": [{"key": "S1", "what": "plain words", "value": "customized or generic default"}],
-  "tiles":  [{"label": "<label>, <period>", "figure": "rev", "sub": [{"text": "vs <period>", "figure": "rev_vs_ly"}]}],
-  "charts": [{"kind": "bars | split | paired | share", "title": "names its period", "...": "see below"}],
-  "wins": ["..."], "actions": [{"problem": "...", "action": "...", "owner": "...", "date": "YYYY-MM-DD"}],
-  "ask": "...", "watching": [{"what": "...", "owner": "...", "date": "YYYY-MM-DD"}], "unknowns": ["..."], "dated": [{"date": "YYYY-MM-DD", "kind": "test | re-read | watch", "what": "..."}],
-  "table": {"title": "...", "name_label": "...", "columns": [{"key": "spend", "label": "Spend", "sortable": true}],
-            "rows": [{"name": "...", "group": "parent channel, optional", "cells": {"spend": "figure_id"}}]},
-  "trend": {"title": "...", "this_label": "<this year>", "last_label": "<last year>", "note": "...",
-            "points": [{"label": "<month>", "this": "figure_id", "last": "figure_id", "maturing": false}]},
-  "warranty": "the full boundary, word for word"
-}
-```
-
-Charts: `bars` takes `bars: [{label, figure, current?, muted?, target?}]` and
-an optional `marker: {label, figure}`: the **return-against-target band**, the
-paid return target as a dashed line, a line's own `target` (a setting figure)
-as a dashed tick on its row, each named in the legend; `split` takes
-`parts: [{label, figure}]` (non-negative parts of one whole); `paired` takes
-`groups: [{label, bars: [{label, figure}, ...]}]` (payback: spend, then what
-it earned); `share` takes `figure`, `figure_label` and an optional
-`marker: {label, figure}` (tracking health against the alert line).
 
 ## The dashboard's data file (schema 2)
 
@@ -334,29 +295,11 @@ sources are named.
   +$75.1K". Other forms are refused.
 - **Keys run in order with no gaps** (R1, R2 ...; D1, D2 ...).
 - **The warranty is the canonical boundary, word for word.**
-- **A board fits one page:** at most 5 tiles, 3 charts, 3 wins, 4 actions, 4
-  watched lines and 4 unknowns; exactly one ask. **What we are watching**
-  follows "Problems, and what we are doing": each watched line needs what,
-  owner and a date, and moves to More detail with other overflow when page 1
-  is full. A win never repeats a headline figure (none left: the section is
-  dropped). No fractional-count line under Still unknown.
-- **One printed page, guaranteed.** When the summary would spill, it keeps the
-  headline, tiles, what went well, the first two charts, the top three actions
-  and the ask, moves the rest to "More detail" and says so in one line. One
-  that still can't fit is refused with what to shorten.
 - **No guesses, no chat wording.** Guess words ("most likely", "probably",
   "seems") are refused on every page; chat phrasing ("on your yes", "your
-  boss", "ask me") on board and trend pages.
-- **A board reads like a board page.** Every figure needs a `label`. The
-  summary is rounded ($412.9K, $1.84M, 4.28x, +17.3%, "about 38" for a
-  fractional count) with no footnote markers, and one line under the header:
-  "Every figure is sourced in the appendix." The appendix lists every figure
-  (label, compact form, full figure, source), then the reads and calculations.
-  The footer label reads "Prepared from Attribution data read on <as_of> (no
-  new data pulled)." (or names the trend pack's reads), then the full
-  warranty. The trend table keeps full precision and its markers.
+  boss", "ask me") on a page.
 - **Plain words.** Read keys, report calls and links appear only in the
-  appendix; the trend page cites them with small footnote numbers. Text
+  appendix. Text
   follows the chat register: no field names, no setup words
   (`../../output-formatting.md`).
 
@@ -365,4 +308,4 @@ sources are named.
 Restrained and readable: one accent colour for this period, chart titles that
 state the period, every bar labeled with its figure (colour never carries
 meaning alone), a maturing month a hollow point with words beside it, no axis
-numbers. A trend's scale starts above zero, and the page says so.
+numbers.

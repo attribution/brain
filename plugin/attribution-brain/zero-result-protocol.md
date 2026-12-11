@@ -30,7 +30,7 @@ by reflex.
 
 ## Report-specific faces
 
-- **`get_paths_report` (journey-patterns):** can be **structurally empty for an event with real volume** (offline or
+- **`get_paths_report`:** can be **structurally empty for an event with real volume** (offline or
   CRM-imported conversions carry no journeys); say so.
 - **`get_cohort_report` (cohort-payback-review):** a **"—" cell means the cohort is young, not failing** — never read
   a missing age column as a zero or a loss.

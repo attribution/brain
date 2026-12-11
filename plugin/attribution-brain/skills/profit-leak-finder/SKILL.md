@@ -1,6 +1,6 @@
 ---
 name: profit-leak-finder
-description: Finds the money-losing campaigns, keywords and ad sets - every line with negative profit, worst first, the clearest zero-return leaks highlighted and recent lines still settling marked to watch. Use it for "where are my leaks," "what should I kill," "which campaigns are bleeding," "where am I losing money," "show me the worst performers." Do not use for a keyword-by-keyword search check, which keyword-leak-report runs.
+description: Finds the money-losing campaigns, keywords and ad sets - every line with negative profit, worst first, the clearest zero-return leaks highlighted and recent lines still settling marked to watch. Use it for "where are my leaks," "what should I kill," "which campaigns are bleeding," "where am I losing money," "show me the worst performers." Do not use for week-over-week pacing or for where to move budget.
 metadata:
   brain: "dtc-ecommerce"
   version: "2.0.0"
@@ -39,8 +39,7 @@ the model disclosure, and the warranty boundary before any recommend-cut.
 
 Do NOT trigger:
 
-- For channel-level summaries, "what should I scale" (`winning-creative-amplifier`) or period-over-period pacing
-  (`weekly-pacing-review`).
+- For channel-level summaries or period-over-period pacing (`weekly-pacing-review`).
 
 ## Required tools
 
@@ -251,13 +250,6 @@ Next: <one specific next step>.
 End with one specific next step keyed to what the scan surfaced, e.g. *Next: confirm the top zero-return leaves
 against the platform UI, then run the pause-test in the Plan line; or hand the cut candidates to
 `budget-reallocation-grounded` to size the pause-test set.* Never close with filler ("let me know if…").
-
-**The capability pointer.** After the next step, at most one
-more line: this skill's rows in the capability map's pointer table
-(`../../capability-map.md`, section 2), the first whose condition this read
-showed and whose ability the customer has not used this session, word for
-word. Never a list, never in the next step's place
-(`../../output-formatting.md`, The capability pointer).
 
 ## Example trigger phrases
 

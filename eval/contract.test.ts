@@ -51,7 +51,7 @@ describe("required_tools: every skill names only tools in the surface", () => {
   });
 
   test("every skill declares a non-empty required_tools list (metadata, a string)", () => {
-    expect(SKILLS.length).toBe(20);
+    expect(SKILLS.length).toBe(13);
     for (const s of SKILLS) {
       const rt = requiredToolsOf(s.file);
       expect(rt !== null && rt.length > 0, `${s.name}: metadata.required_tools is missing, not a string, or empty`).toBe(true);

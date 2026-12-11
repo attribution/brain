@@ -127,27 +127,9 @@
 
 - ai_engines:                 `[ "ChatGPT", "GPT", "OpenAI", "Perplexity", "Gemini", "Bard", "Copilot", "Claude", "Anthropic" ]`
 
-  > NOTE — Generic B2B SLG defaults, NOT derived from your business. The briefing and `ai-referral-tracker` match these
+  > NOTE — Generic B2B SLG defaults, NOT derived from your business. These are matched
   > **as patterns** (case-insensitive substring) against ACTUAL channel and source names. Reliance is disclosed (the
   > customer-vocabulary rule in `../orientation/SKILL.md`).
-
-- platform_aliases:           (map of platform name → match patterns)
-    - Meta:                   `[ "meta", "facebook", "fb" ]`
-    - Google:                 `[ "google", "adwords", "gads" ]`
-    - TikTok:                 `[ "tiktok" ]`
-    - X:                      `[ "twitter", "x ads" ]`
-    - LinkedIn:               `[ "linkedin" ]`
-
-  > NOTE — Generic B2B SLG defaults, NOT derived from your business. `platform-vs-attributed-credit-check` resolves a
-  > pasted platform to the project's ACTUAL channel by matching these patterns **against the live filter-tree channel
-  > names**; on **no** match or **more than one**, it **confirms with the buyer**.
-
-
-- search_channel_patterns:    `[ "Search", "Google Ads", "Bing", "Microsoft Ads", "SEM", "PPC" ]`
-
-  > NOTE — Generic B2B SLG defaults, NOT derived from your business. `keyword-leak-report` and the briefing's keyword
-  > offer match these **as patterns** (case-insensitive substring) against ACTUAL channel and campaign names. On a mixed
-  > channel or no match, the skill confirms with you (the no-semantics rule in `../../always-on.md`).
 
 ---
 
@@ -166,7 +148,7 @@ Filled in the local setup file only, after the customer has seen the exact entry
 - business_goals:             `[]`   <!-- e.g. "hold paid return at <n>x through <period>" -->
 - seasonal_plan:              `[]`   <!-- e.g. "<push> <date> - <date>" -->
 - standing_instructions:      `[]`   <!-- e.g. "never use All Revenue"; obeyed all session, named in the briefing's assumptions -->
-- judging_rules:              `[]`   <!-- e.g. "corporate keywords: leads count too"; the keyword leak report honours them -->
+- judging_rules:              `[]`   <!-- e.g. "corporate keywords: leads count too" -->
 - line_purposes:              `[]`   <!-- "<line>: awareness | lead | revenue | retention, judged on <the measure you name>", in your words; the measure is stored as a setup (what it counts, the Attribution setup's id, its filter), a bare event only when no setup carries it, with its caveat; an awareness or lead line never enters a pause test on a revenue zero -->
 - order_subtypes:             `[]`   <!-- customer-confirmed lines that are a kind of order inside the money event (e.g. draft orders); never narrated as missing sales -->
 
@@ -178,17 +160,7 @@ Filled in the local setup file only, after the customer has seen the exact entry
   > in the last 14 days against the 14 before (code tool, from a served comparison) gets "this looks like it may
   > already have changed; did you act on it?" instead of a prescription written as if untouched.
 
-- keyword_leak_window_days:   `90`
 
-  > NOTE — Generic B2B SLG default, NOT derived from your business. A keyword with no won deals over this window,
-  > under your judging rules, is a leak candidate.
-
-- keyword_leak_offer_spend_share: `10%`
-
-  > NOTE — Generic B2B SLG default, NOT derived from your business. The briefing offers the keyword leak report at
-  > search spend of at least this share of paid spend in the study period (code tool).
-
-- handoff_offer_min_items:    `8`   <!-- a list longer than this gets the team hand-off offer -->
 
 ---
 

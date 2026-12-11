@@ -116,10 +116,11 @@ in Claude's workspace, never on your computer.
 
 ## 5. What to try next
 
-- **The keyword report:** "Which keywords are wasting money?"
 - **The dashboard:** "Make me a dashboard." One page to run the
   account from, made in the same reply.
-- **The recap:** "Recap this for my boss."
+- **Anything else about your data:** journeys, AI-assistant traffic, keyword
+  waste or a recap for your boss are answered from your Attribution data
+  directly, under the same rules.
 - **The weekly briefing and the morning check:** see below.
 
 ### Get it every morning
@@ -170,29 +171,21 @@ your account, grouped by job, each with an example:
 **Finding problems**
 
 - Money-losing campaigns, ad sets and keywords, worst first. Try: "Where am I losing money?" (ecommerce brain)
-- The keyword leak report: keywords with nothing to show, keywords that stopped working, and the same keyword in more than one place. Try: "Which keywords are wasting money?"
 - Tracking health: how much of your revenue has no channel attached, and what to fix first. Try: "How healthy is my tracking?"
-- Your ad platform's numbers against Attribution's, channel by channel. Try: "Here's what Google Ads reports for last week; how does it compare?"
 
 **Deciding**
 
 - Where to move budget: three cut depths, each with the revenue at stake. Try: "Should I cut Meta?" (ecommerce brain)
-- Winners worth scaling: paid lines ranked by profit. Try: "What's working that I should scale?" (ecommerce brain)
 - New versus returning customers, channel by channel. Try: "Are we winning new customers or just bringing back old ones?" (ecommerce brain)
 - Payback: how long each month's new visitors take to earn back what you spent. Try: "How long until my cohorts pay back?" (ecommerce brain)
 - Payback by channel: how long each channel takes to earn back its spend in won deals. Try: "Which channels pay back fastest?" (B2B brain)
-- Journey patterns: the paths people take before they buy or sign, and which channels assist. Try: "What does the path to a sale look like?"
-- AI-assistant traffic: what ChatGPT, Perplexity and the others send you. Try: "Is ChatGPT sending us any sales?"
 - Where your won deals came from, channel by channel. Try: "Which channels drove our won deals?" (B2B brain)
 - What a sales opportunity costs you, by channel. Try: "What's my cost per opportunity?" (B2B brain)
 - Any read again with the credit shared another way, to see whether the answer holds. Try: "What would this look like under first-touch?"
 
 **Reports for others**
 
-- A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
-- A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
-- A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
 
 **Setup**
 

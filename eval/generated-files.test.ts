@@ -70,11 +70,6 @@ describe("The capability map: its tables are the declarations; section 1 and the
     const orientation = brainAbs("skills", "orientation", "SKILL.md");
     expect(withTopics(readFileSync(orientation, "utf8"), orientation).includes("`../../capability-map.md`")).toBe(true);
     expect(withTopics(readFileSync(brainAbs("output-formatting.md"), "utf8")).includes("`../../capability-map.md`")).toBe(true);
-    // The pointer ids never pulled a composed skill into an analysis skill.
-    for (const n of ["profit-leak-finder", "winning-creative-amplifier"]) {
-      const f = brainAbs("skills", n, "SKILL.md");
-      expect(withTopics(readFileSync(f, "utf8"), f).includes("../handoff-list/SKILL.md"), n).toBe(false);
-    }
   });
 });
 
@@ -86,7 +81,7 @@ describe("The capability map: a line's brain is its skill's brain field", () => 
       n++;
       for (const b of ["ecommerce", "b2b"] as const) expect(answerFor(b, lines).includes(`- ${c.ability}. Try: "${c.example}"`), `${c.skill}/${c.id} in ${b}`).toBe(true);
     }
-    expect(n).toBeGreaterThan(15);
+    expect(n).toBeGreaterThan(8);
   });
   test("the only: key is retired; a brain skill's lines stay in its brain", () => {
     for (const s of pluginSkills()) expect(/^\s+only:/m.test(matter.read(s.file).matter), s.name).toBe(false);

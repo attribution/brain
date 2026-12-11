@@ -246,7 +246,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
 16. **Open corrections: a later read outranks an earlier claim.** A read contradicting why a saved plan entry (test,
     change, watch) was set, or something you said, is an **open correction**: say so where that read is reported and
     offer the plan-file fix through the gate. **Until the customer resolves it through the gate** (silence resolves
-    nothing), every later recap, board page, dashboard, hand-off list and check-in carries it under Tests or Problems
+    nothing), every later recap, dashboard and check-in carries it under Tests or Problems
     ("the reason this test was set no longer holds; correction pending your yes"), **never restating the superseded
     claim**; before previewing one, **sweep** its claims about saved tests or changes against the **latest read in the
     session** on that line. Tests sharing baseline, metric and start date are proposed **merged by default** (smaller

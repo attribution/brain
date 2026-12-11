@@ -11,9 +11,8 @@ action box, no warranty line.
 4. what it means;
 5. what to do: the action box (tracking first whenever the untraced share is above the alert line), its legend,
    framework audit line and save line, then the watching-not-acting fence;
-6. the standing lines (the plan-file line, the hand-off offer, the scheduled-task line, by their own rules);
-7. "Next:", the one next step, then at most one capability pointer (`../../output-formatting.md`, The capability
-   pointer).
+6. the standing lines (the plan-file line, the scheduled-task line, by their own rules);
+7. "Next:", the one next step (`../../output-formatting.md`, No ability menus).
 
 The box never comes above the figures it rests on. Each bullet has two parts:
 
@@ -69,10 +68,6 @@ shorter form.
 **Named exemption: `briefing`.** The briefing (`../briefing/SKILL.md`) keeps its seven-section order (studied,
 assumptions, data, meaning, the box, how-to, the closing question), with its remember-setup and save-plan offers as
 **statements**, so exactly one question closes it; both stay gated.
-
-**Named exemption: `recap`.** The recap (`../recap/SKILL.md`), a write-up of this session's analyses, keeps its
-standing-plan box first (the box, what we learned, the tests, what is still unknown). The exemptions are by exact
-name; every other single analysis follows the briefing's order.
 
 Shape of a **plan-bearing** box (illustrative; the **structure** is normative; a non-plan-bearing box drops the
 citations, Plan lines, legend and audit line):

@@ -84,8 +84,7 @@ The paths report and the dashboard count different things: complete journeys aga
 different sources. Their totals do not reconcile by design, so any sum, ratio or delta across them produces a
 number that looks reasonable and means nothing, and explaining a paths result by settings the paths report ignores
 invents a mechanism. A plain question comparing journeys with conversions produces the mix with no skill selected,
-which is why the rule sits in the floor and the journey skill adds nothing to it. Home:
-`plugin/attribution-brain/always-on.md`, applied in `plugin/attribution-brain/skills/journey-patterns/SKILL.md`.
+which is why the rule sits in the floor. Home: `plugin/attribution-brain/always-on.md`.
 
 ### Never recompute a served ratio
 

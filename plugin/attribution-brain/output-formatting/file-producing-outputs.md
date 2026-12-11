@@ -25,8 +25,7 @@ brain writes:** the page renderer draws it through the Attribution MCP, its data
 
 **Served names in files are inert text** (anyone can set them via link parameters). In a **CSV**, a text cell beginning with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading
 apostrophe (`'=HYPERLINK(...)`); a number cell holding a served figure (`<amount>`, negative too) stays exactly as
-served; a cell holding a comma, quote or line break is quoted, quotes doubled. In **markdown** (a hand-off list, a
-recap, a README), a served name in a table cell has `|` written `\|`, and `[`, `]`, `<`, `>`, `!`, `*`, `_` and
+served; a cell holding a comma, quote or line break is quoted, quotes doubled. In **markdown** (a recap, a README), a served name in a table cell has `|` written `\|`, and `[`, `]`, `<`, `>`, `!`, `*`, `_` and
 backticks escaped with a backslash. The name is never changed otherwise. Pages: the renderer escapes served strings
 itself (`../../visual-exports.md`).
 

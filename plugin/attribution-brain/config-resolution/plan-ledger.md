@@ -79,7 +79,7 @@ its outcome folds to `- <id> · <action> · <outcome> · <date>`, only inside a 
   running, `adjudicated-kept` = decided: kept, `adjudicated-reversed` = decided: reversed, `adjudicated-inconclusive` =
   decided: no clear result, `abandoned` = dropped.
 - **Open correction (the open-corrections rule in `../../always-on.md`).** A read that contradicts "why it was set" is
-  offered as a gated correction. Until a yes or no it is **open**, and every recap, board page, dashboard, hand-off list and check-in carries "the reason this
+  offered as a gated correction. Until a yes or no it is **open**, and every recap, dashboard and check-in carries "the reason this
   test was set no longer holds; correction pending your yes". A yes writes the lines plus `- corrected: <date> - <what
   changed, plain words> (<link - report call>)`; on a no, pages show the new read beside the entry.
 - **Tests that share a baseline.** Same baseline, judged-on metric and start date: one experiment, **merged by
@@ -121,4 +121,3 @@ An undatable change is recorded in their words only. A prescription on a line ch
 - **A re-check that settles an entry** (orientation A5c, or a scheduled run under `../../state.md`, Scheduled runs)
   writes its outcome block: in chat through the gate; in a scheduled run as the one authorized unattended write, or,
   if the tool is absent or the write fails, proposed in the run's summary.
-- The **recap** (`../recap/SKILL.md`) only reads it.

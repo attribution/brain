@@ -38,8 +38,7 @@ PRODUCE elsewhere. It **refuses** to recommend on platform-CPL logic alone, and 
 
 Do NOT trigger:
 
-- For "where are my leaks" (`profit-leak-finder`), "what's working" (`winning-creative-amplifier`) or platform
-  reconciliation (`platform-vs-attributed-credit-check`).
+- For "where are my leaks" (`profit-leak-finder`).
 
 ## Required tools
 
@@ -207,18 +206,8 @@ The Constraint states the ceiling only: never compared with a sum of the cut lin
 
 ## Closing
 
-End with the user's choice surfaced, e.g. *Pick a scenario or ask me to re-run it sharing credit another way. To
-reconcile against a platform's view first, paste the platform numbers and I'll hand off to
-`platform-vs-attributed-credit-check`.* Never close with filler or with the skill's own recommendation — the skill
+End with the user's choice surfaced, e.g. *Pick a scenario or ask me to re-run it sharing credit another way.* Never close with filler or with the skill's own recommendation — the skill
 lists trade-offs; the buyer chooses.
-
-**The capability pointer.** After the next step, at most one
-more line: this skill's rows in the capability map's pointer table
-(`../../capability-map.md`, section 2), the first whose condition this read
-showed and whose ability the customer has not used this session, word for
-word. Never a list, never in the next step's place
-(`../../output-formatting.md`, The capability pointer). The reconciliation
-offer above, when this close makes it, is its one pointer.
 
 ## Example trigger phrases
 

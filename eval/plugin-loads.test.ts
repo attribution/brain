@@ -30,19 +30,19 @@ const gitFiles = () =>
     .split("\n").filter(Boolean);
 
 describe("Skills: count by brain and the brain field", () => {
-  test("sentinel: the scanners see exactly 21 skills, the brain's 20 and the media-mix export plugin's 1 (no double-count)", () => {
-    expect(findAllSkills(REPO_ROOT).length).toBe(21);
+  test("sentinel: the scanners see exactly 14 skills, the brain's 13 and the media-mix export plugin's 1 (no double-count)", () => {
+    expect(findAllSkills(REPO_ROOT).length).toBe(14);
   });
 
-  test("11 shared skills are discovered, each naming brain shared", () => {
+  test("5 shared skills are discovered, each naming brain shared", () => {
     const s = findBrainSkills(REPO_ROOT, "shared");
-    expect(s.length).toBe(11);
+    expect(s.length).toBe(5);
     for (const k of s) expect(k.brain).toBe("shared");
   });
 
-  test("6 DTC skills are discovered, each naming brain dtc-ecommerce", () => {
+  test("5 DTC skills are discovered, each naming brain dtc-ecommerce", () => {
     const s = findBrainSkills(REPO_ROOT, "dtc-ecommerce");
-    expect(s.length).toBe(6);
+    expect(s.length).toBe(5);
     for (const k of s) expect(k.brain).toBe("dtc-ecommerce");
   });
 
@@ -99,7 +99,7 @@ describe("The plugin folder: layout and manifest", () => {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false);
-    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(20);
+    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(13);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {
       expect(files.filter((f) => bad.test(f)), String(bad)).toEqual([]);
     }

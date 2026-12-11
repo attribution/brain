@@ -14,9 +14,10 @@ brain for **"the tour"**.
 Two brains in one plugin: **DTC ecommerce**, judged on attributed profit, and
 **B2B enterprise (closed-won)**, judged on won deals and payback. It gives you
 a first briefing in plain language, analyses on request (profit leaks, budget
-moves, payback, keyword waste, journeys, AI-assistant traffic and more, 20
-skills in all), and pages and lists to share: a dashboard, a board page, a
-recap, a hand-off list. The export for a media-mix model is a separate plugin,
+moves, new against returning customers, payback and won deals, 13 skills in
+all), and a dashboard to run the account from. Other questions (journeys,
+AI-assistant traffic, keyword waste, a recap) are answered from the Attribution
+tools directly. The export for a media-mix model is a separate plugin,
 Attribution media-mix export. It is an advisor: it
 changes nothing in your ad platforms, and you make every change yourself.
 
@@ -52,8 +53,8 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 
 - **In Claude chat, inside a Claude Project:** two docs per account in that
   Project, your settings and your plan, each written only after you say yes.
-- **Pages** (a dashboard, a board page) are drawn by Attribution's page
-  renderer and shown in your conversation when you ask for one. **Lists and exports** (a hand-off list, a CSV) are built in
+- **Pages** (a dashboard) are drawn by Attribution's page
+  renderer and shown in your conversation when you ask for one. **Exports** (a CSV) are built in
   Claude's own workspace for you to download.
 - **In Claude Code or Cowork with a folder:** your settings and plan as text
   files in that folder (`brains/<brain>/brain-config.local.md`,

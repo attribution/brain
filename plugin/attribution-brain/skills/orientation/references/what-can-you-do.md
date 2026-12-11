@@ -7,9 +7,8 @@ setup's brain, or A5's vertical; unsettled, the version for either brain with
 the one-brain lines marked): a grouped list, one line per ability with its
 example prompt, no skill names or rule words, ending "Ask for any of these in
 your own words." Not an analysis: no label, warranty or next step. **This is
-the one place a list of abilities is said** (an analysis close carries at
-most one capability pointer, `../../output-formatting.md`, The capability
-pointer).
+the one place a list of abilities is said** (`../../output-formatting.md`,
+No ability menus).
 
 **As the session's first message.** The reply before the yes, without the
 help line, its last line saying the list follows (the first-contact gate in

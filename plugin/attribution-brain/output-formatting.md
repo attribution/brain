@@ -68,7 +68,7 @@ Time Purchasers Return on Ad Spend" tile is a dollar amount (first-time revenue 
 
 **Report links, not polling strings (the report-link rule in `../../always-on.md`).** Each polling URL becomes one
 line under the read's name: `[Open this read in Attribution](<url>)`, verbatim; a second is
-`[Open part 2 in Attribution](<url>)`. A file that keeps links (a recap, a hand-off list, a CSV) keeps the URL with
+`[Open part 2 in Attribution](<url>)`. A file that keeps links (a recap, a CSV) keeps the URL with
 its report call.
 
 **A replaced read keeps its own entry and link (the report-link rule in `../../always-on.md`).** It stays listed with
@@ -100,7 +100,7 @@ Read `../../output-formatting/list-questions.md` (List questions (any skill)) wh
 
 Read `../../output-formatting/explanation-surfaces.md` (Explanation surfaces (any "why" about a prescription)) when the customer asks why you recommended something, or an output defends a prescription.
 
-Read `../../output-formatting/file-producing-outputs.md` (File-producing outputs) when an output produces a file (a CSV, a page, a plan file, a hand-off list) or says where one is.
+Read `../../output-formatting/file-producing-outputs.md` (File-producing outputs) when an output produces a file (a CSV, a page, a plan file) or says where one is.
 
 ## Audit line (the basis line)
 
@@ -156,15 +156,9 @@ End with **one specific next step**, never filler ("let me know if you have othe
 **The briefing closes on exactly one question** ("Anything you'd like to change?"); its gated offers precede it as
 statements.
 
-**The capability pointer.** After the next step (and the tracking prescription, which keeps the head of the
-next-step section), a close may carry **at most one** more line, for an ability unused this session: the first of
-the producing skill's rows in the pointer table (`../../capability-map.md`, section 2) whose condition the read
-showed, word for word. The whole list only when asked what the brain can do (`../../capability-map.md`, section 1).
-
-**Standing lines are not pointers.** **Standing lines** (the plan-file line, the briefing's recap and hand-off list
-line, the scheduled-task line) follow their own rules and never count as or crowd out a pointer. A row whose offer
-the close already makes is skipped for the next that holds. The briefing's pointer is its keyword leak offer
-(`../briefing/references/keyword-leak-offer.md`, step 13).
+**No ability menus.** A close never lists or advertises other abilities; the whole list only when asked what the
+brain can do (`../../capability-map.md`, section 1). **Standing lines** (the plan-file line, the scheduled-task line)
+follow their own rules.
 
 **The account save is never lost.** The session's **first** save preview bundles the **account binding** (project
 and main measurement setting) and basis settings with any context entries the setup file lacks: one preview, one
@@ -191,7 +185,7 @@ Read `../../output-formatting/dollar-figures-and-code.md` (Dollar figures and th
 
 Read `../../output-formatting/cross-report-verification.md` (Cross-report figure verification) when the session has read more than one report.
 
-Read `../../output-formatting/corrections.md` (Corrections stay in the audit trail) when you scope a read to a channel, campaign, keyword or ad group; before a recap, board page, dashboard, hand-off list or check-in is previewed (the contradiction sweep); or when a figure or an input turns out wrong, or a later read contradicts an earlier claim.
+Read `../../output-formatting/corrections.md` (Corrections stay in the audit trail) when you scope a read to a channel, campaign, keyword or ad group; before a recap, dashboard or check-in is previewed (the contradiction sweep); or when a figure or an input turns out wrong, or a later read contradicts an earlier claim.
 
 Read `../../output-formatting/per-figure-auditability.md` (Per-figure auditability (action box, verdicts, recaps)) when a figure goes into an action-box bullet, a verdict or a recap.
 

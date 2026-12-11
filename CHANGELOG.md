@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The brain is smaller, to fit the plugin size limit.** Winners worth scaling, the platform-numbers check, the
+  keyword leak report, journey patterns, AI-assistant traffic, the recap and board page, and the hand-off list are no
+  longer separate skills. Journeys, AI-assistant traffic, keyword waste and a recap are still answered, straight from
+  your Attribution data under the same rules. The media-mix export is now its own plugin.
+
 ## 1.5.0 (2026-12-09)
 
 - **The brain's instructions no longer carry made-up example accounts or stores, or figures that read like an

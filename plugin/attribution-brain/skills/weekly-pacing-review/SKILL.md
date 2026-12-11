@@ -301,11 +301,6 @@ End with **one specific next step** in the Now-what stanza, never filler:
 - *Next: run `profit-leak-finder` against the same window to identify
   which campaigns, ad sets and keywords are dragging Profit (loss) down.*
 
-**The capability pointer.** At most one more line, word for word, from this
-skill's rows in `../../capability-map.md` section 2 (the first whose
-condition showed and ability is unused); never a list
-(`../../output-formatting.md`, The capability pointer).
-
 ## Example trigger phrases
 
 - "How did last week go?" / "Weekly pacing review."

@@ -81,8 +81,7 @@ return-against-target band only for the customer's own targets
 served-ratio rule in `../../always-on.md`).
 
 **The judging measure is a setup, not an event name.** A leads or awareness
-line (or a line a judging rule adds a measure for, as the keyword leak
-report's) is judged on the Attribution setup that counts the measure, stored
+line (or a line a judging rule adds a measure for) is judged on the Attribution setup that counts the measure, stored
 and printed as "<line> (judge on <what the setup counts>, Attribution setup
 <setup id>, <its filter>)"; each read's audit line names it ("view: <setup
 name> (<setup id>)"). Block, read-back, Project doc, task clause and every

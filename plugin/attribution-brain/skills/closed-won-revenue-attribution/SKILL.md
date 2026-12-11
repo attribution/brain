@@ -162,13 +162,6 @@ Next: <one specific next step>.
 
 One specific next step; never filler.
 
-**The capability pointer.** After the next step, at most one
-more line: this skill's rows in the capability map's pointer table
-(`../../capability-map.md`, section 2), the first whose condition this read
-showed and whose ability the customer has not used this session, word for
-word. Never a list, never in the next step's place
-(`../../output-formatting.md`, The capability pointer).
-
 ## Example trigger phrases
 
 - "Where did our closed-won revenue come from?"

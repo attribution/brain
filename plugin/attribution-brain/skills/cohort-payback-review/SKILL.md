@@ -40,7 +40,7 @@ DTC wrapper** on the shared reading core **`../../cohort-payback-discipline.md`*
 Do NOT trigger:
 
 - For single-period performance or leaks (`weekly-pacing-review` / `profit-leak-finder`, a different basis),
-  new-vs-returning (`new-vs-returning-split`, the customer-segment gate), or journeys (`journey-patterns`).
+  or new-vs-returning (`new-vs-returning-split`, the customer-segment gate).
 
 ## Required tools
 

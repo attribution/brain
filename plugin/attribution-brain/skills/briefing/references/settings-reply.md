@@ -16,6 +16,6 @@ small file to add to your Claude Project, so every chat there starts with
 them." **Then the existing tasks:** after the read-back, list this project's
 scheduled tasks and, when any exist, offer in one line to update them, naming
 the change (`../../settings.md`, section 3); the schedule line reflects what
-exists (step 14). A setting changed **after the plan** gets the block, then the
+exists (step 13). A setting changed **after the plan** gets the block, then the
 plan re-stated on it (`../../settings.md`, A change after the plan). Context is
 obeyed now and saved only through the gate, in the bundled first save preview.

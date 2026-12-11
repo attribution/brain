@@ -114,10 +114,10 @@ full report).
    Read `../briefing/references/b2b-window.md` (The B2B window) when the brain is B2B.
 4. **Compose the analyses.** Read each SKILL.md the study needs, at most once per session (one loaded through the
    Skill tool counts), and apply its protocol; the analysis matching the customer's question is one of them:
-   - **DTC:** profit-leak-finder, winning-creative-amplifier, ai-referral-tracker, weekly-pacing-review,
-     cohort-payback-review (spend-forward lens), budget-reallocation-grounded (step sizing).
+   - **DTC:** profit-leak-finder, weekly-pacing-review, cohort-payback-review (spend-forward lens),
+     budget-reallocation-grounded (step sizing).
    - **B2B:** closed-won-revenue-attribution, cost-per-opportunity, break-even-payback-by-channel (spend-forward
-     lens), ai-referral-tracker on the B2B AI-engine list; never the DTC reallocation skill.
+     lens); never the DTC reallocation skill.
    - Read `../../look-forward-attribution.md` before explaining any
      spend-forward result.
 5. **The call budget.** At most **10 report calls** and **4 metadata calls** before first output. **Batch them:**
@@ -174,8 +174,7 @@ full report).
 11. **The two beats (first session):** beat 1 stops after section 3 and its close; beat 2 follows a reply under The two beats' rule (below).
 
 12. Read `../briefing/references/one-beat-context.md` (12. After a one-beat briefing: business context, once) when a one-beat briefing has been delivered and the customer replies.
-13. Read `../briefing/references/keyword-leak-offer.md` (13. The keyword leak offer) when you write section 7.
-14. Read `../briefing/references/scheduled-check-offer.md` (14. The scheduled check offer) when you write section 7.
+13. Read `../briefing/references/scheduled-check-offer.md` (13. The scheduled check offer) when you write section 7.
 
 ## The DTC study plan (a list, not a judgment)
 
@@ -489,11 +488,10 @@ analysis, or when the earlier one is no longer visible (the warranty in `../../a
 
 ## Closing
 
-Each beat ends on its one question. **One pointer at most:** the briefing
-never lists abilities; its one pointer is the keyword leak offer (step 13),
-when its condition holds. Section 7's plan-file, recap and hand-off list, and
-scheduled-task lines are not pointers (`../../output-formatting.md`, The
-capability pointer). Nothing after section 7's offers asks anything.
+Each beat ends on its one question. The briefing never lists abilities;
+section 7's plan-file and scheduled-task lines follow their own rules
+(`../../output-formatting.md`, No ability menus). Nothing after section 7's
+offers asks anything.
 
 ## Example trigger phrases
 

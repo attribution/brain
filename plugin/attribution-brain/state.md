@@ -112,8 +112,7 @@ vendor tools are never called even if they appear.
 
 ## Read-only mode: no backend, the file hand-over (Claude chat outside a Project)
 
-Without the Projects tool the brain runs read-only. Still running: the briefing, the keyword leak report, the hand-off list, the board
-page, the dashboard, and the recap.
+Without the Projects tool the brain runs read-only. Still running: the briefing and the dashboard.
 
 - **Nothing is saved, so nothing is called saved** (the ask-then-write rule in `../../always-on.md`). Each
   save point says: "Keeping your setup and plan between chats
@@ -150,9 +149,7 @@ page, the dashboard, and the recap.
   `<account-slug>-<kind>-<as-of date><letter>.<ext>`:
   - the account slug: the account's name in lower case; every run of characters
     other than a-z and 0-9 becomes one hyphen; no hyphen at either end;
-  - the kind: `dashboard`, `board` (the board page), `trend` (the trend pack),
-    `handoff-<team>` (the team in the same form: `handoff-search-team`),
-    `recap`, `settings` (the settings block for a Claude Project), `plan`. The
+  - the kind: `dashboard`, `settings` (the settings block for a Claude Project), `plan`. The
     two Project docs are named by kind alone: `<account-slug>/settings.md` and
     `<account-slug>/plan.md`;
   - the as-of date: the session's own (orientation, The session's as-of date),

@@ -18,8 +18,7 @@ verdict.
 2. any other hold on the line or a parent;
 3. the line's purpose, when the customer tagged it awareness or lead (judged on
    its own measure; line purposes come first among the judgments);
-4. its age and activity, where the skill reads them
-   (`../keyword-leak-report/SKILL.md`, step 5b);
+4. its age and activity, where the skill reads them;
 5. test-eligible: a pause or holdout test; anything else, a watch, near-misses
    listed.
 

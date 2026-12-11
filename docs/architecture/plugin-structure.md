@@ -76,10 +76,9 @@ plugin/attribution-brain/
   was a bullet; since 6(d) the situation names each path that reaches the step: a request in Claude chat, in a folder
   or in a Code session, a scheduled run's prompt, another skill); orientation's 18 are in
   `plugin/attribution-brain/skills/orientation/references/`, the
-  briefing's 25 in `plugin/attribution-brain/skills/briefing/references/` and weekly-pacing-review's 4 in
+  briefing's 24 in `plugin/attribution-brain/skills/briefing/references/` and weekly-pacing-review's 4 in
   `plugin/attribution-brain/skills/weekly-pacing-review/references/`; the
-  dashboard's 7, the recap's 6, profit-leak-finder's 2, mmm-export's 2, budget-reallocation-grounded's 4 and
-  winning-creative-amplifier's 1 in each skill's `references/`. A
+  dashboard's 7, profit-leak-finder's 2 and budget-reallocation-grounded's 4 in each skill's `references/`. A
   reference is named by its owner's folder, its own skill's included (6(d2)): the path resolves the same from any
   skill's base, so a skill the briefing composes reads its own references, and `eval/paths.test.ts` fails any other form. A pointer's condition names a situation
   that text left in the body brings the run to: the sentence that calls for the moved thing stays in the body, and only

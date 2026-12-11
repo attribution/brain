@@ -33,7 +33,7 @@ save point's line in `../../state.md` (Read-only mode) follows it.
 
 ### Methodology fields — fall back, but disclose
 
-Thresholds (`kill_loss_threshold`, `scale_spend_ceiling`, …), cost components, model preferences, cadence
+Thresholds (`kill_loss_threshold`, `fix_loss_threshold`, …), cost components, model preferences, cadence
 (`alert_variance_threshold`). Falling back to a template **default is allowed**, but a field still carrying its
 `> NOTE — Generic DTC default` marker is disclosed in the output per **the loud-defaults rule**:
 

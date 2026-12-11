@@ -1,7 +1,7 @@
 /**
  * The capability map: the plugin's capability-map.md is the one copy of every line and pointer.
  *
- * Section 3 ("Every line": id, group, brain, skill, ability, example) and section 2 ("The capability pointers":
+ * Section 2 ("Every line": id, group, brain, skill, ability, example) and, when present, "The capability pointers" (
  * skill, condition, target, line) are the declarations. A line's brain is its skill's brain (the skill's metadata
  * brain field), so a line belongs to one brain only when its skill does. This script reads the two tables, checks
  * them, and rewrites what is drawn from them:
@@ -44,10 +44,10 @@ export const BRAIN_SCOPE: Record<string, Scope> = { "shared": "both", "dtc-ecomm
 /** Display order inside each group. Every declared id must be here exactly once, so a new line is placed on purpose. */
 export const ORDER = [
   "morning-check", "briefing", "weekly-pacing",
-  "profit-leaks", "keyword-leaks", "tracking-health", "platform-check",
-  "budget-moves", "winners", "new-vs-returning", "payback", "payback-by-channel", "journeys", "ai-assistants",
+  "profit-leaks", "tracking-health",
+  "budget-moves", "new-vs-returning", "payback", "payback-by-channel",
   "closed-won", "cost-per-opportunity", "model-compare",
-  "recap", "board-page", "dashboard", "hand-off-list",
+  "dashboard",
   "settings", "settings-file", "plan-file", "scheduled-briefing", "scheduled-morning-check", "switch-project",
 ];
 
@@ -78,7 +78,7 @@ export function readCapabilities(mapText = readFileSync(MAP_FILE, "utf8")): { li
     if (!sc) throw new Error(`${skill}: not a skill in the plugin, or its brain is unknown`);
     return sc;
   };
-  const lines: Capability[] = tableRows(mapText, "## 3. Every line").map(([id, group, brain, skill, ability, example]) => {
+  const lines: Capability[] = tableRows(mapText, "## 2. Every line").map(([id, group, brain, skill, ability, example]) => {
     const cap: Capability = { id, group: groups.get(group) as GroupKey, ability, example: unquote(example), scope: SCOPE_OF[brain], skill };
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(cap.id)) throw new Error(`${skill}: capability id "${cap.id}" is not kebab-case`);
     if (!cap.group) throw new Error(`${skill}/${id}: group "${group}" is not one of ${[...groups.keys()].join(", ")}`);
@@ -86,7 +86,7 @@ export function readCapabilities(mapText = readFileSync(MAP_FILE, "utf8")): { li
     if (cap.scope !== scopeOf(skill)) throw new Error(`${skill}/${id}: brain "${brain}" is not its skill's brain`);
     return cap;
   });
-  const pointers: Pointer[] = tableRows(mapText, "## 2. The capability pointers").map(([skill, when, target, line]) => {
+  const pointers: Pointer[] = (mapText.includes("## The capability pointers") ? tableRows(mapText, "## The capability pointers") : []).map(([skill, when, target, line]) => {
     const ptr: Pointer = { skill, scope: scopeOf(skill), when, target, line: unquote(line) };
     if (!ptr.when || !ptr.target || !ptr.line) throw new Error(`${skill}: every pointer needs a condition, a target and a line`);
     return ptr;
@@ -135,18 +135,16 @@ export function readmeList(lines = readCapabilities().lines): string {
 const cell = (s: string) => s.replace(/\|/g, "\\|");
 
 export function capabilityMap(): string {
-  const { lines, pointers } = readCapabilities();
-  const ptrRows = pointers.map((p) => `| ${p.skill} | ${cell(p.when)} | ${p.target} | "${cell(p.line)}" |`);
+  const { lines } = readCapabilities();
   const lineRows = lines.map((c) => `| ${c.id} | ${GROUPS.find((g) => g.key === c.group)!.title} | ${c.scope === "both" ? "both" : c.scope} | ${c.skill} | ${cell(c.ability)} | "${cell(c.example)}" |`);
   return `# The capability map
 
-<!-- Sections 2 and 3 hold every line and pointer; npm run capability-map (source repository only) draws section 1 and the README lists from them - edit the tables in plugin/attribution-brain/capability-map.md, not section 1 -->
+<!-- Section 2 holds every line; npm run capability-map (source repository only) draws section 1 and the README lists from it - edit the table in plugin/attribution-brain/capability-map.md, not section 1 -->
 
-What the brain can do, one line per ability, grouped by job. It has two uses:
-section 1 is the answer to "what can you do", said for the brain in use; section
-2 is the table an analysis close reads for its one capability pointer. Section 3
-lists every line with the skill behind it, for the brain's own lookup; skill
-names never reach the customer.
+What the brain can do, one line per ability, grouped by job. Section 1 is the
+answer to "what can you do", said for the brain in use. Section 2 lists every
+line with the skill behind it, for the brain's own lookup; skill names never
+reach the customer.
 
 ## 1. The answer to "what can you do"
 
@@ -179,25 +177,7 @@ ${answerFor("b2b", lines)}
 
 ${answerFor("both", lines)}
 
-## 2. The capability pointers
-
-After an analysis's next step (and after the tracking prescription when it
-leads), the close may carry **at most one** pointer line: from this table's
-rows for the skill that produced the analysis, the first row, in the order
-listed, whose condition the read showed and whose ability the customer has not
-used or asked for this session. One line, word for word, never a list, never
-in the next step's place. The close's standing lines (the plan-file line,
-the recap and hand-off list line, the scheduled-task line) are not pointers
-and never crowd one out. A row whose offer the close already makes (its
-hand-off list, its platform reconciliation) is passed over for the next row
-that fits. No row fits: no pointer. The briefing takes no row from this
-table: its one pointer is its keyword leak offer.
-
-| Skill | When the read shows | Points to | The line |
-|---|---|---|---|
-${ptrRows.join("\n")}
-
-## 3. Every line
+## 2. Every line
 
 | Id | Group | Brain | Skill | Ability | Example |
 |---|---|---|---|---|---|

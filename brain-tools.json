@@ -8,7 +8,6 @@
     {"name":"get_dashboard_comparison","server":"attribution","params":["attribution_model","conversion_event_name","end_a","end_b","start_a","start_b","view_id"],"catalog":"stable","optional":false},
     {"name":"get_dashboard_report","server":"attribution","params":["attribution_model","conversion_event_name","view_id"],"catalog":"stable","optional":false},
     {"name":"get_filter_tree","server":"attribution","params":[],"catalog":"stable","optional":false},
-    {"name":"get_filter_tree_markdown","server":"attribution","params":[],"catalog":"stable","optional":false},
     {"name":"get_first_time_purchasers_report","server":"attribution","params":["end","start","view_id"],"catalog":"stable","optional":false},
     {"name":"get_paths_report","server":"attribution","params":[],"catalog":"stable","optional":false},
     {"name":"get_project_context","server":"attribution","params":[],"catalog":"stable","optional":false},

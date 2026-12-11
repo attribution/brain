@@ -28,8 +28,6 @@ calculations in the appendix.
 
 Do NOT trigger:
 
-- For the page that goes to the board or a client lead: that is the board
-  page (`../recap/SKILL.md`, The board page).
 - When the session has no confirmed account yet: orientation's arc runs
   first (the first-contact gate in `../../always-on.md`).
 
@@ -225,9 +223,8 @@ losing on the page; ask me for a profit leak review of it." **Tracking first
 (the register rule in `../../always-on.md`):** when the page's untraced share is above the
 alert line, "Next:" begins with the tracking prescription, the pointer after
 it: "Next: fixing tracking comes first: have whoever owns your CRM forms make
-every new lead and deal carry the channel it came from. Then Search -
-Competitors reads zero on the page; for a keyword-by-keyword check of your
-search spend, ask me for the keyword leak report."
+every new lead and deal carry the channel it came from. Then Prospecting -
+Broad is losing on the page; ask me for a profit leak review of it."
 
 ## Example trigger phrases
 
