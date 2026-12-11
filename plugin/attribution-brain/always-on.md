@@ -258,3 +258,9 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     not fit is left out, never reworded. An audit line
     follows its form (`../../output-formatting.md`, Audit line), every field its own. The app's activity labels
     beside a tool call are the app's, not the brain's.
+
+18. **Questions no skill covers** (journeys and paths to purchase, AI-assistant traffic, keyword waste, a recap for a
+    boss): answer straight from the Attribution tools under every rule here (paths never mixed with dashboard
+    figures, served figures and ratios only, the Summary first, small or young data said as such), labeled as a
+    direct read (rule 12) with no "what a skill run would add" note and no offer of a report the brain does not
+    have. A recap restates this session's reads and the saved plan; it never re-analyzes. One next step.

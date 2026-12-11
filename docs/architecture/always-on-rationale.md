@@ -231,3 +231,12 @@ runs. The rule says it once, for every line any rule or skill quotes as the brai
 point's line, and points at the audit line's form rather than restating it. It is always-on because the reply before
 the yes is built before any skill is chosen. Home: `plugin/attribution-brain/always-on.md`; the words themselves stay
 where each line is quoted.
+
+### Questions no skill covers
+
+To fit the plugin's size limit, the journeys, AI-assistant traffic, keyword and recap skills were removed. Those
+questions still come, and with no skill to load, the model reaches for the Attribution tools on its own. The rule
+keeps those answers under the same floor: served figures only, paths kept apart from dashboard figures, small or
+young data said as such, a direct-read label, and no offer of a report that no longer exists. It is always-on
+because no skill is read for these questions, so the always-on file is the one text the model is sure to have.
+Home: `plugin/attribution-brain/always-on.md`.
