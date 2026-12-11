@@ -153,7 +153,8 @@ session's first analysis (and in a scheduled run)** the brain calls
 once, on every surface. It returns the as-of date, the horizon, the window,
 the prior window, the recent-change pair, the year-ago pair (ecommerce: 364
 days back, Monday against Monday; B2B: the same quarter last year) and the six
-calendar months; **every read in the session uses those returned dates**. Its
+calendar months; **every read in the session uses those returned dates** (a cohort or paths
+read: the six calendar months, first day to last, always passed; never a tool's default). Its
 last line is **the window line**, word for word:
 
 `window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)`

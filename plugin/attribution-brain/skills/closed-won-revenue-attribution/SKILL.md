@@ -27,9 +27,6 @@ Two reads of `get_dashboard_report` by channel, under multi-touch attribution; r
   trending?**", keyed to the **opportunity-created event**: the served **Cost Per Conversion** **is**
   cost-per-opportunity (CPO).
 
-The **load-bearing** move in both is **Unknown-Source honesty**: the touchless / CRM-imported share is disclosed
-prominently, **never redistributed, and never ranked as a channel win**.
-
 ## When to trigger
 
 - Where closed-won revenue came from, which channels drove won deals, deal attribution by channel / source.

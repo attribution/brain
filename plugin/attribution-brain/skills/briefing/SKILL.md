@@ -150,7 +150,7 @@ full report).
    for the same period last year, so I compare with the prior period only"). A first-message question is answered
    right after the topline.
    **A line's own target (`../../settings.md`):** a line reads against its line target when one is set, else the paid return target, saying which and whose ("above its own 4x target (yours)").
-   Sort into: working; probably not working; can't be judged yet (under the floor, still settling, too young:
+   Sort into: working; probably not working; can't be judged yet (under the floor, still settling (B2B: still maturing), too young:
    never "working", "not working" or "a real decline"), each with its reason and timeframe (**The goal frames the sort:** see The goal, below). A verdict that does not
    hold across lenses is a watch or a test.
 8. **Prescribe.** One plan-bearing action box (`../../output-formatting/action-box.md`, plan-bearing boxes;
@@ -199,7 +199,7 @@ In this order; a read whose condition fails is named in section 1's audit note w
 7. the recent-change read: the last 14 complete days against the 14 before, by line, on the main read's lens
    (step 8). Always.
 8. payback. **Condition: a spend-forward lens exists**, judged by the cohort column of the relevance table (`../../look-forward-attribution.md`)
-   (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the cohort read); the view used is named in the audit line.
+   (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the cohort read); the view used is named in the audit line; dates: the served calendar months, always passed.
 9. the lens-gap workaround. **Condition: a scoped read diagnoses as a
    lens gap**; up to 1.
 **The objective allowance:** on the proposal road only, the month report and
