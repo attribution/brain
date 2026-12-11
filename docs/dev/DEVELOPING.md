@@ -4,7 +4,7 @@ This repository is the source of **attribution-brain**, a Claude plugin: a libra
 Attribution MCP measurement data into media-buying analyses a marketer runs by asking plain-language questions. Two
 brains ship: **DTC ecommerce** and **B2B Enterprise SLG** (its closed-won half).
 
-The customer's guide is the Quickstart (`docs/quickstart/plugin.md`, written into the plugin as `QUICKSTART.md`); the
+The customer's guide is the Quickstart (`docs/quickstart/plugin.md`, written as `served-docs/QUICKSTART.md`); the
 root `README.md` is the front page that links to it. This file is for working on the source: the layout, the tooling, how to
 load the plugin from a checkout. `CONTRIBUTING.md` says how a change lands and `docs/dev/RELEASING.md` how a release
 is made. `CLAUDE.md` is the note for an agent working here; agents other than Claude read its twin, `AGENTS.md`.
@@ -28,10 +28,12 @@ Quickstart's "What it will never do". Its skills are advisory.
 
 ```
 CLAUDE.md, AGENTS.md                 the note for an agent working here (byte-identical twins)
-plugin/attribution-brain/            the plugin: the only copy of every skill and shared document
-  skills/<name>/SKILL.md             one folder per skill; references/ holds its situational sections
+plugin/attribution-brain/            the plugin: the rules file, every skill's SKILL.md, orientation's references
+  skills/<name>/SKILL.md             one folder per skill
+served-docs/                         every other document the brain names, at its path from the plugin root
   <name>.md                          the shared documents, at the root
   brains/<brain>/                    each brain's config template and decision framework
+  skills/<name>/references/          a skill's situational sections
 .claude-plugin/marketplace.json      this repository's marketplace, one entry: the plugin folder
 renderer/render.py                   the page renderer: Attribution's MCP server runs it; the plugin does not ship it
 plugin/evals/                        the plugin eval cases (npm run plugin-evals)
@@ -41,7 +43,7 @@ scripts/                             the tooling: the skill lint, the name check
 scripts/guards/                      the code the blocking tests share, the Part C report, the audit, the clause classifier
 docs/architecture/                   the design, for a contributor
 docs/acceptance/                     the two procedures run by hand before a release
-docs/quickstart/plugin.md            the source of the plugin's QUICKSTART.md
+docs/quickstart/plugin.md            the source of served-docs/QUICKSTART.md
 docs/forking-a-brain.md              the forker's guide: tuning or rebuilding a brain
 ```
 
@@ -65,8 +67,9 @@ plain English.
 
 ## Load the plugin from a checkout
 
-The plugin folder `plugin/attribution-brain/` is the source and the only copy: edit a skill or document there, in
-place. To load it in a Claude Code session from this checkout:
+The plugin folder `plugin/attribution-brain/` and the served documents in `served-docs/` are the source, one copy of
+each file: edit a skill or document where it is, in place. To load the plugin in a Claude Code session from this
+checkout:
 
 ```bash
 claude --plugin-dir plugin/attribution-brain
@@ -76,6 +79,9 @@ For Claude chat, `npm run plugin-zip` archives the committed plugin folder at HE
 (`dist/plugin/attribution-brain-<version>-<commit>.zip` and its `.sha256`); it refuses a plugin folder with
 uncommitted changes, so the zip is always a commit you can name. Upload it as below.
 
+Either way the session fetches the served documents from the Attribution MCP, which serves a released version's
+(`docs/dev/RELEASING.md`, Served documents ship first), not this checkout's.
+
 A headless Code session in this repository is a local surface: the brain calls no interpreter there and builds no
 file (a page is drawn by the renderer's tool, there as everywhere). The maintainer marker, a gitignored `maintainer.local.md` at the root, tells the brain a first message that does
 not name it is maintainer work.
@@ -83,7 +89,7 @@ not name it is maintainer work.
 ## Before you push
 
 1. `npm run capability-map` when a line in the capability map's tables changed (it redraws the map's answer section
-   and the Quickstart source's list), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md` from
+   and the Quickstart source's list), then `npm run quickstart` (it writes `served-docs/QUICKSTART.md` from
    `docs/quickstart/plugin.md`). The tests fail when either copy no longer matches its source.
 2. `npm run check`, then `npm run validate-plugin` (CI runs it too).
 3. The rest of `CLAUDE.md`'s "Before you push": the release gate, the Part C report, a classifier for a wide text

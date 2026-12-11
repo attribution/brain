@@ -35,7 +35,10 @@ folder, to `brains/<brain>/brain-config.local.md`; outside both, it is handed ov
 customer can set, their labels, validation and the template field each maps to are the settings list in
 `served-docs/settings.md`. Where they are kept is `served-docs/state.md`.
 
-**A forker changes the defaults themselves,** in the templates and framework files, and ships their own plugin. A
+**A forker changes the defaults themselves,** in the templates and framework files, and ships their own plugin. Those
+files are served documents: the plugin fetches them from the Attribution MCP, which serves this repository's copies,
+so a fork's own copies reach its customers only from a server that serves them (`docs/architecture/plugin-structure.md`,
+The served documents' contract). A
 template field with no item in the settings list has no chat setting: your default is what every customer of your
 build gets, unless a folder setup file overrides it.
 

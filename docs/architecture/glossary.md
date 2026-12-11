@@ -184,10 +184,9 @@ CI runs it on every pull request, blocking. `docs/dev/RELEASING.md`;
 settings (`served-docs/settings.md`); reading another view's revenue setting is a basis change, under the
 ask-then-write rule in `plugin/attribution-brain/always-on.md`.
 
-**Root document.** A shared Markdown file at the plugin root (`served-docs/output-formatting.md`,
-`served-docs/state.md` and the rest), read with the file tool at the step that names it. Its paths are
-written from a skill's folder (the Paths paragraph in `plugin/attribution-brain/always-on.md`). See
-[plugin structure](plugin-structure.md#the-plugin-folder).
+**Root document.** A shared Markdown document at the plugin root's path (`output-formatting.md`, `state.md` and the
+rest), a served document fetched at the step that names it. Its paths are written from a skill's folder (the Paths
+paragraph in `plugin/attribution-brain/always-on.md`). See [plugin structure](plugin-structure.md#the-plugin-folder).
 
 **Saved-account statement.** The first-contact line that stands in for the identity question when the folder's saved
 setup holds the live project's id. Its wording and when it applies are the first-contact gate in
@@ -197,6 +196,12 @@ setup holds the live project's id. Its wording and when it applies are the first
 check: ..."). What it takes from its prompt and what it may write are the first-contact and ask-then-write rules in
 `plugin/attribution-brain/always-on.md`; `served-docs/settings.md` (Settings in the scheduled-task
 prompts).
+
+**Served document.** A document the brain names that is not a file in the plugin: it sits in `served-docs/` at the
+path the plugin root gives it, and the model fetches it from the Attribution MCP with `get_brain_doc`. Every
+document is one, apart from the rules file, each skill's SKILL.md and orientation's VERSION and references. The
+Served documents paragraph in `plugin/attribution-brain/always-on.md`; see
+[plugin structure](plugin-structure.md#the-served-documents-contract).
 
 **Served figure.** A number read as returned from an Attribution MCP response, server-computed ratios included:
 Attribution-warranted, never recomputed. Contrast the brain's calculation. The no-math rule in `plugin/attribution-brain/always-on.md`.

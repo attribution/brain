@@ -83,8 +83,8 @@ export function goldenPath(name: string): string {
   return g.path;
 }
 
-/** What the old source trees held, as it sits in the plugin folder: every SKILL.md, every shared root document and
- * both brains' documents (repository-relative). */
+/** What the old source trees held, as it sits in the plugin folder and served-docs/: every SKILL.md, every shared
+ * root document and both brains' documents (repository-relative). */
 export function brainTextFiles(): string[] {
   return [...pluginSkills().map((s) => skillPath(s.name)), ...rootDocs().map(docPath),
     ...BRAINS.flatMap((b) => ["brain-config.md", "decision-framework.md"].map((n) => brainDocPath(b, n)))];

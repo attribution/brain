@@ -1,27 +1,42 @@
 # Plugin structure
 
-The product is one Claude plugin, **attribution-brain**, in `plugin/attribution-brain/`. That folder is the only copy
-of every skill and shared document: you edit them there, in place, and nothing is generated from another tree. This
-page says what each part of the folder is, what sits beside it, what the model loads when, how a skill is built, and
-how the plugin reaches customers. Terms are defined in the [glossary](glossary.md); why the always-on rules exist is in
+The product is one Claude plugin, **attribution-brain**: the folder `plugin/attribution-brain/`, which customers
+install, and the documents in `served-docs/`, which the Attribution MCP serves to it. Between them the two folders hold
+the only copy of every skill and shared document, each file in one of the two: you edit it there, in place, and
+nothing is generated from another tree. This page says what each part is, what sits beside it, what the model loads
+when, how a skill is built, and how the plugin reaches customers. Terms are defined in the [glossary](glossary.md); why the always-on rules exist is in
 [always-on-rationale](always-on-rationale.md).
 
 ## The plugin folder
 
 ```
-plugin/attribution-brain/
+plugin/attribution-brain/        the plugin: what a customer installs and the Claude directory reads
 ├── .claude-plugin/plugin.json   the manifest: name, version, description, author, homepage, repository, license, keywords
 ├── .claude-plugin/icon.png      the icon the Claude directory shows on the listing
 ├── .mcp.json                    the Attribution MCP server (HTTP, one server named "attribution")
 ├── always-on.md                 the always-on rules, their one home; the gate spans are marked in it
+├── README.md, LICENSE           the plugin's own README and the MIT license
+└── skills/<name>/               SKILL.md; VERSION and references/ (orientation); no code
+
+served-docs/                     the served documents, each at the path the plugin root gives it
 ├── <name>.md                    the shared root documents (below)
 ├── <doc>/<topic>.md             the topic files of four of them, each read when its index line names the situation
 ├── capability-map.md            every ability line and pointer; the "what can you do" answer
 ├── QUICKSTART.md                the customer Quickstart (written from docs/quickstart/plugin.md)
-├── README.md, LICENSE           the plugin's own README and the MIT license
 ├── brains/<brain>/              brain-config.md and decision-framework.md, per brain
-└── skills/<name>/               SKILL.md; references/, VERSION (orientation); no code
+└── skills/<name>/references/    every other skill's situational sections
 ```
+
+**Why two folders.** Claude's plugin directory accepts at most 512,000 bytes of text (every file but the images, SVG
+counted) in a plugin from an organization it has not Verified, and the brain's documents are more than that. So the
+plugin keeps what a session needs before it can fetch anything, and what it reads on every run: the rules file, every
+skill's SKILL.md, and orientation's VERSION and references, which hold the steps for a session with no Attribution
+connection, where there is no tool to fetch with. Every other document the brain names is served: the model fetches
+it from the Attribution MCP with `get_brain_doc` at the step that uses it (`always-on.md`, Served documents; the
+contract is below). A served document keeps the path the plugin root gives it, so the skills name it as they always
+have, the server serves the folder as it is, and a test or script reaches either tree through `brainPath()` in
+`scripts/plugin-paths.ts`. `eval/directory-rules.test.ts` holds the plugin under the limit (its test name prints the
+total), to exactly the files that stay, and the two folders to one copy of each file.
 
 - **`.claude-plugin/plugin.json`** carries the version. The same version is written in `package.json`,
   `package-lock.json` and orientation's `VERSION`, and the tests fail when they disagree.
@@ -77,7 +92,7 @@ plugin/attribution-brain/
   briefing's 25 in `served-docs/skills/briefing/references/` and weekly-pacing-review's 4 in
   `served-docs/skills/weekly-pacing-review/references/`; the
   dashboard's 7, the recap's 6, profit-leak-finder's 2, mmm-export's 2, budget-reallocation-grounded's 4 and
-  winning-creative-amplifier's 1 in each skill's `references/`. A
+  winning-creative-amplifier's 1 in `served-docs/skills/<skill>/references/`. A
   reference is named by its owner's folder, its own skill's included (6(d2)): the path resolves the same from any
   skill's base, so a skill the briefing composes reads its own references, and `referenceFormErrors()` in
   `scripts/guards/paths.ts` fails any other form (`eval/references.test.ts`). A pointer's condition names a situation
@@ -131,8 +146,10 @@ commit.
 2. **A skill is selected.** Its whole SKILL.md loads, with the harness's "Base directory for this skill" line. Its
    step 0 reads `always-on.md` when the always-on block is not already in context, so every skill run carries the
    rules on every surface.
-3. **A step names a document.** Root documents and brain documents never load by themselves: the model reads one
-   with the file tool at the step that names it, resolving the path against the running skill's base directory.
+3. **A step names a document.** Root documents and brain documents never load by themselves: the model fetches a
+   served document with `get_brain_doc` at the step that names it, by its path from the plugin root, and reads a file
+   that stays in the plugin (orientation's references) with the file tool, resolving the path against the running
+   skill's base directory.
    A document that names another document or a script is written from a skill's folder too. A split document's
    index names each topic file with the situation it is for, so a run reads the index and the topics its steps or
    their situations name, not the whole document.
@@ -140,12 +157,12 @@ commit.
    every surface for the window and status modes, under the session's normal permission flow. The plugin holds no
    script and composes no path for it.
 5. **Never at runtime:** the goldens, `plugin/evals/`, and everything else in this repository outside the plugin
-   folder. What the brain does read outside it is the customer's own state: the folder's setup and
-   plan files, or the Project's docs (`served-docs/state.md`).
+   folder and `served-docs/`. What the brain does read outside them is the customer's own state: the folder's setup
+   and plan files, or the Project's docs (`state.md`).
 
 ## What a skill may reference, and how
 
-Every path in the plugin folder's Markdown and scripts (skill bodies, root documents, references) falls in one of two
+Every path in the brain's Markdown (skill bodies, root documents, references, in either folder) falls in one of two
 classes:
 
 - **Plugin-relative, written from the skill's folder:**
@@ -162,9 +179,10 @@ classes:
   `brains/<brain>/<name>.local.md`.
 
 The template form `../../brains/<brain>/<name>.md` and the state form `brains/<brain>/<name>.local.md` never swap.
-`${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_SKILL_DIR}`, `shared/<name>` and any absolute path are violations. A topic or reference path names a file that exists, and a bare `<name>.md` in prose names a plugin file, a
+`${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_SKILL_DIR}`, `shared/<name>` and any absolute path are violations. A topic or reference path names a file that exists in either folder, and a bare `<name>.md` in prose names a brain file, a
 customer's `*.local.md` or an entry of `scripts/guards/bare-name-allow.json` (`eval/part-c.test.ts`). How the model
-resolves a path is the Paths paragraph at the top of `always-on.md`.
+resolves a path, and turns it into a served document's path, is the Paths and Served documents paragraphs at the top
+of `always-on.md`.
 Variables such as `${CLAUDE_SKILL_DIR}` are not used, because one of Claude chat's loaders does not substitute them.
 The base-directory line, from which a relative path resolves, was confirmed on Claude chat on the web (both loaders)
 and Claude Code; Cowork and chat on the desktop are not yet probed.
@@ -216,6 +234,24 @@ What the brain does on a local surface is the no-math rule's surface clause and 
 `always-on.md`; the backends are in `state.md`. This repository is the dev harness: load the plugin with
 `claude --plugin-dir plugin/attribution-brain`; the rules arrive when a skill's step 0 reads them. A headless session here is a local surface.
 
+## The served documents' contract
+
+The Attribution MCP serves `served-docs/` through one tool:
+
+- **`get_brain_doc`** is read-only, reads no account data and needs no scope, so every customer connection has it.
+- **`path`** is a document's path from the plugin root (`settings.md`, `skills/briefing/references/growth-goal.md`).
+  The server also takes the forms the skills write: a leading `../../` is dropped, and `../<skill>/<rest>` is
+  `skills/<skill>/<rest>`.
+- **`version`** is the brain's version, the `version:` line of orientation's `VERSION`. One version is served at a
+  time; another version is refused with a message that names the served one.
+- **The answer** is the file's text, whole and unchanged. An unknown path is refused with the list of what is served;
+  a path that names a file kept in the plugin is refused with a message to read it there.
+- **The source** is `served-docs/` of this repository at a release tag, served byte for byte.
+
+When the tool is missing or refuses, the brain says so in one line and stops that step, never working from memory of
+the document (`always-on.md`, Served documents). The order in which a version reaches customers is in
+`docs/dev/RELEASING.md` (Served documents ship first).
+
 ## Distribution
 
 The plugin is the only customer install. Customers add the repository's marketplace (Customize, then
@@ -223,16 +259,17 @@ Plugins, in the Claude app; the Quickstart has the steps), or, on a plan that ca
 zip. Every tracked file is publishable, which the release gate checks on every pull request, and an install updates
 only when the version changes (`docs/dev/RELEASING.md` says how a release is cut).
 `npm run plugin-zip` builds the zip as `git archive` of the plugin folder at HEAD, so an uncommitted or untracked file
-never ships; it is also what the acceptance run installs. `npm run validate-plugin` checks both manifests in CI.
+never ships; it is also what the acceptance run installs. The served documents are in neither the plugin nor its zip:
+a session fetches them from the Attribution MCP, which serves a release's `served-docs/` (the contract above). `npm run validate-plugin` checks both manifests in CI.
 Several accounts are handled by one Claude Project per account, never by another install. What the plugin never
 changes, and what it may write, is set by the ask-then-write rule in `always-on.md` and
 `served-docs/state.md`.
 
 ## The Quickstart
 
-`docs/quickstart/plugin.md` is the one source of the customer guide. `npm run quickstart` (`scripts/build-quickstart.ts`) writes the
-plugin's `QUICKSTART.md` from it, with maintainer comments stripped and screenshot slots (`[[SCREENSHOT: <id>]]`)
+`docs/quickstart/plugin.md` is the one source of the customer guide. `npm run quickstart` (`scripts/build-quickstart.ts`) writes
+`served-docs/QUICKSTART.md` from it, with maintainer comments stripped and screenshot slots (`[[SCREENSHOT: <id>]]`)
 dropped, and writes a printable page under `dist/` with the slots drawn as boxes. Edit the source, run the command,
-commit both; `eval/package.test.ts` fails when the plugin copy no longer matches its source. The plugin copy is the
-one customers read: orientation's tour reads it, the "New here?" line links to it, and both READMEs point at it
-instead of repeating it.
+commit both; `eval/package.test.ts` fails when the written copy no longer matches its source. The written copy is the
+one customers read: the "New here?" line, the tour and both READMEs link to it on GitHub instead of repeating it, and
+the tour reads it aloud, fetched with `get_brain_doc`, once Attribution is connected.

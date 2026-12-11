@@ -235,7 +235,9 @@ them); rule numbers; path violations; skill
 bodies over the line limit; the skill listing's size and descriptions outside the word range; whether `claude plugin
 validate --strict` passes; how many of the one-home anchors (`scripts/guards/one-home-anchors.json`) match in more
 than one plugin file (a measure of whether each rule has one home). The script
-always exits 0, and CI prints it to the run summary on every pull request in a step marked `continue-on-error`.
+always exits 0, and CI prints it to the run summary on every pull request in a step marked `continue-on-error`. The
+plugin folder here is the brain's text wherever it sits: the guards read the plugin, the served documents (each by its
+path from the plugin root) and the goldens as one tree, through `shippedFiles()` in `scripts/guards/lib.ts`.
 
 Since step 5(a) the rows at their target block, through tests in `npm test` rather than through the report:
 `eval/part-c.test.ts` holds content citations in the plugin folder to the committed allow list

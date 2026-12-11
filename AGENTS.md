@@ -7,9 +7,12 @@ ecommerce, and B2B Enterprise SLG's closed-won half). What it never changes is s
 
 ## What this repository is
 
-- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document and brain config.
-  Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
-  with `claude --plugin-dir plugin/attribution-brain`.
+- **`plugin/attribution-brain/` and `served-docs/` are the source,** one copy of each file in one of the two: the
+  plugin holds the rules file, every skill's SKILL.md and orientation's references; `served-docs/` holds every other
+  document the brain names, at the path the plugin root gives it, and the Attribution MCP serves them through
+  `get_brain_doc` (`docs/architecture/plugin-structure.md`). Edit a file where it is, in place; nothing is generated
+  from another tree. Load the plugin in a session from this checkout with `claude --plugin-dir plugin/attribution-brain`;
+  its served documents come from the Attribution MCP, as released.
 - **Beside it:** the page renderer (`renderer/`, the repository's one program: it does not ship in the plugin, and
   Attribution's MCP server runs it), the tests (`eval/`, the goldens in `eval/goldens/`), the plugin eval cases
   (`plugin/evals/`), the tooling and audit scripts (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The operator
@@ -55,7 +58,7 @@ as public.
 6. A change to what the model must do: `npm run plugin-evals` for the cases it touches (real model calls), and for
    chat behaviour the matching steps of `docs/acceptance/coldstart-chat.md`.
 7. An edit to the capability map's tables: `npm run capability-map` (it draws the list into
-   `docs/quickstart/plugin.md`), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md`); commit what they
+   `docs/quickstart/plugin.md`), then `npm run quickstart` (it writes `served-docs/QUICKSTART.md`); commit what they
    write.
 
 ## The rules a change keeps
@@ -82,7 +85,8 @@ as public.
 
 - **Merging is not releasing.** A merge reaches no installed plugin; an install moves only when `version` in
   `plugin/attribution-brain/.claude-plugin/plugin.json` changes, and that bump is the release. A new install takes
-  `main` as it stands, so `main` stays installable at every commit.
+  `main` as it stands, so `main` stays installable at every commit, and a version reaches `main` only once the
+  Attribution MCP serves its documents.
 - **The CHANGELOG is written as the work lands:** a pull request that changes what a customer sees adds its line
   under `## Unreleased`, in customer words; a release renames that section to the version and its date.
 - **Testing ahead of a release is a local checkout** (`claude --plugin-dir plugin/attribution-brain`) or the plugin
