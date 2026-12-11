@@ -63,7 +63,7 @@ per-report relevance table is in `../../look-forward-attribution.md`).
   least one full sales cycle**, on **settled** dates. Until one is saved, the
   generic sales cycle is stated once per session, in the reply and each
   scheduled summary: "Using a generic 90-day sales cycle; B2B deals often take
-  longer. Tell me yours and I'll keep it." (a scheduled run: the first
+  longer. Tell me yours and I'll use it." (a scheduled run: the first
   sentence only); the audit line adds "sales cycle generic".
 - **Volume and pacing:** **leading** events (demos, deals entering the
   pipeline, orders), never won revenue in B2B.
