@@ -2,8 +2,7 @@
 (weekly-pacing-review, the scheduled-run how-to), the identity line follows
 the first-contact gate's scheduled-run clause (the prompt's id binds when
 nothing is saved; a mismatch stops the run in one line, reading nothing), then
-the one-beat form: the morning check, the update briefing, or the Monday
-summary. **Its last line:** after its next step, one sentence the app's
+the one-beat form: the morning check or the update briefing. **Its last line:** after its next step, one sentence the app's
 finish notification shows, with exactly one figure (a flip's two amounts when
 a line turned between profit and loss, else the week's profit change), served,
 no link, no question, under 200 characters

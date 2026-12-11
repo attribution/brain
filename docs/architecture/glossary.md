@@ -137,9 +137,8 @@ that does not name the brain is maintainer work. The first-contact gate in
 never a verdict. Said "the minimum" on the surface. `plugin/attribution-brain/decision-framework.md` (DF-FLOOR);
 `plugin/attribution-brain/small-n-verdict-suppression.md`.
 
-**Monday summary.** The ecommerce brain's short weekly read: the last 7 complete days against the 7 before and the
-same week last year. `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md` (The Monday summary); how a
-session that opens with it is handled is the first-contact gate in `plugin/attribution-brain/always-on.md`.
+**Monday summary.** Retired. An older Monday summary line, asked or scheduled, runs the morning check
+(`plugin/attribution-brain/skills/weekly-pacing-review/references/morning-check.md`, Asked for it, it runs).
 
 **Morning check.** The ecommerce brain's weekday read (what is running, what is due, what needs the customer today),
 run on request or as a scheduled task. `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`.

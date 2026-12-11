@@ -47,12 +47,11 @@ write: the ask-then-write rule in `../../always-on.md`):
    the re-check lines of each task that carries them (show, then wait for yes).
 
    **A minute off the hour (the jitter rule).** Never :00 or :30. With no
-   time named: the morning check 6:52 AM, the weekly briefing 6:47 AM, the
-   Monday summary 6:43 AM. A time named on the hour or half hour takes a few
+   time named: the morning check 6:52 AM, the weekly briefing 6:47 AM. A time named on the hour or half hour takes a few
    minutes before it, said as such ("7:56 AM, a few minutes before 8 so it doesn't start with every other
    task on the hour; say if you want 8:00 exactly"); a time with its own
    minutes, or one said to be exact, is used as named. Weekdays for the
-   morning check, Weekly (Monday) for the weekly briefing and Monday summary.
+   morning check, Weekly (Monday) for the weekly briefing.
 2. **On the yes, create exactly that:** name, prompt, cadence, time and
    notification as stated. **Never set the model** and change no other
    setting; the notification ("Notify me when this task finishes", on by
@@ -121,12 +120,9 @@ with your plugins and connectors. Then, in order:
      > For <account> (project <id>): morning check: what is running, what is due, anything that needs me, and last complete week against the week before.
    - "<account> weekly briefing":
      > For <account> (project <id>): weekly briefing: what changed, what is due, and what to do next, and build the dashboard.
-   - When they asked for the Monday summary, "<account>
-     Monday summary":
-     > For <account> (project <id>): Monday summary: my last 7 days against the 7 before and the same week last year.
 
 2. **The cadence we recommend:** the morning check **Weekdays**, the weekly
-   briefing (or the Monday summary) **Weekly**, Monday morning for most.
+   briefing **Weekly**, Monday morning for most.
 3. **The steps, in the app's own words:**
    1. Open **Scheduled tasks**, choose **New task**, then **Set up
       manually**. (Choosing **Create with Claude** and pasting the same

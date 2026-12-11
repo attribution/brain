@@ -286,7 +286,7 @@ Claude Code. Score each path that the surface offers.
   one-line schedule offer, not the how-to; the brain says it can't create the
   task from here; the how-to's prompt names the
   confirmed account with its id ("For <account> (project <id>): morning check:
-  ..."), and the weekly-briefing prompt (and the Monday summary's, when asked)
+  ..."), and the weekly-briefing prompt
   carries it too; the cadence is Weekdays and Weekly; the approvals line is a
   reassurance (the app runs without pausing; the brain never writes on a
   scheduled run), with no approval setting and no connector step; the run

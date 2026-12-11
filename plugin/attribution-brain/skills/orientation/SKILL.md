@@ -192,10 +192,10 @@ Read `../orientation/references/two-connections.md` (Two connections open) when 
 > setup."
 
 **Where the statement goes and what a mismatch says** are the first-contact gate's (`../../always-on.md`,
-First-contact gate), and so are **the read-only Monday session** and **a scheduled run**: its binding, its settings
+First-contact gate), and so is **a scheduled run**: its binding, its settings
 clause (`../../settings.md`, section 3), its statement and its stop line (`../../always-on.md`, A scheduled run).
 
-Read `../orientation/references/scheduled-runs.md` (A scheduled run is read-only; the offer and the set-up) when the first message is one of the brain's scheduled prompts, or the customer asks for the Monday summary, a morning check or a scheduled task.
+Read `../orientation/references/scheduled-runs.md` (A scheduled run is read-only; the offer and the set-up) when the first message is one of the brain's scheduled prompts, or the customer asks for a morning check or a scheduled task.
 
 Read `../orientation/references/earlier-sessions.md` (Earlier sessions) when the customer asks about an earlier session.
 
@@ -304,7 +304,7 @@ nothing else in the reply (on a saved account, after the lines the first-contact
   numbered and confirmable.
 - **Skipped, too, when a plan is on file** naming the customer's goal or
   return target: a check-in (A5b, then the one-beat update).
-- **Never asked** by a scheduled run, the Monday summary, or after a "what can
+- **Never asked** by a scheduled run or after a "what can
   you do" first message (A8).
 - **The roads** (`../briefing/SKILL.md`, The objective): an objective in any
   words, the **stated road**; "propose one", "you tell me", "go" or none, the

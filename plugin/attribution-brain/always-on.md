@@ -109,8 +109,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     question's place (or first the objective question; later sessions, the standing-plan check's lines); no yes is
     awaited. If the briefing is the first output, the statement is the one line above its label. A mismatch (another
     id, or a saved name not the live one) or no saved id keeps the question and the stop; a mismatch's connection line: "Connected to <account> (project <id>), signed in as <login>. That isn't the account saved in your setup (<saved name>, project <saved id>)."
-    A session opened by the Monday summary line is **read-only**: no write, no save offer acted on; it ends on the
-    summary's save statement. **A scheduled run** (a first message that is a scheduled prompt: "For <account> (project <id>): morning check: ...",
+    **A scheduled run** (a first message that is a scheduled prompt: "For <account> (project <id>): morning check: ...",
     or "For <account> (project <id>); settings: <settings>. Morning check: ..."): with no saved binding the prompt's id
     binds; on a match the identity line is "Connected to <account> (project <id>), the account named in this scheduled task."
     and the run proceeds; otherwise it reads nothing and stops: "This scheduled check is for **<prompt name> (project <prompt id>)**, but the connection reads **<account> (project <id>)**, so I stopped without reading anything. Reconnect Attribution as the right account, or update the task's prompt."
@@ -147,8 +146,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     B2B: "Studying your last full sales cycle across paid, organic, referral and AI-assistant channels, plus your tracking health. This usually takes 10 to 15 minutes on a first run, longer on a large account; I'll post the briefing when it's ready."
     When the first message asked a question, either line ends "...; I'll post the briefing, with your question about <their question, in their words> answered inside it, when it's ready."
     After the standing-plan check's lines, before the first read: "Checking what's moved since your plan was saved on <date> - then a short update."
-    for a later session with a plan on file, "Checking your last 7 days against the week before and the same week last year - then a short summary."
-    for the Monday session. A scheduled run's first text, and a Monday session's on a saved account, is its statement
+    for a later session with a plan on file. A scheduled run's first text is its statement
     or stop line; then only the standing-plan check's lines, its working line ("Checking last week against the week before - then a short morning check."
     for the morning check) and progress lines. The brain's own steps, files and formatting never reach the surface
     (skills, rules, reports by name, "checking ...", "planning ...", "fixing that"), nor any pre-stated finding. Read

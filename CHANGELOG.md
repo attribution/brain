@@ -6,6 +6,8 @@
   keyword leak report, journey patterns, AI-assistant traffic, the recap and board page, and the hand-off list are no
   longer separate skills. Journeys, AI-assistant traffic, keyword waste and a recap are still answered, straight from
   your Attribution data under the same rules. The media-mix export is now its own plugin.
+- **The Monday summary is retired.** "Monday summary", or an existing scheduled Monday summary task, now runs the
+  morning check.
 
 ## 1.5.0 (2026-12-09)
 

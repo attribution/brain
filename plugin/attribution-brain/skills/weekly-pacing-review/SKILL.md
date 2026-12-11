@@ -1,6 +1,6 @@
 ---
 name: weekly-pacing-review
-description: A weekly check-in on marketing performance - the last seven days against the seven before, both date ranges named, with spend, revenue, profit, visits and conversions and the days still settling flagged; also the morning check and the Monday summary. Use it for "how did last week go," "weekly pacing review," "what's the week look like vs last week," "show me this week vs prior," "morning check." Do not use for the whole picture, which the briefing gives.
+description: A weekly check-in on marketing performance - the last seven days against the seven before, both date ranges named, with spend, revenue, profit, visits and conversions and the days still settling flagged; also the morning check. Use it for "how did last week go," "weekly pacing review," "what's the week look like vs last week," "show me this week vs prior," "morning check." Do not use for the whole picture, which the briefing gives.
 metadata:
   brain: "dtc-ecommerce"
   version: "2.0.0"
@@ -49,8 +49,7 @@ Do NOT trigger:
 
 - `list_project_views` - to read the bound view's attribution type and, on a
   forward view, its `look_forward_scope` (scope reading, above).
-- `get_dashboard_comparison` — **once** (step 6); for the **Monday
-  summary**, once more against the same weekdays a year earlier.
+- `get_dashboard_comparison` — **once** (step 6).
 - `get_dashboard_report` — **twice**, once per window (step 7).
 - The **code-execution tool** — the Visits/Conversions deltas (step 12).
 - `get_project_context` when project context isn't already visible.
@@ -268,9 +267,7 @@ If `alert_variance_threshold` still carries its Generic DTC default
 marker, append: *"Direction/threshold calls reflect the default 15% alert
 threshold (which you haven't customized)."*
 
-## The Monday summary
-
-Read `../weekly-pacing-review/references/monday-summary.md` (The Monday summary; Asked for it, it runs) when the first message is the Monday summary line, or the customer asks for the Monday summary or the morning check.
+## The schedule offer
 
 **The offer elsewhere.** The briefing's close (DTC) and this skill's own close
 offer the schedule once per session, as a statement, never as a promise to
@@ -290,9 +287,9 @@ their next run.").
 
 Read `../weekly-pacing-review/references/scheduled-tasks.md` (When they ask to set it up; Show, then wait for yes; No scheduling tool: the steps) when the customer asks to set up, change or list a scheduled task, or says yes to a task change the brain showed, or the first message is the weekly-briefing prompt (its page and its last line, step 4).
 
-Read `../weekly-pacing-review/references/morning-check.md` (The morning check (a scheduled run)) when the first message is the morning-check prompt, the customer asks for the morning check, or a scheduled run has a due re-check to settle (What is due).
+Read `../weekly-pacing-review/references/morning-check.md` (The morning check (a scheduled run); Asked for it, it runs) when the first message is the morning-check prompt or an older Monday summary line, the customer asks for the morning check or the Monday summary, or a scheduled run has a due re-check to settle (What is due).
 
-Read `../weekly-pacing-review/references/scheduled-run.md` (The week a scheduled run reads; The last line of every scheduled run; The push) when the first message is one of the brain's scheduled prompts or the Monday summary line, or you run the morning check.
+Read `../weekly-pacing-review/references/scheduled-run.md` (The week a scheduled run reads; The last line of every scheduled run; The push) when the first message is one of the brain's scheduled prompts or an older Monday summary line, or you run the morning check.
 
 ## Closing
 

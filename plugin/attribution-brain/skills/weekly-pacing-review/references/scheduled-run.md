@@ -1,8 +1,7 @@
 **The week a scheduled run reads.** The morning check and the weekly
 briefing read **the last complete calendar week, Monday to Sunday**, against
 the one before, dates by the code tool, audit: "(calculated by code: the
-last complete Monday to Sunday week)". The Monday summary keeps the last 7
-complete days.
+last complete Monday to Sunday week)".
 
 **The calculator a scheduled run found.** It probes python3 and perl each
 (orientation, the scheduled-run probe) and its audit line says: "calculations: perl (scheduled run:
@@ -12,8 +11,8 @@ Then one next step. **A scheduled run is read-only (the ask-then-write rule in `
 file, no offer to save, no offer to schedule, no question that waits for an
 answer; its one write is a settled re-check's outcome (What is due). The
 weekly-briefing prompt runs the briefing's one-beat update form
-(`../briefing/references/unattended-runs.md`, unattended runs never pause); the Monday-summary prompt
-runs the Monday summary, with no file statement and no offer.
+(`../briefing/references/unattended-runs.md`, unattended runs never pause); an older Monday-summary prompt
+runs the morning check.
 
 **The last line of every scheduled run.** Every scheduled run ends, after
 its next step, with **one sentence written to be the app's one-line
@@ -41,7 +40,7 @@ purchasers read on the same week (under `new-vs-returning-split`'s rules;
 when unmet, the blended sentence). "<task name>:
 revenue for <week> was <amount> <more or less> than the week before; <line>
 turned to a loss." Blended keeps the sentence above. Nothing else. The same
-holds for the weekly briefing and the Monday summary. **The mismatch stop**
+holds for the weekly briefing. **The mismatch stop**
 is already one line, and that line is the summary.
 
 **The push.** When the run's session carries a notification tool, the brain
@@ -50,12 +49,6 @@ character for character. **No label in front of it** (not "Message:", not
 "Summary:", not the schedule). One push per run. With no notification tool,
 nothing more. An interactive session never pushes.
 
-The Monday summary line still works pasted by hand, with or without the
-account in front of it:
-
-> Monday summary: my last 7 days against the 7 before and the same week last year.
-
-As a first message it gets the **Monday form** of the briefing after the
-identity yes (`../briefing/references/monday-form.md`, Protocol step 10b). Beginning "For <account> (project <id>):" or "For <account> (project <id>);
-settings:", it is a scheduled prompt (the first-contact gate's scheduled-run
-clause).
+**An older Monday summary line** ("Monday summary: my last 7 days ...", pasted or scheduled, with or without "For
+<account> (project <id>):" in front) runs the morning check (`../weekly-pacing-review/references/morning-check.md`,
+Asked for it, it runs).

@@ -316,11 +316,11 @@ and used is orientation's A7, which runs this file.
 
 ## A scheduled run against a chat
 
-The scheduled prompts are the morning check, the weekly briefing and its
-short form, the Monday summary. Where the session has a scheduling tool, the
+The scheduled prompts are the morning check and the weekly briefing (an older
+Monday summary prompt runs the morning check). Where the session has a scheduling tool, the
 brain creates a task on the customer's yes; otherwise it gives the app's steps.
 Both, and what each prompt runs (the morning check's sections, the weekly
-briefing's one-beat update, the Monday summary's shape), are in
+briefing's one-beat update), are in
 `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`, whose set-up
 steps also list the existing tasks before proposing one and say which Project a
 task reads. A page or list a run's prompt asks for is handed over as the output

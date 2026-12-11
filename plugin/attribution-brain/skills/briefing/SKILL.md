@@ -30,7 +30,7 @@ model or event by name (`../../basis-selection.md`).
 two beats, below). A plan on file (saved, or attached) gets the one-beat
 update even with no saved account, its check-in carrying the open account
 offer (`../orientation/references/standing-plan.md`, A5b); so do later
-sessions and the unattended Monday run.
+sessions.
 
 It is a **composition**: the analyses it reads emit no labels, warranties or
 action boxes of their own, and every rail and write gate binds it.
@@ -170,7 +170,6 @@ full report).
    No promise language.
 9. Read `../briefing/references/how-to.md` (9. Write the how-to) when you write beat 2, or a one-beat briefing's sections 4 to 7.
 10. Read `../briefing/references/delta-briefing.md` (10. Later sessions: the delta briefing) when the session has a saved account or a plan on file (saved or attached), or the first message is the weekly-briefing prompt (its one-beat update form).
-10b. Read `../briefing/references/monday-form.md` (10b. The Monday form (DTC)) when the session's first message is the Monday summary line, or the customer asks for the Monday summary or the morning check.
 11. **The two beats (first session):** beat 1 stops after section 3 and its close; beat 2 follows a reply under The two beats' rule (below).
 
 12. Read `../briefing/references/one-beat-context.md` (12. After a one-beat briefing: business context, once) when a one-beat briefing has been delivered and the customer replies.
@@ -275,7 +274,7 @@ of them, or just say "go on"." A different basis ("use my net revenue view")
 is asked first (the ask-then-write rule in `../../always-on.md`); after the yes
 beat 2 re-reads section 3's figures on it.
 Read `../briefing/references/save-offers.md` (In a Claude Project with the Projects tool; in Claude chat with no state backend) when you write section 7 in a Claude Project with the Projects tool, or in Claude chat with no state backend.
-Read `../briefing/references/unattended-runs.md` (Unattended runs never pause) when the session is a scheduled run, the Monday summary, or a saved-account session's update briefing.
+Read `../briefing/references/unattended-runs.md` (Unattended runs never pause) when the session is a scheduled run or a saved-account session's update briefing.
 **One question per beat:** beat 1's close heading; beat 2's section 7
 heading, the offers beneath it as **statements** (the named exemption in
 `../../output-formatting.md`); a yes routes to the config-write gate. A
