@@ -67,7 +67,7 @@ Not `materiality_floor`. Any defaulted field is disclosed (`../../output-formatt
 2. Read `../budget-reallocation-grounded/references/platform-refusal.md` (2. Refusal check (platform-CPL)) when the question cites platform metrics without Attribution data, in Claude chat, Cowork or a Code session.
 
 3. **Resolve event, model, window.** Per `../pick-conversion-event/SKILL.md` and `../pick-attribution-model/SKILL.md`.
-   Default `last 30 days`, explicit `start`/`end`. Record `window_end` and the as-of date (step 9). One report, one
+   Dates: the study window from `get_brain_windows` (`../../basis-selection.md`, The study window), explicit `start`/`end`. One report, one
    model, one window, one revenue group, so step 8's sums are **same-basis**.
 
 4. **Call `get_dashboard_report`** with resolved params.
@@ -93,9 +93,8 @@ Not `materiality_floor`. Any defaulted field is disclosed (`../../output-formatt
    **Show the per-leaf input values that feed each sum and the operation.** Label both **calculated by code (the
    buyer validates)**, distinct from the warranted reads.
 
-9. **Maturity / basis-soundness.** If `as_of − window_end < conversion_settling_days`, both sums are **not final
-   yet** (disclose default reliance); with no code run, the age is "not calculated", both sums are not final, and it says "after the settling days", never a
-   computed date or day count.
+9. **Maturity / basis-soundness.** Final only as the window tool serves it or by a code-computed age; otherwise both
+   sums are **not final yet** (disclose default reliance), "after the settling days", never a date or day count.
    Name the model and window with the figures.
 
 10. **Framing (the crux) — state with the sums**, once per scenario set, in the template's words:

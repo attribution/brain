@@ -80,7 +80,7 @@ never its name: a filter group takes `filter_group_ids`, a filter
 `filter_ids`. A retry after a refused scope goes in the audit line only
 (`../../output-formatting/corrections.md`, Scoped reads).
 
-### Window derivation (transparent, not hidden)
+### Window derivation (the one labelled exception: the window tool serves no week pair)
 
 ```
 as_of            = <today, or user-provided YYYY-MM-DD>

@@ -23,7 +23,7 @@ the template value**, for every skill.
 `project_id`, `default_view_id`, `primary_conversion_event`, `primary_attribution_model` (and `lookback_window` /
 `currency` where needed). A placeholder (e.g. `<your_default_view_id>`) is the absence of a value: never pass it to the
 MCP. **No saved binding, a project connected:** read the project's default view, its event and model from
-`list_project_views`, name them once in plain words as a correctable assumption, and read; offer to save them
+`list_project_views`, say once, word for word, "I'm reading your default view, <view> (<event>, <model>); tell me if another fits better.", and read; offer to save them
 through the write gate after the first analysis. A scheduled run asks nothing and names the default in its audit
 line. **No project connected:** stop and say the brain is **not bound to a project**:
 

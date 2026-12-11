@@ -80,8 +80,7 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
 
 3. **Resolve the model.** Per `../pick-attribution-model/SKILL.md`: the named model, else `primary_attribution_model`.
 
-4. **Resolve the date window.** Default `last 30 days`. Pass explicit `start`/`end`, never a saved preset. Record
-   `window_end` and the as-of date for step 10.
+4. **Dates:** the study window from `get_brain_windows` (`../../basis-selection.md`, The study window), passed as explicit `start`/`end`.
 
 5. **Call `get_dashboard_report`** with the resolved view, event, model, start, and end.
 
@@ -114,11 +113,9 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
 
 ### Stage 2 — verdict / judgment pass, per surfaced leaf
 
-10. **Maturity (reuse `conversion_settling_days`).** `age = as_of − window_end`. If `age < conversion_settling_days`
-    (or the field is unavailable), the return may not have landed: the verdict is **"watch — return may still be
-    landing,"** NOT a recommend-cut, with the default-settling disclosure ("the default 7-day settling horizon, which
-    you haven't customized"). If settled, the loss is a **real leak** and the step 11 label stands. With no code run,
-    print no age, day count or date and call nothing settled: "not calculated", treated as still settling.
+10. **Maturity.** Settled only as the window tool serves it or by a code-computed age; otherwise the verdict is
+    **"watch — return may still be landing,"** NOT a recommend-cut, with the default-settling disclosure ("the
+    default 7-day settling horizon, which you haven't customized"). Settled: a **real leak**; the step 11 label stands.
 
 10b. **The tracking hold, by rule, before any label (`../../small-n-verdict-suppression.md`).** A surfaced leaf
     the ladder holds for tracking, the verdict minimum here being the floor (`materiality_floor`), gets

@@ -4,18 +4,14 @@ The brain dates the change; the customer only says why. Never ask the customer w
 lines by spend change (code tool), take the top **three** (the rest in one
 line: "Spend also moved on <line>, <line> and <line>; ask me to date them."),
 and date each with the dating allowance (step 5):
-- **The cohort route (switched off).** `get_cohort_report`, `period: Day`, the
-  last 30 days, `filter_group_ids` holding exactly one group, on the
-  spend-forward lens: this route is not used; the comparison route below
-  dates every line.
-- **The comparison route (in use).** Beat 1 states the window-level change
+- **The comparison route.** Beat 1 states the window-level change
   from the read in hand: "Spend on <line> went from $<B> (<dates>) to
   $<A> (<dates>) [Rn]", the two served ends, exact, never the expression
   (that goes in the audit line: `` `Audit: change = |A − B| ÷ B = <n>%, <runtime>` ``;
   `../../output-formatting/briefing-surface-contract.md`, No math notation on the surface). Beat 2 dates
-  it: scoped `get_dashboard_comparison` reads over the last 28 days, **weekly
-  windows first** (week 4 against week 3, week 2 against week 1), then **day
-  pairs inside the week that moved**, at most **6 calls per line and 2 lines
+  it: scoped `get_dashboard_comparison` reads over the served recent-change pair
+  (`get_brain_windows`), split by the code tool into **weeks first**, then **day
+  pairs inside the week that moved** (with no code run, the two served halves only), at most **6 calls per line and 2 lines
   per session** (the two largest; a third: "Spend also moved on <line>; ask me
   to date it."), each read with its audit line (a multi-line scoped read
   counts once per line). Stop at the week only when the cap is spent, saying

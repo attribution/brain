@@ -80,8 +80,7 @@ Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrid
    - A view whose revenue setting differs is a basis change: **ask first** (the ask-then-write rule in
      `../../always-on.md`). With no unfiltered view on that revenue setting, say so and ask which to read; read
      nothing until the customer answers.
-3. **Resolve the window.** The briefing's study window, else the last 30 complete days; dates from
-   `get_project_context`'s today, never the system clock. Recent still-settling days are "not final yet".
+3. **Dates:** the study window from `get_brain_windows` (`../../basis-selection.md`, The study window). Recent still-settling days are "not final yet".
 4. **Call `get_first_time_purchasers_report`** with `view_id` and explicit `start` / `end`. For paid channels, read
    it unscoped and answer from the channel rows whose served Spend is above zero (declared summary channels left
    out); for channels the customer named, scope each by the parameter its kind in this session's filter tree names
@@ -93,7 +92,7 @@ Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrid
    line in the output". State the basis in one line. **Backward:** name the lookback from the header, in plain words ("it
    counts the touches in the 30 days before each purchase"). **Forward:** the type, never a lookback, and, the first
    time a forward first-time figure appears in the session, the template's "Counted forward from each visit: ..."
-   sentence, word for word, right after that figure. **Periods younger than the settling horizon** (the setting; 7 days generic) are marked provisional,
+   sentence, word for word, right after that figure. **Periods not served or code-computed as settled** are marked provisional,
    in the customer's words "not final yet, still coming in" (`../../output-formatting.md`). The words "forward" and
    "backward" stay in the audit line. A forward run never names a lookback (the no-semantics rule in
    `../../always-on.md`), and no period is called settled.

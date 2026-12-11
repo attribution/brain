@@ -116,7 +116,7 @@ Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. Then
      "deal-won revenue" unless verified.
 
 5. **Call `get_cohort_report`** with `look_forward_view_id` as `view_id`; surface every `started report polling` URL
-   **verbatim**. **Spend on a cohort row** is raw spend on that row's dates, not attributed, cumulative or split; only
+   **verbatim**. Dates: the six calendar months from `get_brain_windows` (`../../basis-selection.md`, The study window). **Spend on a cohort row** is raw spend on that row's dates, not attributed, cumulative or split; only
    the revenue age columns are cumulative. Never send an empty filter group (`../../cohort-payback-discipline.md`,
    What a row's Spend is).
    - **Ecommerce:** choose the cohort `period` and range (default Month).

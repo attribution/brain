@@ -73,8 +73,8 @@ Reads:
    revenue setting counts it, stated once as a correctable assumption. A verified won-only view, when one exists, is
    the won-deal lens: picked and named, never asked.
 
-3. **Call `get_dashboard_report`** with the view, `conversion_event_name` = the read's event, `attribution_model`, and
-   the date range. Surface the `started report polling` URL **verbatim**.
+3. **Call `get_dashboard_report`** with the view, `conversion_event_name` = the read's event, and
+   `attribution_model`. Dates: the study window from `get_brain_windows` (`../../basis-selection.md`, The study window). Surface the `started report polling` URL **verbatim**.
 
 4. **Lead with the server `## Summary`**, quoted, not re-ranked or re-summed; per-channel figures **verbatim**, served
    ratios **never recomputed**: CPO is never "checked" from Spend and Conversions.
