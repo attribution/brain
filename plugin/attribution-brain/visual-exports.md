@@ -151,7 +151,7 @@ untraced share. Nothing else is derived, and nothing is typed by the model.
   date, `prior` the 30 before. **B2B:** `window` is the last full calendar
   quarter before the as-of date, `prior` the quarter before
   (`../../basis-selection.md`, The study window). A B2B window ending inside
-  the sales cycle (`sales_cycle_days`, 90 generic) marks every headline and
+  the sales cycle (`sales_cycle_days`; unset, always) marks every headline and
   second-row figure "still maturing" and the appendix says why; those deals
   stay in. `recent`: the last 14 complete days against the 14 before.
   `months`: the last six full calendar months, one dashboard read each (Total

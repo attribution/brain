@@ -79,7 +79,7 @@ scope the tree offers.
    **settled window**, the 30 days ending the settling horizon before the
    as-of date (7 days generic), against the 30 days before. **B2B:** the
    **last full calendar quarter** against the one before; when it ends
-   inside your sales cycle (90 days generic) every headline figure carries
+   inside your sales cycle (or it is unset) every headline figure carries
    "still maturing" and the appendix says why; B2B says "your sales cycle",
    never "settling horizon". For both, the **recent-change read** is the
    last 14 complete days against the 14 before, and the **calendar-month

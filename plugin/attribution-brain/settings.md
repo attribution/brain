@@ -40,7 +40,7 @@ customer set reads "(yours)"; one they did not, "(generic)".
 
 | Key | Label | Generic value | Validation | Setup-file field |
 |---|---|---|---|---|
-| `sales_cycle_days` | sales cycle | 90 days | a whole number of days, 1 to 365 | `sales_cycle_days` |
+| `sales_cycle_days` | sales cycle | none (not set) | a whole number of days, 1 to 1,825, or none | `sales_cycle_days` |
 | `primary_goal` | goal | blended (no measure leads) | one of pipeline volume, won revenue, cost per deal, blended | `primary_goal` |
 | `payback_target_months` | payback target | 12 months | a whole number of months, 1 to 60 | `payback_target_months` |
 | `cost_per_opportunity_target` | cost-per-opportunity target | none | a dollar amount, $1 to $1,000,000, or none | `cpo_target` |

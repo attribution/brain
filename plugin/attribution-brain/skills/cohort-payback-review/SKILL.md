@@ -132,7 +132,7 @@ Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. Then
 7. **B2B: apply the gates** — count- and share-based gates read the **companion snapshot**, never the cohort matrix,
    and a companion value is **never combined** with a cohort value:
    - **Maturity in months** (`sales_cycle_days`): label immature channel-cohorts provisional or withhold them
-     (mature only by a served or code-computed age; otherwise provisional), in the Maturity (months) section, always
+     (mature only by a served or code-computed age and a set sales cycle; otherwise provisional), in the Maturity (months) section, always
      printed, the headline's cohorts included.
    - **Small-N** (`deal_count_materiality_floor`, `../../small-n-verdict-suppression.md`): a channel whose companion
      **deal count** is below the floor gets an **observation, not a verdict**.

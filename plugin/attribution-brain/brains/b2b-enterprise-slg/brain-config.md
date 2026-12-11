@@ -68,11 +68,12 @@
 
 ## Methodology (loud-marked defaults)
 
-- sales_cycle_days:           `90`
+- sales_cycle_days:           `<unset>`
 
-  > NOTE — Generic B2B SLG default, NOT derived from your business. The settling horizon: drives the three-state maturity
+  > NOTE — No generic value: B2B deals can take years to close. The settling horizon: drives the three-state maturity
   > label (incomplete → withhold; complete-but-settling → provisional; settled → clean) from
-  > `../../no-math-discipline.md`.
+  > `../../no-math-discipline.md`. Unset, no period or cohort is called settled or mature: "provisional — sales cycle
+  > not set", with one plain line offering to set it.
 
 - deal_count_materiality_floor: `3`
 

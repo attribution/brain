@@ -60,8 +60,8 @@ per-report relevance table is in `../../look-forward-attribution.md`).
 ## 3. Selection rules (per question)
 
 - **Money verdicts:** a lens keyed to the **revenue-bearing** event, over **at
-  least one full sales cycle**, on **settled** dates. A still-default sales
-  cycle is disclosed once per session as a generic starting value.
+  least one full sales cycle**, on **settled** dates. An unset sales cycle
+  makes every B2B money verdict "provisional — sales cycle not set".
 - **Volume and pacing:** **leading** events (demos, deals entering the
   pipeline, orders), never won revenue in B2B.
 - **Payback:** only a **spend-forward** lens (the look-forward rule for cohorts in `../../always-on.md`); with none,
@@ -122,7 +122,7 @@ spend months. Each briefing teaches the difference once, in its data section:
 
 Lens, period and the one-clause reason go in the read's **audit line**
 (`../../output-formatting.md`, Audit line); the surface states the choice in plain
-language ("measured over a full sales cycle, roughly 90 days").
+language ("measured over a full sales cycle").
 
 ## The study window
 
@@ -136,7 +136,7 @@ names the main read's window in its own words.
 - **B2B, the last full quarter:** the **last full calendar quarter before the
   session's as-of date**, for the briefing, dashboard and channel verdicts
   alike. Said as "the last full quarter" with its dates. Figures from deals
-  younger than **your sales cycle** (the setting, 90 days generic) are labeled
+  younger than **your sales cycle** (the setting; unset, all of them) are labeled
   **"still maturing"**, never pushed out of the window. B2B says "your sales
   cycle" where ecommerce says "settling horizon".
 - **The prior window:** the 30 days before (B2B: the quarter before).

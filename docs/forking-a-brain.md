@@ -149,7 +149,7 @@ view it is inert, and a different basis means a different view.
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| `sales_cycle_days` | `90` | (sales cycle) Maturity in months, not weeks: drives the three-state maturity label, `DF-MATURITY`, and the `DF-TEST` minimum duration of one sales cycle. |
+| `sales_cycle_days` | unset | (sales cycle; no generic value, B2B deals can take years) Unset, nothing B2B is called settled. Maturity in months, not weeks: drives the three-state maturity label, `DF-MATURITY`, and the `DF-TEST` minimum duration of one sales cycle. |
 | `deal_count_materiality_floor` | `3` | (minimum deal count) Below it a per-channel verdict degrades to an observation; read by all three closed-won skills and `DF-FLOOR`. |
 | `payback_target_months` | `12` | (payback target) `cohort-payback-review` (B2B) compares the served Break-Even age with it; never a recomputed age. |
 | `cpo_target` | unset | (cost-per-opportunity target) Set, it enables the cost-per-opportunity read's served cost-vs-target signal (`closed-won-revenue-attribution`). |

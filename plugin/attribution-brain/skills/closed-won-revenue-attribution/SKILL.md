@@ -91,7 +91,7 @@ Reads:
    - **Small-N** (`deal_count_materiality_floor`): below the floor, an **observation, not a verdict**.
    - **Maturity in months** (`sales_cycle_days`): recent periods **understate** revenue and recent CPO is
      provisional — not-yet-settled, **not** a channel failing. Settled only from a code-computed age; with no code run,
-     "not calculated" and the period provisional.
+     "not calculated" and the period provisional; unset, "provisional — sales cycle not set".
    - **Window-is-semantics:** on a backward view, name its lookback (on a forward view the lookback does not apply:
      the parameter-pool rule); a different window means a different view, not a knob.
    - **Cost per opportunity: served-CPO-vs-target** (`cpo_target`): if set, above / at / below, never recomputed; if

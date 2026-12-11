@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **B2B: no assumed sales cycle.** B2B deals can take years to close, so the brain no longer assumes 90 days. Until you
+  set your sales cycle (up to 1,825 days), no B2B period or cohort is called settled: it says "provisional — sales
+  cycle not set" and offers to set it.
 - **The brain is smaller, to fit the plugin size limit.** Winners worth scaling, the platform-numbers check, the
   keyword leak report, journey patterns, AI-assistant traffic, the recap and board page, and the hand-off list are no
   longer separate skills. Journeys, AI-assistant traffic, keyword waste and a recap are still answered, straight from
