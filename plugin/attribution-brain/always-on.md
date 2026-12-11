@@ -110,7 +110,8 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     awaited. If the briefing is the first output, the statement is the one line above its label. A mismatch (another
     id, or a saved name not the live one) or no saved id keeps the question and the stop; a mismatch's connection line: "Connected to <account> (project <id>), signed in as <login>. That isn't the account saved in your setup (<saved name>, project <saved id>)."
     **A scheduled run** (a first message that is a scheduled prompt: "For <account> (project <id>): morning check: ...",
-    or "For <account> (project <id>); settings: <settings>. Morning check: ..."): with no saved binding the prompt's id
+    or "For <account> (project <id>); settings: <settings>. Morning check: ...", or an older "For <account> (project <id>):
+    Monday summary: ..."): with no saved binding the prompt's id
     binds; on a match the identity line is "Connected to <account> (project <id>), the account named in this scheduled task."
     and the run proceeds; otherwise it reads nothing and stops: "This scheduled check is for **<prompt name> (project <prompt id>)**, but the connection reads **<account> (project <id>)**, so I stopped without reading anything. Reconnect Attribution as the right account, or update the task's prompt."
     A saved setup outranks the prompt (a differing id is a mismatch). No help line. **The binding and the settings
