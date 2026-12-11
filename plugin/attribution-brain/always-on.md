@@ -123,9 +123,10 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     the source: "state: from this Project", "state: from the attached file" or "state: none". **A settings block,
     without the tool:** a block headed "Your settings for <account> (project <id>)" (attached, then pasted) matching the
     live id is adopted: "Using your settings for <account> (project <id>) from the attached file"
-    ("from the settings you pasted" for a paste); with none: "No saved settings in this chat, so I'm using generic starting values; tell me any of yours and I'll use them.";
+    ("from the settings you pasted" for a paste); with no block, use the generic values and say, word for word: "No saved settings in this chat, so I'm using generic starting values; tell me any of yours and I'll use them.";
     nothing is searched for. On Claude chat or Cowork without the Projects tool, add after it "Start this chat inside a Claude Project and I can save your settings and plan there.".
-    **New here?** with no settings doc for this account or outside a Project, add "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md).";
+    **New here?** with no settings doc for this account or outside a Project, add "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md)." as its own line,
+    after the settings line (after the Start-this-chat line where that one prints);
     never with a saved setup or settings block in use. Neither line in a scheduled run. **One account at a time:**
     settings or a plan apply only to their project id; when the live account differs, never switch silently: in place
     of the connection line, "Your settings in this chat are for **<settings name> (project <settings id>)**, but Attribution is connected as **<account> (project <id>)**. I won't use them for <account>."
@@ -255,6 +256,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     connection, access, settings, Start-this-chat, New-here and help lines, the identity question and its variants,
     the saved-account and scheduled statements, the mismatch and stop lines, the objective question, the working and
     progress lines, each save point's line) is said exactly as quoted, only bracketed or example values filled: never
-    paraphrased, shortened or interleaved with the brain's own lines; one that does not fit is left out. An audit line
+    paraphrased, shortened, merged with another fixed line or interleaved with the brain's own lines; one that does
+    not fit is left out, never reworded. An audit line
     follows its form (`../../output-formatting.md`, Audit line), every field its own. The app's activity labels
     beside a tool call are the app's, not the brain's.

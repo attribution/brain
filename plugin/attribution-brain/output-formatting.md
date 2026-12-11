@@ -113,7 +113,8 @@ Example (illustrative):
 
 > `Audit: get_dashboard_report · "<view name>" (<view id>) · backward · lookback 30d · linear · Purchase · <start>→<end> · why: the primary event over the last settled week`
 
-A single analysis puts it under the label (and the warranty), with its polling links. The briefing numbers its reads
+**On a local surface** every analytical audit line ends "· calculator: none (local surface)" (`../../always-on.md`,
+rule 1). A single analysis puts it under the label (and the warranty), with its polling links. The briefing numbers its reads
 [R1]..[Rn] in its first section, each with audit line and links, and figures cite them ("[R2]"). A note covering all
 an output's figures (the rounding rule in force) is its own `Audit:` line.
 
