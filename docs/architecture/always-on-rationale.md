@@ -116,8 +116,7 @@ an incorrect way, and no caveat repairs that, so the check is a precondition rat
 called with no skill selected would otherwise produce a confident, wrong payback. The cost is a refusal on accounts
 with no look-forward view; the pages and the briefing say what is missing instead of filling the gap. Home:
 `plugin/attribution-brain/always-on.md` and `plugin/attribution-brain/cohort-payback-discipline.md`, applied in
-`plugin/attribution-brain/skills/cohort-payback-review/SKILL.md` and
-`plugin/attribution-brain/skills/break-even-payback-by-channel/SKILL.md`.
+`plugin/attribution-brain/skills/cohort-payback-review/SKILL.md`.
 
 ### All-zero reports
 

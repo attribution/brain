@@ -94,7 +94,7 @@ first occurrence (the briefing's assumptions section is their home), repeated if
 
 Read `../../output-formatting/action-box.md` (Action box — skill-labeled analyses only) when you write a skill-labeled analysis: its action box, the briefing's order, a plan line.
 
-Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when you write a plan-bearing skill's output, its action box included: profit-leak-finder's, budget-reallocation-grounded's, cohort-payback-review's or break-even-payback-by-channel's.
+Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when you write a plan-bearing skill's output, its action box included: profit-leak-finder's, budget-reallocation-grounded's or cohort-payback-review's.
 
 Read `../../output-formatting/list-questions.md` (List questions (any skill)) when a question you ask names a list of items.
 

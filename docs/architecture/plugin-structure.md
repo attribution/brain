@@ -59,7 +59,7 @@ plugin/attribution-brain/
   One topic is text four skills carry byte for byte rather than a section of its document:
   `plugin/attribution-brain/output-formatting/plan-bearing-box.md`, the plan-bearing skills' box rules, with its
   index line in `output-formatting.md`. It is the one place to edit them;
-  each of profit-leak-finder, budget-reallocation-grounded, break-even-payback-by-channel and cohort-payback-review
+  each of profit-leak-finder, budget-reallocation-grounded and cohort-payback-review
   carries the block inline, and every copy is kept equal to it.
 
 - **`brains/<brain>/`** holds each brain's config template, brain-config.md (forkable; the customer's tuned values live

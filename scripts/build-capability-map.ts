@@ -83,7 +83,8 @@ export function readCapabilities(mapText = readFileSync(MAP_FILE, "utf8")): { li
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(cap.id)) throw new Error(`${skill}: capability id "${cap.id}" is not kebab-case`);
     if (!cap.group) throw new Error(`${skill}/${id}: group "${group}" is not one of ${[...groups.keys()].join(", ")}`);
     if (!cap.ability || !cap.example) throw new Error(`${skill}/${id}: ability and example are required`);
-    if (cap.scope !== scopeOf(skill)) throw new Error(`${skill}/${id}: brain "${brain}" is not its skill's brain`);
+    const own = scopeOf(skill);
+    if (cap.scope !== own && own !== "both") throw new Error(`${skill}/${id}: brain "${brain}" is not its skill's brain`);
     return cap;
   });
   const pointers: Pointer[] = (mapText.includes("## The capability pointers") ? tableRows(mapText, "## The capability pointers") : []).map(([skill, when, target, line]) => {

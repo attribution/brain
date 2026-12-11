@@ -33,7 +33,7 @@ prominently, **never redistributed, and never ranked as a channel win**.
 
 Do NOT trigger:
 
-- For deal payback / break-even by channel — that's `break-even-payback-by-channel`.
+- For deal payback / break-even by channel — that's `cohort-payback-review`.
 - For cost per opportunity — that's `cost-per-opportunity`.
 - For MQL/SQL/opportunity **stage-conversion** analysis — deferred.
 - For new-vs-returning / first-time customer questions — not answerable in this brain version: no B2B skill performs the split.

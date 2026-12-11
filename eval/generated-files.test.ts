@@ -29,9 +29,9 @@ describe("The capability map: its tables are the declarations; section 1 and the
     expect(read("QUICKSTART.md").includes(readmeList().split("\n")[2])).toBe(true);
     expect(/capability-map:start/.test(read("QUICKSTART.md"))).toBe(false);
   });
-  test("every line and pointer names a skill in the plugin, at its skill's brain; the builder checks every field", () => {
+  test("every line and pointer names a skill in the plugin, at its skill's brain (a shared skill's line at either); the builder checks every field", () => {
     const brainOf = new Map(pluginSkills().map((s) => [s.name, s.brain]));
-    for (const c of lines) expect(c.scope, c.id).toBe(SCOPE[brainOf.get(c.skill)!]);
+    for (const c of lines) if (brainOf.get(c.skill) !== "shared") expect(c.scope, c.id).toBe(SCOPE[brainOf.get(c.skill)!]);
     for (const p of pointers) expect(brainOf.has(p.skill), p.skill).toBe(true);
     for (const c of lines) expect(c.id && c.group && c.ability && c.example, c.id).toBeTruthy();
   });
@@ -74,20 +74,20 @@ describe("The capability map: its tables are the declarations; section 1 and the
 });
 
 describe("The capability map: a line's brain is its skill's brain field", () => {
-  test("every shared skill with a capabilities entry appears in both brains' answers", () => {
+  test("every line of a shared skill that is not marked for one brain appears in both brains' answers", () => {
     const shared = new Set(pluginSkills().filter((s) => s.brain === "shared").map((s) => s.name));
     let n = 0;
-    for (const c of lines.filter((l) => shared.has(l.skill))) {
+    for (const c of lines.filter((l) => shared.has(l.skill) && l.scope === "both")) {
       n++;
       for (const b of ["ecommerce", "b2b"] as const) expect(answerFor(b, lines).includes(`- ${c.ability}. Try: "${c.example}"`), `${c.skill}/${c.id} in ${b}`).toBe(true);
     }
     expect(n).toBeGreaterThan(8);
   });
-  test("the only: key is retired; a brain skill's lines stay in its brain", () => {
+  test("the only: key is retired; a brain skill's lines stay in its brain; a shared skill's line may be one brain's", () => {
     for (const s of pluginSkills()) expect(/^\s+only:/m.test(matter.read(s.file).matter), s.name).toBe(false);
     for (const c of lines) {
       const brain = pluginSkills().find((s) => s.name === c.skill)!.brain;
-      expect(c.scope, c.id).toBe(SCOPE[brain]);
+      if (brain !== "shared") expect(c.scope, c.id).toBe(SCOPE[brain]);
     }
   });
 });

@@ -73,12 +73,12 @@ The table shows what each tool serves and which skills declare it in
 |---|---|---|
 | `get_project_context` | One-call bootstrap: project, timezone, today's date, signed-in account, views, models, revenue groups, top of the filter tree | every skill |
 | `list_project_views` | The whole parameter pool for every saved view (attribution type, lookback, look-forward scope, revenue group, ...) | all but two |
-| `whoami` | The connection's access level | `orientation`, `break-even-payback-by-channel` |
+| `whoami` | The connection's access level | `orientation`, `cohort-payback-review` (B2B) |
 | `list_event_names` | Tracked conversion events and their revenue flags | `pick-conversion-event` |
 | `get_filter_tree_markdown` | Channel and campaign taxonomy, for picking filter ids | none in this plugin (the separate media-mix export plugin uses it) |
 | `get_dashboard_report` | The single-period marketing P&L per channel and sub-filter, fractional multi-touch credit, with a server `## Summary` | all but `cohort-payback-review`, `new-vs-returning-split` and the two `pick-*` references (`orientation` uses it for the data-health read) |
 | `get_dashboard_comparison` | Server-side period over period: deltas, top gains and drops, sign flips | `weekly-pacing-review`, `dashboard` |
-| `get_cohort_report` | Revenue accumulation by first-visit cohort, with server Break-Even age | `cohort-payback-review`, `break-even-payback-by-channel`, `dashboard` |
+| `get_cohort_report` | Revenue accumulation by first-visit cohort, with server Break-Even age | `cohort-payback-review`, `dashboard` |
 | `get_first_time_purchasers_report` | First-time vs repeat revenue, CAC (New), First-Time ROAS | `new-vs-returning-split`, `dashboard` |
 | `get_paths_report` | Whole-journey conversion patterns (a live read, no polling) | none (a journeys question is answered from the tool directly) |
 | `get_filter_tree`, `log_report_issue`, `logout` | Full-depth taxonomy; a server log for a diagnosed report failure; sign-out | none (`log_report_issue` is used only through `plugin/attribution-brain/zero-result-protocol.md`) |
@@ -96,10 +96,10 @@ Every skill declares `metadata.brain`: `shared`, `dtc-ecommerce` or
 skill.
 
 - **DTC:** `profit-leak-finder`, `budget-reallocation-grounded`,
-  `weekly-pacing-review`, `cohort-payback-review`, `new-vs-returning-split`.
-- **B2B:** `break-even-payback-by-channel`, `cost-per-opportunity`,
-  `closed-won-revenue-attribution`.
-- **Shared:** `orientation`, `briefing`, `dashboard`, and the two
+  `weekly-pacing-review`, `new-vs-returning-split`.
+- **B2B:** `cost-per-opportunity`, `closed-won-revenue-attribution`.
+- **Shared:** `orientation`, `briefing`, `dashboard`, `cohort-payback-review`
+  (an ecommerce part and a B2B part), and the two
   reference skills `pick-attribution-model` and `pick-conversion-event`, which
   other skills consult while they run.
 
@@ -140,9 +140,8 @@ skill file that binds its own config and framing; method prose is never copied
 from one skill to another. Two examples:
 
 - `plugin/attribution-brain/cohort-payback-discipline.md` is the reading core
-  behind both DTC `cohort-payback-review` and B2B
-  `break-even-payback-by-channel`. The B2B wrapper adds per-channel source
-  scoping and deal framing.
+  behind `cohort-payback-review`, in both brains. Its B2B part adds per-channel
+  source scoping and deal framing.
 - `plugin/attribution-brain/small-n-verdict-suppression.md` defines how a
   verdict degrades below a materiality floor. The floor itself stays a
   per-brain config field.
@@ -218,8 +217,7 @@ framework-selection field points at it, and `npm run validate-framework`
 
 **Plan-bearing action boxes.** Every skill-labeled analysis ends with an
 action box. In the verdict-bearing skills (`profit-leak-finder`,
-`budget-reallocation-grounded`, `cohort-payback-review`,
-`break-even-payback-by-channel`), and in the briefing, the box is a plan: each bullet follows the
+`budget-reallocation-grounded`, `cohort-payback-review`), and in the briefing, the box is a plan: each bullet follows the
 decision-rule grammar (action, trigger, duration, the metric that judges it,
 and what reverses it), and each bullet that is not certain carries a Plan line
 with its dated re-check. The box's shape is in

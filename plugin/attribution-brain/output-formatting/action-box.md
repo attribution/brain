@@ -23,8 +23,8 @@ The box never comes above the figures it rests on. Each bullet has two parts:
   is **not certain** ("moderate, not certain"); **(c)** the **trigger that would change the call** ("revisit after
   item 1").
 
-**Plan-bearing action boxes (the verdict-bearing skills).** In `profit-leak-finder`, `budget-reallocation-grounded`,
-`cohort-payback-review` and `break-even-payback-by-channel` the box is a **plan**, not a posture, each bullet in the
+**Plan-bearing action boxes (the verdict-bearing skills).** In `profit-leak-finder`, `budget-reallocation-grounded`
+and `cohort-payback-review` the box is a **plan**, not a posture, each bullet in the
 decision-rule grammar (`../../decision-framework.md`, `DF-GRAMMAR`):
 
 - **Every justification cites its framework rule in plain words** after the evidence (`(our rule: a test settles an

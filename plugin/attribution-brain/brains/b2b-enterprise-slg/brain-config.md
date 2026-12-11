@@ -25,7 +25,7 @@
   > and says the brain is not bound, never passing a placeholder to the MCP. Detect with `get_project_context` /
   > `list_project_views` / `list_event_names`.
 
-  > NOTE — `look_forward_view_id` is the **look-forward (Marketer Spend) view** the cohort / payback family requires (`../../cohort-payback-discipline.md`). `break-even-payback-by-channel` runs `get_cohort_report` ONLY on it;
+  > NOTE — `look_forward_view_id` is the **look-forward (Marketer Spend) view** the cohort / payback family requires (`../../cohort-payback-discipline.md`). `cohort-payback-review` runs `get_cohort_report` ONLY on it;
   > unbound, the call stops **before** the direction check. Detect the view whose `attribution_type` is `forward`.
 
   > NOTE — `opportunity_event` is the **opportunity-created** event `cost-per-opportunity` keys `get_dashboard_report`
@@ -82,7 +82,7 @@
 - payback_target_months:      `12`
 
   > NOTE — Generic B2B SLG default, NOT derived from your business. The break-even target the served Break-Even is
-  > compared against (never recomputed). Read by `break-even-payback-by-channel`.
+  > compared against (never recomputed). Read by `cohort-payback-review` (B2B).
 
 - cpo_target:                 `<unset>`
 

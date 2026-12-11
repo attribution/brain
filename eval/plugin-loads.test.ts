@@ -30,31 +30,31 @@ const gitFiles = () =>
     .split("\n").filter(Boolean);
 
 describe("Skills: count by brain and the brain field", () => {
-  test("sentinel: the scanners see exactly 14 skills, the brain's 13 and the media-mix export plugin's 1 (no double-count)", () => {
-    expect(findAllSkills(REPO_ROOT).length).toBe(14);
+  test("sentinel: the scanners see exactly 13 skills, the brain's 12 and the media-mix export plugin's 1 (no double-count)", () => {
+    expect(findAllSkills(REPO_ROOT).length).toBe(13);
   });
 
-  test("5 shared skills are discovered, each naming brain shared", () => {
+  test("6 shared skills are discovered, each naming brain shared", () => {
     const s = findBrainSkills(REPO_ROOT, "shared");
-    expect(s.length).toBe(5);
+    expect(s.length).toBe(6);
     for (const k of s) expect(k.brain).toBe("shared");
   });
 
-  test("5 DTC skills are discovered, each naming brain dtc-ecommerce", () => {
+  test("4 DTC skills are discovered, each naming brain dtc-ecommerce", () => {
     const s = findBrainSkills(REPO_ROOT, "dtc-ecommerce");
-    expect(s.length).toBe(5);
+    expect(s.length).toBe(4);
     for (const k of s) expect(k.brain).toBe("dtc-ecommerce");
   });
 
-  test("3 B2B skills are discovered, each naming brain b2b-enterprise-slg", () => {
+  test("2 B2B skills are discovered, each naming brain b2b-enterprise-slg", () => {
     const s = findBrainSkills(REPO_ROOT, "b2b-enterprise-slg");
-    expect(s.length).toBe(3);
+    expect(s.length).toBe(2);
     for (const k of s) expect(k.brain).toBe("b2b-enterprise-slg");
   });
 
-  test("the three closed-won skills are present by name", () => {
+  test("the two closed-won skills are present by name", () => {
     const names = findBrainSkills(REPO_ROOT, "b2b-enterprise-slg").map((s) => s.name);
-    for (const n of ["break-even-payback-by-channel", "cost-per-opportunity", "closed-won-revenue-attribution"]) expect(names, `missing B2B skill: ${n}`).toContain(n);
+    for (const n of ["cost-per-opportunity", "closed-won-revenue-attribution"]) expect(names, `missing B2B skill: ${n}`).toContain(n);
   });
 });
 
@@ -99,7 +99,7 @@ describe("The plugin folder: layout and manifest", () => {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false);
-    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(13);
+    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(12);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {
       expect(files.filter((f) => bad.test(f)), String(bad)).toEqual([]);
     }

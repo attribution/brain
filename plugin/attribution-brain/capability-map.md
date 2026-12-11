@@ -148,7 +148,7 @@ Ask for any of these in your own words.
 | budget-moves | Deciding | ecommerce | budget-reallocation-grounded | Where to move budget: three cut depths, each with the revenue at stake | "Should I cut Meta?" |
 | new-vs-returning | Deciding | ecommerce | new-vs-returning-split | New versus returning customers, channel by channel | "Are we winning new customers or just bringing back old ones?" |
 | payback | Deciding | ecommerce | cohort-payback-review | Payback: how long each month's new visitors take to earn back what you spent | "How long until my cohorts pay back?" |
-| payback-by-channel | Deciding | b2b | break-even-payback-by-channel | Payback by channel: how long each channel takes to earn back its spend in won deals | "Which channels pay back fastest?" |
+| payback-by-channel | Deciding | b2b | cohort-payback-review | Payback by channel: how long each channel takes to earn back its spend in won deals | "Which channels pay back fastest?" |
 | closed-won | Deciding | b2b | closed-won-revenue-attribution | Where your won deals came from, channel by channel | "Which channels drove our won deals?" |
 | cost-per-opportunity | Deciding | b2b | cost-per-opportunity | What a sales opportunity costs you, by channel | "What's my cost per opportunity?" |
 | model-compare | Deciding | both | pick-attribution-model | Any read again with the credit shared another way, to see whether the answer holds | "What would this look like under first-touch?" |

@@ -10,8 +10,8 @@ Each skill keeps its no-math-safe behavior until individually adopted.
 | orientation | **adopted (computes)** — the Unknown-Source share of the primary conversion event (A4), from served per-source Conversions and the Total |
 | weekly-pacing-review, the morning check | **adopted (computes)** — the untraced share (Unknown Source revenue over Total), each week |
 
-**The prescriptive layer:** profit-leak-finder, budget-reallocation-grounded,
-cohort-payback-review and break-even-payback-by-channel compute each Plan line's
+**The prescriptive layer:** profit-leak-finder, budget-reallocation-grounded
+and cohort-payback-review compute each Plan line's
 **re-check date** (a date in the output plus the configured duration) via the
 code tool, "calculated by code" (`../../decision-framework.md`, `DF-GRAMMAR`).
 Dates only.

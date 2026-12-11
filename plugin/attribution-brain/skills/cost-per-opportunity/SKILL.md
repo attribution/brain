@@ -30,7 +30,7 @@ how is that trending?**" by reading the served **Cost Per Conversion** of a
 
 Do NOT trigger:
 
-- For deal payback / break-even by channel — that's `break-even-payback-by-channel`.
+- For deal payback / break-even by channel — that's `cohort-payback-review`.
 - For "where did closed-won revenue come from" — that's `closed-won-revenue-attribution`.
 - For an **opportunity-to-won conversion rate** or any MQL/SQL/opportunity
   **stage-conversion** analysis (the deferred **stage-level** half). This

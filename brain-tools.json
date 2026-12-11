@@ -4,7 +4,7 @@
     {"name":"get_brain_status_words","server":"attribution","params":["rows"],"catalog":"unlisted","optional":false},
     {"name":"get_brain_windows","server":"attribution","params":["as_of","brain","horizon_days"],"catalog":"unlisted","optional":false},
     {"name":"get_channel_performance_report","server":"attribution","params":[],"catalog":"optional","optional":true},
-    {"name":"get_cohort_report","server":"attribution","params":["filter_group_ids","period","view_id"],"catalog":"stable","optional":false},
+    {"name":"get_cohort_report","server":"attribution","params":["view_id"],"catalog":"stable","optional":false},
     {"name":"get_dashboard_comparison","server":"attribution","params":["attribution_model","conversion_event_name","end_a","end_b","start_a","start_b","view_id"],"catalog":"stable","optional":false},
     {"name":"get_dashboard_report","server":"attribution","params":["attribution_model","conversion_event_name","view_id"],"catalog":"stable","optional":false},
     {"name":"get_filter_tree","server":"attribution","params":[],"catalog":"stable","optional":false},
