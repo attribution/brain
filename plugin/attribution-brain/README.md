@@ -14,9 +14,10 @@ brain for **"the tour"**.
 Two brains in one plugin: **DTC ecommerce**, judged on attributed profit, and
 **B2B enterprise (closed-won)**, judged on won deals and payback. It gives you
 a first briefing in plain language, analyses on request (profit leaks, budget
-moves, payback, keyword waste, journeys, AI-assistant traffic and more, 21
+moves, payback, keyword waste, journeys, AI-assistant traffic and more, 20
 skills in all), and pages and lists to share: a dashboard, a board page, a
-recap, a hand-off list, an export for a media-mix model. It is an advisor: it
+recap, a hand-off list. The export for a media-mix model is a separate plugin,
+Attribution media-mix export. It is an advisor: it
 changes nothing in your ad platforms, and you make every change yourself.
 
 ## What it connects to

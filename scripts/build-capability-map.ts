@@ -47,7 +47,7 @@ export const ORDER = [
   "profit-leaks", "keyword-leaks", "tracking-health", "platform-check",
   "budget-moves", "winners", "new-vs-returning", "payback", "payback-by-channel", "journeys", "ai-assistants",
   "closed-won", "cost-per-opportunity", "model-compare",
-  "recap", "board-page", "dashboard", "hand-off-list", "mmm-export",
+  "recap", "board-page", "dashboard", "hand-off-list",
   "settings", "settings-file", "plan-file", "scheduled-briefing", "scheduled-morning-check", "switch-project",
 ];
 
@@ -163,6 +163,9 @@ in place of the briefing's first beat, and one line after it offers the
 briefing, word for word:
 
 > ${BRIEFING_OFFER}
+
+**The media-mix export is its own plugin.** A request for an export for a media-mix model gets, word for word:
+"The media-mix export is its own plugin, Attribution media-mix export; install it beside this one and ask there."
 
 ### The ecommerce brain
 

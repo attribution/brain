@@ -193,7 +193,6 @@ your account, grouped by job, each with an example:
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
 **Setup**
 
@@ -206,6 +205,8 @@ your account, grouped by job, each with an example:
 
 Ask for any of these in your own words. In a chat, "what can you do" lists only the lines for the brain you're using.
 <!-- capability-map:end -->
+
+The export for a media-mix model is a separate plugin, **Attribution media-mix export**: install it beside this one.
 
 ## 6. What it will never do
 

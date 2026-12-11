@@ -2,26 +2,18 @@
 name: mmm-export
 description: An export of attribution data for a media-mix model, an incrementality team or a data scientist - weekly spend, revenue and conversions per channel, written as a CSV only after a yes. Use it for "export this for our MMM," "give me weekly spend and revenue by channel," "I need a channel-by-week CSV for the modelers," "export the data for marketing mix modeling." Do not use for a page with charts, which the dashboard builds.
 metadata:
-  brain: "shared"
+  plugin: "attribution-mmm-export"
   version: "1.0.0"
-  required_tools: "get_project_context, list_project_views, get_filter_tree_markdown, get_dashboard_report"
+  required_tools: "get_project_context, whoami, list_project_views, list_event_names, get_filter_tree_markdown, get_dashboard_report"
 ---
 
 # MMM Export
 
-> **Step 0, the always-on rules.** If the `## ALWAYS-ON disciplines`
-> block is not in your context, read `../../always-on.md` now, whole, before anything else (with the Read tool where the session has one: a shell read there is cut short): the one copy at the plugin's root, two folders up from this skill's folder.
+> **Step 0, the rules.** If the `## The rules for this plugin` block is not in your context, read `../../rules.md`
+> now, whole, before anything else (with the Read tool where the session has one): the one copy at the plugin's root,
+> two folders up from this skill's folder.
 
-> **Forward-view note:** on a look-forward view, the forward rules are the
-> no-semantics rule's (`../../always-on.md`).
-> Recent weeks on a forward view are still accruing, so they are flagged,
-> never dropped or extrapolated. See `../../look-forward-attribution.md` before
-> explaining any forward-view series.
->
-> **Scope reading (forward views only):** read `look_forward_scope` from
-> `list_project_views` for the view this skill binds, only when that view's
-> attribution type is forward, and handle its value as
-> `../../look-forward-attribution.md`, section "Scope reading", says.
+> **Forward views:** `../../rules.md`, Look-forward views.
 
 ## What this skill does
 
@@ -45,8 +37,8 @@ Read `../mmm-export/references/positioning.md` (How this feeds MMM and experimen
 
 Do NOT trigger:
 
-- For an analysis of which channels work; new-vs-returning splits (`new-vs-returning-split`, the customer-segment
-  gate in `../../always-on.md`); or a paths export (the paths rule in `../../always-on.md`: dashboard basis only).
+- For an analysis of which channels work, new-vs-returning splits, or a paths export: the Attribution brain plugin
+  answers those (`../../rules.md`, The rules for this plugin).
 
 ## Required tools
 
@@ -58,29 +50,30 @@ Do NOT trigger:
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-still on its template placeholder means the brain is unbound: stop and say so. Reads, from the bound brain's config:
+This plugin keeps no settings. Before the reads, show the basis in one line and ask for a yes or a change:
 
-- `default_view_id` - the view to export, **if it is backward**. If look-forward, offer the backward view with the
-  longest saved lookback (by saved config, not name), or run on the forward view **only if the buyer asks**, flagged.
-- `primary_attribution_model` - passed as `attribution_model`.
-- `primary_conversion_event` - passed as `conversion_event_name`.
-- The maturity horizon: `conversion_settling_days` (DTC) or `sales_cycle_days` (B2B); disclose default reliance.
-- `manual_rollup_channels` - excluded by rule (step 6); if absent or empty, suspects go through the proposal path.
+- **The view:** the project's default view from `list_project_views`, **if it is backward**; if it is look-forward,
+  the backward view with the longest saved lookback (by saved configuration, never by name). A forward view only
+  when the buyer asks (`../../rules.md`, Look-forward views).
+- **The model:** linear (shared equally across touches), unless the buyer names another.
+- **The event:** the project's revenue-bearing purchase or won-deal event from `list_event_names`, confirmed by the
+  buyer; two near-duplicate events are both shown, never one picked silently.
+- **The maturity horizon:** 7 days for ecommerce, 90 days for B2B (a sales cycle), named as a generic value the buyer
+  can change.
+- **Summary channels:** none declared; suspects go through the proposal path (step 6).
 
 ## Protocol
 
-**On a local surface (the ask-then-write rule in `../../always-on.md`).** On Claude Code on the
-customer's computer or Cowork with a connected folder, the brain builds no
-file, because it runs no script there (orientation, Cloud or local). The
+**On a local surface (`../../rules.md`, Writing files).** On Claude Code on the
+customer's computer or Cowork with a connected folder, the export builds no
+file, because it runs no script there (`../../rules.md`, No math). The
 request gets one line, "Files are built in Claude chat; ask there and
 I will build it from the same reads.", and nothing is written.
 
-1. **Establish project context** (`../orientation/SKILL.md`). Record the timezone and today's date (the as-of date).
+1. **Establish project context** (`../../rules.md`, The account). Record the timezone and today's date (the as-of date).
 2. **Resolve the view** with `list_project_views`. **Default: a backward view.** A look-forward view only when the
    buyer asks, with `view_direction = forward` on every row and recent weeks `settling`.
-3. **Resolve the model and event** (`../pick-attribution-model/SKILL.md`, `../pick-conversion-event/SKILL.md`; the
-   customer-segment gate holds).
+3. **Resolve the model and event** (Required configuration).
 4. **Build the weeks.** Via the code tool: the **52** most recent complete Monday-start weeks before the as-of date,
    project timezone. Show the first and last week; boundaries are calculated by code.
 5. **Read the channel taxonomy.** From `get_filter_tree_markdown`: top-level channels and keys. Unknown Source stays
@@ -108,8 +101,7 @@ I will build it from the same reads.", and nothing is written.
    count and its **batch fingerprint** (SHA-256 of the batch's exact CSV text, the header included in the first). The
    **whole-file fingerprint** is the SHA-256 of the batch fingerprints in order, one per line. The copy check runs
    **week by week**: sum the given top-level rows for spend, revenue and conversions and compare each with the week's
-   **served totals** (the Total row). Whether a served total counts a rollup row is unverified (the no-semantics rule
-   in `../../always-on.md`), so a declared or suspected rollup is summed both ways. **Spend and conversions must
+   **served totals** (the Total row). Whether a served total counts a rollup row is unverified (`../../rules.md`, No-semantics), so a declared or suspected rollup is summed both ways. **Spend and conversions must
    match exactly.** **Revenue** (served rows can add up to the total plus or minus a cent or two):
    - **Exact:** the week passes.
    - **Within the rounding bound** (half a cent per row in the week, so 20 rows allow \$0.10): the week passes
@@ -127,14 +119,13 @@ I will build it from the same reads.", and nothing is written.
    computed (Attribution hasn't confirmed this)." Both files are **fully generated before the preview**: the CSV's
    exact text by the code tool, and the README's complete text with every note the data calls for (a channel missing
    from some weeks, two channels sharing a name, a history that starts late). Nothing is added after the yes. Show the
-   exact paths, in folder terms as code (`../../output-formatting/file-producing-outputs.md`, File locations) - the
+   exact paths, in folder terms as code (`../../rules.md`, Writing files) - the
    CSV (`exports/mmm-export-<first week_start>_<last week_end>.csv`) and its companion README
    (`exports/mmm-export-<first week_start>_<last week_end>.README.md`) - the columns, the CSV preview, the README **in
    full, exactly as it will be written**, and any proposed rollup exclusion, then ask for **one explicit yes covering
    both files** (and the exclusion, when proposed). The CSV preview is the whole file when short; otherwise the
    header, the first rows, the row count, each batch's row count and fingerprint, and the whole-file fingerprint.
-   **What is written is exactly what was shown.** Any change after the yes needs a new preview and a new yes (the
-   config-write gate, `../../config-resolution.md`; the ask-then-write rule, `../../always-on.md`): never
+   **What is written is exactly what was shown.** Any change after the yes needs a new preview and a new yes (`../../rules.md`, Writing files): never
    announce-then-write. `exports/` is gitignored and never committed.
 10. **Companion README**, written in the same gated write:
     - **What the file is:** weekly attributed spend, revenue, and conversions by channel, from one saved view, for
@@ -143,17 +134,15 @@ I will build it from the same reads.", and nothing is written.
     - **Dependent-variable warning:** do not sum these rows into total outcomes; the model's dependent variable comes
       from your system of record.
     - **Covariate note:** promotions, price changes, offline media, and seasonality are not included; join them on
-      `week_start`, from your own sheet or from the Covariates section of your saved plan.
+      `week_start`, from your own sheet.
     - **Excluded rows:** any rollup left out, and why.
     - **When to re-export:** once the `settling` weeks have settled, and whenever the view, model, or event changes.
-    - **The warranty, always** (the warranty in `../../always-on.md`): the full three-sentence boundary at the top
+    - **The warranty, always** (`../../rules.md`, The warranty): the full three-sentence boundary at the top
       of the README, whatever the session already showed.
-11. **Write on the yes, through the write path** (`../../output-formatting/file-producing-outputs.md`, Writes only
-    through the write path). The **CSV** is written by the code tool under `exports/` only, to the path shown, **batch
+11. **Write on the yes, through the write path** (`../../rules.md`, Writing files). The **CSV** is written by the code tool under `exports/` only, to the path shown, **batch
     by batch** with step 9's batches: the first creates the file with the header, each later one appends. Pass bare
     numeric literals; strip only the currency symbol and separators (no rounding, every decimal kept), and
-    quote the here-doc delimiter (`../../output-formatting/dollar-figures-and-code.md`, "Dollar figures and the
-    code-execution boundary"). Then **read the whole file back** with the code tool: slice it by the batch row counts
+    quote the here-doc delimiter (`../../rules.md`, Dollar figures and the code-execution boundary). Then **read the whole file back** with the code tool: slice it by the batch row counts
     and check every batch fingerprint and the whole-file fingerprint from the preview; a mismatch is reported, never
     papered over. No second consent question: the one yes covers every batch. The **README** is written with the
     **Write tool**, byte-for-byte the text shown. Never a code-tool or shell write anywhere else.
@@ -164,7 +153,7 @@ I will build it from the same reads.", and nothing is written.
 appears, with its inputs shown and labeled "calculated by code"; with no code tool it never appears ("not
 calculated"). Never print a figure and then retract it.
 
-Per `../../no-math-discipline.md`: every cell is a **served value, read verbatim**, its report link on the row. No
+Per `../../rules.md`, No math: every cell is a **served value, read verbatim**, its report link on the row. No
 totals, ratios, interpolation, smoothing or filled weeks; no summing rows into a dependent variable (the copy check's
 sums are never written, shown only on failure); never mixed with paths data.
 
@@ -219,7 +208,7 @@ Column rules:
 |---|---|
 | `week_start`, `week_end` | ISO dates, Monday start, project timezone (calculated boundaries) |
 | `timezone` | `get_project_context` |
-| `channel` | served top-level channel name, verbatim; a name starting with `=`, `+`, `-` or `@` gets a leading apostrophe so a spreadsheet never runs it as a formula (`../../output-formatting/file-producing-outputs.md`, Served names in files are inert text) |
+| `channel` | served top-level channel name, verbatim; a name starting with `=`, `+`, `-` or `@` gets a leading apostrophe so a spreadsheet never runs it as a formula (`../../rules.md`, Writing files) |
 | `channel_key` | the channel's filter-tree key (stable across renames) |
 | `spend`, `revenue` | served row values, verbatim (currency symbol and separators stripped) |
 | `conversions` | served fractional credit, verbatim, never rounded |
@@ -233,12 +222,11 @@ Column rules:
 ## Closing
 
 End by naming **who the files are for and the marketer's next action**
-(`../../output-formatting/file-producing-outputs.md`, File-producing outputs):
+(`../../rules.md`, Writing files):
 
 - *Next: say yes to write both files, then forward them to whoever runs your
-  mix model. If no one runs a mix model yet, your action plans and their
-  tests are your working tool today, and this export builds the history a
-  model will need later.*
+  mix model. If no one runs a mix model yet, this export builds the
+  history a model will need later.*
 
 Never close with filler.
 

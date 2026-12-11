@@ -2,7 +2,7 @@
 
 Attribution, experiments, and MMM answer different questions and check each
 other. Attribution says which touches got credit; experiments (holdouts,
-pause-tests; `../../decision-framework.md`, `DF-TEST`) measure causal lift in one
+pause-tests) measure causal lift in one
 place at one time; an MMM estimates each channel's contribution to **total**
 outcomes across time.
 
@@ -22,7 +22,4 @@ contain: **promotions and discounts, price changes, offline media (TV, radio,
 print, out-of-home), seasonality markers, stock-outs, and launches.** This
 export does **not** contain them. They will attach later as extra columns
 keyed on `week_start` (the same Monday-start weeks, the same timezone), so the
-buyer can join their own covariate sheet without re-keying. The brain's own
-place for them is the **Covariates** section of the plan ledger
-(`../../config-resolution/plan-ledger.md`, Plan and test ledger): dated, buyer-attested
-events the buyer can record through the write gate and join by week.
+buyer can join their own covariate sheet without re-keying.

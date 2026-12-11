@@ -98,8 +98,8 @@ its outcome folds to `- <id> · <action> · <outcome> · <date>`, only inside a 
 - `spend came back mid-test · spend resumed the week of <Monday> (<link>)` - waits on the buyer's choice (decide on
   what we have so far, restart, or drop); its days are not counted. (Old label: `BROKEN`.)
 
-**(c) Covariates.** Dated outside events (promotions, outages), `C-YYYYMMDD-NN`, "in your words"; attached by week in
-the MMM export.
+**(c) Covariates.** Dated outside events (promotions, outages), `C-YYYYMMDD-NN`, "in your words"; joined by week to a
+media-mix export.
 
 **(d) Changes you made.** Reported changes, dated, with lines touched; `K-YYYYMMDD-NN`. **Spend changes are dated by the brain** from the recent-change check's dating read; the
 customer's words only for the why:

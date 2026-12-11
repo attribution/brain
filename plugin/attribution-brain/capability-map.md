@@ -24,6 +24,9 @@ briefing, word for word:
 
 > Or say "brief me" and I'll study your marketing and give you one briefing.
 
+**The media-mix export is its own plugin.** A request for an export for a media-mix model gets, word for word:
+"The media-mix export is its own plugin, Attribution media-mix export; install it beside this one and ask there."
+
 ### The ecommerce brain
 
 Here's what I can do with your Attribution data:
@@ -57,7 +60,6 @@ Here's what I can do with your Attribution data:
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
 **Setup**
 
@@ -99,7 +101,6 @@ Here's what I can do with your Attribution data:
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
 **Setup**
 
@@ -147,7 +148,6 @@ Here's what I can do with your Attribution data:
 - A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
 - A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
 **Setup**
 
@@ -211,7 +211,6 @@ table: its one pointer is its keyword leak offer.
 | board-page | Reports for others | both | recap | A one-page board page with charts | "Make it a one-pager for the board." |
 | dashboard | Reports for others | both | dashboard | A dashboard: one page to run the account from | "Make me a dashboard." |
 | hand-off-list | Reports for others | both | handoff-list | A hand-off list for one team, as a list and a spreadsheet file | "Make a list of 10 keywords for the search team." |
-| mmm-export | Reports for others | both | mmm-export | An export for a media-mix model: weekly spend, revenue and conversions by channel | "Export weekly spend and revenue by channel for our modelers." |
 | settings | Setup | both | orientation | Your settings and your objective, said in plain words: what to grow, by when, at what return, and the lines to leave alone | "Our objective: grow revenue this quarter, at 3x or better." |
 | settings-file | Setup | both | orientation | Your settings, saved in this account's Claude Project, so every chat there starts with them | "Save my settings to this Project." |
 | plan-file | Setup | both | orientation | Your plan, saved in this account's Claude Project: the tests, the changes, how each came out and when to check them | "Save my plan to this Project." |

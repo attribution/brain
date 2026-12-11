@@ -113,7 +113,7 @@ vendor tools are never called even if they appear.
 ## Read-only mode: no backend, the file hand-over (Claude chat outside a Project)
 
 Without the Projects tool the brain runs read-only. Still running: the briefing, the keyword leak report, the hand-off list, the board
-page, the dashboard, the recap, and the MMM export as a download.
+page, the dashboard, and the recap.
 
 - **Nothing is saved, so nothing is called saved** (the ask-then-write rule in `../../always-on.md`). Each
   save point says: "Keeping your setup and plan between chats

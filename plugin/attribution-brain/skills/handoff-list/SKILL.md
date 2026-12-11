@@ -26,7 +26,7 @@ item, its figures, one question — as a markdown file and a CSV, through the ga
 Do NOT trigger:
 
 - For the boss recap (`../recap/SKILL.md`) or the modelers' export
-  (`../mmm-export/SKILL.md`).
+  (the separate media-mix export plugin, `../../capability-map.md`, The media-mix export is its own plugin).
 - When nothing in this session names the items: run the analysis first (say
   which one in one line).
 

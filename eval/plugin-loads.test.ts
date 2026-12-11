@@ -30,13 +30,13 @@ const gitFiles = () =>
     .split("\n").filter(Boolean);
 
 describe("Skills: count by brain and the brain field", () => {
-  test("sentinel: the scanners see exactly 21 skills (no double-count)", () => {
+  test("sentinel: the scanners see exactly 21 skills, the brain's 20 and the media-mix export plugin's 1 (no double-count)", () => {
     expect(findAllSkills(REPO_ROOT).length).toBe(21);
   });
 
-  test("12 shared skills are discovered, each naming brain shared", () => {
+  test("11 shared skills are discovered, each naming brain shared", () => {
     const s = findBrainSkills(REPO_ROOT, "shared");
-    expect(s.length).toBe(12);
+    expect(s.length).toBe(11);
     for (const k of s) expect(k.brain).toBe("shared");
   });
 
@@ -99,7 +99,7 @@ describe("The plugin folder: layout and manifest", () => {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false);
-    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(21);
+    expect(files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))).toHaveLength(20);
     for (const bad of [/^eval\//, /^ops\//, /^scripts\//, /^docs\//, /^SPEC\.md$/, /^CLAUDE\.md$/, /\.pdf$/i, /(^|\/)package(-lock)?\.json$/, /\.local\.md$/, /^exports\//]) {
       expect(files.filter((f) => bad.test(f)), String(bad)).toEqual([]);
     }
@@ -113,8 +113,8 @@ describe("The plugin folder: layout and manifest", () => {
     expect(m.skills).toBeUndefined();
   });
 
-  test("the only plugin.json is the plugin folder's; nothing at dist/plugin/plugin.json", () => {
-    expect(gitFiles().filter((f) => /(^|\/)plugin\.json$/.test(f))).toEqual([`${PLUGIN_REL}/.claude-plugin/plugin.json`]);
+  test("the only plugin.json files are the brain's and the media-mix export plugin's; nothing at dist/plugin/plugin.json", () => {
+    expect(gitFiles().filter((f) => /(^|\/)plugin\.json$/.test(f)).sort()).toEqual([`${PLUGIN_REL}/.claude-plugin/plugin.json`, "plugin/attribution-mmm-export/.claude-plugin/plugin.json"].sort());
     expect(existsSync(path.join(REPO_ROOT, "dist/plugin/plugin.json"))).toBe(false);
   });
 
