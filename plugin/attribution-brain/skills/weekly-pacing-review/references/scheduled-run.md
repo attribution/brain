@@ -12,7 +12,7 @@ file, no offer to save, no offer to schedule, no question that waits for an
 answer; its one write is a settled re-check's outcome (What is due). The
 weekly-briefing prompt runs the briefing's one-beat update form
 (`../briefing/references/unattended-runs.md`, unattended runs never pause); an older Monday-summary prompt
-runs the morning check.
+runs as the scheduled morning check.
 
 **The last line of every scheduled run.** Every scheduled run ends, after
 its next step, with **one sentence written to be the app's one-line
@@ -49,6 +49,7 @@ character for character. **No label in front of it** (not "Message:", not
 "Summary:", not the schedule). One push per run. With no notification tool,
 nothing more. An interactive session never pushes.
 
-**An older Monday summary line** ("Monday summary: my last 7 days ...", pasted or scheduled, with or without "For
-<account> (project <id>):" in front) runs the morning check (`../weekly-pacing-review/references/morning-check.md`,
-Asked for it, it runs).
+**An older Monday summary line** ("Monday summary: my last 7 days ..."). Beginning "For <account> (project <id>):",
+it is a scheduled prompt and runs as the scheduled morning check: read-only, no offer, no question, ending on the
+one-sentence summary line. Pasted in a chat without that form, it runs as asked
+(`../weekly-pacing-review/references/morning-check.md`, Asked for it, it runs), with the schedule offer.

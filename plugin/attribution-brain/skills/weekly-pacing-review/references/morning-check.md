@@ -59,8 +59,8 @@ comparison read's audit line ends "settings: from the task prompt" (or
   calculator: "Untraced revenue: not calculated in this run; the alert line is 25%
   (generic)."
 
-**Asked for it, it runs.** "Morning check", "Monday summary" or an older Monday summary line ("Monday summary: my
-last 7 days ...") runs the morning check now (its four sections), ending with the scheduled offer in one line, just
+**Asked for it, it runs.** "Morning check", "Monday summary" or an older Monday summary line pasted in a chat
+("Monday summary: my last 7 days ...") runs the morning check now (its four sections), ending with the scheduled offer in one line, just
 above the next step:
 
 > I can run this for you on a schedule in the Claude app, every weekday or once a week; say the word and I will set it up.

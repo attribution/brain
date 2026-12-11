@@ -12,7 +12,7 @@
     {
       "name": "attribution-brain",
       "source": "./plugin/attribution-brain",
-      "description": "Attribution media-buying brains for Claude: a DTC ecommerce brain and a B2B enterprise (closed-won) brain on your Attribution data. A first briefing in plain language, analyses on request, and pages and lists to share.",
+      "description": "Attribution media-buying brains for Claude: a DTC ecommerce brain and a B2B enterprise (closed-won) brain on your Attribution data. A first briefing in plain language, analyses on request, and a dashboard.",
       "author": {
         "name": "Attribution, Inc.",
         "email": "support@attributionapp.com",
