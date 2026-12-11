@@ -88,7 +88,7 @@ Reads:
    attribution covers only the remainder; its share only as served, never "80%+" or "most".
 
 6. **Apply the other B2B gates:**
-   - **Small-N** (the minimum deal count): below the floor, an **observation, not a verdict**.
+   - **Small-N** (the minimum deal count, never applied to opportunities): below the floor, an **observation, not a verdict**.
    - **Maturity in months** (`sales_cycle_days`): recent periods **understate** revenue and recent CPO is
      provisional — not-yet-settled, **not** a channel failing. Settled only from a code-computed age; with no code run,
      "not calculated" and the period provisional.

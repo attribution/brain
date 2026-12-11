@@ -460,6 +460,8 @@ I read <n> reports across your paid, organic, referral and AI-assistant channels
 1. **<objective item: the goal, the floors, each period, the allowance, allocations, fences>.** <(yours) | (generic) | the evidence [Rn]> (the objective items first)
 2. ...
 n. **<the remaining assumptions, numbered on>.** <one-line reason>
+   (B2B, no cycle saved, this item word for word: "Using a generic 90-day sales cycle; B2B deals often take longer.
+   Tell me yours and I'll use it.")
    (the vertical; the money measure; the cycle; how credit is shared, with the
    fractional explainer; the verdict floor and the spend at which a
    zero-everywhere segment becomes test-eligible; the framework; any semantic

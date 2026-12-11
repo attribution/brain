@@ -107,7 +107,7 @@ Read `../../output-formatting/file-producing-outputs.md` (File-producing outputs
 Every read in an analytical output carries one **audit line**: the exact basis, the line the warranty sits above, and
 the one place the translation layer's banned terms belong. Format:
 
-`Audit: <tool> · "<view name>" (<view id>) · <direction> · <window setting, for a lens whose direction uses it> · <model> · <event> · <dates> · <scope, for a read scoped to some lines> · why: <one clause: why this lens and period>`
+`Audit: <tool> · "<view name>" (<view id>) · <direction> · <window setting, for a lens whose direction uses it> · <model> · <event> · <dates> · <scope, for a read scoped to some lines> · <B2B, no cycle saved: sales cycle generic> · why: <one clause: why this lens and period>`
 
 Example (illustrative):
 
