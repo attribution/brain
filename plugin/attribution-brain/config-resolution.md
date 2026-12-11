@@ -28,9 +28,9 @@ through the write gate after the first analysis. A scheduled run asks nothing an
 line. **No project connected:** stop and say the brain is **not bound to a project**:
 
 > This brain isn't bound to a project yet: no Attribution project is connected.
-> Connect one, or ask me to list them, and I'll save it to your setup once you say yes.
+> Connect one. I'll save it to your setup once you say yes.
 
-With no backend that writes (Claude chat outside a Project), the message ends at "or ask me to list them." and the
+With no backend that writes (Claude chat outside a Project), the message ends at "Connect one." and the
 save point's line in `../../state.md` (Read-only mode) follows it.
 
 ### Methodology fields — fall back, but disclose
