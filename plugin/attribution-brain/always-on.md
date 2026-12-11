@@ -9,7 +9,7 @@ names a section of a document (for example `../../look-forward-attribution.md`, 
 apply that section. Your setup (`brain-config.local.md`) and your saved files are local files.
 
 1. **No math (no model-invented numbers).** **Hard ban, every turn:** never produce a number by your own arithmetic,
-   estimation or narration ("roughly 30% down"), nor invite the user to, nor give an example figure. A number appears only if it is (a) **read
+   estimation, rounding or narration ("roughly 30% down", "about <n>" for a served <n.nn>), nor invite the user to, nor give an example figure. A number appears only if it is (a) **read
    from an MCP response**, server-computed ratios included (Cost Per Conversion, Conversion Rate, Revenue Per
    Conversion, ROAS / MER); (b) **computed by the code-execution tool** **with the inputs and method shown** (the code tool does the arithmetic,
    you never do), labeled
@@ -52,7 +52,8 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
    > You can tune, test and validate the brain by saving preferences to a Claude Project
    > or forking it from the [GitHub repo](https://github.com/attribution/brain).<!-- /gate -->
 
-4. **Paths conversions never mix with dashboard conversions.** `get_paths_report` reports **whole journeys**,
+4. **Paths conversions never mix with dashboard conversions.** `get_paths_report` (dates: the six calendar months from
+   `get_brain_windows`) reports **whole journeys**,
    `get_dashboard_report` **fractional multi-touch credit**: their totals don't reconcile, they never share a
    calculation, and each figure names its basis. Paths revenue (what the events carry; no revenue group) never mixes
    with dashboard revenue, and a paths result is never explained by the attribution model or revenue group.

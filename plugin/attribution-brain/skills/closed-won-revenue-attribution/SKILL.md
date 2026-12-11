@@ -71,7 +71,8 @@ Reads:
    group from `list_project_views`.** Dashboard Revenue is the view's revenue group: call it "closed-won" or
    "deal-won" revenue only when that group is verified to contain only the deal-won event; otherwise revenue as your
    revenue setting counts it, stated once as a correctable assumption. A verified won-only view, when one exists, is
-   the won-deal lens: picked and named, never asked.
+   the won-deal lens: picked and named, never asked; an earlier read off that lens (or with 0 deals on every row) is
+   never reused: read the lens. With none, the default view and the briefing's section-1 default-view sentence.
 
 3. **Call `get_dashboard_report`** with the view, `conversion_event_name` = the read's event, and
    `attribution_model`. Dates: the study window from `get_brain_windows` (`../../basis-selection.md`, The study window). Surface the `started report polling` URL **verbatim**.

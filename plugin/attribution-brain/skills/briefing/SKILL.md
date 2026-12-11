@@ -453,6 +453,7 @@ I read <n> reports across your paid, organic, referral and AI-assistant channels
   `Audit: <tool> · "<view>" (<id>) · <direction> · <window, backward lenses only> · <model> · <event> · <dates> · <B2B, no cycle saved: sales cycle generic> · why: <reason>`
 - ... (every [Rn] carries its own audit line)
 `Audit: window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)` (the window mode's last line, word for word; B2B "sales cycle <n> days"; "window: not calculated (no window tool)" with no window tool)
+<no saved binding, word for word: "I'm reading your default view, <view> (<event>, <model>); tell me if another fits better.">
 <B2B, no cycle saved, word for word on every road: "Using a generic 90-day sales cycle; B2B deals often take longer. Tell me yours and I'll use it.">
 `Audit: Study reads: <n> of <m> (presence check: <[Rk] on "<view>" | the main read, already the widest backward view on this revenue setting | none, no backward view counts revenue this way>; tie-breaker: <[Rk] | none, no other <type> view counts revenue this way>). Figures: served figures exact, as served; only percentages calculated by code are rounded, by the code tool. Shares and sums: code tool, inputs shown inline. Calculations: <runtime from the probe | calculator: none (local surface)>. Reads issued together: <n> (<the read keys in the largest batch>). Settings: <from this Project | from the attached file | from the task prompt | said in this chat | generic (none saved)>; yours: <the items set, each "(yours)", or none>. Dating reads: <n> of 3.`
 
