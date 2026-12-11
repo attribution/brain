@@ -39,8 +39,7 @@ failing: a watch re-checked one sales cycle past the cohort window's end, or a t
 
 ## DF-TEST - B2B override
 
-- **Minimum duration:** one full sales cycle. **Sales cycle not set:** no test length or re-check date here; ask once,
-  in plain words, how long deals take to close (never in a scheduled run).
+- **Minimum duration:** one full sales cycle.
 - **Adjudicating metric:** deal creation in the affected segments from every source, plus the Unknown-Source share, on
   the same view, model, and conversion event as the read that fired the test.
 

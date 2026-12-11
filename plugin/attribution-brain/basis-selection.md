@@ -150,9 +150,7 @@ Dates are never worked out in the model's head. **At the start of the
 session's first analysis (and in a scheduled run)** the brain calls
 `get_brain_windows` with `as_of` (the session's as-of date), `brain` and
 `horizon_days` (the settling horizon in force, or your sales cycle on B2B),
-once, on every surface. **B2B, sales cycle not set:** no made-up number:
-leave `horizon_days` out if the tool allows, every read provisional; if it is
-required, ask for the cycle first (scheduled: as With no window tool). It returns the as-of date, the horizon, the window,
+once, on every surface. It returns the as-of date, the horizon, the window,
 the prior window, the recent-change pair, the year-ago pair (ecommerce: 364
 days back, Monday against Monday; B2B: the same quarter last year) and the six
 calendar months; **every read in the session uses those returned dates**. Its
@@ -160,7 +158,7 @@ last line is **the window line**, word for word:
 
 `window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)`
 
-(B2B: "sales cycle <n> days", or "sales cycle not set", in place of "horizon <n> days"). The briefing's
+(B2B: "sales cycle <n> days" in place of "horizon <n> days"). The briefing's
 study audit and the page's appendix carry it; the dashboard's data file holds
 it (`meta.window_line`) and the renderer refuses a page whose window line
 differs from its own dates.

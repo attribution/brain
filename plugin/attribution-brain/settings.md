@@ -248,7 +248,7 @@ The customer can set any item in plain words: "my target is 3x", "assumption
    ```
    Your settings for <account> (project <id>):
    - revenue setting: <the revenue setting's name> (set in Attribution)
-   - sales cycle: <n> days (yours) | not set
+   - sales cycle: <n> days (<yours | generic>)
    - goal: <pipeline volume | won revenue | cost per deal | blended> (<yours | generic>)
    - payback target: <n> months (<yours | generic>)
    - cost-per-opportunity target: <$n, or none> (<yours | generic>)
@@ -298,7 +298,7 @@ holding only the items the customer set (generic values are never written):
 The clause's words, one per item set, separated by semicolons: "target <n>x"
 (the paid return target, which is the all-year paid floor: one item, one word;
 "paid floor" is written only inside a period's part); "<line> target <n>x"
-(one per line); "settling horizon <n> days" (B2B: "sales cycle <n> days" or "sales cycle not set");
+(one per line); "settling horizon <n> days" (B2B: "sales cycle <n> days");
 "goal <efficiency | growth | new customers | repeat profit>" (B2B: "goal
 <pipeline volume | won revenue | cost per deal>"; blended, the generic value,
 is never written); "verdict minimum spend $<n>"; "review line a $<n> loss";

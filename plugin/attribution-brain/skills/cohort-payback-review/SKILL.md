@@ -182,7 +182,7 @@ Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when y
 
 **The ladder bounds the verb** (`DF-LADDER`). Matured cohorts that pay back (B2B: inside target) sit on the hold
 rung; a young or still-accruing cohort is watch-only (`DF-MATURITY`), with a re-check dated one cohort period past the
-cohort window's end (B2B: one sales cycle; not set, none, `DF-TEST`). B2B: a sub-floor channel stays out of the box (`DF-FLOOR`), fenced as
+cohort window's end (B2B: one sales cycle). B2B: a sub-floor channel stays out of the box (`DF-FLOOR`), fenced as
 watching-not-acting with its metric and re-check.
 
 **Handoff for losers: to an experiment, not a reallocation.** A verdict-eligible loser (matured and not breaking
