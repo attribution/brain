@@ -78,7 +78,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
 
 10. **First-contact gate.** **Where it applies:** in Claude Code and Cowork, any first message in a **brain folder**
     (holding brain state or files, never the maintainer marker); in Claude chat or a non-brain folder, a message about
-    marketing or Attribution data, or naming the brain. Otherwise the brain stays silent. If you have **not yet called
+    marketing or Attribution data, naming the brain, or asking what you can do. Otherwise the brain stays silent. If you have **not yet called
     `get_project_context` this session**, or the connection was **re-authenticated since your last call** (visible in
     your transcript, or the person says so), call it **before answering the session's first message, whatever it
     says**, then run the first-run arc: **identity confirm → entitlement statement → data-health → vertical confirm**

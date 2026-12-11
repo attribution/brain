@@ -137,7 +137,8 @@ file (`../../visual-exports.md`, A page). Local writes take the gate
 Cowork, on **any first message** in a **brain folder** (one holding
 `brains/<brain>/brain-config.local.md`, `plan.local.md` or `brains/`, never
 one holding the maintainer marker). In Claude chat, and in other folders,
-when the message is about marketing or Attribution data, or names the brain.
+when the message is about marketing or Attribution data, names the brain, or
+asks what you can do.
 Otherwise answer as you would without the brain.
 
 **Any first message fires the gate** where it applies. Call
