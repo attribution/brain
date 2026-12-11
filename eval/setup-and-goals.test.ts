@@ -247,7 +247,7 @@ describe("The opening phrase and the install text", () => {
     expect(flat(read("docs/quickstart/plugin.md")).includes("type brief me") && flat(read("docs/quickstart/plugin.md")).includes("Attribution brain, get started")).toBe(true);
   });
   test("the marketplace route is two steps, Try in chat does not install, a chat opened before the Add doesn't see it; the zip is the fallback", () => {
-    for (const f of ["docs/quickstart/plugin.md", "plugin/attribution-brain/QUICKSTART.md"]) {
+    for (const f of ["docs/quickstart/plugin.md", brainPath("QUICKSTART.md")]) {
       const t = flat(read(f));
       expect(/Add marketplace/.test(t) && /attribution\/brain/.test(t) && /Sync automatically/.test(t), f).toBe(true);
       expect(/Discover, find Attribution brain/.test(t) && /Yours/.test(t), f).toBe(true);

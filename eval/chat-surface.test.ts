@@ -50,7 +50,7 @@ describe("The opening phrase names the brain", () => {
     for (const p of ["Attribution brain, get started", "start the Attribution brain", "open my Attribution brain", "\"hi,\" \"go,\""]) expect(d.includes(p), p).toBe(true);
   });
   test("the guides use it; no bare \"get started\" is offered as the phrase", () => {
-    for (const f of ["docs/quickstart/plugin.md", "docs/dev/DEVELOPING.md", "plugin/attribution-brain/QUICKSTART.md", "docs/acceptance/coldstart-chat.md"]) {
+    for (const f of ["docs/quickstart/plugin.md", "docs/dev/DEVELOPING.md", brainPath("QUICKSTART.md"), "docs/acceptance/coldstart-chat.md"]) {
       const t = flat(read(f));
       expect(t.includes("Attribution brain, get started"), f).toBe(true);
       expect(/(?<!Attribution brain, )get started/i.test(t.replace(/Attribution brain, get started/g, "")), `${f}: a bare get started`).toBe(false);
@@ -219,7 +219,7 @@ describe("Claude's own memory in chat is the customer's setting", () => {
   test("the plugin Quickstart (the chat tour) says so once; the READMEs leave it to the guide", () => {
     const q = flat(read("docs/quickstart/plugin.md"));
     expect(/Claude's own memory is your setting, not the brain's\./.test(q) && /Settings, then Capabilities/.test(q) && /the plugin can't change your setting/i.test(q)).toBe(true);
-    expect(flat(read("plugin/attribution-brain/QUICKSTART.md")).split("Claude's own memory is your setting").length - 1).toBe(1);
+    expect(flat(read(brainPath("QUICKSTART.md"))).split("Claude's own memory is your setting").length - 1).toBe(1);
     for (const f of ["README.md", "plugin/attribution-brain/README.md"]) expect(/Claude's own memory/.test(read(f)), f).toBe(false);
   });
 });

@@ -35,7 +35,7 @@ This connection can run every analysis in the brain; brain version 1.1.0 (a1b2c3
 
 No saved settings in this Project, so I'm using generic starting values.
 
-New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).
+New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md).
 
 Need help? Ask me 'what can you do'.
 
@@ -61,7 +61,7 @@ No saved settings in this chat, so I'm using generic starting values; tell me an
 
 Start this chat inside a Claude Project and I can save your settings and plan there.
 
-New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).
+New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md).
 
 Need help? Ask me 'what can you do'.
 

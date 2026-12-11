@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SYNTHETIC_IDS, checkSkillNames, scanLine } from "../scripts/name-check.js";
 import { bannedOnSurface, customerSurface } from "./helpers/jargon.js";
-import { brainDocPath, docPath, golden, goldenPath, packageVersion, PLUGIN_DIR as PLUGIN_OUT, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, brainDocPath, docPath, golden, goldenPath, packageVersion, PLUGIN_DIR as PLUGIN_OUT, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Plugin only, settings in conversation, multi-account. Synthetic names only.
 
@@ -309,7 +309,7 @@ describe("The Claude Project route; the vendor store keeps the block", () => {
     expect(/^## 2\. Make a Claude Project for your account$/m.test(q)).toBe(true);
     expect(/add the two files the brain gives|Keep your settings and plan/.test(q)).toBe(false);
     expect(/VERIFY-IN-APP: the owner tests this route live before this text is final/.test(q)).toBe(false);
-    expect(/VERIFY-IN-APP/.test(read("plugin/attribution-brain/QUICKSTART.md"))).toBe(false);
+    expect(/VERIFY-IN-APP/.test(read(brainPath("QUICKSTART.md")))).toBe(false);
   });
   test("the state interface keeps the block as the one format, for the vendor backend too", () => {
     const s = flat(read(docPath("state")));

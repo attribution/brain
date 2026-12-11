@@ -311,7 +311,7 @@ describe("Any first message starts the briefing", () => {
       expect(/type "?get started"?|Type "get started"|type get started/i.test(t), `${f}: tells the customer to type get started`).toBe(false);
     }
     expect(/send any message/.test(flat(readUtf8("docs/dev/DEVELOPING.md")))).toBe(true);
-    for (const f of ["docs/dev/DEVELOPING.md", "docs/quickstart/plugin.md", "plugin/attribution-brain/QUICKSTART.md"]) {
+    for (const f of ["docs/dev/DEVELOPING.md", "docs/quickstart/plugin.md", brainPath("QUICKSTART.md")]) {
       expect(flat(readUtf8(f)).includes("Attribution brain, get started"), `${f}: the opening phrase`).toBe(true);
     }
   });

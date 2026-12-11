@@ -21,6 +21,10 @@
   be written under your exports folder after a yes; it is now shown in the conversation. A page data file is no longer kept, so a page is rebuilt from fresh reads, not redrawn from a saved file.
 - **Where the app you are using does not show pages,** the brain says so in one line and points you to Claude on the
   web or the desktop app.
+- **The brain's rule documents now come from the Attribution MCP,** each read at the step that uses it; its rules and
+  answers are the same. If your connection cannot send one, the brain says so in one line and stops that step. The
+  Quickstart is now at https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md: asked for the tour
+  before Attribution is connected, the brain gives you that link, and reads the Quickstart with you once you connect.
 
 ## 1.4.4 (2026-12-03)
 

@@ -1,5 +1,5 @@
 /**
- * The capability map: the plugin's capability-map.md is the one copy of every line and pointer.
+ * The capability map: the brain's capability-map.md (served-docs/) is the one copy of every line and pointer.
  *
  * Section 3 ("Every line": id, group, brain, skill, ability, example) and section 2 ("The capability pointers":
  * skill, condition, target, line) are the declarations. A line's brain is its skill's brain (the skill's metadata
@@ -8,7 +8,7 @@
  *
  *   served-docs/capability-map.md                section 1, the answer to "what can you do" per brain
  *   docs/quickstart/plugin.md                    the "What you can ask" list between the capability-map markers
- *                                                (npm run quickstart then writes it into the plugin's QUICKSTART.md)
+ *                                                (npm run quickstart then writes it into served-docs/QUICKSTART.md)
  *
  *   npm run capability-map
  *

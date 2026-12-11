@@ -40,8 +40,8 @@ describe("The capability map: its tables are the declarations; section 1 and the
     expect(q.indexOf("## 5. What to try next") < q.indexOf(LIST_START) && q.indexOf(LIST_START) < q.indexOf("## 6. What it will never do")).toBe(true);
     for (const f of ["README.md", "plugin/attribution-brain/README.md"]) expect(read(f).includes(LIST_START), f).toBe(false);
     // The rendered Quickstarts carry the list without the markers.
-    expect(read("plugin/attribution-brain/QUICKSTART.md").includes(readmeList().split("\n")[2])).toBe(true);
-    expect(/capability-map:start/.test(read("plugin/attribution-brain/QUICKSTART.md"))).toBe(false);
+    expect(read(brainPath("QUICKSTART.md")).includes(readmeList().split("\n")[2])).toBe(true);
+    expect(/capability-map:start/.test(read(brainPath("QUICKSTART.md")))).toBe(false);
   });
   test("every line and pointer names a skill in the plugin, at its skill's brain; the builder checks every field", () => {
     const brainOf = new Map(pluginSkills().map((s) => [s.name, s.brain]));

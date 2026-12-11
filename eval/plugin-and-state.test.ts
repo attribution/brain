@@ -44,7 +44,7 @@ describe("The plugin folder: layout, manifest, version", () => {
     const files = walk(OUT);
     // The plugin's own marketplace.json is gone; the repository's marketplace serves it.
     expect(files.includes(".claude-plugin/marketplace.json")).toBe(false);
-    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE", "QUICKSTART.md"]) {
+    for (const f of [".claude-plugin/plugin.json", ".mcp.json", "always-on.md", "README.md", "LICENSE"]) {
       expect(files.includes(f), f).toBe(true);
     }
     expect(files.includes("always-on.compact.md")).toBe(false); // retired in step 5(a)
@@ -79,7 +79,7 @@ describe("The plugin folder: layout, manifest, version", () => {
   });
 
   test("README: what it is and where the guide is; the guide says how to use it and what data it sends; LICENSE as the repository's", () => {
-    expect(P("README.md").includes("[QUICKSTART.md](QUICKSTART.md)")).toBe(true);
+    expect(P("README.md").includes("[QUICKSTART.md](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md)")).toBe(true);
     const q = P("QUICKSTART.md");
     for (const h of ["## 1. What you need", "## 4. Your first chat", "## 6. What it will never do"]) expect(q.includes(h), h).toBe(true);
     expect(q.includes("https://mcp.attributionapp.com/mcp")).toBe(true);

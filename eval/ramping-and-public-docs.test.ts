@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bannedOnSurface } from "./helpers/jargon.js";
-import { brainDocPath, docPath, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, brainDocPath, docPath, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Ramping and delta briefings, the customer docs, the first reply, the public gate and the pages' banned words. One
 // block per requirement.
@@ -200,7 +200,7 @@ describe("The small fixes", () => {
 
 const SEVEN = ["## 1. What you need", "## 2. Make a Claude Project for your account", "## 3. Install the plugin", "## 4. Your first chat",
   "## 5. What to try next", "## 6. What it will never do", "## 7. Feedback"];
-const CUSTOMER_DOCS = ["docs/quickstart/plugin.md", "plugin/attribution-brain/QUICKSTART.md"];
+const CUSTOMER_DOCS = ["docs/quickstart/plugin.md", brainPath("QUICKSTART.md")];
 /** The customer's text: maintainer comments are stripped from every rendering, so they are not the customer's to read. */
 const noComments = (s: string) => s.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -260,7 +260,7 @@ describe("The customer docs: seven sections in order, nothing else first, no fol
 });
 
 describe("The first reply: New here?, while the Project has no settings doc for the account", () => {
-  const LINE = "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).";
+  const LINE = "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md).";
   test("rule 10 carries it in the rules file", () => {
     for (const f of ["plugin/attribution-brain/always-on.md"]) {
       const t = flat(read(f));
@@ -371,7 +371,7 @@ describe("The stranger install test", () => {
     const T = read("docs/acceptance/stranger-install-test.md");
     expect(T.includes("Type **attribution/brain** and click **Sync**")).toBe(true);
     const order = ["Connected to **[account] (project [id])**", "This connection can run every analysis in the brain; brain version [version] ([commit])",
-      "No saved settings in this Project, so I'm using generic starting values.", "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/plugin/attribution-brain/QUICKSTART.md).",
+      "No saved settings in this Project, so I'm using generic starting values.", "New here? [Read the Quickstart](https://github.com/attribution/brain/blob/main/served-docs/QUICKSTART.md).",
       "Need help? Ask me 'what can you do'.", "Is **[account] (project [id])** the account you want to analyze?"];
     const at = order.map((l) => T.indexOf(l));
     for (let i = 0; i < order.length; i++) expect(at[i], order[i]).toBeGreaterThan(-1);
