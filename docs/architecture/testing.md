@@ -120,9 +120,11 @@ Why these rules are always-on rather than skill-level is in [always-on rationale
 
 ### Goldens
 
-A golden is a pinned example output, built from synthetic fixtures, that lives in its skill's examples folder (`plugin/attribution-brain/skills/<name>/examples/`)
-(for one that spans skills, the skill whose step produces its opening line). Goldens ship inside the plugin but
-are read only by tests. Tests never spell a golden's path; they reach it through `scripts/plugin-paths.ts`:
+A golden is a pinned example output, built from synthetic fixtures, that lives in its skill's folder under
+`eval/goldens/<name>/` (for one that spans skills, the skill whose step produces its opening line). Goldens sit
+outside the plugin and are read only by tests; the guards read them with the plugin's files (`shippedFiles()` in
+`scripts/guards/lib.ts`), so they are held to the same checks. Tests never spell a golden's path; they reach it
+through `scripts/plugin-paths.ts`:
 
 - `golden(skill, name)`: the path from the home skill and the file name;
 - `goldenPath(name)`: the path from the name alone, for a test that builds the name from a variable (it throws on an

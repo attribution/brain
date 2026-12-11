@@ -234,4 +234,4 @@ never said the words are kept, and on Claude Code the opening working line was p
 runs. The rule says it once, for every line any rule or skill quotes as the brain's words, including the save
 point's line, and points at the audit line's form rather than restating it. It is always-on because the reply before
 the yes is built before any skill is chosen. Home: `plugin/attribution-brain/always-on.md`; the words themselves stay
-where each line is quoted, and the goldens under `plugin/attribution-brain/skills/orientation/examples/` hold them.
+where each line is quoted, and the goldens under `eval/goldens/orientation/` hold them.

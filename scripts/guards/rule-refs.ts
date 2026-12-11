@@ -3,7 +3,7 @@
  * ("always-on rule N", "CLAUDE.md rule N", "SPEC §8 rule N"), each with its file, line, location, form, numbers,
  * syntax and sentence. The Part C report counts them and eval/part-c.test.ts holds the count outside golden bodies to 0.
  */
-import { shippedFiles, type ShippedFile } from "./lib.js";
+import { isGolden, shippedFiles, type ShippedFile } from "./lib.js";
 
 export type Form = "bare" | "always-on" | "claude-md" | "spec" | "list";
 export type Location = "body" | "frontmatter" | "preamble" | "golden-header" | "golden-body" | "docstring" | "comment" | "code";
@@ -51,7 +51,7 @@ const flat = (t: string) => t.replace(/\n[ \t]*(?:>[ \t]*)*/g, " ").replace(/\s+
 /** The location of an offset in a file: a golden's header or body, the rules file's preamble, frontmatter, code. */
 function locate(f: ShippedFile, at: number): Location {
   const t = f.text;
-  if (/\/examples\/[^/]+\.md$/.test(f.rel)) {
+  if (isGolden(f.rel)) {
     const open = t.lastIndexOf("<!--", at);
     return open >= 0 && t.indexOf("-->", open) > at ? "golden-header" : "golden-body";
   }

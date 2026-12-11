@@ -7,13 +7,13 @@ ecommerce, and B2B Enterprise SLG's closed-won half). What it never changes is s
 
 ## What this repository is
 
-- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document, brain config and
-  golden. Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
+- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document and brain config.
+  Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
   with `claude --plugin-dir plugin/attribution-brain`.
 - **Beside it:** the page renderer (`renderer/`, the repository's one program: it does not ship in the plugin, and
-  Attribution's MCP server runs it), the tests (`eval/`), the plugin eval cases (`plugin/evals/`), the tooling and
-  audit scripts (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The operator harness lives in the private repository
-  attribution/brain-ops.
+  Attribution's MCP server runs it), the tests (`eval/`, the goldens in `eval/goldens/`), the plugin eval cases
+  (`plugin/evals/`), the tooling and audit scripts (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The operator
+  harness lives in the private repository attribution/brain-ops.
 - **Distribution:** the repository's marketplace (`.claude-plugin/marketplace.json`) has one entry, the plugin folder.
   Customers add it and install the plugin; an install moves only when the version changes ("How a release is cut").
 - **Stack:** the skills and brain configs are Markdown, and an MCP call inside a skill is prose ("call

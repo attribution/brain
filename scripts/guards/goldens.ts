@@ -1,5 +1,5 @@
 /**
- * Phase 2 input: where each golden lives by the skill it exercises (examples/).
+ * Phase 2 input: where each golden lives by the skill it exercises (eval/goldens/<skill>/).
  *
  * A golden's skills come from three signals, in order:
  *   1. its file name starts with a skill's name ("profit-leak-finder.2024-07-01_...md");
@@ -94,7 +94,7 @@ export function goldensReport(g = goldens()): string {
     `Calls to the golden helpers (golden, goldenPath, goldenNames) in test and script source: ${refs}.`,
     `Leakage in the goldens (Phase 1 patterns): ${leaks.filter(([, n]) => n).map(([l, n]) => `${l} ${n}`).join(", ")}; in all ${fmt(sum(leaks.map(([, n]) => n)))}.`,
     "",
-    mdTable(["Skill (examples/ home)", "Goldens"], [...perSkill.entries()].sort((a, b) => b[1] - a[1])),
+    mdTable(["Skill (eval/goldens/ home)", "Goldens"], [...perSkill.entries()].sort((a, b) => b[1] - a[1])),
     "",
     "Goldens that span more than one skill:",
     "",
