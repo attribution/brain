@@ -79,7 +79,7 @@ not name it is maintainer work.
 
 ## Before you push
 
-1. `npm run capability-map` when a line in the capability map's tables changed (it redraws the map's answer section
+1. `npm run capability-map` when a line in the capability lines (`docs/capability-lines.md`) changed (it redraws the map's answer section
    and the Quickstart source's list), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md` from
    `docs/quickstart/plugin.md`). The tests fail when either copy no longer matches its source.
 2. `npm run check`, then `npm run validate-plugin` (CI runs it too).

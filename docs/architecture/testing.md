@@ -27,7 +27,7 @@ read-only, by the owner (the procedure lives in the private repository attributi
 | `npm run validate-framework` | Checks a decision framework's structure (its section ids and named fields), `scripts/validate-framework.ts`. |
 | `npm run brain-refs` | Lists every path the brain's text names for a document, with the document it means and any section as its heading is written, and exits 1 on any that does not resolve in the plugin (`scripts/build-brain-refs.ts`). |
 | `npm run brain-tools` | Writes `brain-tools.json` from the brain's text: every Attribution tool and Projects method it uses, with the parameters it names and whether it is used only when the connection offers it (`optional`) (`scripts/build-brain-tools.ts`). |
-| `npm run capability-map` | Redraws the capability map's answer section, and the "What you can ask" list in `docs/quickstart/plugin.md`, from the map's tables. |
+| `npm run capability-map` | Redraws the capability map's answer section, and the "What you can ask" list in `docs/quickstart/plugin.md`, from `docs/capability-lines.md`. |
 | `npm run quickstart` | Writes the plugin's `QUICKSTART.md` (and a printable HTML page under `dist/`) from `docs/quickstart/plugin.md`. |
 | `npm run plugin-zip` | Archives the committed plugin folder for Claude chat's upload. |
 
@@ -159,7 +159,7 @@ baseline; one step scoring worse is a no-go. The release checklist in `docs/dev/
 ## Before you push
 
 1. `npm run check`: lint, type check, tests, name check. All must pass.
-2. If you edited the capability map's tables, run `npm run capability-map` and then `npm run quickstart` (the first
+2. If you edited the capability lines (`docs/capability-lines.md`), run `npm run capability-map` and then `npm run quickstart` (the first
    rewrites `docs/quickstart/plugin.md`, from which the second writes `QUICKSTART.md`); if you edited only
    `docs/quickstart/plugin.md`, `npm run quickstart`. Commit what they write; the suite fails on a stale copy.
 3. If you touched a manifest, `npm run validate-plugin` (the suite skips it without the `claude` CLI).
