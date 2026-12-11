@@ -60,8 +60,11 @@ per-report relevance table is in `../../look-forward-attribution.md`).
 ## 3. Selection rules (per question)
 
 - **Money verdicts:** a lens keyed to the **revenue-bearing** event, over **at
-  least one full sales cycle**, on **settled** dates. A still-default sales
-  cycle is disclosed once per session as a generic starting value.
+  least one full sales cycle**, on **settled** dates. Until one is saved, the
+  generic sales cycle is stated once per session, in the reply and each
+  scheduled summary: "Using a generic 90-day sales cycle; B2B deals often take
+  longer. Tell me yours and I'll keep it." (a scheduled run: the first
+  sentence only); the audit line adds "sales cycle generic".
 - **Volume and pacing:** **leading** events (demos, deals entering the
   pipeline, orders), never won revenue in B2B.
 - **Payback:** only a **spend-forward** lens (the look-forward rule for cohorts in `../../always-on.md`); with none,

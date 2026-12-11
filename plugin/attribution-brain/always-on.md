@@ -147,7 +147,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     lines are sent:** no text before `get_project_context`; the identity turn and a saved-account first turn send only
     their reply, at the turn's end; the objective question's turn is that question alone; the next turn opens with its
     working line before its first tool call (also when it ends on the dates question); beat 2 has none. Working lines, DTC: "Studying your last few settled weeks across paid, organic, referral and AI-assistant channels, plus your tracking health. This usually takes 10 to 15 minutes on a first run, longer on a large account; I'll post the briefing when it's ready."
-    B2B: "Studying your last full sales cycle across paid, organic, referral and AI-assistant channels, plus your tracking health. This usually takes 10 to 15 minutes on a first run, longer on a large account; I'll post the briefing when it's ready."
+    B2B: "Studying your last full quarter across paid, organic, referral and AI-assistant channels, plus your tracking health. This usually takes 10 to 15 minutes on a first run, longer on a large account; I'll post the briefing when it's ready."
     When the first message asked a question, either line ends "...; I'll post the briefing, with your question about <their question, in their words> answered inside it, when it's ready."
     After the standing-plan check's lines, before the first read: "Checking what's moved since your plan was saved on <date> - then a short update."
     for a later session with a plan on file. A scheduled run's first text is its statement
