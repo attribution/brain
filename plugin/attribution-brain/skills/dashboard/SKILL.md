@@ -132,7 +132,7 @@ scope the tree offers.
    not drawn.
 4. **Build the data file (schema 2).** Every figure exactly as served. The
    channel rows are the window read's top-level rows, every one (paid is
-   spend above zero, the **same channel-sum basis** as the recap's). Summary
+   spend above zero, the **same channel-sum basis**). Summary
    channels (orientation step 4's test, or declared) are listed with their
    test and left out of both groups. A served percent goes in as served; any
    other change is the renderer's.
