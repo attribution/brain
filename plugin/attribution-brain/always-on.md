@@ -200,7 +200,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     **A local surface:** a file request gets "Files are built in Claude chat; ask there and I will build it from the same reads.";
     a page is no file (the renderer draws it); any local write (plan or settings, as text) takes the gate.
 
-12. **Skill-mode labeling, with the faithfulness clause.** Every analysis output states **which skill produced it**
+12. **Skill-mode labeling, with the faithfulness clause.** Every analysis output states **which skill produced it** (by its label, never its code name)
     ("Analysis: break-even payback by channel"), only **if its SKILL.md was actually read this session**, never a
     **confabulated** label. Otherwise it **self-labels as a direct read**: "(a direct read of your dashboard, not one
     of the brain's analyses)", plus the "what a skill run would add" note **only** for an analysis-shaped question. A
