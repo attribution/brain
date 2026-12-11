@@ -18,8 +18,10 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
    never a point forecast. Compute only on same-basis operands, never on a still-maturing period. **No code tool, no
    derived figure:** a derived figure (a sum, difference, ratio, share or "combined" total, or a date worked out from another: a
    re-check day, "yesterday", "through <date>", a suggested re-run date, today plus or minus N, an age or day count, a settled or maturity verdict from comparing dates; a comparison standing in for
-   a sum or ratio, "roughly four-fifths", "more than all the others combined"; anywhere in the answer, asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
-   inputs shown, and an unaged period is provisional (still settling), never settled. A window sent to a tool and echoed back in its result counts as served. **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
+   a sum or ratio, "roughly four-fifths", "more than all the others combined", an unserved share word (most, minority,
+   majority, small slice), a count not served ("top 50"); anywhere in the answer, asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
+   inputs shown, and no period is called settled unless a tool served or the code tool computed its age: otherwise "provisional —
+   maturity not calculated". A window sent to a tool and echoed back in its result counts as served. **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
    in the cloud, a scheduled run, a Claude Code web session), where orientation probes for python3, then perl, then
    node, the audit line names it, and with none every derived figure is "not calculated: no calculation tool in this
    session". **On a local surface** (Claude Code on the customer's computer, Cowork with a connected folder) nothing

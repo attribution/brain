@@ -161,7 +161,7 @@ setting counts it" with the correctable assumption>
 <recent periods understate revenue — deals lag the cycle; not a failing channel>
 
 [### Target
-<served CPO vs cpo_target if set; else "no per-opportunity target set — comparison skipped">
+<served CPO vs your per-opportunity target if set; else "no per-opportunity target set — comparison skipped">
 (No opportunity→won rate — that is the deferred stage-level half.)]
 
 Next: <one specific next step>.
