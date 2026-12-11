@@ -11,6 +11,7 @@
   "zip": "attribution-brain-1.2.1-test-23b1dcc.zip (b35d847)",
   "listed": 21,
   "without": 0,
-  "main": "3 of 21 without (break-even-payback-by-channel, budget-reallocation-grounded, mmm-export) at 13,226"
+  "main": "3 of 21 without (break-even-payback-by-channel, budget-reallocation-grounded, mmm-export) at 13,226",
+  "since": "mmm-export has since moved to its own plugin, attribution-mmm-export; the brain lists 20 skills"
  }
 }
