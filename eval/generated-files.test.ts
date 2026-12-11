@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { LIST_CARRIERS, LIST_END, LIST_START, answerFor, capabilityMap, readCapabilities, readmeList } from "../scripts/build-capability-map.js";
-import { IN_PLUGIN_COPY, PLUGIN_COPY, pluginQuickstart } from "../scripts/build-quickstart.js";
+import { IN_PLUGIN_COPY, PLUGIN_COPY, inPluginQuickstart, pluginQuickstart } from "../scripts/build-quickstart.js";
 import { REAL_TREES, brainRefs, inPlugin, namedRefs, namesPart, partNames, rawHeadings } from "../scripts/build-brain-refs.js";
 import { BRAIN_TOOLS, brainTools, renderTools } from "../scripts/build-brain-tools.js";
 import { REPO_ROOT, brainAbs, docPath, pluginSkills, rootDocs, withTopics } from "../scripts/plugin-paths.js";
@@ -95,7 +95,7 @@ describe("The capability map: a line's brain is its skill's brain field", () => 
 describe("The Quickstart", () => {
   test("QUICKSTART.md and the plugin's copy are its source's clean text (run npm run quickstart)", () => {
     expect(readFileSync(PLUGIN_COPY, "utf8")).toBe(pluginQuickstart());
-    expect(readFileSync(IN_PLUGIN_COPY, "utf8")).toBe(pluginQuickstart());
+    expect(readFileSync(IN_PLUGIN_COPY, "utf8")).toBe(inPluginQuickstart());
   });
   test("no maintainer or VERIFY flag, comment or screenshot slot reaches QUICKSTART.md", () => {
     expect(/VERIFY|<!--|\[\[SCREENSHOT/.test(readFileSync(PLUGIN_COPY, "utf8"))).toBe(false);

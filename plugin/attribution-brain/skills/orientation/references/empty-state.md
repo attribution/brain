@@ -38,8 +38,8 @@ error:
 - **Offer the tour here, in the empty state only**, in one line: "Want a quick
   tour of how this works? I can walk you through the Quickstart in short
   steps." On a yes, its link first, [Read the Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md);
-  once connected, read `../../QUICKSTART.md` (the plugin's copy) aloud one
-  section at a time, asking before each next one. **A live tally in the
+  once connected, read `../../QUICKSTART.md` (the plugin's copy; its capability list is
+  `../../capability-map.md`, section 1, Either brain) aloud one section at a time, asking before each next one. **A live tally in the
   tour:** a count of this session's report reads counts **every report call
   once, a comparison included**, as the audit line does, from the session's
   read list, never memory; when unsure, list the reads.

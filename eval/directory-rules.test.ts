@@ -7,6 +7,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { describe, expect, test } from "vitest";
 import { PLUGIN_DIR, REPO_ROOT, pluginSkills, rootDocs } from "../scripts/plugin-paths.js";
+import { inPluginQuickstart } from "../scripts/build-quickstart.js";
 
 const walk = (d: string, base = d): string[] =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base)
@@ -118,9 +119,10 @@ describe("Every shared document ships once, in the plugin, and the plugin ships 
     for (const b of ["dtc-ecommerce", "b2b-enterprise-slg"]) for (const n of ["brain-config.md", "decision-framework.md"]) {
       expect(FILES.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n}`).toEqual([`brains/${b}/${n}`]);
     }
-    // The Quickstart: one copy in the plugin, at its root (the tour reads it), the same text as the repository's.
+    // The Quickstart: one copy in the plugin, at its root (the tour reads it), the repository's text with the
+    // capability list as a pointer to the capability map (inPluginQuickstart).
     expect(FILES.filter((f) => path.basename(f) === "QUICKSTART.md")).toEqual(["QUICKSTART.md"]);
-    expect(bytes("QUICKSTART.md").toString("utf8")).toBe(readFileSync(path.join(REPO_ROOT, "QUICKSTART.md"), "utf8"));
+    expect(bytes("QUICKSTART.md").toString("utf8")).toBe(inPluginQuickstart());
   });
 
   test("no skill folder in the plugin holds a copy of a shared document: SKILL.md, orientation's VERSION and references", () => {
