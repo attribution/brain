@@ -26,7 +26,7 @@ decision framework. Two brains ship:
 - **B2B Enterprise SLG, closed-won half** (`b2b-enterprise-slg`), whose north
   star is closed-won payback and pipeline efficiency. Its skills read won deals
   and opportunities; stage-to-stage rates are declined
-  (`plugin/attribution-brain/skills/cost-per-opportunity/SKILL.md`).
+  (`plugin/attribution-brain/skills/closed-won-revenue-attribution/SKILL.md`).
 
 The second brain's job is to prove the pattern carries to a business of a
 different shape, not just to add skills. Its objective differs from DTC's, and
@@ -97,7 +97,7 @@ skill.
 
 - **DTC:** `profit-leak-finder`, `budget-reallocation-grounded`,
   `weekly-pacing-review`, `new-vs-returning-split`.
-- **B2B:** `cost-per-opportunity`, `closed-won-revenue-attribution`.
+- **B2B:** `closed-won-revenue-attribution` (won deals and cost per opportunity).
 - **Shared:** `orientation`, `briefing`, `dashboard`, `cohort-payback-review`
   (an ecommerce part and a B2B part), and the two
   reference skills `pick-attribution-model` and `pick-conversion-event`, which

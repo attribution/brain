@@ -69,7 +69,7 @@ Two classes of field fall back differently:
    by saying so. It asks only when the data shows both shapes or neither. See "Vertical confirm" in
    `plugin/attribution-brain/skills/orientation/SKILL.md`.
 2. **Every skill names its brain** in its SKILL.md frontmatter, as `metadata.brain`: 4 skills carry
-   `dtc-ecommerce`, 2 carry `b2b-enterprise-slg`, and 6 carry `shared`. The skill lint (`scripts/lint-skills.ts`)
+   `dtc-ecommerce`, 1 carries `b2b-enterprise-slg`, and 6 carry `shared`. The skill lint (`scripts/lint-skills.ts`)
    accepts only those three values, and the capability map builder (`scripts/build-capability-map.ts`) checks each
    "what can you do" line against its skill's brain, so a customer hears the list for the brain in use.
 3. **A shared skill is one file that runs as whichever brain is in use.** Where its B2B behaviour differs, it says so
@@ -152,7 +152,7 @@ view it is inert, and a different basis means a different view.
 | `sales_cycle_days` | `90` | (sales cycle) Maturity in months, not weeks: drives the three-state maturity label, `DF-MATURITY`, and the `DF-TEST` minimum duration of one sales cycle. |
 | `deal_count_materiality_floor` | `3` | (minimum deal count) Below it a per-channel verdict degrades to an observation; read by all three closed-won skills and `DF-FLOOR`. |
 | `payback_target_months` | `12` | (payback target) `cohort-payback-review` (B2B) compares the served Break-Even age with it; never a recomputed age. |
-| `cpo_target` | unset | (cost-per-opportunity target) Set, it enables `cost-per-opportunity`'s served cost-vs-target signal. |
+| `cpo_target` | unset | (cost-per-opportunity target) Set, it enables the cost-per-opportunity read's served cost-vs-target signal (`closed-won-revenue-attribution`). |
 | `zero_segment_test_spend_floor` | `$5,000` | (verdict minimum spend) A group with zero on every measure at or above this spend is test-eligible: a pause or holdout test, never a cut. |
 | `unknown_source_alert_share` | `0.25` | (tracking alert line) Above this Unknown-Source share, a prominent disclosure; the share is never redistributed or ranked as a channel win. |
 | `max_spend_shift_per_period` | `25%` | (step cap) The `DF-STEP` cap. |
@@ -168,7 +168,7 @@ What else differs from the DTC brain:
 
 - **No objective block.** The objective question maps onto the goal, the payback target and the cost-per-opportunity
   target; "propose one" gets the generic values, with no proposal from data.
-- **No stage-level analysis.** `cost-per-opportunity` produces no opportunity-to-won or stage-to-stage rate, and
+- **No stage-level analysis.** The cost-per-opportunity read produces no opportunity-to-won or stage-to-stage rate, and
   there is no B2B reallocation skill: a payback loser gets a test.
 - **Framework overrides** (`plugin/attribution-brain/brains/b2b-enterprise-slg/decision-framework.md`): `DF-FLOOR`
   makes a zero-on-every-measure group test-eligible and limits a first test to those groups; `DF-STEP` stages that

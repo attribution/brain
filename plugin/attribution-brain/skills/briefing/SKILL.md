@@ -116,7 +116,7 @@ full report).
    Skill tool counts), and apply its protocol; the analysis matching the customer's question is one of them:
    - **DTC:** profit-leak-finder, weekly-pacing-review, cohort-payback-review (spend-forward lens),
      budget-reallocation-grounded (step sizing).
-   - **B2B:** closed-won-revenue-attribution, cost-per-opportunity, cohort-payback-review (spend-forward
+   - **B2B:** closed-won-revenue-attribution (both reads), cohort-payback-review (spend-forward
      lens); never the DTC reallocation skill.
    - Read `../../look-forward-attribution.md` before explaining any
      spend-forward result.

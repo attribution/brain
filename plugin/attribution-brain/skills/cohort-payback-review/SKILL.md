@@ -47,7 +47,7 @@ Do NOT trigger:
 
 - For single-period performance or leaks (`weekly-pacing-review` / `profit-leak-finder`, a different basis),
   or new-vs-returning (`new-vs-returning-split`, the customer-segment gate).
-- B2B: cost per opportunity (`cost-per-opportunity`); where closed-won revenue came from, no payback
+- B2B: cost per opportunity, or where closed-won revenue came from, no payback
   (`closed-won-revenue-attribution`); MQL/SQL/opportunity **stage-conversion** rates (deferred).
 
 ## Required tools

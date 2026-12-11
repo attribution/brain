@@ -28,7 +28,7 @@
   > NOTE — `look_forward_view_id` is the **look-forward (Marketer Spend) view** the cohort / payback family requires (`../../cohort-payback-discipline.md`). `cohort-payback-review` runs `get_cohort_report` ONLY on it;
   > unbound, the call stops **before** the direction check. Detect the view whose `attribution_type` is `forward`.
 
-  > NOTE — `opportunity_event` is the **opportunity-created** event `cost-per-opportunity` keys `get_dashboard_report`
+  > NOTE — `opportunity_event` is the **opportunity-created** event `closed-won-revenue-attribution`'s cost-per-opportunity read keys `get_dashboard_report`
   > to; `primary_conversion_event` is the **deal-won** event.
 
   > NOTE — If `get_project_context` gives no currency, set it; every dollar interpretation assumes it.
@@ -86,7 +86,7 @@
 
 - cpo_target:                 `<unset>`
 
-  > NOTE — Generic B2B SLG default (unset), NOT derived from your business. Set it to enable `cost-per-opportunity`'s
+  > NOTE — Generic B2B SLG default (unset), NOT derived from your business. Set it to enable the cost-per-opportunity read's
   > served-`Cost Per Conversion`-vs-target signal (qualitative).
 
 - unknown_source_alert_share: `0.25`
