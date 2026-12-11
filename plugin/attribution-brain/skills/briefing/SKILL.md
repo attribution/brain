@@ -126,7 +126,7 @@ full report).
    **A DTC first briefing runs the DTC study plan** (below). **What the budget counts:** planned reads only; see The read budget, below.
    **The B2B priority list**, highest first when the budget pinches (each read as the DTC study plan defines it):
    1. tracking health; 2. **the topline against the same period last year**; 3. **the topline against the prior
-   period**; 4. the settled verdict read (a full cycle); 5. the **tie-breaker read for each load-bearing verdict**
+   period**; 4. the verdict read (a full cycle); 5. the **tie-breaker read for each load-bearing verdict**
    (up to 2) - it **outranks pacing**; 6. pipeline volume (deals entering the pipeline); 7. **the recent-change
    read**; 8. payback; 9. the lens-gap workaround (up to 1).
    **Never the first-time purchasers report:** the study never calls `get_first_time_purchasers_report` on its own nor narrates a first-time, repeat or new-customer figure, except one objective read on the proposal road and **the one exception (the customer-segment gate in `../../always-on.md`):** a new-vs-returning first question gets that read (one call, after priorities 1-6), by `new-vs-returning-split`'s protocol (read its SKILL.md), answered after the topline.
@@ -182,7 +182,7 @@ In this order; a read whose condition fails is named in section 1's audit note w
 2. the topline against the same period last year (the comparison, on the main read's lens and period; B dates
    from the window mode). Always, with the comparison tool.
 3. the topline against the prior period (the comparison's default baseline). Always, with the comparison tool.
-4. the settled verdict read, the main read, on the settled 30 days
+4. the verdict read, the main read, on the settled 30 days
    (`../../basis-selection.md`, The study window). Always.
 5. **the presence check:** the main read's dates and event on the widest
    backward view sharing the session's revenue setting, by saved day count
