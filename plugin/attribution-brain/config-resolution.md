@@ -35,7 +35,9 @@ save point's line in `../../state.md` (Read-only mode) follows it.
 
 Thresholds (`kill_loss_threshold`, `fix_loss_threshold`, …), cost components, model preferences, cadence
 (`alert_variance_threshold`). Falling back to a template **default is allowed**, but a field still carrying its
-`> NOTE — Generic DTC default` marker is disclosed in the output per **the loud-defaults rule**:
+loud marker (`> NOTE — Generic DTC default`, `> NOTE — Generic B2B SLG default`: on every field that shapes a
+recommendation, verdict, escalation or interpretation of money, until tuned) is disclosed in the output per **the
+loud-defaults rule**, never stated as objective truth:
 
 > flagged per the **default -$500 threshold, which you haven't customized**
 

@@ -1,7 +1,7 @@
 # B2B Enterprise SLG Brain Config
 
-> A **forkable TEMPLATE**: placeholders for binding fields, loud-marked defaults for methodology (see the end of this
-> file; `../../output-formatting.md`). Detected values live in the customer's setup (`../../state.md`), saved after
+> A **forkable TEMPLATE**: placeholders for binding fields, loud-marked defaults for methodology (`../../config-resolution.md`,
+> Methodology fields). Detected values live in the customer's setup (`../../state.md`), saved after
 > their yes; re-detect with `get_project_context` and `list_event_names`. Never commit detected values here.
 
 ---
@@ -159,21 +159,3 @@ Filled in the local setup file only, after the customer has seen the exact entry
   > NOTE — Generic B2B SLG default, NOT derived from your business. A line whose spend moved by more than this share
   > in the last 14 days against the 14 before (code tool, from a served comparison) gets "this looks like it may
   > already have changed; did you act on it?" instead of a prescription written as if untouched.
-
-
-
----
-
-## Disclaimers
-
-> Attribution is not responsible for recommendations made by the brain with AI.
-> You can tune, test and validate the brain by saving preferences to a Claude Project
-> or forking it from the [GitHub repo](https://github.com/attribution/brain).
-
----
-
-## How the loud marker works (canonical)
-
-Any field that *shapes a recommendation, verdict, escalation, or interpretation of money* carries a
-`> NOTE — Generic B2B SLG default` marker until tuned; a skill using it says so ("flagged per the default 3-deal
-materiality floor, which you haven't customized," not "flagged" as objective truth).

@@ -126,8 +126,8 @@ earn, with no time cap. The cohort report needs a look-forward view. `plugin/att
 `plugin/attribution-brain/always-on.md`, with the mechanism in `plugin/attribution-brain/look-forward-attribution.md`.
 
 **Loud marker.** The "Generic ... default" note on a config template field that shapes a recommendation, verdict or
-reading of money; a skill that uses a marked value says so. `plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md`
-(How the loud marker works).
+reading of money; a skill that uses a marked value says so. `plugin/attribution-brain/config-resolution.md`
+(Methodology fields — fall back, but disclose).
 
 **Maintainer marker.** `maintainer.local.md` at this repository's root, gitignored. With it present, a first message
 that does not name the brain is maintainer work. The first-contact gate in
