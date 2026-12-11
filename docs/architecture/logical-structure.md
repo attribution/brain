@@ -82,13 +82,13 @@ references.
 | `get_cohort_report` | Revenue accumulation by first-visit cohort, with server Break-Even age | `cohort-payback-review`, `break-even-payback-by-channel`, `dashboard` |
 | `get_first_time_purchasers_report` | First-time vs repeat revenue, CAC (New), First-Time ROAS | `new-vs-returning-split`, `dashboard` |
 | `get_paths_report` | Whole-journey conversion patterns (a live read, no polling) | `journey-patterns` |
-| `get_filter_tree`, `log_report_issue`, `logout` | Full-depth taxonomy; a server log for a diagnosed report failure; sign-out | none (`log_report_issue` is used only through `plugin/attribution-brain/zero-result-protocol.md`) |
+| `get_filter_tree`, `log_report_issue`, `logout` | Full-depth taxonomy; a server log for a diagnosed report failure; sign-out | none (`log_report_issue` is used only through `served-docs/zero-result-protocol.md`) |
 
 How each report is read (Summary first, served ratios never recomputed,
 paths never mixed with dashboard figures, cohorts only on a look-forward view,
 customer segments only through the first-time report) is set by the always-on
 rules in `plugin/attribution-brain/always-on.md`, with the detail in the
-skills and in `plugin/attribution-brain/look-forward-attribution.md`.
+skills and in `served-docs/look-forward-attribution.md`.
 
 ## How a brain composes shared skills and its own
 
@@ -112,20 +112,20 @@ project's events and views, then stating it as an assumption the customer can
 correct. It asks only when the data cannot settle it. A shared skill then
 reads the config of the brain the session confirmed.
 
-Each brain has two files under `plugin/attribution-brain/brains/`:
+Each brain has two files under `served-docs/brains/`:
 
 - **The config template** (for example
-  `plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md`) is
+  `served-docs/brains/dtc-ecommerce/brain-config.md`) is
   forkable. Binding fields (project, view, event, model, and the
   look-forward view, named by its role so every payback skill shares one
   binding) are placeholders. Methodology fields (thresholds, horizons,
   targets) carry generic defaults, each with a loud marker.
 - **The framework overrides** (for example
-  `plugin/attribution-brain/brains/b2b-enterprise-slg/decision-framework.md`)
+  `served-docs/brains/b2b-enterprise-slg/decision-framework.md`)
   hold only that brain's overrides to the shared framework, keyed by section
   id. It also maps each section to the config field that supplies its number.
 
-`plugin/attribution-brain/config-resolution.md` sets the resolution rule. The
+`served-docs/config-resolution.md` sets the resolution rule. The
 customer's local binding (`brain-config.local.md`) wins over the template. A
 binding field still holding its placeholder stops a skill that reads it (the
 analysis skills: profit-leak-finder, weekly-pacing-review, the payback skills
@@ -144,11 +144,11 @@ brain lives in one shared root document, and each brain ships a thin
 skill file that binds its own config and framing; method prose is never copied
 from one skill to another. Two examples:
 
-- `plugin/attribution-brain/cohort-payback-discipline.md` is the reading core
+- `served-docs/cohort-payback-discipline.md` is the reading core
   behind both DTC `cohort-payback-review` and B2B
   `break-even-payback-by-channel`. The B2B wrapper adds per-channel source
   scoping and deal framing.
-- `plugin/attribution-brain/small-n-verdict-suppression.md` defines how a
+- `served-docs/small-n-verdict-suppression.md` defines how a
   verdict degrades below a materiality floor. The floor itself stays a
   per-brain config field.
 
@@ -184,7 +184,7 @@ Neither is restated here. In outline:
    briefing's preconditions point at it.
 4. **The hand-off.** Orientation hands off to the briefing, with the
    customer's question answered inside it. A "what can you do" first message
-   gets the capability list from `plugin/attribution-brain/capability-map.md`
+   gets the capability list from `served-docs/capability-map.md`
    instead. After that, each question goes to the skill whose description it
    matches.
 
@@ -205,14 +205,14 @@ buyer can read and replace. Four principles hold for every prescription:
   licenses it, in plain words on the surface and by section id in the audit
   line. Anything no cited rule supports is labeled judgment. The citation is
   required by the register rule in `plugin/attribution-brain/always-on.md`,
-  so it binds every turn; `plugin/attribution-brain/output-formatting.md`
+  so it binds every turn; `served-docs/output-formatting.md`
   carries its surface form, and tests guard it.
 - **Auditable figures.** Every figure follows the per-figure auditability rule
-  in `plugin/attribution-brain/output-formatting.md`.
+  in `served-docs/output-formatting.md`.
 - **An unearned verdict becomes the experiment that would settle it.** It is
   never a bare hedge, a cut or a scale.
 
-The framework is `plugin/attribution-brain/decision-framework.md`. It defines
+The framework is `served-docs/decision-framework.md`. It defines
 the section ids (the escalation ladder, testing, the step cap, reversibility,
 the decision-rule grammar, the floor, maturity) and the protocol for judging a
 test once it is due. The numbers the rules use live in each brain's
@@ -229,7 +229,7 @@ action box. In the verdict-bearing skills (`profit-leak-finder`,
 decision-rule grammar (action, trigger, duration, the metric that judges it,
 and what reverses it), and each bullet that is not certain carries a Plan line
 with its dated re-check. The box's shape is in
-`plugin/attribution-brain/output-formatting.md`. `weekly-pacing-review`
+`served-docs/output-formatting.md`. `weekly-pacing-review`
 carries an ordinary action box, not a plan: a seven-day comparison has no
 floor or verdict gate, so one week's movement is not grounds for a
 prescription.
@@ -241,7 +241,7 @@ becomes a plan entry. The entry comes due, and it is judged against the rule
 written down when it was made.
 
 - **The plan ledger.** Its format is the "Plan and test ledger" section of
-  `plugin/attribution-brain/config-resolution.md`: a standing plan, tests with
+  `served-docs/config-resolution.md`: a standing plan, tests with
   ids, recorded changes and dated watches. Every entry records its baseline
   (figure, link, window, basis) and its threshold at the time it is written.
   Nothing enters or changes the ledger without the write gate's yes.
@@ -251,7 +251,7 @@ written down when it was made.
   whose spend is visible. It treats three mismatches as advice of their own:
   a test that was never executed, a confirmed pause whose spend continues,
   and a test broken mid-window. It judges due entries by the protocol in
-  `plugin/attribution-brain/decision-framework.md`: confirm execution,
+  `served-docs/decision-framework.md`: confirm execution,
   re-run the named report on the recorded basis, compare against the recorded
   rule, and propose the status change at the gate. Judging a test never
   re-argues the case or moves the goalposts. A rule that turns out wrong opens
@@ -288,7 +288,7 @@ re-reads what it needs with its own call.
 
 ## State: the Claude Project, read and saved
 
-`plugin/attribution-brain/state.md` is the one interface for everything kept
+`served-docs/state.md` is the one interface for everything kept
 between sessions. Skills call read and write through it and never pick a path
 themselves. The interface has four backends; one is chosen per session and
 named in the audit line:
@@ -308,14 +308,14 @@ With the Projects tool, each account has **two docs** in the Project,
 `<account-slug>/plan.md` (the plan, in flight and decided). They are read at
 session start, before the first reply, and written only on a yes to the exact
 preview, with a fresh preview and a new yes when a doc changed since; the read
-and write protocol is "The Project backend" in `plugin/attribution-brain/state.md`.
+and write protocol is "The Project backend" in `served-docs/state.md`.
 
 The Projects tool methods the brain may name are listed in
 `scripts/project-tool-surface.json`, with the ones it never calls, and the
 skill lint fails on any method not listed there. `eval/helpers/project-backend.ts`
 stubs the tool for tests.
 
-`plugin/attribution-brain/settings.md` covers settings the customer states in
+`served-docs/settings.md` covers settings the customer states in
 conversation. It holds the settable items, the fixed read-back block, the
 settings clause in a scheduled task's prompt, the Project route, and the rule
 of one account at a time. Settings travel this way (read-back block, task
@@ -342,7 +342,7 @@ rules in `plugin/attribution-brain/always-on.md`:
 
 - **Its prompt carries the binding and the settings**, so it can run with no
   one there to confirm the account.
-- **It is read-only but for one unattended write,** the one `plugin/attribution-brain/state.md`
+- **It is read-only but for one unattended write,** the one `served-docs/state.md`
   names. The app does not block unattended writes, so that rule is the only
   guard; `eval/helpers/project-backend.ts` carries its reference
   implementation for tests.
@@ -360,12 +360,12 @@ design, as the skill states it:
 - **It decides what the data can settle**, and states each choice as a
   numbered, correctable assumption with a one-line reason. It never asks a
   question it can answer itself, or asks the customer to pick a view, window,
-  model or event (`plugin/attribution-brain/basis-selection.md`, which picks
+  model or event (`served-docs/basis-selection.md`, which picks
   the lens).
 - **Plain words change the surface, never the record:** every figure keeps
   its link and every basis its audit line.
 - **It measures its advice and never promises the result**
-  (`plugin/attribution-brain/output-formatting.md`): a recommendation that is
+  (`served-docs/output-formatting.md`): a recommendation that is
   not certain carries the test that will judge it and the date.
 
 A first session comes in two beats. Beat one covers what was studied, the
@@ -384,7 +384,7 @@ a number. It does not forbid derived metrics. It is enforced at four levels:
   recomputing a served ratio and the rule to lead with the server's Summary
   apply it at the tool boundary. Each skill's first step reads the full
   file, on every surface.
-- **The canonical doc**, `plugin/attribution-brain/no-math-discipline.md`,
+- **The canonical doc**, `served-docs/no-math-discipline.md`,
   sets three things. The permitted sources: served, or computed by the code
   tool with inputs and method shown. The surface label, "the brain's
   calculation". And the surface rule: a calculator runs only in the cloud
@@ -400,7 +400,7 @@ a number. It does not forbid derived metrics. It is enforced at four levels:
   orientation its tracking share. The study window's dates come from the
   renderer's window mode
   (`renderer/render.py`, reached as the `get_brain_windows` tool and described in
-  `plugin/attribution-brain/basis-selection.md`). Each skill's protocol says
+  `served-docs/basis-selection.md`). Each skill's protocol says
   what it calculates.
 - **The tests.** `eval/helpers/number-extractor.ts` pulls every numeric token
   out of a skill's golden output. The no-math regression guards in

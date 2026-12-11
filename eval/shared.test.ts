@@ -13,7 +13,7 @@ import { bannedOnSurface, customerSurface, readsWithoutFullAudit, moneyWithoutTi
 import { copyCheckFailures, type WeekCopy } from "./helpers/copy-check.js";
 import { placeSegments } from "./helpers/test-eligibility.js";
 import { parseDashboardRows, parseNumeric } from "./helpers/leaf-walker.js";
-import { brainDocPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR, PLUGIN_REL, pluginSkills, skillDir, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainDocPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR, PLUGIN_REL, pluginSkills, SERVED_DIR, skillDir, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1422,7 +1422,7 @@ describe("Rule 15 filesystem scope: no unanchored search invocations in skills o
     return out;
   }
   const FILES = [
-    ...walk(PLUGIN_DIR).filter((f) => !/always-on|README|QUICKSTART/.test(path.basename(f))),
+    ...[...walk(PLUGIN_DIR), ...walk(SERVED_DIR)].filter((f) => !/always-on|README|QUICKSTART/.test(path.basename(f))),
     // The Quickstart source and its committed in-product rendering.
     ...walk(path.join(REPO_ROOT, "docs", "quickstart")),
     // The acceptance procedures.

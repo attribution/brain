@@ -8,7 +8,7 @@ import {
   answerFor, capabilityMap, readCapabilities, readmeList,
 } from "../scripts/build-capability-map.js";
 import { bannedOnSurface } from "./helpers/jargon.js";
-import { docPath, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, docPath, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Letting the customer see what the brain can do: the capability map generated from the
 // skills' frontmatter, the answer to "what can you do", one capability pointer per close, the help line in the
@@ -91,7 +91,7 @@ describe("The capability map: its tables are the declarations; section 1 and the
     expect(rootDocs().includes("settings") && rootDocs().includes("capability-map")).toBe(true); // every shared document is at the root
     for (const s of pluginSkills()) expect(existsSync(path.join(PLUGIN_OUT, "skills", s.name, "reference", "capability-map.md")), s.name).toBe(false);
     expect(withTopics(readFileSync(path.join(PLUGIN_OUT, "skills", "orientation", "SKILL.md"), "utf8"), path.join(PLUGIN_OUT, "skills", "orientation", "SKILL.md")).includes("`../../capability-map.md`")).toBe(true);
-    expect(withTopics(readFileSync(path.join(PLUGIN_OUT, "output-formatting.md"), "utf8")).includes("`../../capability-map.md`")).toBe(true);
+    expect(withTopics(readFileSync(path.join(REPO_ROOT, brainPath("output-formatting.md")), "utf8")).includes("`../../capability-map.md`")).toBe(true);
     // The pointer ids never pulled a composed skill into an analysis skill.
     for (const n of ["profit-leak-finder", "winning-creative-amplifier"]) expect(withTopics(readFileSync(path.join(PLUGIN_OUT, "skills", n, "SKILL.md"), "utf8"), path.join(PLUGIN_OUT, "skills", n, "SKILL.md")).includes("../handoff-list/SKILL.md"), n).toBe(false);
   });

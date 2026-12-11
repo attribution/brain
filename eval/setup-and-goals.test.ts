@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { bannedOnSurface, customerSurface } from "./helpers/jargon.js";
-import { brainDocPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, RENDER_PATH, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainDocPath, brainPath, docPath, golden, goldenNames, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, RENDER_PATH, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Setup hygiene, goals and targets, new vs returning, the opening line, the publisher, the shared root documents,
 // the install text and the settings-change close. Synthetic names only.
@@ -214,7 +214,7 @@ describe("One shared always-on.md and settings.md at the plugin root", () => {
   test("the root copies exist; no skill folder carries either", () => {
     // The capability map joined them; every shared document is at the plugin root.
     expect(rootDocs().length).toBe(13);
-    expect(existsSync(path.join(PLUGIN_OUT, "always-on.md")) && existsSync(path.join(PLUGIN_OUT, "settings.md"))).toBe(true);
+    expect(existsSync(path.join(PLUGIN_OUT, "always-on.md")) && existsSync(path.join(REPO_ROOT, brainPath("settings.md")))).toBe(true);
     for (const s of pluginSkills()) {
       expect(existsSync(path.join(PLUGIN_OUT, "skills", s.name, "always-on.md")), s.name).toBe(false);
       expect(existsSync(path.join(PLUGIN_OUT, "skills", s.name, "reference", "settings.md")), s.name).toBe(false);

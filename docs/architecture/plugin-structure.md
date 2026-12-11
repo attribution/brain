@@ -50,11 +50,11 @@ plugin/attribution-brain/
   Four of them are split by topic (step 6(a)): `no-math-discipline.md`, `output-formatting.md`, `config-resolution.md`
   and `look-forward-attribution.md`. Each stays at its path as an index: the text every use of it needs, then, where
   each situational `##` section was, one line, "Read `../../<doc>/<topic>.md` (<its heading>) when <the situation>."
-  The section itself is its topic file, `plugin/attribution-brain/<doc>/<topic>.md`, word for word. A citation that
+  The section itself is its topic file, `served-docs/<doc>/<topic>.md`, word for word. A citation that
   names a section points at its topic; one that names none points at the index. Expanding each index's lines with
   their topic files gives back the whole document (`withTopics()` in `scripts/plugin-paths.ts`).
   One topic is text four skills carry byte for byte rather than a section of its document:
-  `plugin/attribution-brain/output-formatting/plan-bearing-box.md`, the plan-bearing skills' box rules, with its
+  `served-docs/output-formatting/plan-bearing-box.md`, the plan-bearing skills' box rules, with its
   index line in `output-formatting.md`. It is the one place to edit them;
   each of profit-leak-finder, budget-reallocation-grounded, break-even-payback-by-channel and cohort-payback-review
   carries the block inline, and `eval/prescriptive.test.ts` fails until every copy equals it.
@@ -74,8 +74,8 @@ plugin/attribution-brain/
   was a bullet; since 6(d) the situation names each path that reaches the step: a request in Claude chat, in a folder
   or in a Code session, a scheduled run's prompt, another skill); orientation's 18 are in
   `plugin/attribution-brain/skills/orientation/references/`, the
-  briefing's 25 in `plugin/attribution-brain/skills/briefing/references/` and weekly-pacing-review's 4 in
-  `plugin/attribution-brain/skills/weekly-pacing-review/references/`; the
+  briefing's 25 in `served-docs/skills/briefing/references/` and weekly-pacing-review's 4 in
+  `served-docs/skills/weekly-pacing-review/references/`; the
   dashboard's 7, the recap's 6, profit-leak-finder's 2, mmm-export's 2, budget-reallocation-grounded's 4 and
   winning-creative-amplifier's 1 in each skill's `references/`. A
   reference is named by its owner's folder, its own skill's included (6(d2)): the path resolves the same from any
@@ -141,7 +141,7 @@ commit.
    script and composes no path for it.
 5. **Never at runtime:** the goldens, `plugin/evals/`, and everything else in this repository outside the plugin
    folder. What the brain does read outside it is the customer's own state: the folder's setup and
-   plan files, or the Project's docs (`plugin/attribution-brain/state.md`).
+   plan files, or the Project's docs (`served-docs/state.md`).
 
 ## What a skill may reference, and how
 
@@ -226,7 +226,7 @@ only when the version changes (`docs/dev/RELEASING.md` says how a release is cut
 never ships; it is also what the acceptance run installs. `npm run validate-plugin` checks both manifests in CI.
 Several accounts are handled by one Claude Project per account, never by another install. What the plugin never
 changes, and what it may write, is set by the ask-then-write rule in `always-on.md` and
-`plugin/attribution-brain/state.md`.
+`served-docs/state.md`.
 
 ## The Quickstart
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { docPath, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, rootDocs, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainPath, docPath, goldenPath, PLUGIN_DIR as PLUGIN_OUT, pluginSkills, rootDocs, SERVED_DIR, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Ship every shared document once: the shared documents, the brain templates
 // and the renderer at the plugin root, a skill's folder holding SKILL.md and VERSION only, every relative reference
@@ -14,7 +14,10 @@ const read = (p: string) => withTopics(readFileSync(path.join(REPO_ROOT, p), "ut
 const flat = (s: string) => s.replace(/[*`]/g, "").replace(/\s+/g, " ");
 const walk = (d: string, base = d): string[] =>
   readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]));
-const FILES = walk(PLUGIN_OUT);
+const PLUGIN_FILES = walk(PLUGIN_OUT);
+/** The brain's files, each by its path from the plugin root: the plugin folder's and the served documents. */
+const FILES = [...PLUGIN_FILES, ...walk(SERVED_DIR)];
+const brainFile = (rel: string) => path.join(REPO_ROOT, brainPath(rel));
 const ROOT_DOCS = rootDocs();
 /** The folder edition's wording the retired generator translated; none of it may reach the plugin. */
 const BRAIN_FILES_FOLDER = "brain files: shared/ and brains/ in this folder (the folder edition)";
@@ -53,11 +56,11 @@ describe("Every shared document ships once, at the plugin root", () => {
     for (const f of FILES.filter((x) => x.endsWith(".md"))) {
       // Every path is written from a skill's folder, the root documents' too (they are always read from a skill).
       const from = /^skills\/[^/]+/.exec(f)?.[0] ?? "skills/x";
-      for (const m of readFileSync(path.join(PLUGIN_OUT, f), "utf8").matchAll(/(?<![\w/.$}])((?:\.\.\/)+[\w./-]+)/g)) {
+      for (const m of readFileSync(brainFile(f), "utf8").matchAll(/(?<![\w/.$}])((?:\.\.\/)+[\w./-]+)/g)) {
         const ref = m[1].replace(/[.,;:]+$/, "");
         if (ref.endsWith("/")) continue; // a folder named in prose (../../brains/<brain>/)
         n++;
-        if (!existsSync(path.join(PLUGIN_OUT, path.normalize(path.join(from, ref))))) bad.push(`${f}: ${ref}`);
+        if (!existsSync(brainFile(path.normalize(path.join(from, ref))))) bad.push(`${f}: ${ref}`);
       }
     }
     expect(n).toBeGreaterThan(300);
@@ -70,7 +73,7 @@ describe("Every shared document ships once, at the plugin root", () => {
     for (const n of ["dashboard", "recap"]) expect(withTopics(readFileSync(path.join(PLUGIN_OUT, `skills/${n}/SKILL.md`), "utf8"), path.join(PLUGIN_OUT, `skills/${n}/SKILL.md`)).includes("Bash(python3"), n).toBe(false);
   });
   test("no folder-edition sentence the generator used to translate is in the plugin", () => {
-    const built = FILES.filter((f) => f.endsWith(".md")).map((f) => readFileSync(path.join(PLUGIN_OUT, f), "utf8")).join("\n");
+    const built = FILES.filter((f) => f.endsWith(".md")).map((f) => readFileSync(brainFile(f), "utf8")).join("\n");
     for (const from of FOLDER_SENTENCES) expect(built.includes(from), `in the plugin: ${from}`).toBe(false);
   });
 });
@@ -93,7 +96,7 @@ describe("Reads made visible: the brain files on orientation's audit", () => {
 
 describe("The file-count guard", () => {
   test(`the plugin folder holds at most ${GUARD} files, under the ${LIMIT}-file limit`, () => {
-    expect(FILES.length).toBeLessThanOrEqual(GUARD);
+    expect(PLUGIN_FILES.length).toBeLessThanOrEqual(GUARD);
     expect(GUARD).toBeLessThan(LIMIT);
   });
   test("the release gate checks the plugin against the same guard", async () => {

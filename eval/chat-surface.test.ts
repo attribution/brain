@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFil
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { alwaysOnBlock, golden, goldenNames, goldenPath, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { alwaysOnBlock, brainPath, golden, goldenNames, goldenPath, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Rules 10 and 11, the opening phrase, app steps first, pages in chat, a lost connection, scheduled runs and
 // Claude's own memory. Synthetic names only.
@@ -33,7 +33,7 @@ describe("Rules 10 and 11 amended in place in every carrier, the count unchanged
   // 5(b): pages in chat and the rendered preview left the rules file for the page renderer's reference, which the
   // dashboard and the recap read to run the renderer.
   test("the renderer's reference: pages built and shown on the request, the renderer's own drawing", () => {
-    const t = flat(read("plugin/attribution-brain/visual-exports.md"));
+    const t = flat(read(brainPath("visual-exports.md")));
     expect(/the page is built and shown on the request, in the same turn, with no preview and no "say yes"/.test(t), "pages on the request").toBe(true);
     expect(/the renderer's own drawing, verbatim, never retyped and never a text description of it/.test(t), "the page, never a retelling").toBe(true);
     expect(/exports\/\.preview/.test(t), "no preview file any more").toBe(false);
@@ -91,12 +91,12 @@ describe("Pages and lists in chat: no preview beat; the folder's preview is the 
     expect(/Built and shown on the request, on every surface\./.test(D) && /no preview, no "say yes"/.test(D)).toBe(true);
     // The folder route went with the preview file: the page is no longer a file the brain writes.
     expect(/In a folder: the rendered preview/.test(D)).toBe(false);
-    expect(existsSync(path.join(REPO_ROOT, "plugin/attribution-brain/skills/dashboard/references/folder-route.md"))).toBe(false);
+    expect(existsSync(path.join(REPO_ROOT, brainPath("skills/dashboard/references/folder-route.md")))).toBe(false);
     expect(/In Claude chat(?: \(the ask-then-write rule in \.\.\/\.\.\/always-on\.md\))?: no preview and no yes/.test(flat(read(skillPath("handoff-list"))))).toBe(true);
     const R = flat(read(skillPath("recap")));
     expect(/there is no gate and no preview beat/.test(R) && /a board page is the renderer's, shown in the conversation/.test(R)).toBe(true);
     expect(/no preview and no yes, since chat has no folder to write into/.test(flat(read(skillPath("mmm-export"))))).toBe(true);
-    expect(/the plan file keeps its gate/i.test(flat(read("plugin/attribution-brain/state.md")))).toBe(true); // 5(b): state.md, Read-only mode
+    expect(/the plan file keeps its gate/i.test(flat(read(brainPath("state.md"))))).toBe(true); // 5(b): state.md, Read-only mode
   });
 
   const render = path.join(REPO_ROOT, RENDER_PATH);

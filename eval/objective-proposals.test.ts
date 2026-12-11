@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bannedOnSurface, customerSurface, progressLineViolations, workingLineViolations } from "./helpers/jargon.js";
 import { readdirSync } from "node:fs";
-import { brainDocPath, docPath, goldenNames, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { brainDocPath, brainPath, docPath, goldenNames, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // Judging measures as setups, settling as a read length, the zero rule, forward views, the proposal road, labels,
 // a task's Project, surface hygiene and the 1.1.0 migrations. One block per requirement. Everything is synthetic
@@ -403,7 +403,7 @@ describe("A task's Project is fixed at creation; an update never asserts it", ()
   // reference's task-prompt update.
   test("the set-up and the settings reference carry it", () => {
     expect(flat(read(skillPath("weekly-pacing-review"))).includes("Updating an existing task's prompt never asserts its Project")).toBe(true);
-    expect(flat(read("plugin/attribution-brain/settings.md")).includes("When the brain updates an existing task's prompt it never asserts the binding")).toBe(true);
+    expect(flat(read(brainPath("settings.md"))).includes("When the brain updates an existing task's prompt it never asserts the binding")).toBe(true);
   });
   test("goldens: created from the Project, the preview may say the run reads the plan; an update never asserts it", () => {
     const c = golden("scheduled-task.created-in-project.md");
