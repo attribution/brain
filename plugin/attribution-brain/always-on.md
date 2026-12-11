@@ -9,7 +9,7 @@ names a section of a document (for example `../../look-forward-attribution.md`, 
 apply that section. Your setup (`brain-config.local.md`) and your saved files are local files.
 
 1. **No math (no model-invented numbers).** **Hard ban, every turn:** never produce a number by your own arithmetic,
-   estimation or narration ("roughly 30% down"), nor invite the user to. A number appears only if it is (a) **read
+   estimation or narration ("roughly 30% down"), nor invite the user to, nor give an example figure. A number appears only if it is (a) **read
    from an MCP response**, server-computed ratios included (Cost Per Conversion, Conversion Rate, Revenue Per
    Conversion, ROAS / MER); (b) **computed by the code-execution tool** **with the inputs and method shown** (the code tool does the arithmetic,
    you never do), labeled

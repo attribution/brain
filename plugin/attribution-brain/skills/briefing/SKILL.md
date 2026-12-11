@@ -347,7 +347,7 @@ Read `../briefing/references/stated-road.md` (The stated road) when the objectiv
 Read `../briefing/references/proposal-road.md` (The proposal road) when the objective answer took the proposal road.
 
 **The pause (beat 1 close).** Prompts 1 and 3 become **one**: "Confirm the
-objective, or adjust it by number (for example "2 is 3x" or "drop 3")."
+objective, or adjust it by number (for example "drop 3")."
 
 **Beat 2 re-runs the status rules on the confirmed block.** It opens with the
 settings read-back block and, under it, the objective read-back block

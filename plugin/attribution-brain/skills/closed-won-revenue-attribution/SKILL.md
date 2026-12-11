@@ -71,7 +71,8 @@ Reads:
    stop on a placeholder. Resolve the model (`../pick-attribution-model/SKILL.md`). **Won deals: read the revenue
    group from `list_project_views`.** Dashboard Revenue is the view's revenue group: call it "closed-won" or
    "deal-won" revenue only when that group is verified to contain only the deal-won event; otherwise revenue as your
-   revenue setting counts it, stated once as a correctable assumption.
+   revenue setting counts it, stated once as a correctable assumption. A verified won-only view, when one exists, is
+   the won-deal lens: picked and named, never asked.
 
 3. **Call `get_dashboard_report`** with the view, `conversion_event_name` = the read's event, `attribution_model`, and
    the date range. Surface the `started report polling` URL **verbatim**.
@@ -87,8 +88,7 @@ Reads:
 6. **Apply the other B2B gates:**
    - **Small-N** (the minimum deal count, never applied to opportunities): below the floor, an **observation, not a verdict**.
    - **Maturity in months** (`sales_cycle_days`): recent periods **understate** revenue and recent CPO is
-     provisional — not-yet-settled, **not** a channel failing. Settled only from a code-computed age; with no code run,
-     "not calculated" and the period provisional.
+     provisional — not-yet-settled, **not** a channel failing.
    - **Window-is-semantics:** on a backward view, name its lookback; a different window means a different view, not a knob.
    - **Cost per opportunity: served-CPO-vs-target** (`cpo_target`): if set, above / at / below, never recomputed; if
      unset, say so and skip. **No opportunity→won rate**, and no stage-to-stage rate of any kind.
