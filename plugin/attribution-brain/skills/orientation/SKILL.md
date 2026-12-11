@@ -1,6 +1,6 @@
 ---
 name: orientation
-description: First stop on a session's first message - "Attribution brain, get started," "Attribution, get started," "start the Attribution brain," "open my Attribution brain," "hi," "go," "what can you do," "help," "what else can I ask," "what do you do," "remember my setup" - or its first question about this project's marketing, spend or channels; later, re-reads a saved plan item on request ("re-read the Meta test"). Confirms the account, then hands off. Do not use for any other later question; its analysis skill answers it.
+description: Attribution brain - use for every first message of a session, whatever it says, before answering it yourself - "Attribution brain, get started," "what can you do," "help," "get started," "hi," "go," "what else can I ask," "remember my setup," or a first question about this project's marketing; later, re-reads a saved plan item on request ("re-read the Meta test"). Confirms the account, then hands off. Do not use for any other later question; its analysis skill answers it.
 metadata:
   brain: "shared"
   version: "1.3.0"
