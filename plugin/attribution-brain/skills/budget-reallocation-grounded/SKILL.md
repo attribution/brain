@@ -111,6 +111,10 @@ Not `materiality_floor`. Any defaulted field is disclosed (`../../output-formatt
 12. **Model + re-run; warranty; hand off.** Name the model and offer the alternate. Surface the warranty boundary
     (once per session) before any recommend-cut. End with the user's next-step choice, not the skill's.
 
+13. **Read the plan box now, before writing.** Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing
+    box) now; do not write the answer until it is read. The action box, the "Our rules" line and the plan-ledger offer
+    come from it.
+
 ### Against the objective (`../../settings.md`, section 1b)
 
 - **Fences first.** A never-touch line is never a candidate: it is named once

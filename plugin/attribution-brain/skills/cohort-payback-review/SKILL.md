@@ -102,6 +102,10 @@ Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. The 
 6. **High-stakes framing.** Before a recommendation to cut / de-fund a cohort or channel, surface the **warranty
    boundary** (once per session); name the model and offer a re-run.
 
+7. **Read the plan box now, before writing.** Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing
+    box) now; do not write the answer until it is read. The action box, the "Our rules" line and the plan-ledger offer
+    come from it.
+
 ## Critical: no math, no estimation
 
 **Computed before printed.** Any percentage, share or sum goes through the code tool in the same turn, before it

@@ -112,7 +112,8 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
 9. **Exclude declared manual rollups.** Drop every leaf under a `manual_rollup_channels` channel from steps 7 and 8:
    a rollup re-slices spend already counted under a real channel, and step 12 does **NOT** catch it, since both are
    top-level terminal leaves (`../../no-math-discipline/manual-rollups.md`, "manual rollups double-count"). If the
-   list is empty, **note** that no rollup is excluded.
+   list is empty, **note** that no rollup is excluded. **Always** run the summary-channel test on the read's top-level rows, declared rollups
+   or none (`../orientation/SKILL.md`, Flag suspected summary channels): flag each suspect, never exclude it.
 
 ### Stage 2 — verdict / judgment pass, per surfaced leaf
 
@@ -147,6 +148,10 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
     **before** any recommend-cut.
 
     Read `../profit-leak-finder/references/model-stability.md` (Future, not built) when the customer asks for the leak set under several models at once, in Claude chat, Cowork or a Code session.
+
+15. **Read the plan box now, before writing.** Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing
+    box) now; do not write the answer until it is read. The action box, the "Our rules" line and the plan-ledger offer
+    come from it.
 
 ### Against the objective (`../../settings.md`, section 1b)
 

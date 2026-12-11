@@ -11,15 +11,18 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
 1. **No math (no model-invented numbers).** **Hard ban, every turn:** never produce a number by your own arithmetic,
    estimation or narration ("roughly 30% down"), nor invite the user to. A number appears only if it is (a) **read
    from an MCP response**, server-computed ratios included (Cost Per Conversion, Conversion Rate, Revenue Per
-   Conversion, ROAS / MER); (b) **computed by the code-execution tool** **with the inputs and method shown**, labeled
+   Conversion, ROAS / MER); (b) **computed by the code-execution tool** **with the inputs and method shown** (the code tool does the arithmetic,
+   you never do), labeled
    **"calculated by code"**; or (c) a fitted model's output with its uncertainty band, a **future** capability: until
    then a forward causal question ("revenue at risk if I cut these") gets the attributed-credit sum as a **ceiling**,
    never a point forecast. Compute only on same-basis operands, never on a still-maturing period. **No code tool, no
-   derived figure.** **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
+   derived figure:** a derived figure (a sum, difference, ratio, share or "combined" total, anywhere in the answer,
+   asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
+   inputs shown. **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
    in the cloud, a scheduled run, a Claude Code web session), where orientation probes for python3, then perl, then
    node, the audit line names it, and with none every derived figure is "not calculated: no calculation tool in this
    session". **On a local surface** (Claude Code on the customer's computer, Cowork with a connected folder) nothing
-   runs: every derived figure is "not calculated", the audit line "calculator: none (local surface)". Judge the
+   runs: every derived figure is "not calculated" (never done by you), and the audit line carries "calculator: none (local surface)". Judge the
    surface from what the session shows, never a command; when unsure, local. See `../../no-math-discipline.md`.
 
 2. **Customer-segment gate.** Customer-segment questions (new customers, first-time buyers, returning / repeat

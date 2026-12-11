@@ -127,6 +127,10 @@ Apply the shared core end to end (`../../cohort-payback-discipline.md`); the B2B
 8. **High-stakes framing.** Before a recommendation to cut / de-fund a channel, surface the **warranty boundary**
    (once per session); name the model and offer a re-run.
 
+9. **Read the plan box now, before writing.** Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing
+    box) now; do not write the answer until it is read. The action box, the "Our rules" line and the plan-ledger offer
+    come from it.
+
 ## Critical: no math, no estimation
 
 **Computed before printed.** Any percentage, share or sum goes through the code tool in the same turn, before it
