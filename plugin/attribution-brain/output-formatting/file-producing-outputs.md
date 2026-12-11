@@ -1,7 +1,7 @@
 ## File-producing outputs
 
 **Every output that produces a file names who the file is for and the marketer's next concrete action with it**
-("forward both files to whoever runs your mix model").
+("forward the list to whoever runs your ad accounts").
 
 **File locations in folder terms, on a local surface only.** With a folder on the customer's computer (Claude Code or
 Cowork with a connected folder, the dev harness), say where a file lands by the folder the marketer knows, the path as
