@@ -12,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { scan } from "./rule-refs.js";
 import { PATTERNS, leakage } from "./leakage.js";
-import { PLUGIN_DIR, REPO_ROOT, mdTable, n, normalize, shippedFiles, shippedSkills, sum, type ShippedFile } from "./lib.js";
+import { PLUGIN_DIR, REPO_ROOT, isGolden, mdTable, n, normalize, shippedFiles, shippedSkills, sum, type ShippedFile } from "./lib.js";
 import { PATH_VIOLATIONS, pathCounts } from "./paths.js";
 import { LINE_LIMIT, WORD_LIMIT, graph, loads, loadsNamed } from "./size-and-deps.js";
 
@@ -50,9 +50,9 @@ export function keptFileMentions(files: ShippedFile[]): number {
   }));
 }
 
-/** Content citations inside golden bodies: the examples' text outside their HTML comments. */
+/** Content citations inside golden bodies: the goldens' text outside their HTML comments. */
 function goldenBodyCitations(files: ShippedFile[]): number {
-  const bodies = files.filter((f) => /\/examples\/[^/]+\.md$/.test(f.rel)).map((f) => ({ ...f, text: f.text.replace(/<!--[\s\S]*?-->/g, "") }));
+  const bodies = files.filter((f) => isGolden(f.rel)).map((f) => ({ ...f, text: f.text.replace(/<!--[\s\S]*?-->/g, "") }));
   const leaks = leakage(bodies);
   return sum(CITATION_KEYS.map((k) => sum(leaks.map((r) => r.counts[k])))) + scan(bodies).filter((r) => r.form === "bare").length;
 }

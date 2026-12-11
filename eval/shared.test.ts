@@ -1422,7 +1422,7 @@ describe("Rule 15 filesystem scope: no unanchored search invocations in skills o
     return out;
   }
   const FILES = [
-    ...walk(PLUGIN_DIR).filter((f) => !f.includes(`${path.sep}examples${path.sep}`) && !/always-on|README|QUICKSTART/.test(path.basename(f))),
+    ...walk(PLUGIN_DIR).filter((f) => !/always-on|README|QUICKSTART/.test(path.basename(f))),
     // The Quickstart source and its committed in-product rendering.
     ...walk(path.join(REPO_ROOT, "docs", "quickstart")),
     // The acceptance procedures.

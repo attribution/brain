@@ -44,8 +44,8 @@ describe("Part C, blocking", () => {
     const re = PATTERNS.find((p) => p.key === "testSession")!.re;
     const cites = (rel: string) => new RegExp(re.source, re.flags).test(rel);
     expect(files.map((f) => f.rel).filter(cites)).toEqual([]);
-    expect(["skills/recap/examples/recap.r\u0075n18.md", "skills/recap/examples/recap.r\u0075n15c.md", "skills/briefing/examples/briefing.fl\u0069ght-2.md"].every(cites)).toBe(true);
-    expect(cites("skills/recap/examples/recap.leadership.md")).toBe(false);
+    expect(["eval/goldens/recap/recap.r\u0075n18.md", "eval/goldens/recap/recap.r\u0075n15c.md", "eval/goldens/briefing/briefing.fl\u0069ght-2.md"].every(cites)).toBe(true);
+    expect(cites("eval/goldens/recap/recap.leadership.md")).toBe(false);
   });
   test("rule numbers of any kind outside golden bodies: 0", () => {
     expect(scan(files).filter((r) => r.location !== "golden-body").map((r) => `${r.file}: ${r.text}`)).toEqual([]);

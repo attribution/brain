@@ -16,12 +16,13 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { PLUGIN_DIR, REPO_ROOT, mdTable, n } from "./lib.js";
+import { GOLDENS_DIR, PLUGIN_DIR, REPO_ROOT, mdTable, n, repoPath } from "./lib.js";
 
 export type Clause = { id: string; file: string; old: string; new: string; why: string };
 export type ClauseList = { description?: string; base: string; clauses: Clause[] };
 export type Row = { file: string; cls: "clause" | "UNCLASSIFIED"; note: string };
-/** Where the plugin's files come from: the tree and the base, as path lists and as each file's text (null: absent). */
+/** Where the plugin's files and the goldens come from: the tree and the base, as path lists (named as shippedFiles()
+ * names them) and as each file's text (null: absent). */
 export type Sources = { tree: () => string[]; base: () => string[]; now: (rel: string) => string | null; was: (rel: string) => string | null };
 
 /** The list named by `--edits <path>`, relative to the repository. */
@@ -64,8 +65,7 @@ export function classify(list: ClauseList, now: (rel: string) => string | null, 
   return rows;
 }
 
-const pluginRel = (rel: string) => `plugin/attribution-brain/${rel}`;
-const disk = (rel: string): string | null => { try { return readFileSync(path.join(PLUGIN_DIR, rel), "utf8"); } catch { return null; } };
+const disk = (rel: string): string | null => { try { return readFileSync(path.join(REPO_ROOT, repoPath(rel)), "utf8"); } catch { return null; } };
 const atBase = (base: string, rel: string): string | null => {
   try {
     return execFileSync("git", ["show", `${base}:${rel}`], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
@@ -82,11 +82,11 @@ function textFiles(dir: string): string[] {
   return walk(dir).map((p) => path.relative(dir, p).split(path.sep).join("/")).sort();
 }
 const gitSources = (list: ClauseList): Sources => ({
-  tree: () => textFiles(PLUGIN_DIR),
-  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "plugin/attribution-brain/"], { cwd: REPO_ROOT, encoding: "utf8" })
+  tree: () => [...textFiles(PLUGIN_DIR), ...textFiles(GOLDENS_DIR).map((f) => `eval/goldens/${f}`)],
+  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "plugin/attribution-brain/", "eval/goldens/"], { cwd: REPO_ROOT, encoding: "utf8" })
     .split("\n").filter(Boolean).map((f) => f.replace("plugin/attribution-brain/", "")),
   now: disk,
-  was: (rel) => atBase(list.base, pluginRel(rel)),
+  was: (rel) => atBase(list.base, repoPath(rel)),
 });
 
 export function classifyAll(list: ClauseList, src: Sources = gitSources(list)): Row[] {
@@ -105,15 +105,15 @@ export function report(rows: Row[], list: ClauseList): string {
 export function apply(list: ClauseList): number {
   let written = 0;
   for (const file of new Set(list.clauses.map((c) => c.file))) {
-    const e = expected(atBase(list.base, pluginRel(file))!, list.clauses.filter((c) => c.file === file));
+    const e = expected(atBase(list.base, repoPath(file))!, list.clauses.filter((c) => c.file === file));
     if ("fault" in e) throw new Error(`${file}: ${e.fault}`);
-    if (disk(file) !== e.text) { writeFileSync(path.join(PLUGIN_DIR, file), e.text); written++; }
+    if (disk(file) !== e.text) { writeFileSync(path.join(REPO_ROOT, repoPath(file)), e.text); written++; }
   }
   return written;
 }
 
 export function selftest(): { ok: boolean; out: string } {
-  const A = "skills/a/SKILL.md", D = "doc.md", G = "skills/a/examples/g.md";
+  const A = "skills/a/SKILL.md", D = "doc.md", G = "eval/goldens/a/g.md";
   const base: Record<string, string> = {
     [A]: "---\nname: a\ndescription: Does a. Do not use for b.\n---\n\n# A\n\nStep one reads.\nStep two writes.\n",
     [D]: "# Doc\n\nOne rule here.\n",

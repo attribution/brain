@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { leakage } from "./leakage.js";
-import { LOCATION_NOTE_RE, REPO_ROOT, mdTable, n as fmt, normalize, shippedFiles, shippedSkills, stripLocationNote, sum, wordCount } from "./lib.js";
+import { LOCATION_NOTE_RE, REPO_ROOT, isGolden, mdTable, n as fmt, normalize, shippedFiles, shippedSkills, stripLocationNote, sum, wordCount } from "./lib.js";
 
 /** Path references depend on the folder layout; content citations do not. */
 export function hitSplit(): string {
@@ -258,7 +258,7 @@ export function reconciliation(): string {
       const g = regions(f);
       const b = cnt(g.body, re);
       r.body += b;
-      if (f.rel.startsWith("skills/")) r.skillBody += b;
+      if (f.rel.startsWith("skills/") || isGolden(f.rel)) r.skillBody += b;
       r.note += cnt(g.note, re);
       r.hdr += cnt(g.hdr, re);
       r.fm += cnt(g.fm, re);

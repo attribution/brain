@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync, chmo
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { docPath, golden, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
+import { docPath, golden, GOLDENS_REL, goldenPath, PLUGIN_REL, RENDER_PATH, skillPath, withTopics } from "../scripts/plugin-paths.js";
 
 // The browser is the PDF renderer, "stopped", the goal in the status words, the page's own first-time read, replaced
 // reads keep their link, named events matched first, the fixed payback label, "scheduled task", comparison links, the
@@ -180,7 +180,7 @@ describe("The fixed label everywhere; scheduled task, never routine", () => {
         else if (/\.md$/.test(e.name)) out.push(p);
       }
     };
-    for (const d of [PLUGIN_REL]) walk(d);
+    for (const d of [PLUGIN_REL, GOLDENS_REL]) walk(d);
     return out;
   };
   test("the old phrase is gone from every skill and golden", () => {
@@ -188,7 +188,7 @@ describe("The fixed label everywhere; scheduled task, never routine", () => {
     expect(/carry the fixed label, word for word, "computed by Attribution's reporting connection, not by the brain; not shown in the Attribution dashboard", never a paraphrase/.test(flat(read(skillPath("briefing"))))).toBe(true);
   });
   test("skills never say routine; the vocabulary list maps it to scheduled task", () => {
-    for (const f of sources().filter((x) => !x.includes("/examples/") && !x.endsWith("/output-formatting.md")))
+    for (const f of sources().filter((x) => !x.startsWith(GOLDENS_REL) && !x.endsWith("/output-formatting.md")))
       expect(/\broutines?\b/i.test(read(f)), f).toBe(false);
     expect(/\| routine, trigger \(the app's internal names\) \| "scheduled task"; a progress line reads "Checking your scheduled tasks"/.test(read(docPath("output-formatting")))).toBe(true);
     expect(/A progress line, when one is said, reads "Checking your scheduled tasks"/.test(flat(read(skillPath("weekly-pacing-review"))))).toBe(true);

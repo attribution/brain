@@ -29,13 +29,14 @@ Quickstart's "What it will never do". Its skills are advisory.
 ```
 CLAUDE.md, AGENTS.md                 the note for an agent working here (byte-identical twins)
 plugin/attribution-brain/            the plugin: the only copy of every skill and shared document
-  skills/<name>/SKILL.md             one folder per skill; examples/ holds its goldens, references/ its situational sections
+  skills/<name>/SKILL.md             one folder per skill; references/ holds its situational sections
   <name>.md                          the shared documents, at the root
   brains/<brain>/                    each brain's config template and decision framework
 .claude-plugin/marketplace.json      this repository's marketplace, one entry: the plugin folder
 renderer/render.py                   the page renderer: Attribution's MCP server runs it; the plugin does not ship it
 plugin/evals/                        the plugin eval cases (npm run plugin-evals)
 eval/                                the Vitest suite, its helpers, fixtures and page snapshots
+eval/goldens/<skill>/                the goldens: pinned example outputs, read only by tests
 scripts/                             the tooling: the skill lint, the name check, the release gate, the builders
 scripts/guards/                      the code the blocking tests share, the Part C report, the audit, the clause classifier
 docs/architecture/                   the design, for a contributor
@@ -144,7 +145,7 @@ way: with "What can you do?" passed, "above $0.00" reaches the model as "above W
 - **In `SKILL.md`, write an amount with a backslash before the sign:** `\$0.00`, `\$3,604.50`. The backslash is removed
   on delivery, with or without words passed. A doubled backslash does not escape, and a code span or a fenced block is
   filled in like any other text.
-- **Everywhere else, write it plainly.** The rules file, a skill's reference files and its examples are read as files,
+- **Everywhere else, write it plainly.** The rules file and a skill's reference files are read as files,
   not templates, so a backslash there would reach the model. A model that opens a `SKILL.md` as a file, through a
   pointer from another document, sees the backslash, which reads as an escaped dollar sign.
 - **A test reads an amount as delivered** through `delivered()` (`scripts/plugin-paths.ts`), and

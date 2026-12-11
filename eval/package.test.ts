@@ -72,7 +72,7 @@ describe("The settings file and the version line", () => {
 // =====================================================================
 // R1. No shipped runtime file references an excluded path, unless the line
 // marks it "source repository only". Runtime surfaces: every .md and .json in
-// the plugin folder outside examples/ (W2e; before it, the folder zip's).
+// the plugin folder.
 // Exempt BY EXACT NAME (never a pattern): README.md, and always-on.md (its source-repository clause names the
 // repository's folders, which no customer folder holds).
 // =====================================================================
@@ -84,7 +84,7 @@ describe("Shipped runtime files never point at an excluded path", () => {
   const walk = (d: string, rel = ""): string[] => readdirSync(d, { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), rel ? `${rel}/${e.name}` : e.name) : [rel ? `${rel}/${e.name}` : e.name]));
   const shipped = walk(PLUGIN_DIR);
-  const runtime = shipped.filter((f) => /\.(md|json)$/.test(f) && !f.includes("/examples/"));
+  const runtime = shipped.filter((f) => /\.(md|json)$/.test(f));
 
   test("the exemption list is exactly two named files, and each ships", () => {
     expect(EXEMPT_BY_NAME).toEqual(["README.md", "always-on.md"]);

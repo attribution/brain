@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { golden, pluginSkills, RENDER_TOOLS, withTopics } from "../scripts/plugin-paths.js";
+import { golden, GOLDENS_REL, pluginSkills, RENDER_TOOLS, withTopics } from "../scripts/plugin-paths.js";
 import { DENY_LIST_ENV, denyListEntries, insideRepo, realNames, scanLine } from "../scripts/name-check.js";
 import { RENDER_PATH, docPath, skillPath } from "../scripts/plugin-paths.js";
 
@@ -224,10 +224,10 @@ describe("The renderer runs only in its documented forms; nothing pre-approves i
       .map((f) => read(`plugin/attribution-brain/${f}`)).join("\n");
     expect(/render\.py/.test(docs), "a renderer command").toBe(false);
     expect(/python3 \S*(?:scripts\/|\.py)/.test(docs), "a script run with python3").toBe(false);
-    // And nowhere else in the plugin: every Markdown file it ships, its references and examples included.
+    // And nowhere else: every Markdown file the plugin ships, its references included, and the goldens.
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith(".md") ? [path.join(dir, e.name)] : []);
-    const shipped = walk(path.join(REPO_ROOT, "plugin/attribution-brain"));
+    const shipped = [...walk(path.join(REPO_ROOT, "plugin/attribution-brain")), ...walk(path.join(REPO_ROOT, GOLDENS_REL))];
     expect(shipped.length).toBeGreaterThan(200);
     for (const f of shipped) expect(/render\.py|python3 \S*scripts\//.test(readFileSync(f, "utf8")), path.relative(REPO_ROOT, f)).toBe(false);
     // Each mode is one named tool; no document names another tool as the renderer's.

@@ -17,7 +17,7 @@
  * and everything the body names, with everything a named reference names (a reference is the skill's text moved out).
  * Part C prints both measures.
  */
-import { mdTable, normalize, shippedFiles, shippedSkills, stripLocationNote, sum, wordCount, type ShippedFile, type Skill } from "./lib.js";
+import { isGolden, mdTable, normalize, shippedFiles, shippedSkills, stripLocationNote, sum, wordCount, type ShippedFile, type Skill } from "./lib.js";
 
 export const LINE_LIMIT = 500;
 export const WORD_LIMIT = 3000;
@@ -145,7 +145,7 @@ export function sizeReport(g = graph()): string {
     ]),
   );
   const roots = g.files
-    .filter((f) => !f.rel.startsWith("skills/") && !f.rel.startsWith(".") && /\.(md|py|sh)$/.test(f.rel))
+    .filter((f) => !f.rel.startsWith("skills/") && !isGolden(f.rel) && !f.rel.startsWith(".") && /\.(md|py|sh)$/.test(f.rel))
     .sort((a, b) => b.words - a.words);
   const rootTable = mdTable(["Root file", "Lines", "Words", "Over limit"], roots.map((f) => [f.rel, f.lines, f.words, flag(f.lines, f.words)]));
   const descChars = sum(g.skills.map((s) => [...s.description].length));

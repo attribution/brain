@@ -7,7 +7,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { REPO_ROOT, mdTable, normalize, shippedFiles, shippedSkills, sum } from "./lib.js";
+import { REPO_ROOT, isGolden, mdTable, normalize, shippedFiles, shippedSkills, sum } from "./lib.js";
 
 const SOURCE_ROOTS = ["CLAUDE.md", "README.md", "brains", "plugin", "docs/dev"];
 
@@ -76,7 +76,7 @@ export function surfaceReport(): string {
     const counts = BRANCHES.map((b) => (t.match(b.re) ?? []).length);
     return { name: s.name, counts, total: sum(counts) };
   }).sort((a, b) => b.total - a.total);
-  const roots = shippedFiles().filter((f) => !f.rel.startsWith("skills/") && f.rel.endsWith(".md"));
+  const roots = shippedFiles().filter((f) => !f.rel.startsWith("skills/") && !isGolden(f.rel) && f.rel.endsWith(".md"));
   const rootBranch = sum(roots.map((f) => sum(BRANCHES.map((b) => (normalize(f.text).match(b.re) ?? []).length))));
   return [
     `Surface-branch mentions in skill bodies: ${sum(rows.map((r) => r.total))}; in root documents: ${rootBranch}.`,

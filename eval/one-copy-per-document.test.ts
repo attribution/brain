@@ -38,11 +38,11 @@ describe("Every shared document ships once, at the plugin root", () => {
       expect(FILES.filter((f) => f.endsWith(`${b}/${n}`)), `${b}/${n}`).toEqual([`brains/${b}/${n}`]);
     expect(FILES.filter((f) => path.basename(f) === "QUICKSTART.md")).toEqual(["QUICKSTART.md"]);
   });
-  test("no skill folder in the plugin holds a copy of a shared document: SKILL.md, its examples, orientation's VERSION", () => {
+  test("no skill folder in the plugin holds a copy of a shared document: SKILL.md, its references, orientation's VERSION", () => {
     const copies = new Map(ROOT_DOCS.map((d) => [read(docPath(d)), d]));
     for (const s of pluginSkills()) {
       const dir = path.join(PLUGIN_OUT, "skills", s.name);
-      expect(walk(dir).filter((f) => f !== "SKILL.md" && !f.startsWith("examples/") && !f.startsWith("references/") && !(s.name === "orientation" && f === "VERSION")), s.name).toEqual([]);
+      expect(walk(dir).filter((f) => f !== "SKILL.md" && !f.startsWith("references/") && !(s.name === "orientation" && f === "VERSION")), s.name).toEqual([]);
       for (const f of walk(dir)) expect(copies.has(readFileSync(path.join(dir, f), "utf8")), `${s.name}/${f}`).toBe(false);
     }
     expect(FILES.some((f) => f.includes("/reference/"))).toBe(false);
@@ -52,7 +52,6 @@ describe("Every shared document ships once, at the plugin root", () => {
     const bad: string[] = [];
     for (const f of FILES.filter((x) => x.endsWith(".md"))) {
       // Every path is written from a skill's folder, the root documents' too (they are always read from a skill).
-      // A golden in examples/ is written from its skill's folder too (docs/architecture/plugin-structure.md, the two path classes).
       const from = /^skills\/[^/]+/.exec(f)?.[0] ?? "skills/x";
       for (const m of readFileSync(path.join(PLUGIN_OUT, f), "utf8").matchAll(/(?<![\w/.$}])((?:\.\.\/)+[\w./-]+)/g)) {
         const ref = m[1].replace(/[.,;:]+$/, "");

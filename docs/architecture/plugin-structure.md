@@ -20,7 +20,7 @@ plugin/attribution-brain/
 ├── QUICKSTART.md                the customer Quickstart (written from docs/quickstart/plugin.md)
 ├── README.md, LICENSE           the plugin's own README and the MIT license
 ├── brains/<brain>/              brain-config.md and decision-framework.md, per brain
-└── skills/<name>/               SKILL.md and examples/; references/, VERSION (orientation); no code
+└── skills/<name>/               SKILL.md; references/, VERSION (orientation); no code
 ```
 
 - **`.claude-plugin/plugin.json`** carries the version. The same version is written in `package.json`,
@@ -64,9 +64,9 @@ plugin/attribution-brain/
   framework and its section-to-config map). Two brains ship: `brains/dtc-ecommerce/brain-config.md` and
   `brains/b2b-enterprise-slg/brain-config.md`, with their frameworks beside them.
 - **`skills/<name>/`** is one skill per folder, every skill at the same depth. 21 ship: six ecommerce, three B2B
-  and twelve shared (`metadata.brain` says which). Each holds its SKILL.md and, for most, an examples folder of
-  goldens: pinned example outputs that only the tests read, never the model. No skill holds a `scripts/` folder:
-  the plugin ships no code. The page renderer, `renderer/render.py`, sits beside the plugin and runs on Attribution's
+  and twelve shared (`metadata.brain` says which). Each holds its SKILL.md; its goldens, pinned example outputs that
+  only the tests read, never the model, sit outside the plugin in `eval/goldens/<name>/`. No skill holds a `scripts/`
+  folder: the plugin ships no code. The page renderer, `renderer/render.py`, sits beside the plugin and runs on Attribution's
   side; three skills reach it through the Attribution MCP's Brain tools (briefing, dashboard, recap). Orientation alone has a `VERSION` file: its access line reads it to
   name the brain version. A skill's `references/` holds the sections it reads only in a situation, each named by one
   line in its SKILL.md, "Read `../<skill>/references/<name>.md` (<heading>) when <the situation>.", where the section was (after
@@ -102,8 +102,8 @@ commit.
   repository does carry them): `npm run plugin-evals` copies the plugin folder into a scratch build under `dist/`
   and copies the cases in beside it. See `plugin/evals/README.md`.
 - **`eval/`**: the Vitest suite (`npm test`), with captured MCP responses in `eval/fixtures/`, authored synthetic
-  responses in `eval/synthetic-fixtures/`, test helpers in `eval/helpers/`, and the renderer's page snapshots in
-  `eval/visual-snapshots/`. Most tests reach a skill, a document or the renderer through `scripts/plugin-paths.ts`,
+  responses in `eval/synthetic-fixtures/`, test helpers in `eval/helpers/`, the goldens in `eval/goldens/`, and the
+  renderer's page snapshots in `eval/visual-snapshots/`. Most tests reach a skill, a document or the renderer through `scripts/plugin-paths.ts`,
   and goldens only through it. See [testing](testing.md).
 - **`scripts/`**: the tooling, TypeScript run with `tsx`: the skill lint (`scripts/lint-skills.ts`), the capability
   map's builder (`scripts/build-capability-map.ts`), the Quickstart's builder (`scripts/build-quickstart.ts`), the
@@ -139,24 +139,24 @@ commit.
 4. **A step runs the renderer.** Through the Attribution MCP's Brain tools (`visual-exports.md` tables them), on
    every surface for the window and status modes, under the session's normal permission flow. The plugin holds no
    script and composes no path for it.
-5. **Never at runtime:** the skills' examples folders, `plugin/evals/`, and everything else in this repository
-   outside the plugin folder. What the brain does read outside it is the customer's own state: the folder's setup and
+5. **Never at runtime:** the goldens, `plugin/evals/`, and everything else in this repository outside the plugin
+   folder. What the brain does read outside it is the customer's own state: the folder's setup and
    plan files, or the Project's docs (`plugin/attribution-brain/state.md`).
 
 ## What a skill may reference, and how
 
-Every path in the plugin folder's Markdown and scripts (skill bodies, root documents, references, the goldens'
-headers) falls in one of two classes:
+Every path in the plugin folder's Markdown and scripts (skill bodies, root documents, references) falls in one of two
+classes:
 
 - **Plugin-relative, written from the skill's folder:**
-  - a skill's own `<name>`, `scripts/<name>` or `examples/<name>`;
+  - a skill's own `<name>` or `scripts/<name>`;
   - a reference, the skill's own or another's, always by its owner's folder, `../<skill>/references/<name>`: the
     briefing composes skills by reading their SKILL.md, and a path resolves against the running skill's base, so only
     this form reaches the same file from every skill. `referenceFormErrors()` in `scripts/guards/paths.ts` fails any
     other form;
   - a shared root document `../../<name>.md`, and one of its topic files `../../<doc>/<topic>.md`;
   - a per-brain document `../../brains/<brain>/<name>.md`;
-  - another skill's `../<skill>/SKILL.md`, `../<skill>/scripts/<name>` or `../<skill>/examples/<name>`, at the one
+  - another skill's `../<skill>/SKILL.md` or `../<skill>/scripts/<name>`, at the one
     depth the layout fixes (every skill at `skills/<name>/`).
 - **Working-folder, the customer's own files, never starting with `../`:** `exports/...` and
   `brains/<brain>/<name>.local.md`.

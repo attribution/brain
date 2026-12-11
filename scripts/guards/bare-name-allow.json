@@ -7,7 +7,7 @@
     "^[a-z0-9]+-[a-z-]+-\\d{4}-\\d{2}-\\d{2}[a-z]?\\.md$": "a file the brain writes for the customer, named <account>-<kind>-<date><letter>.md (output-formatting.md, File-producing outputs)"
   },
   "frozen": {
-    "skills/orientation/examples/first-contact.maintainer.md": [
+    "eval/goldens/orientation/first-contact.maintainer.md": [
       "SPEC.md"
     ]
   }

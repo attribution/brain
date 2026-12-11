@@ -137,11 +137,11 @@ describe("Skills: claude.ai frontmatter, unique names, the documents they name",
   });
 
   // Every shared document, the brain templates and the renderer ship once, at the plugin root; a skill's
-  // folder holds its SKILL.md (W2e: and its examples/, and orientation's VERSION), and a composed skill is read from
+  // folder holds its SKILL.md (and its references/, and orientation's VERSION), and a composed skill is read from
   // its own folder.
   test("every document a skill names is at the plugin root or in the composed skill's folder", () => {
     for (const s of skills) {
-      const allowed = ["SKILL.md", "examples", "references", ...(s.name === "orientation" ? ["VERSION"] : []), ...(s.name === "dashboard" ? ["scripts"] : [])];
+      const allowed = ["SKILL.md", "references", ...(s.name === "orientation" ? ["VERSION"] : []), ...(s.name === "dashboard" ? ["scripts"] : [])];
       expect(readdirSync(path.join(OUT, "skills", s.name)).filter((e) => !allowed.includes(e)), s.name).toEqual([]);
       const body = P(`skills/${s.name}/SKILL.md`);
       for (const m of body.matchAll(/`\.\.\/\.\.\/([\w./-]+\.(?:md|py))`/g)) expect(existsSync(path.join(OUT, m[1])), `${s.name} names ../../${m[1]}`).toBe(true);

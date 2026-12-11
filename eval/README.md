@@ -16,6 +16,7 @@ eval/
   fixtures/                  the captured pair, from Attribution's demo project
   synthetic-fixtures/        authored responses and data files for the paths real data rarely reaches
   helpers/                   reference implementations, readers and stub backends the tests share
+  goldens/<skill>/           the goldens: pinned example outputs, by the skill they exercise
   visual-snapshots/          the renderer's pages, compared byte for byte
 ```
 

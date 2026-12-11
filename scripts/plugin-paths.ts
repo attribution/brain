@@ -24,9 +24,11 @@ export const skillPath = (name: string) => `${PLUGIN_REL}/skills/${name}/SKILL.m
 export const docPath = (name: string) => `${PLUGIN_REL}/${name}.md`;
 /** A brain's config template or decision framework. */
 export const brainDocPath = (brain: string, name: string) => `${PLUGIN_REL}/brains/${brain}/${name}`;
-/** A golden (a pinned example output, read only by tests) in its skill's examples/: the skill it exercises, or for one
- * spanning skills, the skill whose step produces its opening line. */
-export const golden = (skill: string, name: string) => `${PLUGIN_REL}/skills/${skill}/examples/${name}`;
+/** The goldens, outside the plugin: the model never reads them. */
+export const GOLDENS_REL = "eval/goldens";
+/** A golden (a pinned example output, read only by tests) in its skill's folder under eval/goldens/: the skill it
+ * exercises, or for one spanning skills, the skill whose step produces its opening line. */
+export const golden = (skill: string, name: string) => `${GOLDENS_REL}/${skill}/${name}`;
 /** The page renderer. It runs on Attribution's server, behind the Attribution MCP's Brain tools, so it sits outside the
  * plugin: the plugin ships no code. Its own tests run it here. */
 export const RENDER_PATH = "renderer/render.py";
@@ -57,9 +59,9 @@ export function pluginSkills(): PluginSkill[] {
 /** Every golden, by name, with its home skill and its path, sorted by name. */
 let goldenCache: { skill: string; name: string; path: string }[] | undefined;
 export function goldens(): { skill: string; name: string; path: string }[] {
-  const root = path.join(PLUGIN_DIR, "skills");
+  const root = path.join(REPO_ROOT, GOLDENS_REL);
   return goldenCache ??= readdirSync(root)
-    .flatMap((skill) => (existsSync(path.join(root, skill, "examples")) ? readdirSync(path.join(root, skill, "examples")).map((name) => ({ skill, name, path: golden(skill, name) })) : []))
+    .flatMap((skill) => readdirSync(path.join(root, skill)).map((name) => ({ skill, name, path: golden(skill, name) })))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 /** Every golden's file name, sorted. */

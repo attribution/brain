@@ -112,7 +112,7 @@ surface wording is in `plugin/attribution-brain/output-formatting.md`.
 **Gate.** Read from context. "Through the gate" means the config-write gate; "fires the gate" and "where the gate
 applies" mean the first-contact gate; the customer-segment gate is always named in full.
 
-**Golden.** A pinned example output in a skill's examples folder. A skill may name its golden, but no skill step
+**Golden.** A pinned example output, in its skill's folder under `eval/goldens/`. A skill may name its golden, but no skill step
 reads one; the tests do. Most open with a comment saying what they pin. All names and figures synthetic. Reached
 through `golden()` in `scripts/plugin-paths.ts`; see [testing](testing.md#goldens).
 
