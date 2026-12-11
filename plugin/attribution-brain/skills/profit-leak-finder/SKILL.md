@@ -113,7 +113,7 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
    a rollup re-slices spend already counted under a real channel, and step 12 does **NOT** catch it, since both are
    top-level terminal leaves (`../../no-math-discipline/manual-rollups.md`, "manual rollups double-count"). If the
    list is empty, **note** that no rollup is excluded. **Always** run the summary-channel test on the read's top-level rows, declared rollups
-   or none (`../orientation/SKILL.md`, Flag suspected summary channels): flag each suspect, never exclude it.
+   or none (`../orientation/SKILL.md`, Flag suspected summary channels): flag each suspect and keep it in every count, ranking and list (never excluded, never "left out below").
 
 ### Stage 2 — verdict / judgment pass, per surfaced leaf
 

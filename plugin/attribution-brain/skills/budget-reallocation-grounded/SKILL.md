@@ -203,6 +203,8 @@ Even under Aggressive, no single shift should exceed
 <max_spend_shift_per_period> (the buyer's risk ceiling; disclose if default).
 ```
 
+The Constraint states the ceiling only: never compared with a sum of the cut lines (rule 1 of `../../always-on.md`).
+
 ## Closing
 
 End with the user's choice surfaced, e.g. *Pick a scenario or ask me to re-run it sharing credit another way. To

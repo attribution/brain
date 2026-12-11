@@ -17,7 +17,8 @@ cites its framework rule in plain words ("our rule: a test settles an unclear re
 from a cited rule is labeled "(judgment)". Every non-certain bullet carries a
 **Plan** line: the adjudicating metric with the report to re-run, the re-check
 date (computed by the code-execution tool from a date already in the output
-plus the configured duration, labeled "calculated by code", never mental math), and
+plus the configured duration, labeled "calculated by code", never mental math;
+with no code tool it reads "re-check date: not calculated" and prints no date), and
 the reversal condition. One legend line under the box says whether the
 decision framework is still the generic default: read the framework-selection
 field in the brain's config and disclose reliance while it carries its loud

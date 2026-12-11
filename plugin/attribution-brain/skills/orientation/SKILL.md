@@ -72,7 +72,7 @@ A retry after a refused scope goes in the audit line only
    revenue group come from **`list_project_views`**; do **NOT** narrate the
    "Default View Settings" summary.
 4. **Flag suspected summary channels: one fixed test, two parts, always run
-   (FLAG, never auto-exclude).** An undeclared summary channel (a manual
+   (FLAG, never auto-exclude: a suspect stays in every count and ranking).** An undeclared summary channel (a manual
    rollup) double-counts. `Type: manual` in the filter tree marks a candidate
    only (benign \$0-spend buckets carry it too). On a visible dashboard
    report's **top-level rows**, run both parts, in order, every time (the
