@@ -142,7 +142,8 @@ to <current_end>** against **<prior_start> to <prior_end>**, as-of
 11. **Basis-soundness gate — maturity LABEL (three states), BEFORE any
     delta, warranted or calculated by code** (`../../no-math-discipline.md`,
     the look-forward reading rules). The current window binds. Let
-    `age = as_of − window_end` (days), against **`conversion_settling_days`**:
+    `age = as_of − window_end` (days, by the code tool; with no code run "not calculated" and never Settled), against
+    **`conversion_settling_days`**:
 
     - **Incomplete** — not fully closed (`window_end` on/after today). →
       **Withhold every delta**; show both raw values and the Summary totals,

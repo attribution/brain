@@ -96,7 +96,8 @@ Not `materiality_floor`. Any defaulted field is disclosed (`../../output-formatt
    buyer validates)**, distinct from the warranted reads.
 
 9. **Maturity / basis-soundness.** If `as_of − window_end < conversion_settling_days`, both sums are **not final
-   yet** (disclose default reliance); with no code run, "after the settling days", never a computed date or day count.
+   yet** (disclose default reliance); with no code run, the age is "not calculated", both sums are not final, and it says "after the settling days", never a
+   computed date or day count.
    Name the model and window with the figures.
 
 10. **Framing (the crux) — state with the sums**, once per scenario set, in the template's words:

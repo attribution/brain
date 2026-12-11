@@ -120,7 +120,7 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
     (or the field is unavailable), the return may not have landed: the verdict is **"watch — return may still be
     landing,"** NOT a recommend-cut, with the default-settling disclosure ("the default 7-day settling horizon, which
     you haven't customized"). If settled, the loss is a **real leak** and the step 11 label stands. With no code run,
-    print no age, day count or date from this: say "still inside the settling days" or "settled".
+    print no age, day count or date and call nothing settled: "not calculated", treated as still settling.
 
 10b. **The tracking hold, by rule, before any label (`../../small-n-verdict-suppression.md`).** A surfaced leaf
     the ladder holds for tracking, the verdict minimum here being the floor (`materiality_floor`), gets
