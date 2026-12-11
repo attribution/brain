@@ -126,7 +126,7 @@ Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. Then
      GATE AND DISCLOSE ONLY. Name that window in the output; surface its polling URL verbatim.
 
 6. **Read per the core:** lead with the server `## Summary`; read Spend / Revenue-to-date / ROAS / Break-Even
-   verbatim, recompute nothing; compare cohorts at the **same age** ("—" is young, not failing); the lookback is
+   verbatim, one row per served row (never merged), recompute nothing; compare cohorts at the **same age** ("—" is young, not failing); the lookback is
    **inert** here (the template's Window note). Ecommerce frames it as **CAC payback for newly-acquired visitors**.
 
 7. **B2B: apply the gates** — count- and share-based gates read the **companion snapshot**, never the cohort matrix,
@@ -219,8 +219,8 @@ Audit: get_cohort_report · "<spend-forward view name>" (<view id>) · <directio
 ### Small-N
 <any channel-cohort below the materiality floor → observation, not a verdict>
 ### Maturity (months)
-<always printed, the headline's cohorts included: mature only by a served or code-computed age, never by the calendar
-or a hand count; otherwise provisional>
+<this heading word for word, always printed, the headline's cohorts included: mature only by a served or
+code-computed age, never by the calendar (nor a hint at it) or a hand count; otherwise provisional>
 ### Unknown-Source disclosure
 <share disclosed above the alert threshold; never redistributed, never a verdict>
 

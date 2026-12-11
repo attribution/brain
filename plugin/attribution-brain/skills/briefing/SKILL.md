@@ -150,8 +150,8 @@ full report).
    for the same period last year, so I compare with the prior period only"). A first-message question is answered
    right after the topline.
    **A line's own target (`../../settings.md`):** a line reads against its line target when one is set, else the paid return target, saying which and whose ("above its own 4x target (yours)").
-   Sort into: working; probably not working; can't be judged yet (under the floor, still settling, too young),
-   each with its reason and timeframe (**The goal frames the sort:** see The goal, below). A verdict that does not
+   Sort into: working; probably not working; can't be judged yet (under the floor, still settling, too young:
+   never "working", "not working" or "a real decline"), each with its reason and timeframe (**The goal frames the sort:** see The goal, below). A verdict that does not
    hold across lenses is a watch or a test.
 8. **Prescribe.** One plan-bearing action box (`../../output-formatting/action-box.md`, plan-bearing boxes;
    `../../decision-framework.md`): every bullet cites its rule in plain words (the code in the box's audit line) or is
@@ -450,9 +450,10 @@ beat 1 close or the "continued" label):
 I read <n> reports across your paid, organic, referral and AI-assistant channels, plus your tracking health. Every figure below links back to one of these.
 - **[R1] <what the read is, in plain words>**
   [Open this read in Attribution](<URL, verbatim>)
-  `Audit: <tool> · "<view>" (<id>) · <direction> · <window, backward lenses only> · <model> · <event> · <dates> · why: <reason>`
-- ...
+  `Audit: <tool> · "<view>" (<id>) · <direction> · <window, backward lenses only> · <model> · <event> · <dates> · <B2B, no cycle saved: sales cycle generic> · why: <reason>`
+- ... (every [Rn] carries its own audit line)
 `Audit: window: <start> to <end>, calculated by Attribution (as of <date>, horizon <n> days)` (the window mode's last line, word for word; B2B "sales cycle <n> days"; "window: not calculated (no window tool)" with no window tool)
+<B2B, no cycle saved, word for word on every road: "Using a generic 90-day sales cycle; B2B deals often take longer. Tell me yours and I'll use it.">
 `Audit: Study reads: <n> of <m> (presence check: <[Rk] on "<view>" | the main read, already the widest backward view on this revenue setting | none, no backward view counts revenue this way>; tie-breaker: <[Rk] | none, no other <type> view counts revenue this way>). Figures: served figures exact, as served; only percentages calculated by code are rounded, by the code tool. Shares and sums: code tool, inputs shown inline. Calculations: <runtime from the probe | calculator: none (local surface)>. Reads issued together: <n> (<the read keys in the largest batch>). Settings: <from this Project | from the attached file | from the task prompt | said in this chat | generic (none saved)>; yours: <the items set, each "(yours)", or none>. Dating reads: <n> of 3.`
 
 ## 2. My assumptions (each one is yours to correct by number)
@@ -460,8 +461,6 @@ I read <n> reports across your paid, organic, referral and AI-assistant channels
 1. **<objective item: the goal, the floors, each period, the allowance, allocations, fences>.** <(yours) | (generic) | the evidence [Rn]> (the objective items first)
 2. ...
 n. **<the remaining assumptions, numbered on>.** <one-line reason>
-   (B2B, no cycle saved, this item word for word: "Using a generic 90-day sales cycle; B2B deals often take longer.
-   Tell me yours and I'll use it.")
    (the vertical; the money measure; the cycle; how credit is shared, with the
    fractional explainer; the verdict floor and the spend at which a
    zero-everywhere segment becomes test-eligible; the framework; any semantic

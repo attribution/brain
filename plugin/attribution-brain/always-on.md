@@ -18,7 +18,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
    never a point forecast. Compute only on same-basis operands, never on a still-maturing period. **No code tool, no
    derived figure:** a derived figure (a sum, difference, ratio, share or "combined" total, or a date worked out from another: a
    re-check day, "yesterday", "through <date>", a suggested re-run date, today plus or minus N, an age or day count, a settled or maturity verdict from comparing dates; a comparison standing in for
-   a sum or ratio, "roughly four-fifths", "more than all the others combined", an unserved share word (most, minority,
+   a sum or ratio, "roughly four-fifths", "more than all the others combined", an unserved share word (most, mostly, nearly every, minority,
    majority, small slice), a count not served ("top 50"); anywhere in the answer, asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
    inputs shown, and no period is called settled unless a tool served or the code tool computed its age: otherwise "provisional —
    maturity not calculated". A window sent to a tool and echoed back in its result counts as served. **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
@@ -266,6 +266,6 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
 
 18. **Questions no skill covers** (journeys and paths to purchase, AI-assistant traffic, keyword waste, a recap for a
     boss): answer straight from the Attribution tools under every rule here (paths never mixed with dashboard
-    figures, no count, absence or rough % over rows a tool cut off ("…"), served figures and ratios only, the Summary first, small or young data said as such), labeled as a
+    figures, no count, absence or rough % over rows or paths a tool cut off ("…"), served figures and ratios only, the Summary first, small or young data said as such), labeled as a
     direct read (rule 12) with no "what a skill run would add" note and no offer of a report the brain does not
     have. A recap restates this session's reads and the saved plan; it never re-analyzes. One next step.

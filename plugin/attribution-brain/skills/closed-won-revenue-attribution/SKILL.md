@@ -92,13 +92,12 @@ Reads:
    - **Maturity in months** (`sales_cycle_days`): recent periods **understate** revenue and recent CPO is
      provisional — not-yet-settled, **not** a channel failing. Settled only from a code-computed age; with no code run,
      "not calculated" and the period provisional.
-   - **Window-is-semantics:** on a backward view, name its lookback (on a forward view the lookback does not apply:
-     the parameter-pool rule); a different window means a different view, not a knob.
+   - **Window-is-semantics:** on a backward view, name its lookback; a different window means a different view, not a knob.
    - **Cost per opportunity: served-CPO-vs-target** (`cpo_target`): if set, above / at / below, never recomputed; if
      unset, say so and skip. **No opportunity→won rate**, and no stage-to-stage rate of any kind.
 
-7. **Cost per opportunity: optional cross-period trend.** If asked, the delta is **code-computed via the
-   code-execution tool, inputs shown, labeled "calculated by code"**, on two reads of the same event; a settling
+7. **Cost per opportunity: optional cross-period trend.** If asked, the delta is **calculated by code, inputs
+   shown**, on two reads of the same event; a settling
    period is flagged provisional.
 
 8. **High-stakes framing.** A cut / de-fund recommendation on this read → surface the **warranty boundary** (once per
@@ -109,8 +108,7 @@ Reads:
 **Computed before printed.** Any percentage, share or sum goes through the code tool in the same turn, before it
 appears; with no code tool it never appears ("not calculated"). Never print a figure and then retract it.
 
-Per `../../no-math-discipline.md`: figures **read verbatim**, ratios (served CPO included) **never recomputed**,
-headlines from the server `## Summary`; trends are **calculated by code**; the Unknown-Source share **disclosed,
+Per `../../no-math-discipline.md`: trends are **calculated by code**; the Unknown-Source share **disclosed,
 never redistributed**; small-N **withholds a verdict, it never invents a number**. An all-zero report is a **data
 question** (`../../zero-result-protocol.md`) — diagnose event, window and view before concluding.
 
