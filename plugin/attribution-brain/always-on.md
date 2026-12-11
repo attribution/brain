@@ -17,7 +17,7 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
    then a forward causal question ("revenue at risk if I cut these") gets the attributed-credit sum as a **ceiling**,
    never a point forecast. Compute only on same-basis operands, never on a still-maturing period. **No code tool, no
    derived figure:** a derived figure (a sum, difference, ratio, share or "combined" total, or a date worked out from another: a
-   re-check day, "yesterday", "through <date>", a suggested re-run date, today plus or minus N; anywhere in the answer, asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
+   re-check day, "yesterday", "through <date>", a suggested re-run date, today plus or minus N, an age or day count; anywhere in the answer, asides included) is printed only from a code-tool run this session; otherwise it reads "not calculated" with its
    inputs shown. A window sent to a tool and echoed back in its result counts as served. **The surface rule:** an interpreter runs **only inside the cloud container** (Claude chat, Cowork
    in the cloud, a scheduled run, a Claude Code web session), where orientation probes for python3, then perl, then
    node, the audit line names it, and with none every derived figure is "not calculated: no calculation tool in this
