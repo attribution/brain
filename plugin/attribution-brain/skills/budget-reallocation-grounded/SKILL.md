@@ -49,9 +49,7 @@ Do NOT trigger:
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-(`default_view_id`, `primary_attribution_model`, `primary_conversion_event`) still on its template placeholder means
-the brain is unbound — stop and say so, never pass a placeholder to `get_dashboard_report`. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
 - `default_view_id`, `primary_attribution_model`, `primary_conversion_event` — standard tool params.
 - `kill_loss_threshold` / `fix_loss_threshold` — action labels only (step 7), never candidacy or membership;

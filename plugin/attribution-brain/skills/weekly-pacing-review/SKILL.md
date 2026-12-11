@@ -57,8 +57,7 @@ Do NOT trigger:
 ## Required configuration
 
 Per `../../config-resolution.md` (`brain-config.local.md` overrides
-`brain-config.md`). A binding field still on its template placeholder means
-the brain is unbound: stop and say so, never pass a placeholder.
+`brain-config.md`). A placeholder is never passed (its binding-fields rule).
 
 - `default_view_id` — passed as `view_id` to all three calls.
 - `primary_attribution_model` — passed as `attribution_model` (both sides

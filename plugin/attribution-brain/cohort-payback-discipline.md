@@ -8,7 +8,8 @@ explaining any forward-view result or anomaly.
 
 ## Binding precondition — the look-forward view (`look_forward_view_id`)
 
-`look_forward_view_id` is a **binding field** (`../../config-resolution.md`). If it is still the placeholder, **STOP**:
+`look_forward_view_id` is a **binding field** (`../../config-resolution.md`). If it is still the placeholder, the project's forward view
+from `list_project_views` is used, named as a correctable assumption; with none, **STOP**:
 say the cohort/payback family is not bound to a look-forward view, point to first-run detection, and never pass the
 placeholder to the MCP. This stop runs **before** the direction check.
 

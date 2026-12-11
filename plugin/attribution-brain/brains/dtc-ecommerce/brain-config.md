@@ -21,8 +21,8 @@
 - look_forward_view_id:       `<your_look_forward_marketer_spend_view_id>`
 
   > NOTE — `cohort-payback-review` runs `get_cohort_report` ONLY on a **look-forward (Marketer Spend) view**. This
-  > placeholder is **NOT a usable value**: while unset, the cohort/payback family stops and says the brain is not bound
-  > to a look-forward view. Detect it with `list_project_views` (`attribution_type` is `forward`).
+  > placeholder is **NOT a usable value**: while unset, the project's forward view is used, named; with none, the cohort/payback
+  > family stops and says so. Detect it with `list_project_views` (`attribution_type` is `forward`).
 
   > NOTE — If `get_project_context` gives no currency, set it; every dollar interpretation assumes it.
 

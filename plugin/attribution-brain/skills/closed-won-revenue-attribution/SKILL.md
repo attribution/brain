@@ -49,8 +49,7 @@ Do NOT trigger:
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-still on its placeholder means the brain is unbound — the skill stops rather than pass a placeholder to the MCP.
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule).
 Reads:
 
 - `default_view_id` — **binding field**: the view to run on.
@@ -68,7 +67,7 @@ Reads:
 1. **Establish project context.** Reuse `get_project_context` if visible, else call it (`../orientation/SKILL.md`).
 
 2. **Resolve binding and event.** Resolve `default_view_id` and the read's event per `../../config-resolution.md`;
-   stop on a placeholder. Resolve the model (`../pick-attribution-model/SKILL.md`). **Won deals: read the revenue
+   never pass a placeholder. Resolve the model (`../pick-attribution-model/SKILL.md`). **Won deals: read the revenue
    group from `list_project_views`.** Dashboard Revenue is the view's revenue group: call it "closed-won" or
    "deal-won" revenue only when that group is verified to contain only the deal-won event; otherwise revenue as your
    revenue setting counts it, stated once as a correctable assumption. A verified won-only view, when one exists, is

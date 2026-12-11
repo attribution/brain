@@ -66,8 +66,7 @@ Do NOT trigger:
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-still on its template placeholder means the brain is unbound — stop and say so. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
 - `look_forward_view_id` — a **binding field**: the look-forward (Marketer Spend) view (step 3).
 - `primary_attribution_model` — passed as `attribution_model`.
@@ -98,7 +97,7 @@ Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. Then
    gates, in order: **tools entitled → config bound → view exists.**
 
 3. **Resolve the look-forward view (binding), then the refuse-on-backward gate.** Resolve `look_forward_view_id` per
-   `../../config-resolution.md`; on the placeholder, **STOP** (unbound). Otherwise read `attribution_type` and
+   `../../config-resolution.md`; on the placeholder, its binding-fields rule. Otherwise read `attribution_type` and
    **refuse on a backward view** per the core doc — name the look-forward / Marketer Spend requirement, do not
    narrate the hybrid. **Any binding write is gated:** a write to `brain-config.local.md` goes through the
    config-write gate (`../../config-resolution.md`) — show the exact write, get an explicit yes, then write; never

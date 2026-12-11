@@ -21,12 +21,12 @@
 - lookback_window:            `<from default view, e.g. 90 days; backward views only - not applicable on a forward view>`
 - currency:                   `<from project, else USD>`
 
-  > NOTE — Binding fields are **placeholders, NOT usable values**. While any is unset, a skill that needs it **stops**
-  > and says the brain is not bound, never passing a placeholder to the MCP. Detect with `get_project_context` /
+  > NOTE — Binding fields are **placeholders, NOT usable values**. While any is unset, a skill reads the project's own
+  > default (`../../config-resolution.md`), never passing a placeholder to the MCP. Detect with `get_project_context` /
   > `list_project_views` / `list_event_names`.
 
   > NOTE — `look_forward_view_id` is the **look-forward (Marketer Spend) view** the cohort / payback family requires (`../../cohort-payback-discipline.md`). `cohort-payback-review` runs `get_cohort_report` ONLY on it;
-  > unbound, the call stops **before** the direction check. Detect the view whose `attribution_type` is `forward`.
+  > unset, the project's forward view is used, named; with none, the call stops **before** the direction check. Detect the view whose `attribution_type` is `forward`.
 
   > NOTE — `opportunity_event` is the **opportunity-created** event `closed-won-revenue-attribution`'s cost-per-opportunity read keys `get_dashboard_report`
   > to; `primary_conversion_event` is the **deal-won** event.

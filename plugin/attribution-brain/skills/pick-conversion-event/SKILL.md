@@ -42,9 +42,7 @@ Do NOT trigger:
 ## Required configuration
 
 Fields resolve per `../../config-resolution.md`:
-`brain-config.local.md` overrides `brain-config.md`; a binding field still on
-its template placeholder means the brain is unbound, so the consuming skill
-stops rather than passing a placeholder to `get_dashboard_report`. Reads:
+`brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
 - `primary_conversion_event` — the brain's bound conversion event, for every
   question except customer segments (new vs returning), which take no event

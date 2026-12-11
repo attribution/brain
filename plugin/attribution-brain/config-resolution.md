@@ -22,11 +22,13 @@ the template value**, for every skill.
 
 `project_id`, `default_view_id`, `primary_conversion_event`, `primary_attribution_model` (and `lookback_window` /
 `currency` where needed). A placeholder (e.g. `<your_default_view_id>`) is the absence of a value: never pass it to the
-MCP. **Stop** and say the brain is **not bound to a project**:
+MCP. **No saved binding, a project connected:** read the project's default view, its event and model from
+`list_project_views`, name them once in plain words as a correctable assumption, and read; offer to save them
+through the write gate after the first analysis. A scheduled run asks nothing and names the default in its audit
+line. **No project connected:** stop and say the brain is **not bound to a project**:
 
-> This brain isn't bound to a project yet — `default_view_id` is still the
-> template placeholder. Tell me which view and conversion event to read, or
-> ask me to list them, and I'll save them to your setup once you say yes.
+> This brain isn't bound to a project yet: no Attribution project is connected.
+> Connect one, or ask me to list them, and I'll save it to your setup once you say yes.
 
 With no backend that writes (Claude chat outside a Project), the message ends at "or ask me to list them." and the
 save point's line in `../../state.md` (Read-only mode) follows it.
@@ -49,7 +51,7 @@ Read `../../config-resolution/plan-ledger.md` (Plan and test ledger (`plan.local
 
 ## Relationship to the loud-defaults rule
 
-Loud-defaults flags a defaulted value; this rule picks the file and stops on an unbound field.
+Loud-defaults flags a defaulted value; this rule picks the file and stops only with no project connected.
 
 ## Why this is skill-level, not always-on
 

@@ -50,8 +50,7 @@ Do NOT trigger:
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-still on its placeholder stops the skill. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
 - `default_view_id` - the view, when it is unfiltered (step 2), forward or backward.
 - `primary_conversion_event` - **not passed**; the audit line says the view's event was not used.

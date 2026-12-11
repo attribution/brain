@@ -52,9 +52,7 @@ date (a date plus the configured duration, `DF-GRAMMAR`); a magnitude gap goes t
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a binding field
-(`default_view_id`, `primary_attribution_model`, `primary_conversion_event`) still on its template placeholder means
-the brain is unbound — stop and say so, never pass a placeholder to `get_dashboard_report`. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
 - `default_view_id` — passed as `view_id` to `get_dashboard_report`.
 - `primary_attribution_model` — passed as `attribution_model`.
