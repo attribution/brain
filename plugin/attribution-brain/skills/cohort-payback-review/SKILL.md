@@ -237,7 +237,7 @@ Spend view), not a table.
 
 ## Closing
 
-End with one specific next step, e.g. *Next: if payback is lengthening, run `profit-leak-finder` on the same window to
+End with one specific next step, e.g. *Next: if payback is lengthening, ask me for a profit leak review of the same window to
 see which paid leaves are dragging recent cohorts* (B2B: *re-read the immature cohorts at the next month-end once
 they age past the sales cycle*). Never close with filler.
 

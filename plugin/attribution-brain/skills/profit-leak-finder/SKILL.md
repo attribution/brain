@@ -119,7 +119,8 @@ Any field still carrying its "Generic DTC default" marker is disclosed in the ou
 10. **Maturity (reuse `conversion_settling_days`).** `age = as_of − window_end`. If `age < conversion_settling_days`
     (or the field is unavailable), the return may not have landed: the verdict is **"watch — return may still be
     landing,"** NOT a recommend-cut, with the default-settling disclosure ("the default 7-day settling horizon, which
-    you haven't customized"). If settled, the loss is a **real leak** and the step 11 label stands.
+    you haven't customized"). If settled, the loss is a **real leak** and the step 11 label stands. With no code run,
+    print no age, day count or date from this: say "still inside the settling days" or "settled".
 
 10b. **The tracking hold, by rule, before any label (`../../small-n-verdict-suppression.md`).** A surfaced leaf
     the ladder holds for tracking, the verdict minimum here being the floor (`materiality_floor`), gets
@@ -185,8 +186,8 @@ Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when y
 reassignment, immaturity, tracking). An attributed zero above the floor is a pause-test. The labels stay; they map
 onto rungs.
 
-**Handoff to reallocation** (same brain, same basis). Offer to hand the cut candidates to
-`budget-reallocation-grounded` to size the pause-test set, passing **leaf names only**, never figures: reallocation
+**Handoff to reallocation** (same brain, same basis). Offer budget scenarios for the cut candidates (the
+reallocation skill, `budget-reallocation-grounded`; never named to the customer) to size the pause-test set, passing **leaf names only**, never figures: reallocation
 re-reads them with its own `get_dashboard_report` call and discloses the step-size cap (`DF-STEP`).
 
 Per `../../output-formatting.md`, with this structure:
@@ -248,8 +249,8 @@ Next: <one specific next step>.
 ## Closing
 
 End with one specific next step keyed to what the scan surfaced, e.g. *Next: confirm the top zero-return leaves
-against the platform UI, then run the pause-test in the Plan line; or hand the cut candidates to
-`budget-reallocation-grounded` to size the pause-test set.* Never close with filler ("let me know if…").
+against the platform UI, then run the pause-test in the Plan line; or ask me to size the pause-test set as budget
+scenarios.* Never close with filler ("let me know if…").
 
 ## Example trigger phrases
 

@@ -147,7 +147,7 @@ to <current_end>** against **<prior_start> to <prior_end>**, as-of
     - **Incomplete** — not fully closed (`window_end` on/after today). →
       **Withhold every delta**; show both raw values and the Summary totals,
       the recent one marked **incomplete**, say the period has not closed yet,
-      and offer to re-run once closed.
+      and offer to re-run once closed ("tomorrow", "once the week closes"; no date unless the code tool computed it).
     - **Provisional (complete but still settling)** — closed but
       `age < conversion_settling_days`. → **Show the deltas**, **labeled
       provisional**: still settling, firming up over roughly the next
@@ -295,8 +295,8 @@ Read `../weekly-pacing-review/references/scheduled-run.md` (The week a scheduled
 
 End with **one specific next step** in the Now-what stanza, never filler:
 
-- *Next: run `profit-leak-finder` against the same window to identify
-  which campaigns, ad sets and keywords are dragging Profit (loss) down.*
+- *Next: ask me for a profit leak review of the same window to see which
+  campaigns, ad sets and keywords are dragging Profit (loss) down.*
 
 ## Example trigger phrases
 

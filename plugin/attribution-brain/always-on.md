@@ -258,7 +258,8 @@ apply that section. Your setup (`brain-config.local.md`) and your saved files ar
     paraphrased, shortened, merged with another fixed line or interleaved with the brain's own lines; one that does
     not fit is left out, never reworded. An audit line
     follows its form (`../../output-formatting.md`, Audit line), every field its own. The app's activity labels
-    beside a tool call are the app's, not the brain's.
+    beside a tool call are the app's, not the brain's. Customer text never names a skill by its code name
+    (`profit-leak-finder`): say the ability ("a profit leak review").
 
 18. **Questions no skill covers** (journeys and paths to purchase, AI-assistant traffic, keyword waste, a recap for a
     boss): answer straight from the Attribution tools under every rule here (paths never mixed with dashboard
