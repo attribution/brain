@@ -60,11 +60,8 @@ per-report relevance table is in `../../look-forward-attribution.md`).
 ## 3. Selection rules (per question)
 
 - **Money verdicts:** a lens keyed to the **revenue-bearing** event, over **at
-  least one full sales cycle**, on **settled** dates. Until one is saved, the
-  generic sales cycle is stated once per session, in the reply and each
-  scheduled summary: "Using a generic 90-day sales cycle; B2B deals often take
-  longer. Tell me yours and I'll use it." (a scheduled run: the first
-  sentence only); the audit line adds "sales cycle generic".
+  least one full sales cycle**, on dates past it (else provisional, never called settled). Until one is saved,
+  the generic cycle is stated once per session (`../briefing/references/b2b-window.md`).
 - **Volume and pacing:** **leading** events (demos, deals entering the
   pipeline, orders), never won revenue in B2B.
 - **Payback:** only a **spend-forward** lens (the look-forward rule for cohorts in `../../always-on.md`); with none,
@@ -170,7 +167,7 @@ differs from its own dates.
 after one retry; the session's code tool does not stand in), the window line
 reads "window: not calculated (no window tool)", and **before reading** the
 brain proposes the dates by definition and as-of date, labeled not calculated,
-and reads only on dates the customer confirms or gives. A scheduled run reads
+and reads only on dates the customer confirms or gives; until then, any question gets the dates question, not a read. A scheduled run reads
 nothing on dates it was not given: its summary says the window tool was
 missing and the next chat will run the study.
 

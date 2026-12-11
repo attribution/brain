@@ -85,10 +85,10 @@ Reads:
 5. **Unknown-Source disclosure (load-bearing).** When the **Unknown Source** share (of revenue, or of opportunities)
    exceeds `unknown_source_alert_share`, **disclose it prominently**; **never redistribute** it or **rank Unknown
    Source as a channel win** (the Unknown-Source disclosure rule in `../../always-on.md`). If very large, say channel
-   attribution covers only the remainder.
+   attribution covers only the remainder; its share only as served, never "80%+" or "most".
 
 6. **Apply the other B2B gates:**
-   - **Small-N** (`deal_count_materiality_floor`): below the floor, an **observation, not a verdict**.
+   - **Small-N** (the minimum deal count): below the floor, an **observation, not a verdict**.
    - **Maturity in months** (`sales_cycle_days`): recent periods **understate** revenue and recent CPO is
      provisional — not-yet-settled, **not** a channel failing. Settled only from a code-computed age; with no code run,
      "not calculated" and the period provisional.
