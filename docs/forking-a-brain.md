@@ -68,13 +68,12 @@ Two classes of field fall back differently:
    vertical once, as the first assumption in the briefing, records it for the session, and the customer corrects it
    by saying so. It asks only when the data shows both shapes or neither. See "Vertical confirm" in
    `plugin/attribution-brain/skills/orientation/SKILL.md`.
-2. **Every skill names its brain** in its SKILL.md frontmatter, as `metadata.brain`: 6 skills carry
-   `dtc-ecommerce`, 3 carry `b2b-enterprise-slg`, and 12 carry `shared`. The skill lint (`scripts/lint-skills.ts`)
+2. **Every skill names its brain** in its SKILL.md frontmatter, as `metadata.brain`: 4 skills carry
+   `dtc-ecommerce`, 1 carries `b2b-enterprise-slg`, and 6 carry `shared`. The skill lint (`scripts/lint-skills.ts`)
    accepts only those three values, and the capability map builder (`scripts/build-capability-map.ts`) checks each
    "what can you do" line against its skill's brain, so a customer hears the list for the brain in use.
 3. **A shared skill is one file that runs as whichever brain is in use.** Where its B2B behaviour differs, it says so
-   in place: `ai-referral-tracker`, `journey-patterns` and `platform-vs-attributed-credit-check` each carry a
-   `## The B2B reading` section; the briefing reads its `b2b-` reference files (window, status words, goal, under
+   in place: the briefing reads its `b2b-` reference files (window, status words, goal, under
    `plugin/attribution-brain/skills/briefing/references/`) when the brain is B2B; the other shared skills branch
    inline.
 4. **Every config field resolves the same way,** whichever brain: the customer's value first, the template default
@@ -95,17 +94,14 @@ is the contract for a skill's shape ("How a skill is built" in `docs/architectur
    marker on a default you ship to many accounts: the value is still not the customer's own, and the read-back
    still calls it "(generic)".
 2. **Change the other places the same figure is stated.** The settings list in `plugin/attribution-brain/settings.md`
-   states each item's generic value. The page renderer, `renderer/render.py`,
+   states each item's generic value. The page renderer, on Attribution's side,
    keeps its own generic values for the settings a page reads (`DASH_SETTINGS`: paid return target, review line,
    verdict minimum spend, settling horizon, sales cycle, spend-change flag line, tracking alert line, ramp band).
    Skill text names some generic figures too: orientation and the briefing say the tracking alert line's "25%, a
    generic starting value", and the shared skills' B2B readings name the 3-deal floor. Search the plugin for the old
-   figure. `eval/settings-lists.test.ts` fails while the template, the settings list and the renderer disagree on a
-   setting or its default, and names the setting and the list that lacks it.
-3. **Update the tests that pin a shipped default.** `eval/settings-and-accounts.test.ts`,
-   `eval/connection-loss-and-saving.test.ts` and `eval/briefing-replies-and-files.test.ts` check template values;
-   they fail until they change with the default.
-4. **Run the checks:** `npm run check`, then `npm run validate-plugin`.
+   figure. `eval/contract.test.ts` fails while a settings row names a field the template lacks, and names the
+   setting; a renderer default is changed on Attribution's side.
+3. **Run the checks:** `npm run check`, then `npm run validate-plugin`.
 
 ## The DTC brain
 
@@ -122,7 +118,7 @@ no skill.
 | `materiality_floor` | `$25` | (verdict minimum spend) The spend a leaf needs for `profit-leak-finder`'s "material spend, zero return" highlight. Never gates which leaves surface. |
 | `kill_loss_threshold` | `-$500` | (cut-candidate line) Labels a surfaced leak at or below it recommend-cut. A label, not a gate. |
 | `fix_loss_threshold` | `-$100` | (review line) Labels a leak between it and the cut line review. Must be less negative than `kill_loss_threshold`, or the skill surfaces an error. |
-| `per_channel_targets.blanket_roas` | `2.5` | (paid return target) `profit-leak-finder` surfaces a leaf below target as review (below ROAS target); `winning-creative-amplifier` filters and labels winners against it. Served ROAS is compared, never recomputed. |
+| `per_channel_targets.blanket_roas` | `2.5` | (paid return target) `profit-leak-finder` surfaces a leaf below target as review (below ROAS target). Served ROAS is compared, never recomputed. |
 | `per_channel_targets.overrides` | `{}` | (line targets) Per-channel targets; the blanket value applies where none is set. |
 | `max_spend_shift_per_period` | `25%` | (step cap) Bounds `budget-reallocation-grounded`'s scenarios; the `DF-STEP` cap. |
 | `unknown_source_alert_share` | `0.25` | (tracking alert line) Above this share of the primary event's conversions with no channel attached, the tracking disclosure is prominent and fixing tracking leads the next steps. A disclosure trigger, never a verdict. |
@@ -132,17 +128,11 @@ no skill.
 | `recent_spend_change_share` | `50%` | (spend-change flag line) A line whose spend moved more than this share in the last 14 days against the 14 before gets a question instead of a prescription. |
 | `objective` | none set; `new_customer_share` `50%`, `ramp_band` `10%` | The blended floor, periods, new-customer allowance and share line, order-type allocations, never-touch lines and the ramp band (`settings.md`, section 1b). |
 
-**Fields only you set:** `scale_profit_floor` (`$500`) and `scale_min_conversions` (`5`), context labels on
-`winning-creative-amplifier`'s winners, which it ranks by `Profit (loss)` regardless; `scale_spend_ceiling`
-(`$2,000`), retired as a gate and kept as an optional pace reference; `test_moved_threshold` (`20%`), how far a
+**Fields only you set:** `test_moved_threshold` (`20%`), how far a
 test's metric must move against its baseline (`DF-TEST`); `long_read_days` (`30`) and `long_read_test_window_days`
 (`14`), the window for a test fired by a long read (a customer's test window replaces it); `first_time_credit_floor`
 (`1.0`), below which `new-vs-returning-split` reads no CAC (New) or First-Time ROAS for a channel;
-`alert_variance_threshold` (`15%`), what `weekly-pacing-review` escalates; `weekly_review_day` (`Monday`);
-`platform_aliases` (Meta, Google, TikTok, X patterns) for `platform-vs-attributed-credit-check`, which confirms with
-the customer when patterns match no channel or several; `search_channel_patterns` for `keyword-leak-report` and the
-briefing's keyword offer; `keyword_leak_window_days` (`90`),
-`keyword_leak_offer_spend_share` (`10%`) and `handoff_offer_min_items` (`8`).
+`alert_variance_threshold` (`15%`), what `weekly-pacing-review` escalates; and `weekly_review_day` (`Monday`).
 
 **Framework overrides** (`plugin/attribution-brain/brains/dtc-ecommerce/decision-framework.md`): a test runs as long
 as the read that fired it plus the settling horizon, and a long read's test runs `long_read_test_window_days` plus
@@ -161,8 +151,8 @@ view it is inert, and a different basis means a different view.
 | --- | --- | --- |
 | `sales_cycle_days` | `90` | (sales cycle) Maturity in months, not weeks: drives the three-state maturity label, `DF-MATURITY`, and the `DF-TEST` minimum duration of one sales cycle. |
 | `deal_count_materiality_floor` | `3` | (minimum deal count) Below it a per-channel verdict degrades to an observation; read by all three closed-won skills and `DF-FLOOR`. |
-| `payback_target_months` | `12` | (payback target) `break-even-payback-by-channel` compares the served Break-Even age with it; never a recomputed age. |
-| `cpo_target` | unset | (cost-per-opportunity target) Set, it enables `cost-per-opportunity`'s served cost-vs-target signal. |
+| `payback_target_months` | `12` | (payback target) `cohort-payback-review` (B2B) compares the served Break-Even age with it; never a recomputed age. |
+| `cpo_target` | unset | (cost-per-opportunity target) Set, it enables the cost-per-opportunity read's served cost-vs-target signal (`closed-won-revenue-attribution`). |
 | `zero_segment_test_spend_floor` | `$5,000` | (verdict minimum spend) A group with zero on every measure at or above this spend is test-eligible: a pause or holdout test, never a cut. |
 | `unknown_source_alert_share` | `0.25` | (tracking alert line) Above this Unknown-Source share, a prominent disclosure; the share is never redistributed or ranked as a channel win. |
 | `max_spend_shift_per_period` | `25%` | (step cap) The `DF-STEP` cap. |
@@ -178,7 +168,7 @@ What else differs from the DTC brain:
 
 - **No objective block.** The objective question maps onto the goal, the payback target and the cost-per-opportunity
   target; "propose one" gets the generic values, with no proposal from data.
-- **No stage-level analysis.** `cost-per-opportunity` produces no opportunity-to-won or stage-to-stage rate, and
+- **No stage-level analysis.** The cost-per-opportunity read produces no opportunity-to-won or stage-to-stage rate, and
   there is no B2B reallocation skill: a payback loser gets a test.
 - **Framework overrides** (`plugin/attribution-brain/brains/b2b-enterprise-slg/decision-framework.md`): `DF-FLOOR`
   makes a zero-on-every-measure group test-eligible and limits a first test to those groups; `DF-STEP` stages that
@@ -211,8 +201,7 @@ npm run validate-framework -- path/to/your-framework.md
 ```
 
 Then point `decision_framework` in the template at your file. While that field carries its loud marker, every output
-says its prescriptions rest on the generic framework; `eval/prescriptive.test.ts` pins the marker, so a build that
-ships its own framework changes both.
+says its prescriptions rest on the generic framework, so a build that ships its own framework changes both.
 
 The validator (`scripts/validate-framework.ts`) checks structure: section IDs, grammar fields and ladder rungs, and
 for an override file only that each heading names a known ID. It does not check the fourth requirement, and the

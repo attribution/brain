@@ -14,18 +14,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The claude CLI before the tests: the suite's validate tests need it, and in CI they fail rather than skip
+      # without it.
+      - run: npm install -g @anthropic-ai/claude-code
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - name: Validate the marketplace and the committed plugin
-        run: |
-          npm install -g @anthropic-ai/claude-code
-          npm run validate-plugin
-      # The Part C report (docs/architecture/testing.md, "The Part C report"): every guard count beside its baseline and
-      # target, words only (tokens are counted locally). Non-blocking: a row at its target blocks through its test.
-      - name: The Part C report (non-blocking)
-        continue-on-error: true
-        run: npm run --silent part-c | tee -a "$GITHUB_STEP_SUMMARY"
+        run: npm run validate-plugin
       # The release gate (scripts/public-gate.ts), blocking, over every tracked file: the deny list's strings, project,
       # view and report ids, report links, e-mails, forbidden paths, sizes, the manifests and gitleaks. The deny list is
       # the NAME_CHECK_DENY_LIST secret, written to a file outside the checkout; it is never in the tree. Every run that

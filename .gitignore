@@ -52,7 +52,7 @@ runs/
 /docs/design/
 
 # Root working notes: a *.local.md at the repository root is a maintainer's local
-# note and may carry material read from a live account. Root only: tracked fixtures named plan.local.md live under eval/.
+# note and may carry material read from a live account.
 /*.local.md
 
 # Two root spec notes a maintainer keeps by these names: drafts, never in the public repository.
@@ -63,7 +63,3 @@ runs/
 # own material, never tracked; the gate checks this file ignores them.
 *.local.md
 **/REAL-RUN-NOTES.md
-
-# The synthetic plan fixtures carry the plan file's own name and are tracked: the one exception, the same one the gate
-# makes, so a plain `git add` of the tree keeps them.
-!/eval/synthetic-fixtures/**/plan.local.md

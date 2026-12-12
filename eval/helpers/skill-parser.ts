@@ -78,7 +78,7 @@ export function findAllSkills(repoRoot: string): ParsedSkill[] {
 // find ITS OWN skills, so a new brain never renumbers another brain's count and
 // a brain's authoring assertions never couple onto a sibling brain's skills.
 // Repo-wide invariants that must hold for EVERY skill iterate findAllSkills in
-// eval/shared.test.ts instead.
+// eval/plugin-loads.test.ts instead.
 export function findBrainSkills(repoRoot: string, brain: string): ParsedSkill[] {
   return findAllSkills(repoRoot).filter((s) => s.brain === brain);
 }

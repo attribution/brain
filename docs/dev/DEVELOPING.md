@@ -29,23 +29,21 @@ Quickstart's "What it will never do". Its skills are advisory.
 ```
 CLAUDE.md, AGENTS.md                 the note for an agent working here (byte-identical twins)
 plugin/attribution-brain/            the plugin: the only copy of every skill and shared document
-  skills/<name>/SKILL.md             one folder per skill; examples/ holds its goldens, references/ its situational sections
+  skills/<name>/SKILL.md             one folder per skill; references/ holds its situational sections
   <name>.md                          the shared documents, at the root
   brains/<brain>/                    each brain's config template and decision framework
 .claude-plugin/marketplace.json      this repository's marketplace, one entry: the plugin folder
-renderer/render.py                   the page renderer: Attribution's MCP server runs it; the plugin does not ship it
-plugin/evals/                        the plugin eval cases (npm run plugin-evals)
-eval/                                the Vitest suite, its helpers, fixtures and page snapshots
+eval/                                the Vitest suite: checks of the real files only
 scripts/                             the tooling: the skill lint, the name check, the release gate, the builders
-scripts/guards/                      the code the blocking tests share, the Part C report, the audit, the clause classifier
+scripts/guards/                      the listing's word range, the bare-name allow list, the clause classifier
 docs/architecture/                   the design, for a contributor
 docs/acceptance/                     the two procedures run by hand before a release
 docs/quickstart/plugin.md            the source of the plugin's QUICKSTART.md
 docs/forking-a-brain.md              the forker's guide: tuning or rebuilding a brain
 ```
 
-`scripts/plugin-paths.ts` says where everything in the plugin lives; every test and script reaches a skill, a document
-or a golden through it, so a layout change is one edit. `docs/architecture/plugin-structure.md` says what each file
+`scripts/plugin-paths.ts` says where everything in the plugin lives; every test and script reaches a skill or a document
+through it, so a layout change is one edit. `docs/architecture/plugin-structure.md` says what each file
 is and what loads when.
 
 The operator harness, which drives the brain on a live account, lives in the private repository attribution/brain-ops.
@@ -81,12 +79,12 @@ not name it is maintainer work.
 
 ## Before you push
 
-1. `npm run capability-map` when a line in the capability map's tables changed (it redraws the map's answer section
+1. `npm run capability-map` when a line in the capability lines (`docs/capability-lines.md`) changed (it redraws the map's answer section
    and the Quickstart source's list), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md` from
    `docs/quickstart/plugin.md`). The tests fail when either copy no longer matches its source.
 2. `npm run check`, then `npm run validate-plugin` (CI runs it too).
-3. The rest of `CLAUDE.md`'s "Before you push": the release gate, the Part C report, a classifier for a wide text
-   change, the plugin evals or the cold-start chat run for a change to what the model must do.
+3. The rest of `CLAUDE.md`'s "Before you push": the release gate, a classifier for a wide text
+   change, a run on a real account or the cold-start chat run for a change to what the model must do.
 
 The version is bumped only in a release (`docs/dev/RELEASING.md`).
 
@@ -141,14 +139,13 @@ Claude Code delivers a skill's `SKILL.md` as a template: `$0`, `$1` or `$12` in 
 the skill call, and the model passes the customer's words along. A dollar amount written plainly is filled in the same
 way: with "What can you do?" passed, "above $0.00" reaches the model as "above What.00".
 
-- **In `SKILL.md`, write an amount with a backslash before the sign:** `\$0.00`, `\$3,604.50`. The backslash is removed
+- **In `SKILL.md`, write an amount with a backslash before the sign:** `\$0.00`, `\$<amount>`. The backslash is removed
   on delivery, with or without words passed. A doubled backslash does not escape, and a code span or a fenced block is
   filled in like any other text.
 - **Everywhere else, write it plainly.** The rules file, a skill's reference files and its examples are read as files,
   not templates, so a backslash there would reach the model. A model that opens a `SKILL.md` as a file, through a
   pointer from another document, sees the backslash, which reads as an escaped dollar sign.
-- **A test reads an amount as delivered** through `delivered()` (`scripts/plugin-paths.ts`), and
-  `eval/plugin-and-state.test.ts` fails a `SKILL.md` whose text holds an unescaped amount.
+- `eval/directory-rules.test.ts` fails a `SKILL.md` whose text holds an unescaped amount.
 
 ## How the plugin carries the always-on rules
 
@@ -169,7 +166,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own calculations run
+code without asking" means calculations by code run
 in Claude's workspace, never on your computer.
 
 **Paste the rules yourself** when you load the skills some other way (a

@@ -23,7 +23,7 @@ import { denyListEntries, realNames, scanIds, scanLine } from "./name-check.js";
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PUBLIC_REPO = "https://github.com/attribution/brain";
 const PLUGIN = "plugin/attribution-brain";
-/** The plugin's file-count guard (eval/one-copy-per-document.test.ts): the folder's 260 files when it was set, plus 40. */
+/** The plugin's file-count guard (eval/directory-rules.test.ts): the folder's 260 files when it was set, plus 40. */
 export const PLUGIN_FILE_GUARD = 300;
 export const MAX_BYTES = 256 * 1024;
 
@@ -31,26 +31,24 @@ export const MAX_BYTES = 256 * 1024;
  * folder built from live reads, images and archives. */
 const FORBIDDEN = [/^docs\/design\//, /\.local\.(md|txt)$/, /(^|\/)REAL-RUN-NOTES\.md$/, /^runs\//, /^exports\//,
   /\.png$|\.jpe?g$|\.gif$|\.pdf$|\.zip$/i];
-/** The retired source trees, and the operator harness, which lives in its own private repository. */
-const RETIRED = [/^SPEC\.md$/, /^codex\//, /^ops\//, /^scripts\/operator-drive\.ts$/];
-/** The synthetic plan fixtures carry the plan file's own name, plan.local.md; every line in them is invented. Only that
- * name is excused, and only from the local-note rule. */
-const SYNTHETIC_PLAN = /^eval\/synthetic-fixtures\/(?:[^/]+\/)*plan\.local\.md$/;
-const LOCAL_NOTE = FORBIDDEN[1];
+/** The retired source trees, the operator harness (it lives in its own private repository), and the made-up test data
+ * and the renderer, removed for good: the repository holds no fake account data. */
+const RETIRED = [/^SPEC\.md$/, /^codex\//, /^ops\//, /^scripts\/operator-drive\.ts$/, /^eval\/(?:synthetic-fixtures|goldens|fixtures|visual-snapshots)\//,
+  /^plugin\/evals\//, /^renderer\//];
 /** The plugin's icon, the one image the tree carries: the Claude directory shows it on the plugin's listing. */
 export const ICON = `${PLUGIN}/.claude-plugin/icon.png`;
 /** True when a tracked path must not be in the tree. */
 export const forbidden = (p: string) =>
-  p !== ICON && (FORBIDDEN.some((f) => f.test(p) && !(f === LOCAL_NOTE && SYNTHETIC_PLAN.test(p))) || RETIRED.some((r) => r.test(p)));
+  p !== ICON && (FORBIDDEN.some((f) => f.test(p)) || RETIRED.some((r) => r.test(p)));
 /** Probes the .gitignore must ignore, so a forbidden file can never be added by accident. */
 const IGNORE_PROBES = ["docs/design/page.md", "notes.local.md", "brains/dtc-ecommerce/brain-config.local.md",
-  "brains/dtc-ecommerce/REAL-RUN-NOTES.md", "exports/acme.csv", "runs/session.md"];
+  "brains/dtc-ecommerce/REAL-RUN-NOTES.md", "exports/report.csv", "runs/session.md"];
 /** Emails allowed in the tree: the vendor's role aliases, and reserved example domains (synthetic). */
 const ROLE_ALIAS = /^(?:support|security)@attributionapp\.com$/i;
 const SYNTHETIC_EMAIL = /@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net))?$/i;
 /** Words that are not a customer's: run and requirement codes, spec citations, rule codes, the repository's own notes. */
 const NOT_CUSTOMER_WORDS = /\bRun \d|\bSPEC\b|§|\bR\d{1,2}\b|\bDF-[A-Z]+|outside this repository|\bmaintainer|\bgolden|\bfixture|\.ts\b|\.py\b/;
-const CHANGELOG_VERSIONS = ["1.4.4", "1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
+const CHANGELOG_VERSIONS = ["1.6.0", "1.5.0", "1.4.4", "1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.1", "1.3.0", "1.2.1", "1.2.0", "1.1.1", "1.1.0"];
 
 /** The CHANGELOG's problems: an optional "## Unreleased" section, first; each pinned version's entry, in order; the
  * history before the public release, last; every line of them in customer words. */

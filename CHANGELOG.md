@@ -2,6 +2,45 @@
 
 ## Unreleased
 
+## 1.6.0 (2026-12-11)
+
+- **The brain is smaller, to fit the plugin size limit.** Winners worth scaling, the platform-numbers check, the
+  keyword leak report, journey patterns, AI-assistant traffic, the recap and board page, and the hand-off list are no
+  longer separate skills. Journeys, AI-assistant traffic, keyword waste and a recap are still answered, straight from
+  your Attribution data under the same rules. The media-mix export is now its own plugin.
+- **The Monday summary is retired.** "Monday summary", or an existing scheduled Monday summary task, now runs the
+  morning check.
+- **The brain starts on your first message.** Ask it anything, or just say hello, and it introduces itself, checks
+  your Attribution connection and offers to begin; there is no setup step first.
+- **No made-up maths.** Every figure the brain gives you comes from Attribution, from your settings, or from code it ran
+  with the inputs shown. It no longer estimates, rounds a served figure, or describes a share in words ("most of", "about a third")
+  when there is no figure behind it; where a calculation tool is not available, it says "not calculated" and shows
+  the served figures side by side.
+- **Dates come from Attribution.** Every analysis reads the study dates Attribution calculates (the study
+  window, the period before it, the last 14 days against the 14 before, the same period last year, and the last six
+  calendar months for payback and journeys), instead of working them out itself. Whether recent results have
+  settled comes from Attribution or from code too, never from counting days by hand. Weekly pacing (last week against the
+  week before) still picks its own two weeks, and says which.
+- **B2B accounts get a stated sales-cycle default.** With no sales cycle saved, the brain uses a generic 90-day cycle
+  and says so in every briefing: "Using a generic 90-day sales cycle; B2B deals often take longer. Tell me yours and
+  I'll use it." Won-deal revenue is read from a view that counts only won deals when your account has one.
+- **With no saved setup, the brain reads your default view and says which one,** in one line you can correct, and
+  offers to save it after the first analysis.
+
+## 1.5.0 (2026-12-09)
+
+- **The brain's instructions no longer carry made-up example accounts or stores, or figures that read like an
+  account's;** a figure in them only shows a format or a method. What it tells you comes
+  from your account; the few fixed lines it writes (the connection line, the settings line, the save lines, a
+  scheduled task's prompt) are stated as formats with blanks for your account's values.
+- **A calculated figure is now labeled "calculated by code".** It used to say "the brain's
+  calculation". The rule has always been that code does the arithmetic, from figures Attribution served, with its
+  inputs shown; the new label says so. A figure Attribution's page or status tool works out says
+  "calculated by Attribution".
+- **The plugin is smaller, so it fits the Claude plugin directory.** The brain's rule documents (the shared
+  documents, both brain configs and the skills' references, except orientation's) now come from the Attribution MCP
+  (`get_brain_doc`), pinned to the plugin's version, instead of shipping as files. The Quickstart moved to the
+  repository root; the tour gives its link and reads it once Attribution is connected. Nothing the brain says changes. Needs the Attribution MCP's `get_brain_doc` tool.
 - **The plugin is now text only.** The page renderer no longer ships in the plugin: your pages, your study dates
   and each campaign's status word come from Attribution's own renderer, which the brain reaches through the
   Attribution MCP. The figures it is given are not stored.
@@ -11,6 +50,10 @@
   has one. There is no preview and no "say yes" for a page any more, and nothing is written to your folder for it.
 - **A page is read on screen.** A dashboard or a board page is shown in the conversation. The two page files and the
   PDF are gone: asked for either, the brain shows the page and says it is for reading on screen.
+- **A read scoped to a channel or a campaign uses the kind Attribution's filter tree gives it,** not what the row is
+  called, so a campaign that is a single filter is no longer refused and retried.
+- **A forward report's header now names its look-forward scope,** and the brain reads it as a check on the view's
+  setting, never in place of it.
 - **Pages are no longer limited to Claude chat.** Asked for a dashboard or a board page in Claude Code on your
   computer or in Cowork with a connected folder, the brain now builds it there, and it is shown wherever your app
   shows pages. Files (a recap file, a hand-off list, the export) are still built in Claude chat.
@@ -89,7 +132,7 @@
   the account question and the line that says what the brain is studying, and how long it takes, are said word
   for word, in Claude chat and in Claude Code alike.
 - **A saved account opens straight away.** When your folder's saved setup names the account you're connected to,
-  the first reply says so ("Connected to Acme (project 1234), the account saved in your setup.") and goes on, with
+  the first reply says so ("Connected to <account> (project <id>), the account saved in your setup.") and goes on, with
   no question to answer first.
 - **Scheduled checks open with the account they're for.** A morning check or weekly briefing run from Scheduled
   tasks starts by naming the account in its prompt. If you're connected to a different account, it stops in one

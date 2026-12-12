@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: no-cut-without-test
-tags: [prescription]
-context:
-  scaffold_script: fixture.sh

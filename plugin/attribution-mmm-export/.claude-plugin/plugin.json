@@ -1,0 +1,19 @@
+{
+  "name": "attribution-mmm-export",
+  "version": "1.0.0",
+  "description": "Attribution media-mix export for Claude: weekly spend, revenue and conversions by channel from your Attribution data, as a CSV and README for a media-mix model, written only after a yes.",
+  "author": {
+    "name": "Attribution, Inc.",
+    "email": "support@attributionapp.com",
+    "url": "https://www.attributionapp.com"
+  },
+  "homepage": "https://github.com/attribution/brain",
+  "repository": "https://github.com/attribution/brain",
+  "license": "MIT",
+  "keywords": [
+    "attribution",
+    "marketing-mix-model",
+    "mmm",
+    "export"
+  ]
+}

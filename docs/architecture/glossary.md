@@ -35,12 +35,13 @@ ecommerce brain) and b2b-enterprise-slg (the B2B brain, closed-won).
 or the brain's own files: where the first-contact gate fires on any first message (the gate in
 `plugin/attribution-brain/always-on.md`). The rules reach it through each skill's step 0.
 
-**The brain's calculation.** The label on a figure the code-execution tool computed, with its inputs and method
-shown; the buyer validates it. Only produced in the cloud container. The no-math rule in `plugin/attribution-brain/always-on.md`;
-`plugin/attribution-brain/no-math-discipline.md`.
-
 **The briefing.** The default first deliverable after a confirmed first contact: one capped study of the account,
 delivered in beats, in plain marketer language. `plugin/attribution-brain/skills/briefing/SKILL.md`.
+
+**Calculated by code.** The label on a figure the code-execution tool computed, with its inputs and method
+shown; the buyer validates it. The model never does the arithmetic itself. Only produced in the cloud container. A
+figure Attribution's renderer or status tool computes reads "calculated by Attribution". The no-math rule in
+`plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/no-math-discipline.md`.
 
 **Capability map.** The one list of what the brain can do. Section 3 lists every line with its skill; section 1, the
 "what can you do" answer per brain, and the README lists are drawn from it by `npm run capability-map`. Section 2 is
@@ -60,7 +61,7 @@ Attribution MCP from any surface. Its opposite is a local surface. The no-math r
 in `plugin/attribution-brain/always-on.md`.
 
 **Gate.** The spans of `plugin/attribution-brain/always-on.md` marked `<!-- gate -->` ... `<!-- /gate -->`: the rules
-that must bind before anything is read or written, each recorded in `scripts/guards/floor-inventory.json`. They reach
+that must bind before anything is read or written. They reach
 the model with the rest of the file, at each skill's step 0.
 
 **Config-write gate.** Nothing is written to the setup file, the plan or a Project doc until the exact write is shown
@@ -112,10 +113,6 @@ surface wording is in `plugin/attribution-brain/output-formatting.md`.
 **Gate.** Read from context. "Through the gate" means the config-write gate; "fires the gate" and "where the gate
 applies" mean the first-contact gate; the customer-segment gate is always named in full.
 
-**Golden.** A pinned example output in a skill's examples folder. A skill may name its golden, but no skill step
-reads one; the tests do. Most open with a comment saying what they pin. All names and figures synthetic. Reached
-through `golden()` in `scripts/plugin-paths.ts`; see [testing](testing.md#goldens).
-
 **Local surface.** Claude Code on the customer's computer, or Cowork with a connected folder: a session outside the
 cloud container. What the brain does and does not do there is the no-math rule's surface clause and the ask-then-write
 rule in `plugin/attribution-brain/always-on.md`.
@@ -129,8 +126,8 @@ earn, with no time cap. The cohort report needs a look-forward view. `plugin/att
 `plugin/attribution-brain/always-on.md`, with the mechanism in `plugin/attribution-brain/look-forward-attribution.md`.
 
 **Loud marker.** The "Generic ... default" note on a config template field that shapes a recommendation, verdict or
-reading of money; a skill that uses a marked value says so. `plugin/attribution-brain/brains/dtc-ecommerce/brain-config.md`
-(How the loud marker works).
+reading of money; a skill that uses a marked value says so. `plugin/attribution-brain/config-resolution.md`
+(Methodology fields — fall back, but disclose).
 
 **Maintainer marker.** `maintainer.local.md` at this repository's root, gitignored. With it present, a first message
 that does not name the brain is maintainer work. The first-contact gate in
@@ -140,9 +137,8 @@ that does not name the brain is maintainer work. The first-contact gate in
 never a verdict. Said "the minimum" on the surface. `plugin/attribution-brain/decision-framework.md` (DF-FLOOR);
 `plugin/attribution-brain/small-n-verdict-suppression.md`.
 
-**Monday summary.** The ecommerce brain's short weekly read: the last 7 complete days against the 7 before and the
-same week last year. `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md` (The Monday summary); how a
-session that opens with it is handled is the first-contact gate in `plugin/attribution-brain/always-on.md`.
+**Monday summary.** Retired. An older Monday summary line, asked or scheduled, runs the morning check
+(`plugin/attribution-brain/skills/weekly-pacing-review/references/morning-check.md`, Asked for it, it runs).
 
 **Morning check.** The ecommerce brain's weekday read (what is running, what is due, what needs the customer today),
 run on request or as a scheduled task. `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`.
@@ -159,19 +155,10 @@ session; it is carried in every later output until resolved through the gate. `p
 and Monday handling, the plan check-in and the "what can you do" answer; the context other skills consult first. Its
 `VERSION` names the brain version. `plugin/attribution-brain/skills/orientation/SKILL.md`.
 
-**Part C report.** `npm run part-c` (`scripts/guards/part-c.ts`): architecture measures beside their committed
-baselines and targets, printed in CI on every pull request. The report exits 0 and its CI step is `continue-on-error`;
-since step 5(a) the rows at their target block through tests in `npm test`. See
-[testing](testing.md#the-part-c-report).
-
 **Plan ledger, plan doc.** The plan: the tests, changes and watches the customer approved, with their dates and
 outcomes. In a folder it is `brains/<brain>/plan.local.md` with its archive; in a Claude Project, the plan doc
 `<account-slug>/plan.md`. Interface `plugin/attribution-brain/state.md`; format `plugin/attribution-brain/config-resolution.md`
 (Plan and test ledger).
-
-**Plugin evals.** The `claude plugin eval` cases in `plugin/evals/`, run by `npm run plugin-evals` on a copy of the
-plugin, with mocked Attribution responses (none for `empty-state`, which runs unconnected): real model calls on the
-plugin as Claude Code loads it. `plugin/evals/README.md`.
 
 **Polling link.** The URL an async report returns while it runs: the buyer's way to open the exact read behind a
 figure. How it reaches the buyer is the polling rule in `plugin/attribution-brain/always-on.md`.
@@ -193,16 +180,16 @@ written from a skill's folder (the Paths paragraph in `plugin/attribution-brain/
 setup holds the live project's id. Its wording and when it applies are the first-contact gate in
 `plugin/attribution-brain/always-on.md`.
 
-**Scheduled run.** A session started by one of the brain's scheduled-task prompts ("For Acme (project 1234): morning
+**Scheduled run.** A session started by one of the brain's scheduled-task prompts ("For <account> (project <id>): morning
 check: ..."). What it takes from its prompt and what it may write are the first-contact and ask-then-write rules in
 `plugin/attribution-brain/always-on.md`; `plugin/attribution-brain/settings.md` (Settings in the scheduled-task
 prompts).
 
 **Served figure.** A number read as returned from an Attribution MCP response, server-computed ratios included:
-Attribution-warranted, never recomputed. Contrast the brain's calculation. The no-math rule in `plugin/attribution-brain/always-on.md`.
+Attribution-warranted, never recomputed. Contrast calculated by code. The no-math rule in `plugin/attribution-brain/always-on.md`.
 
 **Settings block, settings doc.** The settings block is the one format for an account's settings: "Your settings for
-Acme (project 1234):", one line per item, keyed by project id. The settings doc, `<account-slug>/settings.md` in the
+<account> (project <id>):", one line per item, keyed by project id. The settings doc, `<account-slug>/settings.md` in the
 Claude Project, holds it with the objective. `plugin/attribution-brain/settings.md`; `plugin/attribution-brain/state.md`.
 
 **Setup file.** `brains/<brain>/brain-config.local.md` in a customer's working folder: the account binding and tuned

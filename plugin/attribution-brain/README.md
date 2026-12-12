@@ -5,7 +5,7 @@ media-buying plan: what is working, what isn't, what to test, and when to check
 again.
 Published by **Attribution, Inc.** ([www.attributionapp.com](https://www.attributionapp.com)).
 
-The guide is [QUICKSTART.md](QUICKSTART.md): what you need, how to add the
+The guide is the [Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md): what you need, how to add the
 plugin, your first chat, and what the brain will never do. In a chat, ask the
 brain for **"the tour"**.
 
@@ -14,9 +14,11 @@ brain for **"the tour"**.
 Two brains in one plugin: **DTC ecommerce**, judged on attributed profit, and
 **B2B enterprise (closed-won)**, judged on won deals and payback. It gives you
 a first briefing in plain language, analyses on request (profit leaks, budget
-moves, payback, keyword waste, journeys, AI-assistant traffic and more, 21
-skills in all), and pages and lists to share: a dashboard, a board page, a
-recap, a hand-off list, an export for a media-mix model. It is an advisor: it
+moves, new against returning customers, payback and won deals, 13 skills in
+all), and a dashboard to run the account from. Other questions (journeys,
+AI-assistant traffic, keyword waste, a recap) are answered from the Attribution
+tools directly. The export for a media-mix model is a separate plugin,
+Attribution media-mix export. It is an advisor: it
 changes nothing in your ad platforms, and you make every change yourself.
 
 ## What it connects to
@@ -51,8 +53,8 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 
 - **In Claude chat, inside a Claude Project:** two docs per account in that
   Project, your settings and your plan, each written only after you say yes.
-- **Pages** (a dashboard, a board page) are drawn by Attribution's page
-  renderer and shown in your conversation when you ask for one. **Lists and exports** (a hand-off list, a CSV) are built in
+- **Pages** (a dashboard) are drawn by Attribution's page
+  renderer and shown in your conversation when you ask for one. **Exports** (a CSV) are built in
   Claude's own workspace for you to download.
 - **In Claude Code or Cowork with a folder:** your settings and plan as text
   files in that folder (`brains/<brain>/brain-config.local.md`,
@@ -64,8 +66,8 @@ Privacy policy: [attributionapp.com/privacy](https://attributionapp.com/privacy)
 The plugin is text: it ships no program. Its pages, its study dates and its
 status words are produced by Attribution's own page renderer, which the brain
 reaches through the Attribution MCP; the figures it is given are not stored.
-The brain's other calculations run only in Claude's own workspace, never on
-your computer, each labeled with its inputs; it installs nothing and fetches
+Any other calculation is done by code only in Claude's own workspace, never on
+your computer, each labeled "calculated by code" with its inputs; it installs nothing and fetches
 nothing from the internet.
 
 ## Permissions
@@ -78,7 +80,7 @@ To stop the asking, open **Plugins** in Claude's left sidebar, choose
 ## Requirements
 
 An Attribution account and a Claude plan with plugins. The
-[Quickstart](QUICKSTART.md) has the steps.
+[Quickstart](https://github.com/attribution/brain/blob/main/QUICKSTART.md) has the steps.
 
 ## License
 

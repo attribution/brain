@@ -1,6 +1,6 @@
 <!--
 The customer Quickstart's one source: seven sections, in this order, nothing before them. npm run quickstart
-(scripts/build-quickstart.ts) writes plugin/attribution-brain/QUICKSTART.md from it, which the chat tour reads and
+(scripts/build-quickstart.ts) writes QUICKSTART.md from it, which the chat tour reads and
 the READMEs link to, and a printable page under dist/ with the screenshot slots drawn as boxes. npm run
 capability-map draws the list between the capability-map markers. [[SCREENSHOT: ID]] is a screenshot slot. Every
 HTML comment, VERIFY-IN-APP notes included, is a maintainer note and is stripped from every rendering.
@@ -45,7 +45,7 @@ your plan in that Project itself, when you say yes, so every chat there starts
 from them, and your scheduled runs read them.
 
 1. In Claude, open **Projects** in the sidebar and choose **New project**.
-   Name it after the account ("Acme marketing").
+   Name it after the account.
 2. To start a brain chat, open the Project and type in its message box. A chat
    started from the main **New chat** button is outside the Project. <!-- VERIFY-IN-APP: Projects > New project, and the Project page's own message box starting a chat inside it. -->
 
@@ -87,7 +87,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own calculations run
+code without asking" means calculations by code run
 in Claude's workspace, never on your computer.
 **To stop Claude asking before each report:** open the
 [Attribution MCP permissions](https://claude.ai/plugins/id/plugin_01UyU5CGY7pDcxtCHphS1dSa/permissions)
@@ -116,10 +116,11 @@ in Claude's workspace, never on your computer.
 
 ## 5. What to try next
 
-- **The keyword report:** "Which keywords are wasting money?"
 - **The dashboard:** "Make me a dashboard." One page to run the
   account from, made in the same reply.
-- **The recap:** "Recap this for my boss."
+- **Anything else about your data:** journeys, AI-assistant traffic, keyword
+  waste or a recap for your boss are answered from your Attribution data
+  directly, under the same rules.
 - **The weekly briefing and the morning check:** see below.
 
 ### Get it every morning
@@ -139,7 +140,7 @@ your account named in it, and you set it up yourself:
 
 1. In Claude, open **Scheduled tasks**, choose **New task**, then **Set up
    manually**.
-2. Give it a **Name**, such as "Acme morning check", and paste the prompt
+2. Give it a **Name** (the account's name, then "morning check") and paste the prompt
    into the instructions box. Leave the model choices as they are.
 3. Under **Trigger**, choose **Schedule**, then **Weekdays** for the morning
    check or **Weekly** for the weekly briefing, then the time.
@@ -160,7 +161,7 @@ Claude chat.
 Ask **what can you do** at any time and the brain lists what it can do for
 your account, grouped by job, each with an example:
 
-<!-- capability-map:start (drawn from plugin/attribution-brain/capability-map.md by npm run capability-map; edit the map's tables, not this list) -->
+<!-- capability-map:start (drawn from docs/capability-lines.md by npm run capability-map; edit that table, not this list) -->
 **Running the account**
 
 - The morning check: what's running, what's due, and anything that needs you today. Try: "Give me my morning check." (ecommerce brain)
@@ -170,30 +171,21 @@ your account, grouped by job, each with an example:
 **Finding problems**
 
 - Money-losing campaigns, ad sets and keywords, worst first. Try: "Where am I losing money?" (ecommerce brain)
-- The keyword leak report: keywords with nothing to show, keywords that stopped working, and the same keyword in more than one place. Try: "Which keywords are wasting money?"
 - Tracking health: how much of your revenue has no channel attached, and what to fix first. Try: "How healthy is my tracking?"
-- Your ad platform's numbers against Attribution's, channel by channel. Try: "Here's what Google Ads reports for last week; how does it compare?"
 
 **Deciding**
 
 - Where to move budget: three cut depths, each with the revenue at stake. Try: "Should I cut Meta?" (ecommerce brain)
-- Winners worth scaling: paid lines ranked by profit. Try: "What's working that I should scale?" (ecommerce brain)
 - New versus returning customers, channel by channel. Try: "Are we winning new customers or just bringing back old ones?" (ecommerce brain)
 - Payback: how long each month's new visitors take to earn back what you spent. Try: "How long until my cohorts pay back?" (ecommerce brain)
 - Payback by channel: how long each channel takes to earn back its spend in won deals. Try: "Which channels pay back fastest?" (B2B brain)
-- Journey patterns: the paths people take before they buy or sign, and which channels assist. Try: "What does the path to a sale look like?"
-- AI-assistant traffic: what ChatGPT, Perplexity and the others send you. Try: "Is ChatGPT sending us any sales?"
 - Where your won deals came from, channel by channel. Try: "Which channels drove our won deals?" (B2B brain)
 - What a sales opportunity costs you, by channel. Try: "What's my cost per opportunity?" (B2B brain)
 - Any read again with the credit shared another way, to see whether the answer holds. Try: "What would this look like under first-touch?"
 
 **Reports for others**
 
-- A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
-- A one-page board page with charts. Try: "Make it a one-pager for the board."
 - A dashboard: one page to run the account from. Try: "Make me a dashboard."
-- A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
 
 **Setup**
 
@@ -206,6 +198,8 @@ your account, grouped by job, each with an example:
 
 Ask for any of these in your own words. In a chat, "what can you do" lists only the lines for the brain you're using.
 <!-- capability-map:end -->
+
+The export for a media-mix model is a separate plugin, **Attribution media-mix export**: install it beside this one.
 
 ## 6. What it will never do
 

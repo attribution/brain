@@ -26,7 +26,7 @@ decision framework. Two brains ship:
 - **B2B Enterprise SLG, closed-won half** (`b2b-enterprise-slg`), whose north
   star is closed-won payback and pipeline efficiency. Its skills read won deals
   and opportunities; stage-to-stage rates are declined
-  (`plugin/attribution-brain/skills/cost-per-opportunity/SKILL.md`).
+  (`plugin/attribution-brain/skills/closed-won-revenue-attribution/SKILL.md`).
 
 The second brain's job is to prove the pattern carries to a business of a
 different shape, not just to add skills. Its objective differs from DTC's, and
@@ -67,21 +67,20 @@ appears on the session's own tool list. The attribution models come back from
 
 The table shows what each tool serves and which skills declare it in
 `metadata.required_tools`. `get_project_context` is in every skill's list, and
-`list_project_views` in every list except `handoff-list` and the two `pick-*`
-references.
+`list_project_views` in every list except the two `pick-*` references.
 
 | Tool | Serves | Required by |
 |---|---|---|
 | `get_project_context` | One-call bootstrap: project, timezone, today's date, signed-in account, views, models, revenue groups, top of the filter tree | every skill |
-| `list_project_views` | The whole parameter pool for every saved view (attribution type, lookback, look-forward scope, revenue group, ...) | all but three |
-| `whoami` | The connection's access level | `orientation`, `break-even-payback-by-channel` |
+| `list_project_views` | The whole parameter pool for every saved view (attribution type, lookback, look-forward scope, revenue group, ...) | all but two |
+| `whoami` | The connection's access level | `orientation`, `cohort-payback-review` (B2B) |
 | `list_event_names` | Tracked conversion events and their revenue flags | `pick-conversion-event` |
-| `get_filter_tree_markdown` | Channel and campaign taxonomy, for picking filter ids | `keyword-leak-report`, `mmm-export` |
-| `get_dashboard_report` | The single-period marketing P&L per channel and sub-filter, fractional multi-touch credit, with a server `## Summary` | all but `cohort-payback-review`, `new-vs-returning-split`, `journey-patterns` and the two `pick-*` references (`orientation` uses it for the data-health read) |
-| `get_dashboard_comparison` | Server-side period over period: deltas, top gains and drops, sign flips | `weekly-pacing-review`, `keyword-leak-report`, `recap`, `dashboard` |
-| `get_cohort_report` | Revenue accumulation by first-visit cohort, with server Break-Even age | `cohort-payback-review`, `break-even-payback-by-channel`, `dashboard` |
+| `get_filter_tree_markdown` | Channel and campaign taxonomy, for picking filter ids | none in this plugin (the separate media-mix export plugin uses it) |
+| `get_dashboard_report` | The single-period marketing P&L per channel and sub-filter, fractional multi-touch credit, with a server `## Summary` | all but `cohort-payback-review`, `new-vs-returning-split` and the two `pick-*` references (`orientation` uses it for the data-health read) |
+| `get_dashboard_comparison` | Server-side period over period: deltas, top gains and drops, sign flips | `weekly-pacing-review`, `dashboard` |
+| `get_cohort_report` | Revenue accumulation by first-visit cohort, with server Break-Even age | `cohort-payback-review`, `dashboard` |
 | `get_first_time_purchasers_report` | First-time vs repeat revenue, CAC (New), First-Time ROAS | `new-vs-returning-split`, `dashboard` |
-| `get_paths_report` | Whole-journey conversion patterns (a live read, no polling) | `journey-patterns` |
+| `get_paths_report` | Whole-journey conversion patterns (a live read, no polling) | none (a journeys question is answered from the tool directly) |
 | `get_filter_tree`, `log_report_issue`, `logout` | Full-depth taxonomy; a server log for a diagnosed report failure; sign-out | none (`log_report_issue` is used only through `plugin/attribution-brain/zero-result-protocol.md`) |
 
 How each report is read (Summary first, served ratios never recomputed,
@@ -97,13 +96,10 @@ Every skill declares `metadata.brain`: `shared`, `dtc-ecommerce` or
 skill.
 
 - **DTC:** `profit-leak-finder`, `budget-reallocation-grounded`,
-  `winning-creative-amplifier`, `weekly-pacing-review`,
-  `cohort-payback-review`, `new-vs-returning-split`.
-- **B2B:** `break-even-payback-by-channel`, `cost-per-opportunity`,
-  `closed-won-revenue-attribution`.
-- **Shared:** `orientation`, `briefing`, `recap`, `dashboard`,
-  `handoff-list`, `mmm-export`, `keyword-leak-report`, `journey-patterns`,
-  `ai-referral-tracker`, `platform-vs-attributed-credit-check`, and the two
+  `weekly-pacing-review`, `new-vs-returning-split`.
+- **B2B:** `closed-won-revenue-attribution` (won deals and cost per opportunity).
+- **Shared:** `orientation`, `briefing`, `dashboard`, `cohort-payback-review`
+  (an ecommerce part and a B2B part), and the two
   reference skills `pick-attribution-model` and `pick-conversion-event`, which
   other skills consult while they run.
 
@@ -134,8 +130,7 @@ report. Not every skill reads one. Orientation reads the connected project from
 `get_project_context` and notes the fallback. The briefing runs an unbound
 project, once the account is confirmed, on session-scoped choices it states as
 assumptions, and offers at its close to remember the setup.
-`keyword-leak-report` and the pages and lists built from the session's reads
-(`dashboard`, `recap`, `handoff-list`) run on the session's basis. A
+The dashboard, built from the session's reads, runs on the session's basis. A
 methodology field may fall back to its default, but the output then says it is
 relying on a default.
 
@@ -145,9 +140,8 @@ skill file that binds its own config and framing; method prose is never copied
 from one skill to another. Two examples:
 
 - `plugin/attribution-brain/cohort-payback-discipline.md` is the reading core
-  behind both DTC `cohort-payback-review` and B2B
-  `break-even-payback-by-channel`. The B2B wrapper adds per-channel source
-  scoping and deal framing.
+  behind `cohort-payback-review`, in both brains. Its B2B part adds per-channel
+  source scoping and deal framing.
 - `plugin/attribution-brain/small-n-verdict-suppression.md` defines how a
   verdict degrades below a materiality floor. The floor itself stays a
   per-brain config field.
@@ -223,9 +217,7 @@ framework-selection field points at it, and `npm run validate-framework`
 
 **Plan-bearing action boxes.** Every skill-labeled analysis ends with an
 action box. In the verdict-bearing skills (`profit-leak-finder`,
-`budget-reallocation-grounded`, `cohort-payback-review`,
-`break-even-payback-by-channel`), and in the briefing and
-`keyword-leak-report`, the box is a plan: each bullet follows the
+`budget-reallocation-grounded`, `cohort-payback-review`), and in the briefing, the box is a plan: each bullet follows the
 decision-rule grammar (action, trigger, duration, the metric that judges it,
 and what reverses it), and each bullet that is not certain carries a Plan line
 with its dated re-check. The box's shape is in
@@ -256,10 +248,6 @@ written down when it was made.
   rule, and propose the status change at the gate. Judging a test never
   re-argues the case or moves the goalposts. A rule that turns out wrong opens
   a new framework conversation instead.
-- **The recap** (`plugin/attribution-brain/skills/recap/SKILL.md`) turns the
-  session's analyses and the ledger into the write-up a marketer sends their
-  boss. It restates and never re-analyzes. It reads the ledger and never
-  writes it.
 - **Open corrections.** When a later read contradicts the reason an entry was
   set, every later recap, page and check-in carries that until the customer
   resolves it (the open-corrections rule in
@@ -282,9 +270,8 @@ re-reads what it needs with its own call.
   B2B reallocation skill.
 - **Compositions** build on the session's reads instead of chaining. The
   briefing applies other skills' protocols, but the skills it composes print
-  no labels or action boxes of their own. `recap`, `dashboard` and
-  `handoff-list` build from what the session already read, plus the few reads
-  a page needs. An analysis whose list runs long offers a hand-off list.
+  no labels or action boxes of their own. The dashboard builds from what the
+  session already read, plus the few reads a page needs.
 
 ## State: the Claude Project, read and saved
 
@@ -312,8 +299,7 @@ and write protocol is "The Project backend" in `plugin/attribution-brain/state.m
 
 The Projects tool methods the brain may name are listed in
 `scripts/project-tool-surface.json`, with the ones it never calls, and the
-skill lint fails on any method not listed there. `eval/helpers/project-backend.ts`
-stubs the tool for tests.
+skill lint fails on any method not listed there.
 
 `plugin/attribution-brain/settings.md` covers settings the customer states in
 conversation. It holds the settable items, the fixed read-back block, the
@@ -328,11 +314,11 @@ and used is orientation's A7, which runs this file.
 
 ## A scheduled run against a chat
 
-The scheduled prompts are the morning check, the weekly briefing and its
-short form, the Monday summary. Where the session has a scheduling tool, the
+The scheduled prompts are the morning check and the weekly briefing (an older
+Monday summary prompt runs the morning check). Where the session has a scheduling tool, the
 brain creates a task on the customer's yes; otherwise it gives the app's steps.
 Both, and what each prompt runs (the morning check's sections, the weekly
-briefing's one-beat update, the Monday summary's shape), are in
+briefing's one-beat update), are in
 `plugin/attribution-brain/skills/weekly-pacing-review/SKILL.md`, whose set-up
 steps also list the existing tasks before proposing one and say which Project a
 task reads. A page or list a run's prompt asks for is handed over as the output
@@ -344,8 +330,7 @@ rules in `plugin/attribution-brain/always-on.md`:
   one there to confirm the account.
 - **It is read-only but for one unattended write,** the one `plugin/attribution-brain/state.md`
   names. The app does not block unattended writes, so that rule is the only
-  guard; `eval/helpers/project-backend.ts` carries its reference
-  implementation for tests.
+  guard.
 - **It skips the conversation** and ends on one sentence written to be the
   app's notification line.
 
@@ -386,27 +371,23 @@ a number. It does not forbid derived metrics. It is enforced at four levels:
   file, on every surface.
 - **The canonical doc**, `plugin/attribution-brain/no-math-discipline.md`,
   sets three things. The permitted sources: served, or computed by the code
-  tool with inputs and method shown. The surface label, "the brain's
-  calculation". And the surface rule: a calculator runs only in the cloud
+  tool with inputs and method shown. The surface label, "calculated by
+  code". And the surface rule: a calculator runs only in the cloud
   container, and orientation probes for a runtime at session start; on a
   local surface every derived figure reads "not calculated". Its staging
   table records which skills compute today.
 - **The skills that compute through the code tool**, each labeling its
-  result "the brain's calculation". For example: `weekly-pacing-review`
+  result "calculated by code". For example: `weekly-pacing-review`
   calculates its Visits and Conversions deltas (its Spend, Revenue and Profit
   deltas are served); `budget-reallocation-grounded` its per-scenario
   spend-freed and revenue-at-risk sums, where revenue at risk is a ceiling and
   never a forecast; the verdict-bearing skills their re-check dates;
   orientation its tracking share. The study window's dates come from the
   renderer's window mode
-  (`renderer/render.py`, reached as the `get_brain_windows` tool and described in
+  (on Attribution's side, reached as the `get_brain_windows` tool and described in
   `plugin/attribution-brain/basis-selection.md`). Each skill's protocol says
   what it calculates.
-- **The tests.** `eval/helpers/number-extractor.ts` pulls every numeric token
-  out of a skill's golden output. The no-math regression guards in
-  `eval/dtc-brain.test.ts` and `eval/b2b-brain.test.ts` fail when a token
-  appears in neither the source fixture nor the brain config, apart from the
-  calculated values a test lists explicitly. `eval/prescriptive.test.ts`
-  traces the export golden the same way. `eval/visual-exports.test.ts` checks
-  that every number on a rendered page occurs in its data file. Testing in
-  general is covered in [testing](testing.md).
+- **How it is checked.** Whether a skill's numbers trace to the reads is judged on
+  runs against real accounts, read-only, by the owner; the repository holds no
+  made-up outputs to check them against. Testing in general is covered in
+  [testing](testing.md).

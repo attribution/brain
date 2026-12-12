@@ -1,10 +1,10 @@
 ---
 name: cohort-payback-review
-description: CAC payback and cohort quality for a DTC brand - how long each month's newly acquired visitors take to earn back the spend that brought them, compared at the same age. Use it for "how long until my cohorts pay back," "are recent cohorts worse than older ones," "what's my payback by acquisition month," "cohort ROAS over time," "when does spend break even." Do not use for B2B deal payback by channel, which break-even-payback-by-channel reads.
+description: Payback on the cohort report, for either brain - ecommerce, how long each month's newly acquired visitors take to earn back the spend that brought them, compared at the same age; B2B, how long each acquisition channel takes to earn back its spend in closed-won revenue. Use it for "how long until my cohorts pay back," "are recent cohorts worse," "payback by acquisition month," "which channels pay back fastest," "break-even by channel." Do not use for single-period leaks or pacing.
 metadata:
-  brain: "dtc-ecommerce"
-  version: "1.1.0"
-  required_tools: "get_project_context, list_project_views, get_cohort_report"
+  brain: "shared"
+  version: "2.0.0"
+  required_tools: "get_project_context, list_project_views, get_cohort_report, get_dashboard_report, whoami"
 ---
 
 # Cohort Payback Review
@@ -14,188 +14,160 @@ metadata:
 
 > **Forward-view facts - read `../../look-forward-attribution.md` before explaining
 > any forward-view result or anomaly.** This skill runs on a look-forward
-> (Marketer Spend) view (the no-semantics rule in `../../always-on.md`): **forward accrual has no time cap**;
-> forward reach depends on the view's look-forward scope - the next touch and the
-> view's traffic/cutoff rule under **Date range**, none under **Lifetime** (no
-> visit takes over, so the cohort's rows sum to less than the range collected:
-> credit held outside the range, never missing revenue); and the lookback, like
-> any parameter the cohort report does not use, follows the parameter-pool rule:
-> on this forward view a stored lookback is **inert**, never a forward time
-> window. A forward-view zero is **never** a time-window cap - work the
-> forward-view-zero drill-down in that doc (basis → reassignment → immaturity →
+> (Marketer Spend) view (the no-semantics rule in `../../always-on.md`): **forward accrual has no time cap**, and a
+> stored lookback is **inert** here (the parameter-pool rule). A forward-view zero is
+> **never** a time-window cap - work the forward-view-zero drill-down in that doc (basis → reassignment → immaturity →
 > tracking).
 >
 > **Scope reading:** read `look_forward_scope` from `list_project_views` for
-> the bound look-forward view; never take it from a header or assume it.
-> `date_range` or missing: read as usual. `lifetime`: the cohort report reads
-> Lifetime, so never narrate the gap between the cohort rows and the revenue
-> the range collected as missing, lost or unattributed revenue (it is credit
-> held by visits outside the range), and say that conversions dated before the
-> range are excluded. (The fractional-count trap does not arise: the cohort
-> report counts no conversions.) Any other value: say the served value is
-> unexpected and its meaning unverified, check the vendor changelog, and read
-> with Date range behavior plus that disclosure. Both scopes pass the
-> refuse-on-backward gate. The cohort report ignores the conversion event and
-> the event property filter: never narrate or scope a cohort result by either
-> (`../../look-forward-attribution/view-parameter-pool.md`, section 1).
+> the bound look-forward view, never from a header, and handle its value as
+> `../../look-forward-attribution.md`, section "Scope reading", says (the cohort
+> report counts no conversions, so the fractional-count clause does not arise).
+> Both scopes pass the refuse-on-backward gate. The cohort report ignores the
+> conversion event and the event property filter: never narrate or scope a cohort
+> result by either (`../../look-forward-attribution/view-parameter-pool.md`, section 1).
 
 ## What this skill does
 
-Answers DTC **CAC-payback and cohort-quality** questions — how long a cohort of
-**newly-acquired visitors** takes to earn back its acquisition spend, and whether
-recent cohorts are paying back faster or slower than older ones — by running
-`get_cohort_report` and reading its server-computed values.
+A **thin wrapper** on the shared reading core **`../../cohort-payback-discipline.md`**, from `get_cohort_report`'s
+served values, in the brain in use:
 
-This skill is a **thin DTC wrapper** on the shared reading core
-**`../../cohort-payback-discipline.md`**. The whole reading methodology — the
-refuse-on-backward gate, the unbound-view stop, read-served-verbatim,
-never-recompute, lead-with-Summary, compare-at-same-age, window-is-semantics,
-polling-URL-verbatim, and basis separation — lives in that doc and is applied
-here by reference. The wrapper adds only the DTC framing (CAC
-payback / newly-acquired visitors), the DTC config binding, and the composition.
-It is a **reference pattern**, not an invocable function.
+- **Ecommerce:** **CAC payback and cohort quality**: how long a cohort of **newly-acquired visitors** takes to earn
+  back its spend, and whether recent cohorts pay back slower.
+- **B2B:** "**how long does each acquisition channel take to earn back its spend in closed-won revenue, and are recent
+  cohorts paying back slower?**", scoped per channel, with a **tool-entitlement preflight** and the B2B gates, which
+  read a **companion deal-won `get_dashboard_report` snapshot** **for gating and disclosure only**.
 
 ## When to trigger
 
-- The user asks how long until a cohort pays back, what CAC payback looks
-  like by acquisition month/week, whether recent cohorts are worse than
-  older ones, or about LTV / ROAS by acquisition cohort.
+- Cohort payback time, CAC payback by acquisition month/week, whether recent cohorts are worse, LTV / ROAS by cohort;
+  B2B: channel payback in closed-won revenue, fastest payback, break-even by month or channel.
 
 Do NOT trigger:
 
-- For single-period "how is X performing" or "where am I losing money"
-  questions — that's `weekly-pacing-review` / `profit-leak-finder` on
-  `get_dashboard_report` (a different basis; do not mix).
-- For new-vs-returning / first-time-vs-repeat customer questions — that's
-  `new-vs-returning-split` (the customer-segment gate);
-  cohort payback is not a new-vs-returning split.
-- For journey / assist-path questions — that's `journey-patterns`.
+- For single-period performance or leaks (`weekly-pacing-review` / `profit-leak-finder`, a different basis),
+  or new-vs-returning (`new-vs-returning-split`, the customer-segment gate).
+- B2B: cost per opportunity, or where closed-won revenue came from, no payback
+  (`closed-won-revenue-attribution`); MQL/SQL/opportunity **stage-conversion** rates (deferred).
 
 ## Required tools
 
-- `get_cohort_report` — the workhorse. Async: it returns one or more
-  `started report polling` URL(s) that pass through **verbatim**.
-- `list_project_views` (or `get_project_context`) — to read the resolved
-  view's **direction** (`attribution_type`: `forward` vs `backward`) BEFORE
-  calling, for the refuse-on-backward gate. Prefer `list_project_views`
-  (authoritative per-view settings; `../orientation/SKILL.md`).
-- Deliberately does **not** call `get_dashboard_report`: dashboard Conversions
-  are fractional multi-touch credit on a different basis and must never be
-  mixed with cohort revenue accrual (`../../cohort-payback-discipline.md`).
-- The **code-execution tool** - computes only the action box's Plan-line
-  re-check date (a date already in the output plus the configured duration),
-  labeled the brain's calculation (`../../decision-framework.md`, `DF-GRAMMAR`). No metric
-  arithmetic.
+- `get_cohort_report` — async; its `started report polling` URL(s) pass through **verbatim**.
+- `list_project_views` (preferred) or `get_project_context` — the view's **direction** (`attribution_type`) BEFORE
+  calling.
+- `get_dashboard_report` — **B2B only**, a **companion read, GATE AND DISCLOSURE ONLY** (step 5): per-channel
+  **Conversions** (deal counts) and the **Unknown Source** row's share. **No companion value is ever an operand with a
+  cohort value** (**TIME-SEMANTICS MIXING**). Ecommerce deliberately does **not** call it: its fractional credit
+  never mixes with cohort accrual.
+- `whoami` — **B2B only**, the **tool-entitlement preflight** (step 2).
+- The **code-execution tool** - only the Plan-line re-check date (a date in the output plus the configured duration)
+  and the partial-month day count, labeled "calculated by code" (`../../decision-framework.md`, `DF-GRAMMAR`). No
+  metric arithmetic.
 
 ## Required configuration
 
-Fields resolve per `../../config-resolution.md`:
-`brain-config.local.md` overrides `brain-config.md`, and a binding field still
-on its template placeholder means the brain is unbound — the skill stops and
-says so rather than passing a placeholder to the MCP. Reads:
+Fields resolve per `../../config-resolution.md`: `brain-config.local.md` overrides `brain-config.md`; a placeholder is never passed (its binding-fields rule). Reads:
 
-- `look_forward_view_id` — a **binding field**: the look-forward (Marketer
-  Spend) view the cohort report requires. If it is still the template
-  **placeholder**, the skill **stops** (unbound-brain) **before**
-  the direction check — the two independent layers described in
-  `../../cohort-payback-discipline.md`.
+- `look_forward_view_id` — a **binding field**: the look-forward (Marketer Spend) view (step 3).
 - `primary_attribution_model` — passed as `attribution_model`.
-- `primary_conversion_event` — **not passed** to `get_cohort_report`: the cohort
-  report is revenue-only and ignores the conversion event (the parameter-pool
-  rule). Cohort revenue is the view's revenue group, read from
-  `list_project_views`.
+- `primary_conversion_event` — **never passed** to `get_cohort_report` (revenue-only; the parameter-pool rule). Cohort
+  revenue is the view's revenue group, read from `list_project_views`. B2B: the **deal-won** event, passed as
+  `conversion_event_name` to the companion read only.
+- B2B: `sales_cycle_days`, `deal_count_materiality_floor`, `payback_target_months`, `unknown_source_alert_share` — the
+  step 7 gates. Disclose reliance on any still-loud-marked default.
 
-No methodology thresholds — this skill reads and compares served values; it
-has no verdict thresholds of its own. It reads the framework-selection field
-(`decision_framework`) for the action box's legend line, and the
-**code-execution tool** computes the Plan line's re-check date
-(the brain's calculation, `DF-GRAMMAR`).
+Ecommerce has no verdict thresholds of its own. Both read `decision_framework` for the action box's legend line.
 
 ## Protocol
 
-**Scoped reads.** A channel or campaign row is a
-filter group (`filter_group_ids`); a keyword or ad-group row is a filter
-(`filter_ids`). A retry after a refused scope goes in the read's audit line
+**Scoped reads.** Scope by the row's kind in this session's filter tree,
+never its name: a filter group takes `filter_group_ids`, a filter `filter_ids`
+(a campaign can be either). A retry after a refused scope goes in the read's audit line
 only; the surface never says a first attempt failed (`../../output-formatting/corrections.md`,
 Scoped reads).
 
-Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. The
-DTC-specific binding and framing:
+Apply the shared core end to end: **`../../cohort-payback-discipline.md`**. Then:
 
-1. **Establish project context.** Consult `../orientation/SKILL.md`'s protocol —
-   reuse `get_project_context`'s result if already visible, else call it.
+1. **Establish project context** (`../orientation/SKILL.md`).
 
-2. **Resolve the look-forward view (binding), then the refuse-on-backward
-   gate.** Resolve `look_forward_view_id` per `../../config-resolution.md`; if it
-   is the placeholder, **STOP** (unbound). Otherwise read the view's
-   `attribution_type` and **refuse on a backward view** per the core doc — name
-   the look-forward / Marketer Spend requirement, do not narrate the hybrid.
-   **Any binding write is gated:** if the buyer then chooses to bind, that write
-   to `brain-config.local.md` goes through the single config-write gate
-   (`../../config-resolution.md`) — show the exact intended write, get an
-   explicit yes, then write; never announce-then-write.
+2. **B2B: tool-entitlement preflight, before the binding.** Call `whoami` and read its `mcp_tools` claim and the
+   exposed tool list (the exposed list is authoritative). If `get_cohort_report` is **not** exposed (e.g. a
+   `dashboard_only` preset), **STOP** before resolving any binding field and say: *"This connection can't run
+   payback analysis yet — your Attribution admin needs to widen its access to include cohort reporting."* The three
+   gates, in order: **tools entitled → config bound → view exists.**
 
-3. **Resolve the model and read the view's settings.** Consult
-   `../pick-attribution-model/SKILL.md` (`primary_attribution_model` unless the
-   user named one). No conversion event is resolved for the cohort call: the
-   cohort report ignores it (and the event property filter), so no cohort
-   output is narrated or scoped by an event; `../pick-conversion-event/SKILL.md`
-   applies only to its new-vs-returning gate, which stays out of scope. A forward view narrowed only by its event or an event property
-   filter serves this read; one narrowed by its revenue group is asked first
-   (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the
-   cohort read). From `list_project_views`, read the bound view's revenue group and
-   `look_forward_scope` (scope reading, above).
+3. **Resolve the look-forward view (binding), then the refuse-on-backward gate.** Resolve `look_forward_view_id` per
+   `../../config-resolution.md`; on the placeholder, its binding-fields rule. Otherwise read `attribution_type` and
+   **refuse on a backward view** per the core doc — name the look-forward / Marketer Spend requirement, do not
+   narrate the hybrid. **Any binding write is gated:** a write to `brain-config.local.md` goes through the
+   config-write gate (`../../config-resolution.md`) — show the exact write, get an explicit yes, then write; never
+   announce-then-write.
 
-4. **Choose the cohort `period` and range** (default Month) and **call
-   `get_cohort_report`** with `look_forward_view_id` as `view_id`. Surface its
-   `started report polling` URL(s) **verbatim**.
-   **Spend on a cohort row** is raw spend on that row's dates, not
-   attributed, not cumulative and not split; only the revenue age columns are
-   cumulative. Never send an empty filter group (`../../cohort-payback-discipline.md`,
+4. **Resolve the model and read the view's settings.** Per `../pick-attribution-model/SKILL.md`
+   (`primary_attribution_model` unless the user named one). From `list_project_views`, read the revenue group and
+   `look_forward_scope`. No cohort output is narrated or scoped by an event. A forward view narrowed only by its
+   event or an event property filter serves this read; one narrowed by its revenue group is asked first
+   (`../../look-forward-attribution/view-parameter-pool.md`, Which forward view serves the cohort read).
+   - **Ecommerce:** no conversion event for the cohort call; `../pick-conversion-event/SKILL.md` applies only to its
+     new-vs-returning gate, out of scope here.
+   - **B2B:** the deal-won event per `../pick-conversion-event/SKILL.md`, for the companion read only. Call cohort (and
+     companion) revenue "closed-won" only when the revenue group is verified to contain only the deal-won event;
+     otherwise call it revenue as your revenue setting counts it, stated as a correctable assumption. Never
+     "deal-won revenue" unless verified.
+
+5. **Call `get_cohort_report`** with `look_forward_view_id` as `view_id`; surface every `started report polling` URL
+   **verbatim**. Dates: the six calendar months from `get_brain_windows` (`../../basis-selection.md`, The study window). **Spend on a cohort row** is raw spend on that row's dates, not attributed, cumulative or split; only
+   the revenue age columns are cumulative. Never send an empty filter group (`../../cohort-payback-discipline.md`,
    What a row's Spend is).
+   - **Ecommerce:** choose the cohort `period` and range (default Month).
+   - **B2B:** `period` = Month and `filter_group_ids` for each channel of interest. **Then read the companion
+     `get_dashboard_report`** keyed to the deal-won event over the **same cohort-formation window** (`start`/`end`) —
+     GATE AND DISCLOSE ONLY. Name that window in the output; surface its polling URL verbatim.
 
-5. **Read per the core:** lead with the server `## Summary`; read the
-   matrix verbatim and recompute nothing; compare cohorts at the same
-   age (a "—" cell is young, not failing); the lookback is **inert on this
-   look-forward view** by the parameter-pool rule and is never named
-   as a basis, whether or not a record serves it, so a different lookback value is the same
-   computation, never a faster/slower payback and never the cause of a zero
-   (window-is-semantics, per `../../look-forward-attribution.md`). Frame all of it
-   as DTC **CAC payback for newly-acquired visitors**.
+6. **Read per the core:** lead with the server `## Summary`; read Spend / Revenue-to-date / ROAS / Break-Even
+   verbatim, one row per served row (never merged), recompute nothing; compare cohorts at the **same age** ("—" is young, not failing); the lookback is
+   **inert** here (the template's Window note). Ecommerce frames it as **CAC payback for newly-acquired visitors**.
 
-6. **High-stakes framing.** A recommendation to cut / de-fund a cohort or
-   channel is a major shift → surface the **warranty boundary** (once per session) before
-   it; name the model and offer a re-run.
+7. **B2B: apply the gates** — count- and share-based gates read the **companion snapshot**, never the cohort matrix,
+   and a companion value is **never combined** with a cohort value:
+   - **Maturity in months** (`sales_cycle_days`): label immature channel-cohorts provisional or withhold them
+     (the Maturity (months) section below).
+   - **Small-N** (the minimum deal count, `../../small-n-verdict-suppression.md`): a channel whose companion
+     **deal count** is below the floor gets an **observation, not a verdict**.
+   - **Unknown-Source** (`unknown_source_alert_share`): above the threshold, disclose the **Unknown Source row's
+     share** prominently — **never redistribute it, never read it as a channel verdict** (the Unknown-Source
+     disclosure rule in `../../always-on.md`).
+   - **Served-vs-target:** compare the served Break-Even age against `payback_target_months`.
+
+8. **High-stakes framing.** Before a recommendation to cut / de-fund a cohort or channel, surface the **warranty
+   boundary** (once per session); name the model and offer a re-run.
+
+9. **Read the plan box now, before writing.** Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing
+    box) now; do not write the answer until it is read. The action box, the "Our rules" line and the plan-ledger offer
+    come from it.
 
 ## Critical: no math, no estimation
 
-**Computed before printed.** Any percentage, share or sum goes
-through the code tool in the same turn, before it appears on the surface;
-with no code tool it never appears ("not calculated"). Never print a figure
-and then retract it: a retraction line is not a fix, the number must not
-appear.
+**Computed before printed.** Any percentage, share or sum goes through the code tool in the same turn, before it
+appears, with its inputs shown and labeled "calculated by code"; with no code tool it never appears ("not
+calculated"). Never print a figure and then retract it.
 
-Per `../../no-math-discipline.md` and `../../cohort-payback-discipline.md`: the ban
-is on model-invented numbers; reading and comparing served values is permitted.
-Per-cohort Spend, Revenue-to-date, **ROAS**, and **Break-Even age** are read
-verbatim and **never recomputed**; cross-cohort comparison is
-an at-same-age comparison of served values, not arithmetic; a "—" cell carries
-no value. An all-zero / fully-`—` cohort report is a **data question**
-(`../../zero-result-protocol.md`) — diagnose the read before
-concluding, and never narrate an empty matrix as a finding. Cohort revenue
-(whole forward accrual) is never mixed with dashboard fractional credit.
+Per `../../no-math-discipline.md` and `../../cohort-payback-discipline.md`: Spend, Revenue-to-date, **ROAS** and
+**Break-Even age** are read verbatim and **never recomputed**; comparisons are of served values at the same age; "—"
+carries no value. Small-N suppression **withholds a verdict, it never invents a corrected number**. An all-zero /
+fully-`—` report is a **data question** (`../../zero-result-protocol.md`), never a finding. Never mixed with dashboard
+fractional credit or paths credit.
 
 ## Output format
 
 **A partial current month.** When the cohort read includes the
 current month, it is younger than a month: say "October is N days old and is
 counted but not compared" (N, the days from the month's first day to the
-as-of date, is the brain's calculation, by the code tool; on a local surface,
+as-of date, is calculated by code; on a local surface,
 "October is not yet a full month and is counted but not compared"), and never
 say "every cohort paid back in its first month" of a cohort younger than a
 month. Its cells are read as served and never set
 beside older cohorts' first-month cells.
-
 
 **Figures not shown in the Attribution dashboard** -
 the paid-back count, median payback age and trend, Summary drivers and drains
@@ -204,79 +176,25 @@ carry their first-use label and name their report section in the audit line;
 Break-Even age is on the Attribution dashboard (the BE column on the cohort page) and
 carries none (`../../output-formatting.md`, Figures not shown in the Attribution dashboard).
 
-**The briefing's order (`../../output-formatting/action-box.md`, Action box):**
-the label (and the warranty, the canonical boundary, once per session in its
-fixed position, `../../output-formatting/warranty-boundary.md`, Warranty boundary; there is no
-adapted form), then the reads with their links and audit lines, then the
-headline and the data, then what it means, then **what to do: the action
-box**, then the standing lines, then "Next:". The box comes after the data it
-rests on, never above it. The box is 3–5 imperative bullets: each headline a pure imperative with
-**no numbers**, an italic justification below it (evidence with **at most one
-number**, a **confidence grade** where the call isn't certain, and the
-**trigger** that would change it), tracking first whenever the untraced share
-is above the alert line (the register rule in `../../always-on.md`). Sub-floor observations stay
-**out** of the box — fenced after it as watching-not-acting.
+Read `../../output-formatting/plan-bearing-box.md` (The plan-bearing box) when you write this skill's output, its action box included.
 
-**The box is a plan, not a posture** (`../../decision-framework.md`; the
-plan-bearing action boxes in `../../output-formatting.md`). Every justification
-cites its framework rule in plain words ("our rule: a test settles an unclear result"), the code in the box's audit line; a call not derivable
-from a cited rule is labeled "(judgment)". Every non-certain bullet carries a
-**Plan** line: the adjudicating metric with the report to re-run, the re-check
-date (computed by the code-execution tool from a date already in the output
-plus the configured duration, labeled the brain's calculation, never mental math), and
-the reversal condition. One legend line under the box says whether the
-decision framework is still the generic default: read the framework-selection
-field in the brain's config and disclose reliance while it carries its loud
-marker.
+**The ladder bounds the verb** (`DF-LADDER`). Matured cohorts that pay back (B2B: inside target) sit on the hold
+rung; a young or still-accruing cohort is watch-only (`DF-MATURITY`), with a re-check dated one cohort period past the
+cohort window's end (B2B: one sales cycle). B2B: a sub-floor channel stays out of the box (`DF-FLOOR`), fenced as
+watching-not-acting with its metric and re-check.
 
-**Tight constraints, restated here because live output drifts from them:**
+**Handoff for losers: to an experiment, not a reallocation.** A verdict-eligible loser (matured and not breaking
+even; B2B: also above the deal-count floor, past the sales cycle and outside target) is handed to a **pause or
+holdout test** (`DF-TEST`), in the Plan form. Ecommerce cohorts are not scoped by channel, so nothing goes to
+`budget-reallocation-grounded`; the brain has no B2B reallocation skill. With no verdict-eligible losers, say so in
+one line.
 
-- **Every bullet cites a framework section or is labeled "(judgment)" - the
-  tracking bullet included.** "Fix tracking first" cites `DF-LADDER` (a
-  tracking gap caps the ladder); it is not exempt because it looks obvious.
-- **One number per justification.** Any further figure stays in the data
-  above the box, where it keeps its report link.
-- **Regular dashes only** (" - "), never an em-dash or en-dash: in the
-  headlines, the justifications, the Plan lines, **and the legend line**
-  ("Our rules: your decision framework - the generic default, which you
-  haven't customized.").
-
-**Offer to record the plan (the plan ledger).** The box ends, directly under
-the legend line, with one plain-text offer - not a numbered item: "Want me to
-save this as your plan and track the tests? I'll show you exactly what I'd
-record first.
-If you want it narrower or staged, say so - this plan is a proposal." In Claude chat with no state backend, the plan-file line replaces it (`../../output-formatting.md`): no chat line says "track the tests". It is a write-gate offer (`../../config-resolution/plan-ledger.md`, Plan and
-test ledger): nothing is written until the buyer sees the exact entries and
-says yes. Each test entry carries its baseline (figure, link, window, basis)
-and its threshold (the brain's moved-threshold default unless overridden, and
-disclosed) - a test without both is not adjudicable and is not offered for the
-ledger. The offer never displaces the next step: when an Unknown-Source
-disclosure above the alert share appears, the next-step section still begins
-with fixing tracking.
-
-**When the buyer pushes back on scope, re-prescribe within the framework**
-(`../../decision-framework.md`, `DF-GRAMMAR`, Buyer-revised scope). Narrower,
-staged, or a holdout instead of a pause-and-watch: revise and re-prescribe
-through the same grammar and the same write gate. Looser than the evidence
-supports: say it is outside the framework and record it only as the buyer's
-own call, never prescribe it.
-
-**The ladder bounds the verb** (`DF-LADDER`). Matured cohorts that pay back sit
-on the hold rung; a young or still-accruing cohort is watch-only
-(`DF-MATURITY`), with a re-check dated one cohort period past the cohort
-window's end.
-
-**Handoff for losers: to an experiment, not a reallocation.** A matured cohort
-that has not broken even is handed to a **pause or holdout test**
-(`DF-TEST`), written in the Plan form. This skill's cohorts are not scoped by
-channel, so there are no channel candidates to hand to
-`budget-reallocation-grounded`. When there are no verdict-eligible losers, say
-so in one line.
+B2B: because the companion `get_dashboard_report` runs beside the cohort read, apply `../../output-formatting/cross-report-verification.md`'s cross-report figure-verification rule — re-verify each served figure against its named source report before writing it.
 
 Per `../../output-formatting.md`, with this structure:
 
 ```
-Analysis: cohort payback review
+Analysis: cohort payback review          [B2B: Analysis: break-even payback by channel]
 
 [the session's first analysis only, or when the earlier boundary is no longer visible:]
 > Attribution is not responsible for recommendations made by the brain with AI.
@@ -287,14 +205,23 @@ Analysis: cohort payback review
 Audit: get_cohort_report · "<spend-forward view name>" (<view id>) · <direction> · <scope> · <model> · revenue: <revenue group> · cohorts <start> to <end> · why: <lens and period reason>
 
 ### Headline (from the server Summary)
-<paid-back count, median payback age, newest-vs-prior trend — quoted, not re-derived>
+<paid-back count, median payback age (B2B: in months), newest-vs-prior trend — quoted, not re-derived>
 
 ### Cohorts (served values, read verbatim)
-| Cohort | Spend | Revenue to date | ROAS | Break-Even | M1 | M2 | … |
+| Cohort | [B2B: Deals |] Spend | Revenue to date | ROAS | Break-Even | M1 | M2 | … |
 (quoted from the report; ROAS and Break-Even are server-computed, not recomputed)
 
 ### Read at the same age
 <the at-same-age comparison in words; "—" cells are young, not failing.>
+
+[B2B only:]
+### Small-N
+<any channel-cohort below the materiality floor → observation, not a verdict>
+### Maturity (months)
+<this heading word for word, always printed, the headline's cohorts included: mature only by a served or
+code-computed age, never by the calendar (nor a hint at it) or a hand count; otherwise provisional>
+### Unknown-Source disclosure
+<share disclosed above the alert threshold; never redistributed, never a verdict>
 
 ### Window note
 On this look-forward view the lookback is inert by the parameter-pool rule: it is not named, a different lookback value is the same computation,
@@ -306,26 +233,18 @@ tracking — never the window.
 Next: <one specific next step>.
 ```
 
-If the resolved view is **backward-looking**, the output is the refusal — the
-requirement (a look-forward / Marketer Spend view), not a table.
+If the resolved view is **backward-looking**, the output is the refusal — the requirement (a look-forward / Marketer
+Spend view), not a table.
 
 ## Closing
 
-End with one specific next step. Examples:
-
-- *Next: compare the newest cohort against the prior one at M1 and M2 once it
-  ages in, to confirm whether the declining trend holds.*
-- *Next: if payback is lengthening, run `profit-leak-finder` on the same
-  window to see which paid leaves are dragging recent cohorts.*
-- *Next: tell me which of your views is the look-forward (Marketer Spend)
-  one, so this review can run.*
-
-Never close with filler.
+End with one specific next step, e.g. *Next: if payback is lengthening, ask me for a profit leak review of the same window to
+see which paid leaves are dragging recent cohorts* (B2B: *re-read the immature cohorts at the next month-end once
+they age past the sales cycle*). Never close with filler.
 
 ## Example trigger phrases
 
 - "How long until my cohorts pay back?"
 - "Are recent cohorts worse than older ones?"
-- "What's my CAC payback by acquisition month?"
-- "Show me cohort ROAS over time."
-- "When does my spend break even?"
+- "Which acquisition channels pay back fastest?"
+- "Show me break-even by channel."

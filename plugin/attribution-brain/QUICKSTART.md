@@ -35,7 +35,7 @@ your plan in that Project itself, when you say yes, so every chat there starts
 from them, and your scheduled runs read them.
 
 1. In Claude, open **Projects** in the sidebar and choose **New project**.
-   Name it after the account ("Acme marketing").
+   Name it after the account.
 2. To start a brain chat, open the Project and type in its message box. A chat
    started from the main **New chat** button is outside the Project.
 
@@ -73,7 +73,7 @@ version it started with.
 click **Check for updates**.
 **The two labels Claude shows on the plugin:** "Can send data to other
 services" means the plugin talks only to the Attribution connector. "Can run
-code without asking" means the brain's own calculations run
+code without asking" means calculations by code run
 in Claude's workspace, never on your computer.
 **To stop Claude asking before each report:** open the
 [Attribution MCP permissions](https://claude.ai/plugins/id/plugin_01UyU5CGY7pDcxtCHphS1dSa/permissions)
@@ -102,10 +102,11 @@ in Claude's workspace, never on your computer.
 
 ## 5. What to try next
 
-- **The keyword report:** "Which keywords are wasting money?"
 - **The dashboard:** "Make me a dashboard." One page to run the
   account from, made in the same reply.
-- **The recap:** "Recap this for my boss."
+- **Anything else about your data:** journeys, AI-assistant traffic, keyword
+  waste or a recap for your boss are answered from your Attribution data
+  directly, under the same rules.
 - **The weekly briefing and the morning check:** see below.
 
 ### Get it every morning
@@ -125,7 +126,7 @@ your account named in it, and you set it up yourself:
 
 1. In Claude, open **Scheduled tasks**, choose **New task**, then **Set up
    manually**.
-2. Give it a **Name**, such as "Acme morning check", and paste the prompt
+2. Give it a **Name** (the account's name, then "morning check") and paste the prompt
    into the instructions box. Leave the model choices as they are.
 3. Under **Trigger**, choose **Schedule**, then **Weekdays** for the morning
    check or **Weekly** for the weekly briefing, then the time.
@@ -146,50 +147,9 @@ Claude chat.
 Ask **what can you do** at any time and the brain lists what it can do for
 your account, grouped by job, each with an example:
 
-**Running the account**
+(The tour reads this list from `capability-map.md`, section 1, "Either brain", in the plugin.)
 
-- The morning check: what's running, what's due, and anything that needs you today. Try: "Give me my morning check." (ecommerce brain)
-- A briefing on your marketing: what's working, what isn't, and what to do next. Try: "Brief me on my marketing."
-- Weekly pacing: last week against the week before. Try: "How did last week go?" (ecommerce brain)
-
-**Finding problems**
-
-- Money-losing campaigns, ad sets and keywords, worst first. Try: "Where am I losing money?" (ecommerce brain)
-- The keyword leak report: keywords with nothing to show, keywords that stopped working, and the same keyword in more than one place. Try: "Which keywords are wasting money?"
-- Tracking health: how much of your revenue has no channel attached, and what to fix first. Try: "How healthy is my tracking?"
-- Your ad platform's numbers against Attribution's, channel by channel. Try: "Here's what Google Ads reports for last week; how does it compare?"
-
-**Deciding**
-
-- Where to move budget: three cut depths, each with the revenue at stake. Try: "Should I cut Meta?" (ecommerce brain)
-- Winners worth scaling: paid lines ranked by profit. Try: "What's working that I should scale?" (ecommerce brain)
-- New versus returning customers, channel by channel. Try: "Are we winning new customers or just bringing back old ones?" (ecommerce brain)
-- Payback: how long each month's new visitors take to earn back what you spent. Try: "How long until my cohorts pay back?" (ecommerce brain)
-- Payback by channel: how long each channel takes to earn back its spend in won deals. Try: "Which channels pay back fastest?" (B2B brain)
-- Journey patterns: the paths people take before they buy or sign, and which channels assist. Try: "What does the path to a sale look like?"
-- AI-assistant traffic: what ChatGPT, Perplexity and the others send you. Try: "Is ChatGPT sending us any sales?"
-- Where your won deals came from, channel by channel. Try: "Which channels drove our won deals?" (B2B brain)
-- What a sales opportunity costs you, by channel. Try: "What's my cost per opportunity?" (B2B brain)
-- Any read again with the credit shared another way, to see whether the answer holds. Try: "What would this look like under first-touch?"
-
-**Reports for others**
-
-- A recap for your boss: what you learned, what's running, and what's next. Try: "Recap this for my boss."
-- A one-page board page with charts. Try: "Make it a one-pager for the board."
-- A dashboard: one page to run the account from. Try: "Make me a dashboard."
-- A hand-off list for one team, as a list and a spreadsheet file. Try: "Make a list of 10 keywords for the search team."
-- An export for a media-mix model: weekly spend, revenue and conversions by channel. Try: "Export weekly spend and revenue by channel for our modelers."
-
-**Setup**
-
-- Your settings and your objective, said in plain words: what to grow, by when, at what return, and the lines to leave alone. Try: "Our objective: grow revenue this quarter, at 3x or better."
-- Your settings, saved in this account's Claude Project, so every chat there starts with them. Try: "Save my settings to this Project."
-- Your plan, saved in this account's Claude Project: the tests, the changes, how each came out and when to check them. Try: "Save my plan to this Project."
-- A weekly briefing, scheduled in the Claude app. Try: "Set up my weekly briefing."
-- A morning check every weekday, scheduled in the Claude app. Try: "Set up my morning check." (ecommerce brain)
-- Switch to another Attribution project. Try: "That's not the account I want."
-
-Ask for any of these in your own words. In a chat, "what can you do" lists only the lines for the brain you're using.
+The export for a media-mix model is a separate plugin, **Attribution media-mix export**: install it beside this one.
 
 ## 6. What it will never do
 

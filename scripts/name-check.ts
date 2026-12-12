@@ -6,14 +6,13 @@
  *   2. The tree carries no real account: every tracked file as it stands on disk, plus every untracked, non-ignored
  *      file, is read. Refused: a string from the local deny
  *      list (account, campaign, ad-group, keyword, event and revenue-setting names, figures, dates: any class the
- *      owner lists), a real id from the local setup (project, view, filter, revenue setting), a project id outside
- *      the synthetic set, an Attribution report link that is not a synthetic example (which covers the account's
+ *      owner lists), a real id from the local setup (project, view, filter, revenue setting), a project id written
+ *      into the text, an Attribution report link that is not an example or a placeholder (which covers the account's
  *      dashboard path segment), and a report id value (dashboard_report_id=...) that is not a synthetic example.
- *   3. No real-looking filter id: a six- or seven-digit number outside a fixtures/ folder that is not one of
- *      the synthetic filter ids (a scope id is read from the session's filter tree, never written into the library).
+ *   3. No real-looking filter id: a six- or seven-digit number outside a fixtures/ folder (a scope id is read from the session's filter tree, never written into the library).
  *      A git commit named as one ("commit 2406944", "main at 2406944", "zip 2 (`7971326`)") and a test's timeout are not ids.
  *   4. No real-looking id in the MCP's own "(ID: n)" or "(ID: n, Type: ...)" form: an id of four or more digits
- *      must be a synthetic project, view or filter id.
+ *      is refused: examples use <id>.
  *      With `--base <ref>`, the added lines of <ref>..HEAD are read too. Untracked files at the repository root are
  *      local working notes and are not scanned. This script and the public gate are scanned like any other file.
  *      With `--staged`, only the files the commit adds or changes are read, whole, as the index holds them: the
@@ -37,12 +36,10 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** The environment variable naming the deny list file CI writes from its secret, outside the checkout. */
 export const DENY_LIST_ENV = "NAME_CHECK_DENY_LIST_FILE";
 
-/** The synthetic project ids the goldens and docs use. */
-export const SYNTHETIC_IDS = new Set(["1234", "5678", "9999"]);
-/** The synthetic view ids the plugin's eval mocks use beside the project ids. */
-export const SYNTHETIC_VIEW_IDS = new Set(["5600"]);
-/** The synthetic filter ids the skills, goldens and docs' examples use. */
-export const SYNTHETIC_FILTER_IDS = new Set(["1234567", "7654321"]);
+/** Ids allowed in the text: none. Examples use placeholders (`<id>`), so every written project, view or filter id is refused. */
+export const SYNTHETIC_IDS = new Set<string>();
+export const SYNTHETIC_VIEW_IDS = new Set<string>();
+export const SYNTHETIC_FILTER_IDS = new Set<string>();
 /** Attribution addresses that are not report links. */
 const ALLOWED_URL = /^https?:\/\/(?:mcp\.attributionapp\.com\/mcp|dashboard\.attributionapp\.com\/onboarding|docs\.attributionapp\.com\/|(?:www\.)?attributionapp\.com(?:\/|\/privacy\/?)?$)/;
 
@@ -112,24 +109,27 @@ export function realNames(): { names: string[]; ids: string[] } {
   return { names: [...names], ids: [...ids] };
 }
 
-/** One line's problems: a real string or id, a non-synthetic project id, a real report link or report id. No finding
+/** One line's problems: a real string or id, a written project id, a real report link or report id. No finding
  * repeats the real string: it names the class and, for the deny list, the entry's line number. */
 export function scanLine(line: string, real = realNames()): string[] {
   const problems: string[] = [];
   real.names.forEach((n, i) => {
     if (n.length < 3) return;
     // Whole matches only: an id never inside a longer number or hash, a name never inside a longer word ("Ace" is
-    // not in "place"), a figure never inside a longer figure.
+    // not in "place"), a figure never inside a longer figure. A name also matches with a plural or possessive ending
+    // (s, es, 's, s', and the same with a curly apostrophe), and with nothing else after it.
     const esc = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const hit = /^\d+$/.test(n) ? new RegExp(`(?<![0-9a-fA-F])${n}(?![0-9a-fA-F])`).test(line) : new RegExp(`(?<![A-Za-z0-9])${esc}(?![A-Za-z0-9])`, "i").test(line);
+    const hit = /^\d+$/.test(n)
+      ? new RegExp(`(?<![0-9a-fA-F])${n}(?![0-9a-fA-F])`).test(line)
+      : new RegExp(`(?<![A-Za-z0-9])${esc}(?:s|es|['’]s|s['’]|['’])?(?![A-Za-z0-9])`, "i").test(line);
     if (hit) problems.push(`carries a real string from the local deny list (entry ${i + 1})`);
   });
   for (const id of real.ids) if (new RegExp(`(?<![0-9a-fA-F])${id}(?![0-9a-fA-F])`).test(line)) problems.push("carries a real id from the local setup");
   for (const m of line.matchAll(/\bproject(?:[ _]id)?[:\s(]*`?(\d{3,})/gi)) {
-    if (!SYNTHETIC_IDS.has(m[1])) problems.push(`a project id is not one of the synthetic ids (${[...SYNTHETIC_IDS].join(", ")})`);
+    if (!SYNTHETIC_IDS.has(m[1])) problems.push("a project id is written into the text (examples use <id>)");
   }
   for (const m of line.matchAll(/\(ID:\s*(\d{4,})(?=[,)])/g)) {
-    if (![SYNTHETIC_IDS, SYNTHETIC_VIEW_IDS, SYNTHETIC_FILTER_IDS].some((s) => s.has(m[1]))) problems.push("an \"(ID: n)\" id is not one of the synthetic project, view or filter ids");
+    if (![SYNTHETIC_IDS, SYNTHETIC_VIEW_IDS, SYNTHETIC_FILTER_IDS].some((s) => s.has(m[1]))) problems.push("an \"(ID: n)\" id is written into the text (examples use <id>)");
   }
   for (const m of line.matchAll(/https?:\/\/[a-z0-9.-]*attributionapp\.com[^\s)>`"'\]]*/gi)) {
     if (ALLOWED_URL.test(m[0])) continue;
@@ -143,7 +143,7 @@ export function scanLine(line: string, real = realNames()): string[] {
   return problems;
 }
 
-/** A real-looking filter id: a six- or seven-digit number outside a fixtures/ folder and the synthetic set.
+/** A real-looking filter id: a six- or seven-digit number outside a fixtures/ folder.
  * Not an id: a figure (a $, a comma or a decimal point beside it), a hex colour, a commit named as one, a timeout. */
 export function scanIds(where: string, line: string): string[] {
   if (/(^|\/)(?:synthetic-)?fixtures\//.test(where)) return [];
@@ -152,7 +152,7 @@ export function scanIds(where: string, line: string): string[] {
     if (SYNTHETIC_FILTER_IDS.has(m[0])) continue;
     const before = line.slice(Math.max(0, m.index! - 24), m.index!);
     if (/\b(?:commit|main at|zip \d+ \(`?)\s*$/i.test(before) || /(?:timeout:\s*|\},\s*)$/.test(before)) continue;
-    problems.push(`a six- or seven-digit id is not one of the synthetic filter ids (${[...SYNTHETIC_FILTER_IDS].join(", ")})`);
+    problems.push("a six- or seven-digit id is written into the text (examples use <id>)");
   }
   return problems;
 }

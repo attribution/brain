@@ -1,27 +1,37 @@
 /**
- * The clause classifier, for a change that rewrites shipped text across many plugin files (docs/architecture/testing.md,
+ * The clause classifier, for a change that rewrites the brain's text across many files (docs/architecture/testing.md,
  * "Diff classifiers"). A JSON list names the base commit and, per file, each clause: an old text and the new text that
- * replaces it, with why. Against that base:
+ * replaces it, with why. A file is named from the repository root; the classifier reads the brain's two homes: the
+ * plugin folder and the Quickstart's source (QUICKSTART.md is written from it and checked by the
+ * suite). Against that base:
  *   clause       a listed file whose only changes are its listed clauses, in order: each clause's old text found exactly
  *                once in the base, replaced by its new text
  *   frontmatter  no SKILL.md's frontmatter changes: a description change is measured by the listing check, not listed
- * Anything else is UNCLASSIFIED: an unlisted change in any file (a golden, the rules file and the hook included), a new
- * or deleted file, a clause left undone or whose old text is not once in the base. A listed clause classifies in any
- * file, so the list itself is where a reviewer sees that a golden, the rules file or the hook changes.
+ * Anything else is UNCLASSIFIED: an unlisted change in any file (the rules file included), a new or deleted file, a
+ * clause left undone or whose old text is not once in the base.
  *
  *   npx tsx scripts/guards/clause-diff.ts --edits <list.json>            classify the tree against the list
  *   npx tsx scripts/guards/clause-diff.ts --edits <list.json> --apply    write the listed clauses onto the base's text
- *   npx tsx scripts/guards/clause-diff.ts --selftest
  */
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { PLUGIN_DIR, REPO_ROOT, mdTable, n } from "./lib.js";
+import { PLUGIN_REL, REPO_ROOT } from "../plugin-paths.js";
+
+/** A Markdown table; numbers print with thousands separators (a bare six-digit count looks like a real id to the name check). */
+function mdTable(head: string[], rows: (string | number)[][]): string {
+  const cell = (c: string | number) => (typeof c === "number" ? c.toLocaleString("en-US") : c.replace(/\|/g, "\\|"));
+  const fmt = (r: (string | number)[]) => `| ${r.map(cell).join(" | ")} |`;
+  return [fmt(head), `| ${head.map(() => "---").join(" | ")} |`, ...rows.map(fmt)].join("\n");
+}
+const n = (x: number): string => x.toLocaleString("en-US");
 
 export type Clause = { id: string; file: string; old: string; new: string; why: string };
 export type ClauseList = { description?: string; base: string; clauses: Clause[] };
 export type Row = { file: string; cls: "clause" | "UNCLASSIFIED"; note: string };
-/** Where the plugin's files come from: the tree and the base, as path lists and as each file's text (null: absent). */
+/** The folders the classifier reads, from the repository root. */
+export const ROOTS = [PLUGIN_REL, "docs/quickstart"];
+/** Where the brain's files come from: the tree and the base, as path lists and as each file's text (null: absent). */
 export type Sources = { tree: () => string[]; base: () => string[]; now: (rel: string) => string | null; was: (rel: string) => string | null };
 
 /** The list named by `--edits <path>`, relative to the repository. */
@@ -64,8 +74,7 @@ export function classify(list: ClauseList, now: (rel: string) => string | null, 
   return rows;
 }
 
-const pluginRel = (rel: string) => `plugin/attribution-brain/${rel}`;
-const disk = (rel: string): string | null => { try { return readFileSync(path.join(PLUGIN_DIR, rel), "utf8"); } catch { return null; } };
+const disk = (rel: string): string | null => { try { return readFileSync(path.join(REPO_ROOT, rel), "utf8"); } catch { return null; } };
 const atBase = (base: string, rel: string): string | null => {
   try {
     return execFileSync("git", ["show", `${base}:${rel}`], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
@@ -73,20 +82,21 @@ const atBase = (base: string, rel: string): string | null => {
     return null;
   }
 };
-/** Every file of a folder, so a change to an extensionless file (`VERSION`, `LICENSE`) reaches a class too. */
-function textFiles(dir: string): string[] {
+/** Every file under the roots, from the repository root, so a change to an extensionless file (`VERSION`, `LICENSE`)
+ * reaches a class too. */
+function textFiles(): string[] {
   const walk = (d: string): string[] => readdirSync(d).flatMap((x) => {
     const p = path.join(d, x);
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
-  return walk(dir).map((p) => path.relative(dir, p).split(path.sep).join("/")).sort();
+  return ROOTS.flatMap((r) => walk(path.join(REPO_ROOT, r))).map((p) => path.relative(REPO_ROOT, p).split(path.sep).join("/")).sort();
 }
 const gitSources = (list: ClauseList): Sources => ({
-  tree: () => textFiles(PLUGIN_DIR),
-  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "plugin/attribution-brain/"], { cwd: REPO_ROOT, encoding: "utf8" })
-    .split("\n").filter(Boolean).map((f) => f.replace("plugin/attribution-brain/", "")),
+  tree: textFiles,
+  base: () => execFileSync("git", ["ls-tree", "-r", "--name-only", list.base, "--", ...ROOTS.map((r) => `${r}/`)], { cwd: REPO_ROOT, encoding: "utf8" })
+    .split("\n").filter(Boolean),
   now: disk,
-  was: (rel) => atBase(list.base, pluginRel(rel)),
+  was: (rel) => atBase(list.base, rel),
 });
 
 export function classifyAll(list: ClauseList, src: Sources = gitSources(list)): Row[] {
@@ -105,53 +115,19 @@ export function report(rows: Row[], list: ClauseList): string {
 export function apply(list: ClauseList): number {
   let written = 0;
   for (const file of new Set(list.clauses.map((c) => c.file))) {
-    const e = expected(atBase(list.base, pluginRel(file))!, list.clauses.filter((c) => c.file === file));
+    if (!ROOTS.some((r) => file.startsWith(`${r}/`)) || file.split("/").includes("..")) throw new Error(`${file}: not under ${ROOTS.join(", ")}`);
+    const base = atBase(list.base, file);
+    if (base === null) throw new Error(`${file}: not in the base`);
+    const e = expected(base, list.clauses.filter((c) => c.file === file));
     if ("fault" in e) throw new Error(`${file}: ${e.fault}`);
-    if (disk(file) !== e.text) { writeFileSync(path.join(PLUGIN_DIR, file), e.text); written++; }
+    if (disk(file) !== e.text) { writeFileSync(path.join(REPO_ROOT, file), e.text); written++; }
   }
   return written;
 }
 
-export function selftest(): { ok: boolean; out: string } {
-  const A = "skills/a/SKILL.md", D = "doc.md", G = "skills/a/examples/g.md";
-  const base: Record<string, string> = {
-    [A]: "---\nname: a\ndescription: Does a. Do not use for b.\n---\n\n# A\n\nStep one reads.\nStep two writes.\n",
-    [D]: "# Doc\n\nOne rule here.\n",
-    [G]: "<!-- g -->\nbody\n", "always-on.md": "1. **One.**\n", "hooks/h.sh": "echo\n",
-  };
-  const C1: Clause = { id: "one", file: A, old: "Step one reads.", new: "Step one reads, and prints its line.", why: "t" };
-  const C2: Clause = { id: "two", file: D, old: "One rule here.", new: "One rule here, now two.", why: "t" };
-  const L: ClauseList = { base: "x", clauses: [C1, C2] };
-  const good = { ...base, [A]: base[A].replace(C1.old, C1.new), [D]: base[D].replace(C2.old, C2.new) };
-  const go = (tree: Record<string, string>, list = L) =>
-    classifyAll(list, { tree: () => Object.keys(tree), base: () => Object.keys(base), now: (r) => tree[r] ?? null, was: (r) => base[r] ?? null });
-  const cases: [string, Row[], boolean][] = [
-    ["the listed clauses, nothing else", go(good), true],
-    ["two clauses in one file, in order", go({ ...good, [A]: good[A].replace("Step two writes.", "Step two writes once.") }, { ...L, clauses: [C1, { id: "three", file: A, old: "Step two writes.", new: "Step two writes once.", why: "t" }, C2] }), true],
-    ["a clause left undone", go({ ...good, [D]: base[D] }), false],
-    ["a change beyond the clause", go({ ...good, [A]: good[A].replace("# A", "# A!") }), false],
-    ["an old text not in the base", go(good, { ...L, clauses: [{ ...C1, old: "Step zero." }, C2] }), false],
-    ["an old text twice in the base", go(good, { ...L, clauses: [{ ...C1, old: "Step " }, C2] }), false],
-    ["a description changed", go({ ...good, [A]: good[A].replace("Does a.", "Does a well.") }), false],
-    ["a frontmatter change listed as a clause", ((c) => go({ ...good, [A]: good[A].replace(c.old, c.new) }, { ...L, clauses: [C1, c, C2] }))({ id: "fm", file: A, old: "Does a.", new: "Does a well.", why: "t" }), false],
-    ["an unlisted file changed", go({ ...good, "skills/b/SKILL.md": "x\n" }), false],
-    ["a golden changed", go({ ...good, [G]: "<!-- g -->\nbody!\n" }), false],
-    ["the rules file changed", go({ ...good, "always-on.md": "1. **Two.**\n" }), false],
-    ["a listed clause in the rules file", go({ ...good, "always-on.md": "1. **Two.**\n" }, { ...L, clauses: [C1, C2, { id: "r", file: "always-on.md", old: "One.", new: "Two.", why: "t" }] }), true],
-    ["the hook changed", go({ ...good, "hooks/h.sh": "echo 1\n" }), false],
-    ["a listed file in neither tree", go(good, { ...L, clauses: [C1, C2, { ...C2, id: "z", file: "z.md" }] }), false],
-  ];
-  const lines = cases.map(([name, v, ok]) => {
-    const pass = v.length > 0 && (ok ? v.every((x) => x.cls !== "UNCLASSIFIED") : v.some((x) => x.cls === "UNCLASSIFIED"));
-    return { pass, line: `${pass ? "pass" : "FAIL"}: ${name}: ${v.map((x) => x.cls).join(", ") || "no rows"}` };
-  });
-  return { ok: lines.every((l) => l.pass), out: lines.map((l) => l.line).join("\n") };
-}
-
 const argv = process.argv;
 if (argv[1] && path.resolve(argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  if (!argv.includes("--selftest") && !argv.includes("--edits")) { console.error("clause diff: name the clause list, --edits <list.json>"); process.exit(2); }
-  if (argv.includes("--selftest")) { const t = selftest(); console.log(t.out); process.exit(t.ok ? 0 : 1); }
-  else if (argv.includes("--apply")) { const list = editList(argv); console.log(`clause diff: ${apply(list)} files written from ${list.base}.`); }
+  if (!argv.includes("--edits")) { console.error("clause diff: name the clause list, --edits <list.json>"); process.exit(2); }
+  if (argv.includes("--apply")) { const list = editList(argv); console.log(`clause diff: ${apply(list)} files written from ${list.base}.`); }
   else { const list = editList(argv); const rows = classifyAll(list); console.log(report(rows, list)); process.exit(rows.some((r) => r.cls === "UNCLASSIFIED") ? 1 : 0); }
 }

@@ -15,15 +15,13 @@ version says, so `main` stays installable at every commit: nothing merges that a
 
 ## The renderer's tools ship first
 
-The plugin reaches the page renderer through four tools of the Attribution MCP (`RENDER_TOOLS` in
-`scripts/plugin-paths.ts`): the study dates, the status words, the page check and the page. Two orders follow.
+The plugin reaches the page renderer through four tools of the Attribution MCP: the study dates, the status words, the page check and the page. Two orders follow.
 
 - **A plugin change that relies on a tool, or on new renderer behaviour, merges only after Attribution's MCP server
   serves it on every customer connection.** A new install takes `main` as it stands, so merging earlier would hand a
   new customer a brain whose pages, dates and status words fall back to "not calculated".
-- **A change to `renderer/render.py` reaches customers when the server picks up the new copy, not when it merges
-  here.** The server vendors the script from a named commit of this repository and runs it under its own tests, so a
-  renderer change is released twice: here, then there.
+- **The renderer lives with Attribution's MCP server,** which runs it under its own tests; a renderer change is
+  released there.
 
 ## The CHANGELOG is written as the work lands
 

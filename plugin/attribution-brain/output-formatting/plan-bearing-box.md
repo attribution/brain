@@ -3,8 +3,8 @@ the label (and the warranty, the canonical boundary, once per session in its
 fixed position, `../../output-formatting/warranty-boundary.md`, Warranty boundary; there is no
 adapted form), then the reads with their links and audit lines, then the
 headline and the data, then what it means, then **what to do: the action
-box**, then the standing lines, then "Next:". The box comes after the data it
-rests on, never above it. The box is 3–5 imperative bullets: each headline a pure imperative with
+box**, then the standing lines, then "Next:". The box never comes above the
+data it rests on. The box is 3–5 imperative bullets: each headline a pure imperative with
 **no numbers**, an italic justification below it (evidence with **at most one
 number**, a **confidence grade** where the call isn't certain, and the
 **trigger** that would change it), tracking first whenever the untraced share
@@ -17,7 +17,9 @@ cites its framework rule in plain words ("our rule: a test settles an unclear re
 from a cited rule is labeled "(judgment)". Every non-certain bullet carries a
 **Plan** line: the adjudicating metric with the report to re-run, the re-check
 date (computed by the code-execution tool from a date already in the output
-plus the configured duration, labeled the brain's calculation, never mental math), and
+plus the configured duration, labeled "calculated by code", never mental math;
+with no code tool it reads "re-check date: not calculated" and prints no date, day count or age: words only, "after
+the settling days", "tomorrow"), and
 the reversal condition. One legend line under the box says whether the
 decision framework is still the generic default: read the framework-selection
 field in the brain's config and disclose reliance while it carries its loud
@@ -27,7 +29,7 @@ marker.
 
 - **Every bullet cites a framework section or is labeled "(judgment)" - the
   tracking bullet included.** "Fix tracking first" cites `DF-LADDER` (a
-  tracking gap caps the ladder); it is not exempt because it looks obvious.
+  tracking gap caps the ladder).
 - **One number per justification.** Any further figure stays in the data
   above the box, where it keeps its report link.
 - **Regular dashes only** (" - "), never an em-dash or en-dash: in the

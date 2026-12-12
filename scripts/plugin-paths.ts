@@ -1,7 +1,7 @@
 /**
  * Where everything lives in the plugin folder (docs/architecture/plugin-structure.md). The plugin folder is the only copy of
- * every skill and shared document, so every test and script reaches a skill, a root document, a brain document, the
- * renderer or a golden through these helpers, never by spelling a path. Each returns a path relative to the
+ * every skill and shared document, so every test and script reaches a skill, a root document or a brain document
+ * through these helpers, never by spelling a path. Each returns a path relative to the
  * repository root, so it works with a reader that joins REPO_ROOT and with path.join alike.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -15,22 +15,20 @@ export const PLUGIN_NAME = "attribution-brain";
 export const PLUGIN_REL = `plugin/${PLUGIN_NAME}`;
 export const PLUGIN_DIR = path.join(REPO_ROOT, PLUGIN_REL);
 export const BRAINS = ["dtc-ecommerce", "b2b-enterprise-slg"] as const;
-
+/** A brain document by its path from the plugin root, repository-relative. Every document is a file in the plugin. */
+export function brainPath(rel: string): string {
+  return `${PLUGIN_REL}/${rel}`;
+}
+/** The same, absolute; the parts are joined first, as path.join would. */
+export const brainAbs = (...parts: string[]) => path.join(REPO_ROOT, brainPath(path.join(...parts).split(path.sep).join("/")));
 /** A skill's folder. */
 export const skillDir = (name: string) => `${PLUGIN_REL}/skills/${name}`;
 /** A skill's SKILL.md. */
 export const skillPath = (name: string) => `${PLUGIN_REL}/skills/${name}/SKILL.md`;
-/** A shared document at the plugin root. */
+/** A shared document at the plugin root, or one of its topic files. */
 export const docPath = (name: string) => `${PLUGIN_REL}/${name}.md`;
 /** A brain's config template or decision framework. */
 export const brainDocPath = (brain: string, name: string) => `${PLUGIN_REL}/brains/${brain}/${name}`;
-/** A golden (a pinned example output, read only by tests) in its skill's examples/: the skill it exercises, or for one
- * spanning skills, the skill whose step produces its opening line. */
-export const golden = (skill: string, name: string) => `${PLUGIN_REL}/skills/${skill}/examples/${name}`;
-/** The page renderer. It runs on Attribution's server, behind the Attribution MCP's Brain tools, so it sits outside the
- * plugin: the plugin ships no code. Its own tests run it here. */
-export const RENDER_PATH = "renderer/render.py";
-
 export type PluginSkill = { name: string; brain: string; dir: string; file: string };
 
 /** A skill's brain, from its metadata (the plugin form), falling back to a top-level key. */
@@ -38,9 +36,6 @@ export function skillBrain(text: string): string {
   const fm = matter(text).data as { brain?: unknown; metadata?: { brain?: unknown } };
   return String(fm.metadata?.brain ?? fm.brain ?? "");
 }
-
-/** A skill's main file as Claude Code delivers it: the backslash before a dollar amount is removed. */
-export const delivered = (text: string) => text.replace(/\\\$(?=\d)/g, "$");
 
 /** Every skill in the plugin folder, sorted by name. */
 export function pluginSkills(): PluginSkill[] {
@@ -52,30 +47,6 @@ export function pluginSkills(): PluginSkill[] {
       return { name: d, brain: skillBrain(readFileSync(file, "utf8")), dir: path.join(root, d), file };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-/** Every golden, by name, with its home skill and its path, sorted by name. */
-let goldenCache: { skill: string; name: string; path: string }[] | undefined;
-export function goldens(): { skill: string; name: string; path: string }[] {
-  const root = path.join(PLUGIN_DIR, "skills");
-  return goldenCache ??= readdirSync(root)
-    .flatMap((skill) => (existsSync(path.join(root, skill, "examples")) ? readdirSync(path.join(root, skill, "examples")).map((name) => ({ skill, name, path: golden(skill, name) })) : []))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-/** Every golden's file name, sorted. */
-export const goldenNames = () => goldens().map((g) => g.name);
-/** A golden's path by its name alone, for a test that builds the name from a variable. */
-export function goldenPath(name: string): string {
-  const g = goldens().find((x) => x.name === name);
-  if (!g) throw new Error(`no golden named ${name}`);
-  return g.path;
-}
-
-/** What the old source trees held, as it sits in the plugin folder: every SKILL.md, every shared root document and
- * both brains' documents (repository-relative). */
-export function brainTextFiles(): string[] {
-  return [...pluginSkills().map((s) => skillPath(s.name)), ...rootDocs().map(docPath),
-    ...BRAINS.flatMap((b) => ["brain-config.md", "decision-framework.md"].map((n) => brainDocPath(b, n)))];
 }
 
 /** The shared documents at the plugin root (every root .md except the rules files and the package documents). */
@@ -100,15 +71,20 @@ export function withTopics(text: string, file?: string, root = PLUGIN_DIR): stri
   const skillDir = /\/skills\/[^/]+\/SKILL\.md$/.test(abs.split(path.sep).join("/")) ? path.join(root, "skills", path.basename(path.dirname(abs))) : null;
   return text.replace(/^(?: {0,4}- | {1,4}|\d+[a-z]?\. )?Read `(?:\.\.\/\.\.\/([a-z0-9-]+)\/([a-z0-9-]+)|references\/([a-z0-9-]+)|\.\.\/([a-z0-9-]+)\/references\/([a-z0-9-]+))\.md` \(.*\) when .*\.$/gm,
     (line, doc?: string, topic?: string, ref?: string, sib?: string, sibRef?: string) => {
-      const f = sib !== undefined ? path.join(root, "skills", sib, "references", `${sibRef}.md`)
-        : ref !== undefined ? (skillDir ? path.join(skillDir, "references", `${ref}.md`) : null) : path.join(root, doc!, `${topic}.md`);
+      const at = (rel: string) => path.join(root, rel);
+      const f = sib !== undefined ? at(`skills/${sib}/references/${sibRef}.md`)
+        : ref !== undefined ? (skillDir ? at(`skills/${path.basename(skillDir)}/references/${ref}.md`) : null) : at(`${doc!}/${topic}.md`);
       return f !== null && existsSync(f) ? readFileSync(f, "utf8").replace(/\n$/, "") : line;
     });
 }
 
 /** Every skill's references/ file, repository-relative (step 6): a check that lists files by name reads these too. */
 export function referenceFiles(root = PLUGIN_DIR): string[] {
+  return referencesUnder(root);
+}
+function referencesUnder(root: string): string[] {
   const skills = path.join(root, "skills");
+  if (!existsSync(skills)) return [];
   return readdirSync(skills).flatMap((s) => {
     const dir = path.join(skills, s, "references");
     return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md")).sort().map((f) => path.relative(REPO_ROOT, path.join(dir, f)).split(path.sep).join("/")) : [];
@@ -149,22 +125,6 @@ export function projectMethodErrors(file: string, text: string): string[] {
 /** The frontmatter keys a skill may carry. */
 export const ALLOWED_FRONTMATTER = new Set(["name", "description", "license", "compatibility", "metadata"]);
 
-/** The renderer's modes as the plugin reaches them: tools of the Attribution MCP (the window mode, the status mode, the
- * check mode and the page), as visual-exports.md tables them. The plugin runs the renderer no other way: no skill
- * carries a command for it. */
-export const RENDER_TOOLS = ["get_brain_windows", "get_brain_status_words", "check_brain_page", "render_brain_page"] as const;
-
 export function packageVersion(): string {
   return (JSON.parse(readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")) as { version: string }).version;
-}
-
-/** The always-on rules: from the block's heading up to (not including) the next level-2 heading, read from the rules
- * file, their one home (`plugin/attribution-brain/always-on.md`), unless a text is given. */
-export function alwaysOnBlock(claudeMd = readFileSync(path.join(PLUGIN_DIR, "always-on.md"), "utf8")): string {
-  const lines = claudeMd.split("\n");
-  const start = lines.findIndex((l) => l.startsWith("## ALWAYS-ON disciplines"));
-  if (start < 0) throw new Error("no ## ALWAYS-ON disciplines block");
-  let end = lines.findIndex((l, i) => i > start && l.startsWith("## "));
-  if (end < 0) end = lines.length;
-  return lines.slice(start, end).join("\n") + "\n";
 }

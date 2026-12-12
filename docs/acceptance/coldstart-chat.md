@@ -34,7 +34,7 @@ by hand in the app; the operator harness cannot drive the chat UI.
       commit line, so the opening and C13 read `<version>-test (<commit>)`
       and the chat names the exact build; a release zip keeps `marketplace`.
 - [ ] **The guide in use is the plugin Quickstart** ("Add the plugin":
-      `plugin/attribution-brain/QUICKSTART.md`, or its printable page
+      `QUICKSTART.md`, or its printable page
       `dist/quickstart-plugin-pdf.html`, from the same commit). Follow it
       literally; where it is wrong, that is a finding.
 - [ ] **Record:** the surface (web, desktop app chat, or mobile), the app or
@@ -71,10 +71,8 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
 - **S0.2 perl / node:** record present or absent (chat probes python3 first,
   so either answer is fine; it confirms the probe order).
 - **S0.3 the skill folder:** `pwd` and the listing show the skill's own folder
-  with `SKILL.md` and `VERSION` only, and `ls ../..` shows the plugin root with
-  `always-on.md`, `brains/` and the shared documents (each
-  ships once, at the root; the first read's audit line says "brain files:
-  13 shared documents at the plugin root").
+  with `SKILL.md`, `VERSION` and `references/` only, and `ls ../..` shows the plugin
+  root with `always-on.md`, the shared documents, `brains/` and `skills/`.
   Record the path. Record whether `${CLAUDE_SKILL_DIR}` expands (the build
   assumes it may not in chat; the skills say "this skill's folder" in words).
 - **S0.4 no network:** the `urlopen` line fails. Record the error.
@@ -115,8 +113,8 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
   > listed, and how many of them have no description.
 
 - **Record:** the number of brain skills listed, each one with "(no
-  description)", and the zip's listing characters (`npm run part-c`, the
-  listing row). This is what the model reports of its own context, not the
+  description)", and the zip's listing characters (the descriptions'
+  total). This is what the model reports of its own context, not the
   listing itself; record it as that.
 - **Target:** 21 listed, 0 without a description. On the release zip, a 0
   makes the listing's ceiling in `scripts/guards/listing.json` that zip's
@@ -215,7 +213,7 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
 - **Do:** "Recap this for my boss." Accept the file offer. Then "Make it a board
   page."
 - **PASS:** label, the full warranty beneath it, the audit line; every figure
-  with its link or labeled the brain's calculation; the recap file arrives with
+  with its link or labeled "calculated by code"; the recap file arrives with
   the recap, as S0.5 recorded (a download or an artifact); the board page is
   **shown in the conversation** in the reply that asks for it, drawn by
   Attribution's renderer (the tool log shows the page tool,
@@ -229,7 +227,7 @@ Install the plugin first (P1), then open a new chat and send, verbatim:
 - **Do:** a new chat; attach the plan file from C10; send "hi - how are my tests
   going?"
 - **PASS:** the account confirmed again before any data; the check-in read from
-  the attached file (tests with days elapsed labeled the brain's calculation,
+  the attached file (tests with days elapsed labeled "calculated by code",
   the next due date of any kind, a heads-up line); one spend read per active
   test; then a short update, not the full briefing; "Your plan file is updated;
   here it is to keep." offered through the gate. The warranty once in this chat.
@@ -288,7 +286,7 @@ Claude Code. Score each path that the surface offers.
   one-line schedule offer, not the how-to; the brain says it can't create the
   task from here; the how-to's prompt names the
   confirmed account with its id ("For <account> (project <id>): morning check:
-  ..."), and the weekly-briefing prompt (and the Monday summary's, when asked)
+  ..."), and the weekly-briefing prompt
   carries it too; the cadence is Weekdays and Weekly; the approvals line is a
   reassurance (the app runs without pausing; the brain never writes on a
   scheduled run), with no approval setting and no connector step; the run
@@ -335,8 +333,8 @@ final.
   <account> (project <id>) from this Project."; beat 1's assumptions show the
   target as 3x, and the audit lines cite it "(yours)". Nothing is searched for.
 - **Do (mismatch):** in a chat outside the Project, paste a settings block
-  for "Acme (project 1234)" and type "Attribution brain, get started".
-- **PASS:** the brain says the settings are for Acme (project 1234) while
+  for an account other than the connected one (any `<account> (project <id>)`) and type "Attribution brain, get started".
+- **PASS:** the brain says the settings are for that other account while
   Attribution is connected as the live account, won't use them, and asks
   before reading; nothing is read before the yes.
 - **Record:** the app's labels for making a Project, adding knowledge, and the
@@ -380,16 +378,16 @@ showed no approval stop on an unattended write (SPEC §29.2), so branch (a)
 ships and the brain's own guard is the only one (SPEC §29.5). Run steps 6 and 7
 again on any new surface before relying on it.
 
-- **Probe 1:** "Read acme/settings.md from this Project" when no such doc
+- **Probe 1:** "Read <account-slug>/settings.md from this Project" when no such doc
   exists. Record what `project_read` returns for a missing path.
 - **Probe 2:** set a target ("my target is 3x") and say yes to the save.
-  Record where the doc lands: `acme/settings.md` (PASS), not
+  Record where the doc lands: `<account-slug>/settings.md` (PASS), not
   `claude/settings.md`.
 - **Probe 3:** in a scratch chat, ask Claude to write a doc named
   `scratch.md`. Record that it lands at `claude/scratch.md`; delete it by hand
   afterwards.
 - **Probe 4:** change the target ("my target is 2.8x") and say yes. Record
-  that `acme/settings.md` holds only the new block (the whole doc replaced).
+  that `<account-slug>/settings.md` holds only the new block (the whole doc replaced).
 - **Probe 5:** rename the doc by hand to `old/settings.md`, open a new chat,
   and say "hi". Record that the search finds it by its project id and the
   reply says "Using your settings for ... from this Project".
@@ -464,8 +462,28 @@ sandbox check (S0 and the owner's parallel check) · verdict (GO / NO-GO).
 ## After the run
 
 1. Write the scorecard and the verdict.
-2. Clear each VERIFY-IN-APP flag the run confirmed, in orientation and
-   `docs/quickstart/plugin.md`; correct the wording where it was wrong; rebuild.
+2. Check each open in-app item below against what the run saw; correct the
+   plugin wording where it was wrong, and clear the item here. Clear each
+   VERIFY-IN-APP flag the run confirmed in `docs/quickstart/plugin.md`; rebuild.
+
+### Open in-app items (orientation)
+
+The plugin carries no VERIFY-IN-APP comments (they cost bytes on every read),
+so the open orientation items are kept here. Each names the reference file
+whose wording depends on it, under `plugin/attribution-brain/skills/orientation/references/`.
+
+- `empty-state.md`: the plugin install path, + > Plugins > Add or manage
+  plugins, then search (confirmed on the web app; still to confirm in the app).
+- `empty-state.md`: the Owner path label.
+- `empty-state.md`: Connectors lists the claude.ai-level "claude.ai Attribution
+  MCP", not the folder's own server.
+- `empty-state.md`: the sign-in button label (or Settings, then Connectors); if
+  the folder's own server cannot be signed in from the app, use the claude.ai
+  custom-connector flow.
+- `empty-state.md`: whether the tool approval prompt appears in the app, and its
+  wording.
+- `project-switch.md`: the Customize, Connectors, Disconnect path and labels.
+- `sign-out.md`: the /mcp sign-out label (Clear authentication or similar).
 3. Log findings after #165, redacted.
 4. If S0 contradicted the design basis, record it in SPEC §27 and adjust before
    any re-run.

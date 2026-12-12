@@ -7,12 +7,11 @@ ecommerce, and B2B Enterprise SLG's closed-won half). What it never changes is s
 
 ## What this repository is
 
-- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document, brain config and
-  golden. Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
+- **`plugin/attribution-brain/` is the source** and the only copy of every skill, root document and brain config:
+  every document of the brain is a file in the plugin, at the path the plugin root names it. Edit them there, in place; nothing is generated from another tree. Load it in a session from this checkout
   with `claude --plugin-dir plugin/attribution-brain`.
-- **Beside it:** the page renderer (`renderer/`, the repository's one program: it does not ship in the plugin, and
-  Attribution's MCP server runs it), the tests (`eval/`), the plugin eval cases (`plugin/evals/`), the tooling and
-  audit scripts (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The operator harness lives in the private repository
+- **Beside it:** the tests (`eval/`: checks of the real files only, no made-up account data), the tooling
+  (`scripts/`, `scripts/guards/`) and the docs (`docs/`). The page renderer runs on Attribution's side. The operator harness lives in the private repository
   attribution/brain-ops.
 - **Distribution:** the repository's marketplace (`.claude-plugin/marketplace.json`) has one entry, the plugin folder.
   Customers add it and install the plugin; an install moves only when the version changes ("How a release is cut").
@@ -25,13 +24,15 @@ ecommerce, and B2B Enterprise SLG's closed-won half). What it never changes is s
 
 ## Customer data never goes into a tracked file
 
-Every tracked file is published: treat skills, goldens, fixtures, tests and comments
+Every tracked file is published: treat skills, docs, tests and comments
 as public.
 
 - Never a customer's real name or brand, an account, project, view or filter id, a
   report link, or a string copied from a live account (a view's or an event's real
-  name). Examples use Acme, projects 1234, 5678 and 9999, filters 1234567 and
-  7654321, setup 9001 (synthetic), `EXAMPLE-` report links and example.com.
+  name). Examples use placeholders in angle brackets (`<account>`, `<id>`,
+  `<amount>`); never a name, id or link, real or made up. A figure appears only as
+  a format or method illustration (a rounding, a ratio worked through), never
+  account-like (odd cents, a dated window, a view's name).
 - Live reads stay in gitignored files: `*.local.md`, `runs/`, `exports/`.
 - Never rebuild a banned string from pieces in code. Banned strings live only in the
   deny list: CI's `NAME_CHECK_DENY_LIST` secret and each maintainer's gitignored
@@ -48,15 +49,16 @@ as public.
    an older CLI's unknown-field warning on `privacyPolicyUrl` and `icon` (`scripts/validate-plugin.ts`; needs the
    `claude` CLI; CI runs it).
 3. `npm run public-gate`: the release gate, over every tracked file.
-4. `npm run part-c`: the architecture measures beside their baseline. It reports; the rows at their target block in
-   `npm test` (`docs/architecture/testing.md`, "The Part C report").
-5. A change to shipped text across many files: its diff classifier, with the result in the pull request
+4. A change to shipped text across many files: its diff classifier, with the result in the pull request
    (`docs/architecture/testing.md`, "Diff classifiers").
-6. A change to what the model must do: `npm run plugin-evals` for the cases it touches (real model calls), and for
-   chat behaviour the matching steps of `docs/acceptance/coldstart-chat.md`.
-7. An edit to the capability map's tables: `npm run capability-map` (it draws the list into
+5. A change to what the model must do: a run on a real account, read-only (the procedure is in attribution/brain-ops),
+   and for chat behaviour the matching steps of `docs/acceptance/coldstart-chat.md`.
+6. An edit to the capability map's tables: `npm run capability-map` (it draws the list into
    `docs/quickstart/plugin.md`), then `npm run quickstart` (it writes the plugin's `QUICKSTART.md`); commit what they
    write.
+7. A change to brain text that names a document, a section or a tool: `npm run brain-refs` (it checks every path and
+   section resolves in the plugin) and `npm run brain-tools` (it writes `brain-tools.json`, which the Attribution MCP's
+   cross-repository tests read); commit what it writes.
 
 ## The rules a change keeps
 
@@ -67,14 +69,13 @@ as public.
   other mention is a pointer, not a restatement.
 - **No customers anywhere,** enforced by the name check (above).
 - **Harness-neutral text, and docs name only paths that exist.** The architecture docs' lint
-  (`eval/architecture-docs.test.ts`) fails on a path or link that does not resolve.
+  (`eval/paths.test.ts`) fails on a path or link that does not resolve.
 - **A field learning is one anonymised `CHANGELOG.md` entry** plus the rule in the skill that acts on it.
 - **A dollar amount in a skill's main file takes a backslash:** `\$0.00` in `SKILL.md`, plain `$0.00` everywhere else.
   Claude Code fills `$0`, `$1` and the like in a skill's text with the words passed to the skill call
   (`docs/dev/DEVELOPING.md`, "Dollar amounts in a skill's main file").
 - **A rule says why it exists, not when or where the problem was seen:** name the subject, never the test session that
-  found it. `eval/session-citations.test.ts` catches the operator harness's usual words for one; review catches the
-  rest.
+  found it. Review catches it.
 
 ## How a release is cut
 

@@ -39,10 +39,7 @@ is "wrong without it", not "useful".
 
 When you change a rule, change `plugin/attribution-brain/always-on.md`, its one home. A change inside a
 `<!-- gate -->` ... `<!-- /gate -->` pair is a change to a rule that must bind before anything is read, so it is made
-explicitly: keep the markers around the span, and in the same commit update that span's recorded text, the unit's
-`gate` field in `scripts/guards/floor-inventory.json`. The recorded spans are the current text, not history. The gate
-test in `eval/plugin-and-state.test.ts` fails until the two match, and its message names the span and the file. `eval/one-home.test.ts` fails when a rule's anchors stop matching in
-the rules file, or when more of them start matching elsewhere.
+explicitly: keep the markers around the span, and say in the pull request which gated span changes and why.
 
 ## The rules
 
@@ -87,8 +84,7 @@ The paths report and the dashboard count different things: complete journeys aga
 different sources. Their totals do not reconcile by design, so any sum, ratio or delta across them produces a
 number that looks reasonable and means nothing, and explaining a paths result by settings the paths report ignores
 invents a mechanism. A plain question comparing journeys with conversions produces the mix with no skill selected,
-which is why the rule sits in the floor and the journey skill adds nothing to it. Home:
-`plugin/attribution-brain/always-on.md`, applied in `plugin/attribution-brain/skills/journey-patterns/SKILL.md`.
+which is why the rule sits in the floor. Home: `plugin/attribution-brain/always-on.md`.
 
 ### Never recompute a served ratio
 
@@ -120,8 +116,7 @@ an incorrect way, and no caveat repairs that, so the check is a precondition rat
 called with no skill selected would otherwise produce a confident, wrong payback. The cost is a refusal on accounts
 with no look-forward view; the pages and the briefing say what is missing instead of filling the gap. Home:
 `plugin/attribution-brain/always-on.md` and `plugin/attribution-brain/cohort-payback-discipline.md`, applied in
-`plugin/attribution-brain/skills/cohort-payback-review/SKILL.md` and
-`plugin/attribution-brain/skills/break-even-payback-by-channel/SKILL.md`.
+`plugin/attribution-brain/skills/cohort-payback-review/SKILL.md`.
 
 ### All-zero reports
 
@@ -227,11 +222,20 @@ write in `plugin/attribution-brain/config-resolution.md` and the standing-plan c
 ### Fixed lines
 
 The lines a customer sees before the first analysis (the connection, access, settings and help lines, the identity
-question, the statements, the working and progress lines) are written once and checked against goldens, and a
+question, the statements, the working and progress lines) are written once and checked in the real-account runs, and a
 paraphrase of any of them reads as a different product: a shortened working line drops how long the study takes, a
 reworded settings line claims a source the session did not read. The skills and the gate gave each line's words but
 never said the words are kept, and on Claude Code the opening working line was paraphrased in every one of 24 checked
 runs. The rule says it once, for every line any rule or skill quotes as the brain's words, including the save
 point's line, and points at the audit line's form rather than restating it. It is always-on because the reply before
 the yes is built before any skill is chosen. Home: `plugin/attribution-brain/always-on.md`; the words themselves stay
-where each line is quoted, and the goldens under `plugin/attribution-brain/skills/orientation/examples/` hold them.
+where each line is quoted.
+
+### Questions no skill covers
+
+To fit the plugin's size limit, the journeys, AI-assistant traffic, keyword and recap skills were removed. Those
+questions still come, and with no skill to load, the model reaches for the Attribution tools on its own. The rule
+keeps those answers under the same floor: served figures only, paths kept apart from dashboard figures, small or
+young data said as such, a direct-read label, and no offer of a report that no longer exists. It is always-on
+because no skill is read for these questions, so the always-on file is the one text the model is sure to have.
+Home: `plugin/attribution-brain/always-on.md`.

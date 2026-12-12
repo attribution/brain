@@ -27,6 +27,5 @@ a lens gap; each ends "If you want the exact steps in <platform>, ask me.">
 ## 7. Anything you'd like to change?
 <the plan-file paragraph, once, here only (never also after the prescriptions);
 the first save preview offer, bundled (account, basis settings, your context,
-the plan), as statements, gated; when lines in more than one paid channel
-were judged, the recap and hand-off list line>
+the plan), as statements, gated>
 ```
