@@ -1,6 +1,6 @@
 {
   "name": "atb-attribution-brains",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Attribution Reference Brain Library — Markdown skills for Claude Code plus a TypeScript linter and Vitest checks of the plugin's real files.",
   "license": "MIT",

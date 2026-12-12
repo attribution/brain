@@ -2,12 +2,30 @@
 
 ## Unreleased
 
+## 1.6.0 (2026-12-11)
+
 - **The brain is smaller, to fit the plugin size limit.** Winners worth scaling, the platform-numbers check, the
   keyword leak report, journey patterns, AI-assistant traffic, the recap and board page, and the hand-off list are no
   longer separate skills. Journeys, AI-assistant traffic, keyword waste and a recap are still answered, straight from
   your Attribution data under the same rules. The media-mix export is now its own plugin.
 - **The Monday summary is retired.** "Monday summary", or an existing scheduled Monday summary task, now runs the
   morning check.
+- **The brain starts on your first message.** Ask it anything, or just say hello, and it introduces itself, checks
+  your Attribution connection and offers to begin; there is no setup step first.
+- **No made-up maths.** Every figure the brain gives you comes from Attribution, from your settings, or from code it ran
+  with the inputs shown. It no longer estimates, rounds a served figure, or describes a share in words ("most of", "about a third")
+  when there is no figure behind it; where a calculation tool is not available, it says "not calculated" and shows
+  the served figures side by side.
+- **Dates come from Attribution.** Every analysis reads the study dates Attribution calculates (the study
+  window, the period before it, the last 14 days against the 14 before, the same period last year, and the last six
+  calendar months for payback and journeys), instead of working them out itself. Whether recent results have
+  settled comes from Attribution or from code too, never from counting days by hand. Weekly pacing (last week against the
+  week before) still picks its own two weeks, and says which.
+- **B2B accounts get a stated sales-cycle default.** With no sales cycle saved, the brain uses a generic 90-day cycle
+  and says so in every briefing: "Using a generic 90-day sales cycle; B2B deals often take longer. Tell me yours and
+  I'll use it." Won-deal revenue is read from a view that counts only won deals when your account has one.
+- **With no saved setup, the brain reads your default view and says which one,** in one line you can correct, and
+  offers to save it after the first analysis.
 
 ## 1.5.0 (2026-12-09)
 
