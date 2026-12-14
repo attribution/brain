@@ -11,7 +11,6 @@
   "repository": "https://github.com/attribution/brain",
   "license": "MIT",
   "privacyPolicyUrl": "https://attributionapp.com/privacy",
-  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "attribution",
     "marketing-attribution",
