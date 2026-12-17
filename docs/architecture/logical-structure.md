@@ -54,15 +54,17 @@ own words) is the surest way to get that analysis.
 
 ## The tool surface
 
-`scripts/mcp-tool-surface.json` is the single list of tools a skill may name in its `required_tools`. (The page
-renderer's four tools, `RENDER_TOOLS` in `scripts/plugin-paths.ts`, are named in prose only until they are in the
-vendor's stable catalog: a skill has a fallback for each, so none is required.)
-It holds only tools from the vendor's stable catalog. `scripts/lint-skills.ts`
+`scripts/mcp-tool-surface.json` is the single list of tools a skill may name in its `required_tools`.
+It holds only tools from the vendor's stable catalog, kept by hand against the
+Status lines of the Attribution MCP's tool declarations. `scripts/lint-skills.ts`
 fails a skill whose `metadata.required_tools` names a tool that is not on the
-list. Two preview-catalog
-tools (`get_timeframe_report`, `get_channel_performance_report`) are listed as
-optional: no skill may require them, and the briefing uses one only when it
-appears on the session's own tool list. The attribution models come back from
+list. Its `optional_tools` holds preview-catalog tools the brain may use when
+the session's own tool list has them; it is empty since the month-report tools
+(`get_timeframe_report`, `get_channel_performance_report`) and the renderer's
+four tools became Stable. No skill lists those six in `required_tools`: the
+skills name them in prose, the briefing reads the month report only when the
+session's tool list has one of them, and each renderer tool has a stated
+fallback. The attribution models come back from
 `get_project_context`; there is no separate models tool.
 
 The table shows what each tool serves and which skills declare it in
@@ -82,6 +84,8 @@ The table shows what each tool serves and which skills declare it in
 | `get_first_time_purchasers_report` | First-time vs repeat revenue, CAC (New), First-Time ROAS | `new-vs-returning-split`, `dashboard` |
 | `get_paths_report` | Whole-journey conversion patterns (a live read, no polling) | none (a journeys question is answered from the tool directly) |
 | `get_filter_tree`, `log_report_issue`, `logout` | Full-depth taxonomy; a server log for a diagnosed report failure; sign-out | none (`log_report_issue` is used only through `plugin/attribution-brain/zero-result-protocol.md`) |
+| `get_timeframe_report`, `get_channel_performance_report` | Channel performance by Day, Week or Month (the month report) | none (the briefing's proposal road reads it when the session's tool list has one) |
+| `get_brain_windows`, `get_brain_status_words`, `check_brain_page`, `render_brain_page` | The renderer's tools: study windows, campaign status words, page checks, the drawn page (they read no Attribution data) | none (named in prose, each with a fallback in `plugin/attribution-brain/basis-selection.md`, the briefing or `plugin/attribution-brain/visual-exports.md`) |
 
 How each report is read (Summary first, served ratios never recomputed,
 paths never mixed with dashboard figures, cohorts only on a look-forward view,

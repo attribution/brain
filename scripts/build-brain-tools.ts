@@ -22,9 +22,9 @@
  * call the tool by a call verb). The MCP's test reads such a tool's params as a floor, not the full set.
  *
  * `catalog` says where the tool stands in the brain's own copy of the MCP catalog: "stable", "optional", or
- * "unlisted" (not in scripts/mcp-tool-surface.json). Projects methods have no catalog. The brain's own tools
- * (the page and status tools) read "unlisted" until the catalog copy is regenerated from the MCP's
- * tool declarations with a Brain group (plan 11d); that is the copy's gap, not the tool's.
+ * "unlisted" (not in scripts/mcp-tool-surface.json). Projects methods have no catalog. The catalog copy is kept by
+ * hand against the Status lines in the MCP's TOOLS.md, so a tool the server has since promoted reads "optional" or
+ * "unlisted" until the copy is updated; that is the copy's gap, not the tool's.
  *
  * `optional` is true for an Attribution tool the brain uses only when the connection offers it: at least one sentence
  * names it under that condition ("when ... `tool` ... in this connection's tool list", "when the session's surface
