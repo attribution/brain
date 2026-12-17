@@ -71,14 +71,16 @@ describe("required_tools: every skill names only tools in the surface", () => {
 
   test("the canonical tool surface is declared stable-catalog only, and lists no known preview tool", () => {
     expect(SURFACE.catalog).toBe("stable");
-    for (const t of ["get_filter_spend", "get_channel_performance_report", "get_timeframe_report", "get_conversion_paths", "request_report"]) {
+    for (const t of ["get_filter_spend", "get_conversion_paths", "request_report"]) {
       expect(SURFACE.tools.includes(t), `preview tool ${t} must not be in the stable surface`).toBe(false);
     }
   });
 
-  test("the month-report tools are optional, never required, never in the stable list", () => {
-    expect(SURFACE.optional_tools).toEqual(["get_timeframe_report", "get_channel_performance_report"]);
-    expect(SURFACE.tools.includes("get_timeframe_report") || SURFACE.tools.includes("get_channel_performance_report")).toBe(false);
+  test("the month-report tools and the brain's own tools are stable (attribution-mcp-server #163), and none is optional", () => {
+    for (const t of ["get_timeframe_report", "get_channel_performance_report", "get_brain_windows", "get_brain_status_words", "check_brain_page", "render_brain_page"]) {
+      expect(SURFACE.tools.includes(t), `${t} must be in the stable surface`).toBe(true);
+    }
+    expect(SURFACE.optional_tools).toEqual([]);
   });
 });
 
